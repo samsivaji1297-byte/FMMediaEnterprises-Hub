@@ -1,43 +1,37 @@
 **REEL HOOK:**
-Stop saving side hustle ideas you’re never going to launch. 
-You aren't afraid of failing—you’re addicted to the safety of potential.
+You aren’t "stuck" in your career because you lack options. 
+You’re stuck because you’re addicted to certainty before taking action.
 
-**CAPTION:**
-Your business idea is 100% successful right now because it only exists in your head. The moment you launch, you risk contact with reality. Here is how to break the paralysis cycle before another year slips by.
-
----
-
-**POST 1:**
-You’re not actually afraid of starting a business. You’re afraid of losing the comforting lie that you *could* be rich/successful if you tried.
-
-In your head, the idea is flawless. In reality, it will be messy. You delay launching to protect your ego from being tested.
+**REEL CAPTION:**
+Low agency isn't laziness—it's a coping mechanism for fear. High agency isn't having all the answers; it's being comfortable taking micro-actions in the dark. Stop waiting for permission or a perfect roadmap to fix your career. Here is how you reclaim agency today 👇
 
 ---
 
-**POST 2:**
-The psychological trick your brain uses is called Scope Inflation.
+**POST 1/4:**
+Low agency isn’t laziness—it’s an addiction to certainty. 
 
-Instead of asking: "Can I get 1 stranger to pay me $20 today?"
-You ask: "Am I ready to build a $1M brand, register an LLC, design a logo, and quit my job?"
+You tell yourself you’re stuck because you don't have a 5-year plan. But over-analyzing without executing is just sophisticated anxiety. 
 
-You make the task so big that non-action feels responsible.
+You don't need a strategy; you need a bias toward friction.
 
----
+**POST 2/4:**
+People with high agency don't have better opportunities or secret insights. 
 
-**POST 3:**
-Shift your metric from "Success vs. Failure" to "Velocity of Contact."
+They simply tolerate ambiguity better than you do. 
 
-Amateurs try to guarantee success before touching the market. 
-Pros reduce the time between having an idea and putting it in front of a real human to buy.
+While you're waiting for explicit permission or a guaranteed outcome, they are running small, messy experiments in the real world.
 
-Friction vanishes when the scope shrinks.
+**POST 3/4:**
+If you feel trapped in your job, break the loop:
 
----
+1. Stop asking "What is the perfect next step?"
+2. Ask "What is a low-risk, high-asymmetry action I can take in 15 minutes?"
+3. Reach out directly to a target peer, build a public proof-of-work asset, or pitch an unprompted project.
 
-**POST 4:**
-Lower the stakes until your ego doesn't care.
+**POST 4/4:**
+The antidote to a career rut isn't a new resume—it's a shift in default behavior.
 
-Don't "launch an art business." DM 3 colleagues and offer a custom portrait for $50.
-Don't "build a SaaS company." Pre-sell a Google Sheet template on X.
+Low agency waits for momentum to act. 
+High agency creates momentum by acting through discomfort.
 
-Kill the grand vision. Start making reality give you feedback.
+Pick one point of friction today and push through it.
