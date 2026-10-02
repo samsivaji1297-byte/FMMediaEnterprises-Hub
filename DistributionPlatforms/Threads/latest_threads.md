@@ -1,37 +1,36 @@
-**REEL HOOK:**
-You aren’t "stuck" in your career because you lack options. 
-You’re stuck because you’re addicted to certainty before taking action.
+**Reel Hook:** 
+You aren't lacking career ambition. You’re trapped in a chaotic reaction loop designed to consume your brain's processing power.
 
-**REEL CAPTION:**
-Low agency isn't laziness—it's a coping mechanism for fear. High agency isn't having all the answers; it's being comfortable taking micro-actions in the dark. Stop waiting for permission or a perfect roadmap to fix your career. Here is how you reclaim agency today 👇
+**Reel Caption:** 
+Ever wondered why you can solve complex problems for clients all day, but feel too paralyzed to update your own resume at night? It's not laziness—it's Cognitive Depletion. Here is how your workplace systematically steals your agency, and how to reclaim it. 👇
 
 ---
 
-**POST 1/4:**
-Low agency isn’t laziness—it’s an addiction to certainty. 
+**Post 1/4**
+The great irony of working at an agency is that it systematically strips you of yours. 
 
-You tell yourself you’re stuck because you don't have a 5-year plan. But over-analyzing without executing is just sophisticated anxiety. 
+When your day is run by chaotic Jira boards, reactive Slack channels, and client tantrums, you aren't building a career. 
 
-You don't need a strategy; you need a bias toward friction.
+You are training your brain in learned helplessness. 🧵
 
-**POST 2/4:**
-People with high agency don't have better opportunities or secret insights. 
+**Post 2/4**
+Every micro-crisis you solve drains your prefrontal cortex. By 5 PM, your brain has zero cognitive reserve left to plan an exit. 
 
-They simply tolerate ambiguity better than you do. 
+You don’t stay at a low-paying, toxic job because you lack ambition. 
 
-While you're waiting for explicit permission or a guaranteed outcome, they are running small, messy experiments in the real world.
+You stay because your environment has put you in a chronic "Survival Deficit."
 
-**POST 3/4:**
-If you feel trapped in your job, break the loop:
+**Post 3/4**
+To break this loop, stop trying to optimize the chaos. You cannot organize your way out of a fundamentally broken business model. 
 
-1. Stop asking "What is the perfect next step?"
-2. Ask "What is a low-risk, high-asymmetry action I can take in 15 minutes?"
-3. Reach out directly to a target peer, build a public proof-of-work asset, or pitch an unprompted project.
+Instead, implement "Cognitive Offshoring":
+• Dial back daily output to 75%
+• Treat job hunting as your primary, high-agency client
+• Save your best mental energy for *your* exit
 
-**POST 4/4:**
-The antidote to a career rut isn't a new resume—it's a shift in default behavior.
+**Post 4/4**
+If you have advanced skills (or a Master's degree) and you're stuck running PPC or marketing accounts for micro-managers, your problem isn’t your credentials. 
 
-Low agency waits for momentum to act. 
-High agency creates momentum by acting through discomfort.
+It’s your operating system. 
 
-Pick one point of friction today and push through it.
+Stop reacting to their crises. Start orchestrating your pivot.
