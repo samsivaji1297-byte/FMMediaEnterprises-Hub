@@ -1,26 +1,22 @@
-Reel Hook: You’re not actually "stuck" in your career. You’re just too exhausted to realize you hold the keys to the cage.
-Caption: When chaotic calendars and messy project boards drain your energy, your brain defaults to "survival mode." This isn't a lack of talent—it's a cognitive energy tax. Here is how to break the loop and reclaim your career agency. 👇
+**Reel Hook:**
+The $500/month side hustle trap that could wipe out your entire life savings (and how to fix it).
 
-1/ If you are working 10-hour days managing messy Jira boards, chaotic client demands, and endless Slack pings, you aren't "building grit." 
+**Caption:**
+Everyone talks about making extra money, but nobody talks about the shifting liability landscape. The moment you leave the corporate shield, you become the target. Here is how to protect your assets before you collect your first dollar. 👇
 
-You are experiencing Competence Capture. Your high intelligence is being weaponized to optimize a system designed to drain you.
+---
 
-2/ The great trap of the modern knowledge worker is confusing high activity with high agency. 
+**Post 1/4**
+The Side Hustle Paradox: You start a project to gain control over your income, but the moment you make your first dollar outside a corporate W-2, you don’t get control—you get exposure. Without a shield, your personal savings, home, and peace of mind are on the line for every unhappy client.
 
-You think: "If I can just resolve this one next crisis, I'll have the bandwidth to plan my exit." 
+**Post 2/4**
+Why do most high-achievers freeze before launching? It’s not laziness; it’s the "Vulnerability Paradox of Autonomy." Your brain instinctively senses that transitioning from employee to operator means trading systemic safety for direct personal liability. To cope, you scroll "53 Side Hustle Ideas" instead of building.
 
-But the chaos is structural, not temporary. It is designed to keep you too tired to escape.
+**Post 3/4**
+To break this paralysis, stop searching for "passive income" and start building "risk containment." You don’t need a flawless 10-page business plan. You need:
+1. A legal firewall (a clean, single-member LLC)
+2. Ironclad, boundary-setting client agreements
+3. Business-only banking to avoid piercable corporate veils.
 
-3/ In psychology, this is called "Exhaustion-Induced Learned Helplessness." 
-
-When your nervous system is in constant fight-or-flight from micro-crises, your prefrontal cortex shuts down. 
-
-You literally lose the neurological capacity to plan long-term career moves. You accept low pay because you are in survival mode.
-
-4/ The cure isn't "trying harder." It’s aggressively preserving your cognitive margin. 
-
-- Drop the non-essential meetings.
-- Stop over-delivering on tasks that don't move the needle.
-- Treat your energy, not your time, as your primary exit currency. 
-
-To build high agency, you must first create space to breathe.
+**Post 4/4**
+True income control isn't about predicting the market; it's about controlling your downside. Secure your shield first, and your brain will finally give you the psychological clearance to scale. Stop researching. Erect your firewall, pick your lane, and execute.
