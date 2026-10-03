@@ -1,44 +1,26 @@
-**Reel Hook:** 
-If you are working 10-hour days but feel completely stuck in your career, you don’t have a productivity problem. You have a psychological agency problem. Here is why you feel trapped:
+Reel Hook: You’re not actually "stuck" in your career. You’re just too exhausted to realize you hold the keys to the cage.
+Caption: When chaotic calendars and messy project boards drain your energy, your brain defaults to "survival mode." This isn't a lack of talent—it's a cognitive energy tax. Here is how to break the loop and reclaim your career agency. 👇
 
-**Reel Caption:**
-Are you exhausted, underpaid, and constantly staring at chaotic project boards wondering where your career went? 
+1/ If you are working 10-hour days managing messy Jira boards, chaotic client demands, and endless Slack pings, you aren't "building grit." 
 
-You aren’t lazy. You are suffering from "Executive Function Debt." When your day is sliced into fifty micro-tasks and client emergencies, your brain loses the cognitive bandwidth to plan your exit. 
+You are experiencing Competence Capture. Your high intelligence is being weaponized to optimize a system designed to drain you.
 
-Read this thread to understand the cognitive trap keeping you stuck—and the exact micro-steps to reclaim your career sovereignty. 👇
+2/ The great trap of the modern knowledge worker is confusing high activity with high agency. 
 
----
+You think: "If I can just resolve this one next crisis, I'll have the bandwidth to plan my exit." 
 
-**Post 1/4**
-There is a cruel paradox in modern knowledge work:
-The harder you work, the more powerless you feel. 
+But the chaos is structural, not temporary. It is designed to keep you too tired to escape.
 
-If you are trapped in a cycle of chaotic Slack messages, frantic client fires, and endless Jira tickets, you aren’t building career capital. 
+3/ In psychology, this is called "Exhaustion-Induced Learned Helplessness." 
 
-You are renting out your nervous system for someone else's low-margin chaos.
+When your nervous system is in constant fight-or-flight from micro-crises, your prefrontal cortex shuts down. 
 
-**Post 2/4**
-This is the "Low-Agency Trap." 
-When your day is hyper-fragmented, your brain enters survival mode. 
+You literally lose the neurological capacity to plan long-term career moves. You accept low pay because you are in survival mode.
 
-This triggers "Learned Helplessness." Because you are physically exhausted at 6 PM, your brain falsely concludes that escaping your current job is an impossible task. 
+4/ The cure isn't "trying harder." It’s aggressively preserving your cognitive margin. 
 
-You don't lack talent. You lack executive function.
+- Drop the non-essential meetings.
+- Stop over-delivering on tasks that don't move the needle.
+- Treat your energy, not your time, as your primary exit currency. 
 
-**Post 3/4**
-To break the cycle, stop looking for "motivation." 
-When you are chronically burnt out, motivation is a biological impossibility. 
-
-Instead, recognize the double meaning of "agency":
-Working inside a chaotic *structural* agency systematically destroys your *psychological* agency. 
-
-You must protect your cognitive real estate first.
-
-**Post 4/4**
-The escape protocol:
-1. Reclaim a 30-minute "Sovereignty Hour" at 7 AM—before you open Slack.
-2. Stop trying to overhaul your resume in one weekend. Instead, run a low-intensity, parallel job search (2 outreach messages a week).
-3. Consolidate your tasks. 
-
-Sovereignty is built in micro-doses. Reclaim your brain first; the new role will follow.
+To build high agency, you must first create space to breathe.
