@@ -1,42 +1,37 @@
-**Reel Hook:**
-Stop trying to prove how hard you work. Your brain is literally devaluing your goals because your effort doesn't match your outcomes.
+**Reel Hook:** 
+"You aren't lazy. Your brain is literally devaluing your goals because it expects you to suffer for them. Here is the neuroscience of why the grind is killing your income."
 
 **Reel Caption:**
-We’ve been conditioned to believe that sweat equals value. But neuroscience shows that when effort goes up without a proportional increase in autonomy or reward, your brain actively discounts the value of the goal. 
+Stop measuring your self-worth by how exhausted you are at 5 PM. In the leverage economy, value is completely decoupled from linear effort. When you focus on tracking your hours (effort control) instead of owning your results (outcome control), your neurobiology treats your goals as a threat. 
 
-You aren't lazy; your brain is running a cost-benefit calculation and realizing you’re getting a bad deal. Here is how to escape the "Effort-Income Disconnect" and reclaim your cognitive leverage.👇
+Read the breakdown below to understand how to reprogram your brain’s cost-benefit engine and unlock asymmetric income. 👇
 
 ---
 
-**Post 1/4**
-The Beatles wrote and recorded "A Hard Day's Night" in less than 15 hours. 
-The band Boston spent 5 entire years perfecting "More Than a Feeling."
+**Thread Post 1/4**
+The biggest lie you were ever sold is that your income should scale linearly with your sweat. It doesn't. 
 
-Both are legendary tracks. Both generated millions. 
-The market didn’t care about the 2,900% difference in labor time.
+Neuroscientists have discovered a mechanism called "Effort Discounting." When your brain anticipates a massive grind to get a reward, it actively *slashes* the subjective value of that reward in your mind. 
 
-The industrial age lied to us: Effort and value are entirely decoupled.
+You aren't unmotivated. Your brain is just running a cost-benefit calculation and deciding your goals aren't worth the suffering.
 
-**Post 2/4**
-Why do we still burn ourselves out trying to "work harder"? 
-Because of a psychological trap called "Effort Control."
+**Thread Post 2/4**
+Why does this happen? It comes down to "Perceived Control."
 
-When you don’t have autonomy over the *outcome*, your brain defaults to monitoring the *process* (hours worked, emails sent, meetings attended). 
+If you operate under "Effort Control"—where you or your boss constantly micro-monitor *how* you work and *how long* you sit at your desk—your perceived control is zero. 
 
-You trade actual impact for the performative safety of exhaustion.
+When control is low, anticipated effort discounts reward valuation. Your brain treats the goal as a bad investment. You end up paralyzed, staring at a blank screen.
 
-**Post 3/4**
-Here’s the neurodynamic danger: *Effort Discounting*.
+**Thread Post 3/4**
+Compare this to "Outcome Control." 
 
-Research shows your brain performs a real-time cost-benefit analysis during both planning and execution. If a task requires massive cognitive friction without a high-agency payout, your brain literally devalues the reward.
+In an outcome-driven model, you have absolute autonomy over *how* you deliver the result. When perceived control is high, your neurobiology shifts. The discounting mechanism stops. The effort feels lighter because your brain preserves the full, sparkling value of the win.
 
-The harder you grind under low autonomy, the less motivating the prize becomes.
+**Thread Post 4/4**
+Think of the economy of scale:
+• The Beatles wrote and recorded "A Hard Day's Night" in under 15 hours.
+• Boston took 5 years to produce "More Than a Feeling."
 
-**Post 4/4**
-To break this cycle, you must shift from "Effort Control" to "Outcome Control":
+Both are legendary. Both generated millions. The market did not pay Boston 1,500x more because they suffered longer. 
 
-1. Stop selling hours; sell asymmetric assets.
-2. Demand autonomy over *how* you deliver, not just *what* you deliver.
-3. Treat cognitive energy as your scarcest currency. 
-
-If you don't decouple your income from your raw physical effort, your brain will eventually force the boundary by burning out. Focus on leverage, not sweat.
+Stop managing your effort. Start designing your outcomes. Trade the grind for leverage.
