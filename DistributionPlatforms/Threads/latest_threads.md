@@ -1,35 +1,24 @@
-**Reel Hook:** 
-"Stop downloading new productivity apps. You’re not disorganized; you’re paying a 'system tax' you can’t afford."
-
-**Reel Caption:** 
-If your to-do list requires a weekly 30-minute maintenance routine just to keep it updated, it’s not a tool—it’s an obstacle. You are using system-building as a sophisticated shield to avoid the vulnerability of actual execution. Here is why your high-aesthetic Notion setup collapses the moment you get tired, and how to fix it. 👇
+**REEL HOOK:** Stop working 60-hour weeks expecting a proportional raise. The market no longer pays for physical or mental exertion.
+**REEL CAPTION:** Why traditional effort tracking is destroying high performers in the AI era—and how to shift from sweat equity to leveraged outcome capture. Read the breakdown below. 👇
 
 ---
 
-**Post 1/4**
-The most exhausting job on earth is maintaining a system that was designed to make your life easier. 
+**1/4**
+The dirty secret of knowledge work today: The link between how hard you work and how much value (or income) you generate is completely broken. 
 
-If you’ve ever spent three hours building a perfect task database, only to abandon it three days later because the cognitive load of updating it was too high...
+If you are still relying on sweat equity to scale your career, you are playing a rigged game designed for an industrial era that no longer exists.
 
-You aren't lazy. You are suffering from System-Maintenance Inertia. 🧵
+**2/4**
+Psychologists and researchers call this **Effort-Performance Decoupling**. 
 
-**Post 2/4**
-We build complex systems to soothe our anxiety about having too much to do. But complexity carries a heavy transaction tax. 
+When modern leverage (like AI and automation) enters the system, 1 hour of high-leverage positioning produces 100x the enterprise value of 80 hours of raw grinding. Yet most companies still enforce "Effort Control"—monitoring your hours, commits, and activity instead of your actual output.
 
-When you have a "bad day" and your executive function drops, the energy required to categorize, tag, and schedule a task becomes greater than the energy required to *just do the work*. 
+**3/4**
+This mismatch triggers a psychological crisis: **Effort Discounting**. 
 
-The system becomes a wall, not a bridge.
+When your brain realizes that extra effort yields zero extra control or marginal reward, your subconscious systematically devalues the work. The result isn't just laziness—it's severe burnout, quiet quitting, and a deep existential dread that no amount of coffee can fix.
 
-**Post 3/4**
-This is "Meta-Work"—the elegant procrastination of organizing work to avoid doing it. 
+**4/4**
+The fix isn't trying harder. It's shifting from *Effort Control* to *Outcome Arbitrage*. 
 
-Perfectionism demands a flawless system. Reality demands a low-friction one. 
-
-The moment your productivity stack requires a user manual, you’ve stopped being productive and started acting as the unpaid administrator of your own stress.
-
-**Post 4/4**
-The cure? The "Worst-Day Standard." 
-
-Build a workflow designed for your absolute worst, lowest-energy days. If you can’t update your system while sleep-deprived and overwhelmed with a single text or a blank sheet of paper, the system is too fragile.
-
-Strip the apps. Do a brain dump. Write down three things. Burn the rest of the metadata.
+Decouple your value from your time. Stop selling raw exertion to management tools that track keystrokes. Build owned assets, leverage systemic tooling, and position yourself strictly where outcome value is captured, not where labor is expended.
