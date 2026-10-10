@@ -13,7 +13,7 @@
             "how to automate whatsapp business messages"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-10-10T02:28:58.711653"
+        "last_scraped": "2026-10-10T02:33:56.531878"
     },
     "ai agents for *": {
         "extracted_intents": [
@@ -29,7 +29,7 @@
             "ai agents for sales"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-10-10T02:28:58.784228"
+        "last_scraped": "2026-10-10T02:33:56.585647"
     },
     "how to know if ready to *": {
         "extracted_intents": [
@@ -45,7 +45,7 @@
             "how to know if you are about to have food poisoning"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-10-10T02:28:58.864963"
+        "last_scraped": "2026-10-10T02:33:56.643736"
     },
     "stop procrastinating on *": {
         "extracted_intents": [
@@ -61,7 +61,7 @@
             "how to stop.procrastinating on phone"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-10-10T02:28:58.933298"
+        "last_scraped": "2026-10-10T02:33:56.697177"
     },
     "overcoming fear of starting *": {
         "extracted_intents": [
@@ -77,16 +77,25 @@
             "how to overcome fear of everything"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-10-10T02:28:59.012523"
+        "last_scraped": "2026-10-10T02:33:56.757074"
     },
     "time management system for entrepreneurs": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-10-10T02:28:59.081030"
+        "last_scraped": "2026-10-10T02:33:56.810150"
     },
-    "when to quit day job for *overcoming hesitation to start building": {
+    "when to quit day job for *": {
+        "extracted_intents": [
+            "when to quit your job for day trading",
+            "how to quit job after first day",
+            "how to quit a job the day of"
+        ],
+        "intent_count": 3,
+        "last_scraped": "2026-10-10T02:33:56.914785"
+    },
+    "overcoming hesitation to start building": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-10-10T02:28:59.136675"
+        "last_scraped": "2026-10-10T02:33:56.980570"
     }
 }
