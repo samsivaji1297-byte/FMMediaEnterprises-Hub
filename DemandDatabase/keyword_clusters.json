@@ -13,43 +13,33 @@
             "how to automate your ecommerce business"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-10-10T02:19:54.934243"
+        "last_scraped": "2026-10-10T02:24:36.923151"
     },
-    "how do i know if im ready to start": {
-        "extracted_intents": [
-            "how do i know if i'm about to start my period",
-            "how do i know when i m ready to start dating again",
-            "how to know if im about to start my period",
-            "how do you know if your about to start period",
-            "how do i know if i m pregnant or about to start my period",
-            "how to know if your about to start period",
-            "how do you know when you are about to start menopause",
-            "how do you know when you are about to start puberty",
-            "how do you know if you're about to start your period",
-            "how do you know if you re about to start your"
-        ],
-        "intent_count": 10,
-        "last_scraped": "2026-10-10T02:19:55.030273"
-    },
-    "time management template for founders": {
+    "how do i know if i am ready to start a project": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-10-10T02:19:55.114989"
+        "last_scraped": "2026-10-10T02:24:36.993709"
     },
-    "ai agents for sales": {
+    "time management system for entrepreneurs": {
+        "extracted_intents": [],
+        "intent_count": 0,
+        "last_scraped": "2026-10-10T02:24:37.090952"
+    },
+    "ai agents for sales outreach": {
         "extracted_intents": [
-            "ai agents for sales",
-            "ai agents for sales and marketing",
-            "ai agents for sales teams",
-            "ai agents for salesforce",
-            "ai agents for sales automation",
             "ai agents for sales outreach",
-            "ai agents for sales prospecting",
-            "ai agents for sales calls",
-            "ai agents for sales reps",
-            "ai agents for sales operations"
+            "how to be a good inbound sales agent",
+            "how to be a good call center sales agent",
+            "outreach agent job description",
+            "example of sales agent",
+            "how to be a good sales agent"
         ],
-        "intent_count": 10,
-        "last_scraped": "2026-10-10T02:19:55.194058"
+        "intent_count": 6,
+        "last_scraped": "2026-10-10T02:24:37.180380"
+    },
+    "overcoming hesitation to start building": {
+        "extracted_intents": [],
+        "intent_count": 0,
+        "last_scraped": "2026-10-10T02:24:37.256797"
     }
 }
