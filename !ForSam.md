@@ -1,7 +1,7 @@
 demand_harvester.py file created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac], with the latest upgrades, file sitting in AI Studio chat name: [Upgrades to demand_harvester.py], link: [https://aistudio.google.com/prompts/1Xc6dTng_237y145tGz6a1hd0cFaXJyYj]
 
 matrix_compiler.py file created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac]
-What it does for me: [Open matrix_compiler.py in GitHub Chrome (edit icon) and replace its contents with this compiler. It builds your hub page (/tools/index.html), compiles each interactive utility (/tools/<slug>/index.html) in your dark charcoal & vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates sitemap.xml and robots.txt:]
+What it does for me: [It builds your hub page (/tools/index.html), compiles each interactive utility (/tools/<slug>/index.html) in your dark charcoal & vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates sitemap.xml and robots.txt:], the latest upgrades come from AI Studio chat name: [Demand Harvestor and Matrix Compiler Work], link: [https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U]
 
 traffic_harvester.yml filed created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac]
 
