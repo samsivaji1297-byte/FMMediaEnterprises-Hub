@@ -87,7 +87,8 @@ BLOCKED_PHRASES = [
     "apa ",
     "spreadsheet",
     "google sheets",
-    "notion template",
+    "free notion template",
+    "notion template free",
     "bank statement",
     "balance sheet",
     "income statement",
@@ -134,7 +135,23 @@ REQUIRED_DOMAIN_ANCHORS = [
     "solo operator",
     "creator",
     "side hustle",
-    "monetization"
+    "monetization",
+    "notion template pricing",
+    "how many sales",
+    "creator income",
+    "solo founder",
+    "burn rate",
+    "freelance runway",
+    "savings runway",
+    "months of runway",
+    "quit job savings",
+    "procrastination",
+    "daily execution",
+    "execution checklist",
+    "emotional control",
+    "overthinking",
+    "self mastery",
+    "self-mastery"
 ]
 
 # Active GroqCloud models
@@ -431,37 +448,30 @@ AUTOCOMPLETE_ARCHETYPE_PROBES = {
     "revenue_calculator": [
         "gumroad fee",
         "digital product pricing",
-        "how to calculate digital product",
-        "calculator for gumroad",
-        "solo business monetization calculator",
-        "creator side hustle pricing"
+        "how many sales to make",
+        "creator income calculator",
+        "notion template pricing"
     ],
     "financial_runway": [
         "solo founder runway",
-        "months of runway",
-        "how to calculate financial runway",
-        "calculator for personal finance",
-        "personal finance months of runway",
-        "savings financial runway calculator",
-        "wealth building budget calculator"
+        "months of savings runway",
+        "quit job savings calculator",
+        "burn rate calculator solo",
+        "freelance runway"
     ],
     "execution_audit": [
-        "burnout recovery audit",
         "dopamine detox tracker",
-        "focus score audit",
-        "execution checklist",
-        "deep work execution checklist",
-        "habit discipline burnout audit",
-        "how to calculate deep work focus"
+        "deep work hours calculator",
+        "focus score test",
+        "procrastination audit",
+        "daily execution checklist"
     ],
     "sovereignty_diagnostic": [
-        "mental sovereignty mindset",
-        "self recognition mindset",
-        "masculinity discipline checklist",
-        "self improvement discipline scorecard",
-        "mindset shift self improvement",
-        "how to measure self discipline",
-        "calculator for habit discipline"
+        "mental sovereignty test",
+        "emotional control test",
+        "overthinking audit",
+        "self mastery scorecard",
+        "discipline score test"
     ]
 }
 
@@ -519,6 +529,7 @@ def harvest_google_autocomplete():
         print(f"[Intent] Google Autocomplete notices: {' | '.join(failures[:3])}")
 
     return deduped
+
 
 def harvest_gsc_telemetry():
     creds_raw = os.environ.get("GSC_CREDENTIALS_JSON", "").strip()
@@ -654,13 +665,13 @@ def _parse_json_loose(raw_text):
 
 def _pick_archetype(text, idx):
     low = text.lower()
-    if any(k in low for k in ["gumroad", "digital product", "sell", "pricing", "revenue", "launch", "offer", "monetization", "side hustle", "solo business", "solo operator", "creator"]):
+    if any(k in low for k in ["gumroad", "digital product", "sell", "sales", "pricing", "revenue", "launch", "offer", "monetization", "side hustle", "solo business", "solo operator", "creator", "notion template"]):
         return "revenue_calculator"
-    if any(k in low for k in ["personal finance", "wealth", "savings", "net worth", "budget", "debt", "runway"]):
+    if any(k in low for k in ["personal finance", "wealth", "savings", "net worth", "budget", "debt", "runway", "burn rate", "quit job", "freelance"]):
         return "financial_runway"
-    if any(k in low for k in ["focus", "dopamine", "habit", "deep work", "productivity", "workflow", "routine", "execution"]):
+    if any(k in low for k in ["focus", "dopamine", "habit", "deep work", "productivity", "workflow", "routine", "execution", "procrastination", "distraction"]):
         return "execution_audit"
-    if any(k in low for k in ["mindset", "sovereignty", "recognition", "masculin", "discipline", "self improvement", "self-improvement"]):
+    if any(k in low for k in ["mindset", "sovereignty", "recognition", "masculin", "discipline", "self improvement", "self-improvement", "emotional control", "overthinking", "self mastery", "self-mastery", "composure"]):
         return "sovereignty_diagnostic"
     return ARCHETYPE_ORDER[idx % len(ARCHETYPE_ORDER)]
 
@@ -754,11 +765,158 @@ def _build_query_utility(query, idx, forced_archetype=None):
     }, idx)
 
 
-def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_per_archetype=4):
+GENERIC_SLUG_TOKENS = {
+    "calculator", "calculators",
+    "tool", "tools",
+    "audit", "audits",
+    "diagnostic", "diagnostics",
+    "planner", "planners",
+    "analyzer", "analyzers", "analyser", "analysers",
+    "optimizer", "optimizers", "optimiser", "optimisers",
+    "scorecard", "scorecards",
+    "tracker", "trackers",
+    "checklist", "checklists",
+    "system", "systems",
+    "test", "tests",
+    "framework", "frameworks",
+    "guide", "guides",
+    "template", "templates",
+    "estimator", "evaluator", "benchmark", "index", "matrix",
+    "fee", "fees", "revenue", "pricing", "income", "score",
+    "a", "an", "and", "for", "how", "in", "my", "of", "on", "the", "to", "with", "your"
+}
+
+
+def _normalize_registry_slug(raw_slug):
+    if not raw_slug or not isinstance(raw_slug, str):
+        return ""
+    cleaned = raw_slug.strip().lower().strip("/")
+    if "/" in cleaned:
+        cleaned = cleaned.rsplit("/", 1)[-1]
+    if cleaned.endswith(".html"):
+        cleaned = cleaned[:-5]
+    return re.sub(r"[^a-z0-9-]+", "-", cleaned).strip("-")
+
+
+def load_existing_registry_slugs(registry_path="tools/registry.json"):
+    if not os.path.exists(registry_path):
+        print(f"[Dedupe] {registry_path} not found — proceeding with empty existing slug registry.")
+        return []
+
+    try:
+        with open(registry_path, "r", encoding="utf-8") as f:
+            raw_text = f.read().strip()
+        if not raw_text:
+            print(f"[Dedupe] {registry_path} is empty — proceeding with empty existing slug registry.")
+            return []
+        data = json.loads(raw_text)
+    except Exception as e:
+        print(f"[Dedupe] Failed to load {registry_path} ({type(e).__name__}: {e}) — proceeding without registry.")
+        return []
+
+    slugs = []
+    seen = set()
+
+    def _add_slug(val):
+        norm = _normalize_registry_slug(val)
+        if norm and norm not in seen:
+            seen.add(norm)
+            slugs.append(norm)
+
+    def _extract_from_collection(items):
+        if isinstance(items, list):
+            for entry in items:
+                if isinstance(entry, str):
+                    _add_slug(entry)
+                elif isinstance(entry, dict):
+                    _add_slug(entry.get("slug") or entry.get("id") or entry.get("path") or "")
+        elif isinstance(items, dict):
+            for key, val in items.items():
+                if isinstance(val, dict):
+                    _add_slug(val.get("slug") or key)
+                elif isinstance(val, str):
+                    _add_slug(val)
+                else:
+                    _add_slug(key)
+
+    if isinstance(data, list):
+        _extract_from_collection(data)
+    elif isinstance(data, dict):
+        matched_container = False
+        for container_key in ("tools", "utilities", "registry", "items", "entries", "slugs"):
+            if container_key in data and isinstance(data[container_key], (list, dict)):
+                _extract_from_collection(data[container_key])
+                matched_container = True
+        if not matched_container:
+            for key, val in data.items():
+                if isinstance(val, dict):
+                    _add_slug(val.get("slug") or key)
+
+    print(f"[Dedupe] Loaded {len(slugs)} existing slugs from {registry_path}.")
+    return slugs
+
+
+def _extract_core_slug_tokens(slug):
+    raw_tokens = [t for t in re.split(r"[^a-z0-9]+", str(slug).lower()) if t]
+    core_tokens = {t for t in raw_tokens if t not in GENERIC_SLUG_TOKENS}
+    return core_tokens if core_tokens else set(raw_tokens)
+
+
+def _slug_overlap_ratio(tokens_a, tokens_b):
+    if not tokens_a or not tokens_b:
+        return 0.0
+    denom = min(len(tokens_a), len(tokens_b))
+    if denom == 0:
+        return 0.0
+    return len(tokens_a & tokens_b) / denom
+
+
+def _find_overlapping_slug(candidate_slug, reference_token_map, threshold=0.70):
+    candidate_tokens = _extract_core_slug_tokens(candidate_slug)
+    if not candidate_tokens:
+        return None
+    for existing_slug, existing_tokens in reference_token_map.items():
+        if candidate_slug == existing_slug:
+            return existing_slug
+        if _slug_overlap_ratio(candidate_tokens, existing_tokens) >= threshold:
+            return existing_slug
+    return None
+
+
+def deduplicate_utilities(utilities, existing_slugs=None, threshold=0.70):
+    reference_tokens = {}
+    for s in (existing_slugs or []):
+        norm = _normalize_registry_slug(s)
+        if norm:
+            reference_tokens[norm] = _extract_core_slug_tokens(norm)
+
+    kept = []
+    for util in utilities:
+        if not isinstance(util, dict):
+            continue
+        slug = _normalize_registry_slug(util.get("slug", "")) or _sanitize_slug(
+            util.get("slug", ""), util.get("title", "") or util.get("target_query", "")
+        )
+        matched_slug = _find_overlapping_slug(slug, reference_tokens, threshold=threshold)
+        if matched_slug:
+            print(f"[Dedupe] Skipped overlapping candidate '{slug}' (matches existing '{matched_slug}')")
+            continue
+        reference_tokens[slug] = _extract_core_slug_tokens(slug)
+        kept.append(util)
+
+    return kept
+
+
+def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_per_archetype=4, existing_slugs=None):
     """Caps single-archetype dominance and maintains even coverage across all 4 utility archetypes."""
     buckets = {arch: [] for arch in ARCHETYPE_ORDER}
     seen_slugs = set()
     seen_titles = set()
+    dedupe_tokens = {}
+    for s in (existing_slugs or []):
+        norm = _normalize_registry_slug(s)
+        if norm:
+            dedupe_tokens[norm] = _extract_core_slug_tokens(norm)
 
     def _try_add(util, target_bucket=None):
         arch = target_bucket or util["archetype"]
@@ -768,8 +926,13 @@ def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_pe
         title_key = util["title"].lower()
         if slug in seen_slugs or title_key in seen_titles:
             return False
+        matched_slug = _find_overlapping_slug(slug, dedupe_tokens, threshold=0.70)
+        if matched_slug:
+            print(f"[Dedupe] Skipped overlapping candidate '{slug}' (matches existing '{matched_slug}')")
+            return False
         seen_slugs.add(slug)
         seen_titles.add(title_key)
+        dedupe_tokens[slug] = _extract_core_slug_tokens(slug)
         buckets[arch].append(util)
         return True
 
@@ -814,7 +977,7 @@ def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_pe
     return balanced
 
 
-def _fallback_utilities_from_queries(raw_candidates):
+def _fallback_utilities_from_queries(raw_candidates, existing_slugs=None):
     selected = []
     seen_slugs = set()
 
@@ -829,7 +992,13 @@ def _fallback_utilities_from_queries(raw_candidates):
         if len(selected) >= 32:
             break
 
-    return balance_utilities(selected, raw_candidates, target_total=14, max_per_archetype=4)
+    return balance_utilities(
+        selected,
+        raw_candidates,
+        target_total=14,
+        max_per_archetype=4,
+        existing_slugs=existing_slugs
+    )
 
 
 def _resolve_groq_models(headers):
@@ -889,11 +1058,11 @@ def _call_groq_model(model_name, prompt, headers, use_reasoning_effort=True):
         return status_code, raw_body
 
 
-def filter_with_groq(raw_candidates):
+def filter_with_groq(raw_candidates, existing_slugs=None):
     api_key = os.environ.get("GROQ_API_KEY", "").strip()
     if not api_key:
         print("[Groq] Missing GROQ_API_KEY — using niche-filtered balanced archetype fallback.")
-        return _fallback_utilities_from_queries(raw_candidates)
+        return _fallback_utilities_from_queries(raw_candidates, existing_slugs=existing_slugs)
 
     filtered_pool = [c for c in raw_candidates if is_niche_relevant(c)][:160]
     if not filtered_pool:
@@ -985,7 +1154,7 @@ Return ONLY valid JSON:
 
                 if valid_utils:
                     print(f"[Groq] Succeeded with {model_name} (HTTP {status_code}, {len(valid_utils)} niche-valid utilities before balancing)")
-                    return balance_utilities(valid_utils, filtered_pool, target_total=14, max_per_archetype=4)
+                    return balance_utilities(valid_utils, filtered_pool, target_total=14, max_per_archetype=4, existing_slugs=existing_slugs)
 
                 print(f"[Groq] {model_name} HTTP {status_code} produced 0 niche-valid utilities. Content snippet: {str(content)[:300]}")
                 break
@@ -1006,7 +1175,7 @@ Return ONLY valid JSON:
                 break
 
     print("[Groq] All model attempts failed — using niche-filtered balanced archetype fallback.")
-    return _fallback_utilities_from_queries(raw_candidates)
+    return _fallback_utilities_from_queries(raw_candidates, existing_slugs=existing_slugs)
 
 
 def main():
@@ -1029,7 +1198,9 @@ def main():
     combined_pool = gsc_queries + list(all_queries)
     print(f"Total niche-filtered buyer & user intent signals harvested: {len(combined_pool)}")
 
-    utilities = filter_with_groq(combined_pool)
+    existing_slugs = load_existing_registry_slugs("tools/registry.json")
+    utilities = filter_with_groq(combined_pool, existing_slugs=existing_slugs)
+    utilities = deduplicate_utilities(utilities, existing_slugs=existing_slugs, threshold=0.70)
     output_payload = {
         "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "raw_signal_count": len(combined_pool),
