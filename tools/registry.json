@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T10:01:49.180933Z",
-  "count": 30,
+  "updated_at": "2026-11-29T23:48:14.713446Z",
+  "count": 33,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -1711,6 +1711,177 @@
         }
       ],
       "created_at": "2026-11-29T10:01:49.180828Z"
+    },
+    {
+      "slug": "self-recognition-scorecard",
+      "title": "Self\u2011Recognition Scorecard",
+      "target_query": "self recognition",
+      "meta_description": "Measure how well you recognize your thoughts, emotions, and actions to boost mental sovereignty.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your self\u2011recognition score indicates the clarity with which you identify internal cues and respond intentionally.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Complete a 5\u2011minute daily mindfulness log.",
+          "Label emotions as they arise.",
+          "Note one intentional response per day."
+        ],
+        "mid": [
+          "Use a structured journal to track triggers and patterns.",
+          "Practice a 10\u2011minute daily reflection meditation.",
+          "Apply the \u201cpause\u2011process\u2011act\u201d loop in key situations."
+        ],
+        "high": [
+          "Join the Mental Sovereignty Framework for systematic self\u2011recognition training.",
+          "Implement weekly deep\u2011work sessions focused on internal monitoring.",
+          "Develop a personal feedback loop with a coach or peer."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-11-29T23:48:14.713323Z"
+    },
+    {
+      "slug": "tiktok-creator-income-calculator",
+      "title": "Tiktok Creator Income Calculator: Revenue Calculator",
+      "target_query": "tiktok creator income calculator",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for tiktok creator income calculator.",
+      "archetype": "revenue_calculator",
+      "formula_mode": "revenue_projection",
+      "bridge_offer": "compression",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'tiktok creator income calculator', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-11-29T23:48:14.713323Z"
+    },
+    {
+      "slug": "wealth-financial",
+      "title": "Wealth Financial: Runway & Margin Analyzer",
+      "target_query": "wealth financial",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth financial.",
+      "archetype": "financial_runway",
+      "formula_mode": "wealth_ratio",
+      "bridge_offer": "sovereignty",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
+          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
+          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
+        ],
+        "mid": [
+          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
+          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
+          "Cap fixed lifestyle overhead while scaling independent income streams."
+        ],
+        "high": [
+          "Your runway gives you high strategic leverage\u2014deploy excess capital into cash-flowing assets.",
+          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
+          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth financial', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-11-29T23:48:14.713323Z"
     }
   ]
 }
