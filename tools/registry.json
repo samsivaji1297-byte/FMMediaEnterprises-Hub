@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-28T09:59:09.544756Z",
-  "count": 27,
+  "updated_at": "2026-11-29T10:01:49.180933Z",
+  "count": 30,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -176,26 +176,26 @@
     {
       "slug": "focus-waste-audit",
       "title": "Focus Waste Audit",
-      "target_query": "deep work flow",
-      "meta_description": "Audit your daily workflow to identify time\u2011wasting activities and boost deep\u2011work productivity for compression.",
+      "target_query": "time wasted focus audit",
+      "meta_description": "Identify where your attention leaks and create a remediation plan to reclaim productive hours.",
       "archetype": "execution_audit",
-      "direct_answer": "You lose an average of 2.5 hours per day to shallow work, leaving only 1.5 hours for deep work.",
+      "direct_answer": "A focus waste audit pinpoints the activities that consume time without delivering value.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Track all activities for one workday using a timer.",
-          "Categorize tasks as deep or shallow.",
-          "Eliminate at least two shallow tasks."
+          "Log all activities in a 24\u2011hour period.",
+          "Highlight tasks that feel unproductive or repetitive.",
+          "Eliminate or delegate the top two time\u2011sinks."
         ],
         "mid": [
-          "Schedule two 90\u2011minute deep\u2011work blocks each day.",
-          "Use website blockers during deep\u2011work periods.",
-          "Review daily logs to refine focus periods."
+          "Implement time\u2011boxing for remaining tasks.",
+          "Introduce a 5\u2011minute daily planning session.",
+          "Use a Pomodoro timer to enforce focus intervals."
         ],
         "high": [
-          "Implement a weekly deep\u2011work sprint planning session.",
-          "Hire a virtual assistant to handle routine admin tasks.",
-          "Integrate AI\u2011driven task prioritization software."
+          "Adopt the Compression System\u2019s execution framework.",
+          "Automate repetitive workflows with no\u2011code tools.",
+          "Hire a virtual assistant to handle low\u2011value tasks."
         ]
       },
       "formula_mode": "time_saved",
@@ -1088,26 +1088,26 @@
     {
       "slug": "dopamine-detox-audit",
       "title": "Dopamine Detox Audit",
-      "target_query": "dopamine detox benefits",
-      "meta_description": "Audit your daily dopamine triggers and receive a step\u2011by\u2011step detox plan to boost focus.",
+      "target_query": "dopamine detox full audiobook",
+      "meta_description": "Audit your daily digital consumption and design a personalized dopamine detox plan.",
       "archetype": "execution_audit",
-      "direct_answer": "Reducing high\u2011stimulus digital consumption can increase focus by up to 30% within two weeks.",
+      "direct_answer": "A dopamine detox reduces overstimulation by limiting high\u2011reward digital activities for a set period.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Track all phone and screen interactions for 24 hours.",
+          "Track screen time for 3 days using a phone app.",
           "Identify top three high\u2011dopamine activities.",
-          "Eliminate one activity for the next 48 hours."
+          "Eliminate one activity for 24 hours."
         ],
         "mid": [
-          "Create a 7\u2011day low\u2011stimulus schedule (no social media, limited video).",
-          "Replace removed activities with 30\u2011minute deep\u2011work blocks.",
-          "Record productivity metrics daily."
+          "Create a 48\u2011hour detox schedule with low\u2011stimulus alternatives (reading, walking).",
+          "Set daily reflection prompts to monitor cravings.",
+          "Re\u2011introduce activities gradually, noting impact on focus."
         ],
         "high": [
-          "Enroll in the Compression System\u2019s Execution Mastery module.",
-          "Implement habit\u2011stacking routines designed for sustained dopamine regulation.",
-          "Use the system\u2019s analytics to fine\u2011tune focus cycles weekly."
+          "Enroll in the Compression System\u2019s focus\u2011optimization module.",
+          "Implement a weekly deep\u2011work block with dopamine\u2011free zones.",
+          "Use biofeedback tools to fine\u2011tune stimulation levels."
         ]
       },
       "formula_mode": "time_saved",
@@ -1540,6 +1540,177 @@
         }
       ],
       "created_at": "2026-11-28T09:59:09.544669Z"
+    },
+    {
+      "slug": "masculine-excellence-diagnostic",
+      "title": "Masculine Excellence Diagnostic",
+      "target_query": "masculine excellence",
+      "meta_description": "Assess your current level of masculine excellence and get a clear path to elevate it.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your masculine excellence score reflects how consistently you embody confidence, discipline, and purpose.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Identify three daily habits that reinforce confidence.",
+          "Track adherence for one week.",
+          "Adjust one habit that feels unsustainable."
+        ],
+        "mid": [
+          "Add a weekly accountability partner check\u2011in.",
+          "Integrate a focused physical training routine.",
+          "Begin a journal to record mindset shifts."
+        ],
+        "high": [
+          "Enroll in the Mental Sovereignty Framework for deep mindset restructuring.",
+          "Implement a quarterly mastery retreat.",
+          "Hire a personal coach to accelerate growth."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-11-29T10:01:49.180828Z"
+    },
+    {
+      "slug": "digital-product-pricing-calculator",
+      "title": "Digital Product Pricing Calculator",
+      "target_query": "digital product pricing calculator",
+      "meta_description": "Determine optimal price points for your digital goods based on value, market, and platform fees.",
+      "archetype": "revenue_calculator",
+      "direct_answer": "Your optimal price balances perceived value, competitor pricing, and platform fee impact.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Identify your product's core benefit and target audience.",
+          "Research 3\u20115 similar products and note their prices.",
+          "Set a baseline price 10% above the average."
+        ],
+        "mid": [
+          "Factor in Gumroad\u2019s 8.5% + $0.30 fee per sale.",
+          "Run a price\u2011sensitivity survey with 20 potential buyers.",
+          "Adjust price to maximize projected net revenue."
+        ],
+        "high": [
+          "Use the Compression System to build a tiered pricing funnel.",
+          "Implement A/B testing with dynamic pricing scripts.",
+          "Scale with upsell bundles and subscription models."
+        ]
+      },
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-11-29T10:01:49.180828Z"
+    },
+    {
+      "slug": "uk-finance-runway-calculator",
+      "title": "UK Personal Finance Runway Calculator",
+      "target_query": "personal finance calculator uk",
+      "meta_description": "Calculate how many months of expenses you can cover with your current savings in the UK.",
+      "archetype": "financial_runway",
+      "direct_answer": "Your financial runway equals your total liquid assets divided by your average monthly expenses.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "List all cash, savings, and short\u2011term investments.",
+          "Add up your average monthly essential expenses.",
+          "Divide assets by expenses to get runway months."
+        ],
+        "mid": [
+          "Include recurring debt payments in expenses.",
+          "Model a 10% expense reduction scenario.",
+          "Set a target runway of 12 months and create a savings plan."
+        ],
+        "high": [
+          "Integrate the calculation into the Mental Sovereignty Framework budgeting module.",
+          "Automate monthly expense tracking with a finance OS.",
+          "Invest surplus cash into low\u2011risk growth assets to extend runway."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-11-29T10:01:49.180828Z"
     }
   ]
 }
