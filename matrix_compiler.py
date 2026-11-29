@@ -27,7 +27,7 @@ OFFER_BRIDGES = {
         "headline": "Mental Sovereignty Framework: Psychological Architecture for Authentic Self-Recognition",
         "subtext": "Stop outsourcing your standards to external validation. Install the complete self-recognition architecture for unshakeable clarity, discipline, and internal authority.",
         "cta": "Access Mental Sovereignty Framework ($27) →",
-        "url": "https://fmframeworks.gumroad.com/l/mentalsovereigntyframework"
+        "url": "https://fmframeworks.gumroad.com/l/mentalsovereigntyframework?wanted=true"
     },
     "compression": {
         "badge": "90-MINUTE SPRINT SYSTEM • $197",
@@ -43,6 +43,29 @@ ARCHETYPE_LABELS = {
     "financial_runway": "Financial Runway & Margin Kit",
     "revenue_calculator": "Monetization & Pricing Asset Kit",
     "execution_audit": "Execution Bandwidth & Focus Kit"
+}
+
+ARCHETYPE_FAQ_CONTEXT = {
+    "sovereignty_diagnostic": {
+        "focus": "internal standards, impulse control under stress, and daily execution independent of external validation",
+        "lever": "isolating your lowest-scoring behavioral pillar and locking one daily rule",
+        "action": "running a strict 72-hour external noise audit alongside objective evening tracking"
+    },
+    "financial_runway": {
+        "focus": "monthly core burn rate, liquid reserve coverage, and net savings surplus velocity",
+        "lever": "cutting fixed burn drag and building a six-month liquid floor",
+        "action": "ring-fencing a fixed surplus percentage before taking on new fixed overhead"
+    },
+    "revenue_calculator": {
+        "focus": "front-end offer pricing, weekly buyer velocity, and consistent multi-channel traffic distribution",
+        "lever": "fixing ticket size, conversion velocity, or traffic consistency leaks",
+        "action": "anchoring one outcome-driven offer and routing daily intent directly to checkout"
+    },
+    "execution_audit": {
+        "focus": "weekly hours lost to low-leverage tasks, daily context switches, and completed deep-work blocks",
+        "lever": "reclaiming focus hours lost to notifications and unbatched admin",
+        "action": "protecting one uninterrupted 90-minute morning sprint and batching all remaining admin"
+    }
 }
 
 
@@ -180,6 +203,130 @@ def cleanup_stale_folders(active_slugs):
         print(f"[Cleanup] Removed {removed} pruned/stale utility folder(s) from {TOOLS_DIR}/.")
 
 
+def _fit_word_range(sentences, min_words=45, max_words=60, pad_sentence=""):
+    text = " ".join(s.strip() for s in sentences if s and s.strip()).strip()
+    words = text.split()
+    if len(words) < min_words and pad_sentence:
+        text = f"{text} {pad_sentence.strip()}".strip()
+        words = text.split()
+    if len(words) > max_words:
+        trimmed = " ".join(words[:max_words]).rstrip(",;:")
+        if not trimmed.endswith((".", "!", "?")):
+            trimmed += "."
+        return trimmed
+    return text
+
+
+def build_tool_faqs(util):
+    raw_faqs = util.get("faqs")
+    if isinstance(raw_faqs, list) and len(raw_faqs) >= 3:
+        cleaned = []
+        for item in raw_faqs[:3]:
+            if isinstance(item, dict) and item.get("q") and item.get("a"):
+                cleaned.append({"q": str(item["q"]).strip(), "a": str(item["a"]).strip()})
+        if len(cleaned) == 3:
+            return cleaned
+
+    title = str(util.get("title", "this diagnostic")).strip()
+    query = str(util.get("target_query", title)).strip()
+    archetype = util.get("archetype", "sovereignty_diagnostic")
+    ctx = ARCHETYPE_FAQ_CONTEXT.get(archetype, ARCHETYPE_FAQ_CONTEXT["sovereignty_diagnostic"])
+
+    direct_answer = str(util.get("direct_answer", "")).strip()
+    if direct_answer and not direct_answer.endswith((".", "!", "?")):
+        direct_answer += "."
+
+    q1 = f"How does the {title} evaluate {query}?"
+    a1 = _fit_word_range(
+        [
+            direct_answer,
+            f"This interactive tool evaluates {ctx['focus']} using three weighted inputs calibrated to real operator baselines.",
+            "Every slider adjustment recalculates your benchmark in real time."
+        ],
+        min_words=45,
+        max_words=60,
+        pad_sentence="You get an immediate, objective score and calibrated execution tier without guesswork."
+    )
+
+    q2 = f"What tier or score signals a bottleneck for {query}?"
+    a2 = _fit_word_range(
+        [
+            "Tier 1 signals an immediate structural constraint limiting consistency, Tier 2 reflects a stabilizing baseline with moderate friction, and Tier 3 confirms high-leverage readiness.",
+            f"For {query}, the decisive breakthrough comes from {ctx['lever']} rather than adding extra complexity prematurely."
+        ],
+        min_words=45,
+        max_words=60,
+        pad_sentence="Focus strictly on clearing your weakest baseline metric first."
+    )
+
+    q3 = f"What is the fastest next step after running this {query} audit?"
+    a3 = _fit_word_range(
+        [
+            "Select the quick scenario preset closest to your current baseline, then copy your generated diagnostic brief to track progress over seven days.",
+            f"Execute Step 1 immediately by {ctx['action']}, and re-run this benchmark weekly to verify measurable progress."
+        ],
+        min_words=45,
+        max_words=60,
+        pad_sentence="Consistent weekly calibration compounds results faster than sporadic overhauls."
+    )
+
+    return [
+        {"q": q1, "a": a1},
+        {"q": q2, "a": a2},
+        {"q": q3, "a": a3}
+    ]
+
+
+def select_related_utilities(current_slug, current_archetype, all_utils):
+    """Selects 3 sibling tools: 1 same-archetype + 2 complementary-archetype, rotated for even link equity."""
+    others = [u for u in all_utils if u.get("slug") and u["slug"] != current_slug]
+    if not others:
+        return []
+
+    current_idx = next((i for i, u in enumerate(all_utils) if u.get("slug") == current_slug), 0)
+    rotated = [
+        u for u in (all_utils[current_idx + 1:] + all_utils[:current_idx])
+        if u.get("slug") and u["slug"] != current_slug
+    ]
+
+    same_archetype = [u for u in rotated if u.get("archetype") == current_archetype]
+    complementary = [u for u in rotated if u.get("archetype") != current_archetype]
+
+    selected = []
+    used_slugs = set()
+
+    if same_archetype:
+        pick = same_archetype[0]
+        selected.append(pick)
+        used_slugs.add(pick["slug"])
+
+    seen_comp_archetypes = set()
+    for u in complementary:
+        if len(selected) >= 3:
+            break
+        arch = u.get("archetype")
+        if arch not in seen_comp_archetypes:
+            selected.append(u)
+            used_slugs.add(u["slug"])
+            seen_comp_archetypes.add(arch)
+
+    for u in complementary:
+        if len(selected) >= 3:
+            break
+        if u["slug"] not in used_slugs:
+            selected.append(u)
+            used_slugs.add(u["slug"])
+
+    for u in rotated:
+        if len(selected) >= 3:
+            break
+        if u["slug"] not in used_slugs:
+            selected.append(u)
+            used_slugs.add(u["slug"])
+
+    return selected[:3]
+
+
 def render_utility_page(util, all_utils):
     slug = util["slug"]
     title = html.escape(util["title"])
@@ -219,6 +366,15 @@ def render_utility_page(util, all_utils):
     }
     protocols_json = json.dumps(protocols)
 
+    faq_items = build_tool_faqs(util)
+    faq_html = "\n".join([
+        f"""        <div class="faq-item">
+          <h3>{html.escape(item["q"])}</h3>
+          <p>{html.escape(item["a"])}</p>
+        </div>"""
+        for item in faq_items
+    ])
+
     schema_json = json.dumps({
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
@@ -236,6 +392,22 @@ def render_utility_page(util, all_utils):
             "@type": "Organization",
             "name": "FM Media Enterprises"
         }
+    }, indent=2)
+
+    faq_schema_json = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": item["q"],
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": item["a"]
+                }
+            }
+            for item in faq_items
+        ]
     }, indent=2)
 
     inputs_html = ""
@@ -258,11 +430,9 @@ def render_utility_page(util, all_utils):
         </div>
         """
 
-    distinct_siblings = [u for u in all_utils if u["slug"] != slug and u.get("archetype") != archetype][:2]
-    same_siblings = [u for u in all_utils if u["slug"] != slug and u.get("archetype") == archetype][:2]
-    related_list = (distinct_siblings + same_siblings)[:4]
+    related_list = select_related_utilities(slug, archetype, all_utils)
     sibling_links = "\n".join([
-        f"""<a class="mini-link" href="{utility_page_url(s["slug"])}">
+        f"""<a class="mini-link" href="../{html.escape(s["slug"])}/">
           <span class="mini-type">{html.escape(ARCHETYPE_LABELS.get(s.get("archetype", ""), "Asset Kit"))}</span>
           <strong>{html.escape(s["title"])} →</strong>
         </a>"""
@@ -283,6 +453,9 @@ def render_utility_page(util, all_utils):
   <meta property="og:url" content="{canonical}">
   <script type="application/ld+json">
 {schema_json}
+  </script>
+  <script type="application/ld+json">
+{faq_schema_json}
   </script>
   <style>
     :root {{
@@ -395,6 +568,9 @@ def render_utility_page(util, all_utils):
       color: var(--ok);
     }}
     .steps-list, .kit-list {{ padding-left: 1.25rem; display: grid; gap: 0.6rem; color: var(--text); }}
+    .faq-list {{ display: grid; gap: 1.15rem; }}
+    .faq-item h3 {{ font-size: 1rem; color: var(--text); margin-bottom: 0.35rem; line-height: 1.35; }}
+    .faq-item p {{ font-size: 0.93rem; color: var(--muted); line-height: 1.6; }}
     .bridge-box {{
       background: linear-gradient(135deg, #161b22 0%, #0e1d33 100%);
       border: 1px solid var(--accent);
@@ -425,7 +601,7 @@ def render_utility_page(util, all_utils):
       text-decoration: none;
     }}
     .cta-btn:hover {{ background: var(--accent-hover); }}
-    .more-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }}
+    .related-grid {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin-top: 0.85rem; }}
     .mini-link {{
       display: flex;
       flex-direction: column;
@@ -482,6 +658,13 @@ def render_utility_page(util, all_utils):
       <ol class="steps-list" id="protocolList"></ol>
     </section>
 
+    <section class="panel" id="directAnswers">
+      <h2 style="font-size: 1.15rem; margin-bottom: 1rem;">Direct Answers & Methodology</h2>
+      <div class="faq-list">
+{faq_html}
+      </div>
+    </section>
+
     <section class="panel">
       <h2 style="font-size: 1.15rem; margin-bottom: 0.75rem;">Plug-and-Play Asset Kit Components</h2>
       <ul class="kit-list">
@@ -496,12 +679,12 @@ def render_utility_page(util, all_utils):
       <a class="cta-btn" href="{bridge["url"]}">{html.escape(bridge["cta"])}</a>
     </section>
 
-    <section class="panel">
-      <h3 style="font-size: 0.98rem; color: var(--muted);">Explore Different Asset Kits & Diagnostics</h3>
-      <div class="more-grid">
+    <footer class="panel">
+      <h2 style="font-size: 1rem; color: var(--muted);">Related Diagnostics & Calculators</h2>
+      <div class="related-grid">
         {sibling_links}
       </div>
-    </section>
+    </footer>
   </div>
 
   <script>
