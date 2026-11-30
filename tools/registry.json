@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T23:48:14.713446Z",
-  "count": 33,
+  "updated_at": "2026-11-30T00:11:39.507735Z",
+  "count": 36,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -1882,6 +1882,177 @@
       },
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth financial', spot your primary bottleneck, and generate a calibrated action protocol.",
       "created_at": "2026-11-29T23:48:14.713323Z"
+    },
+    {
+      "slug": "masculine-identity-scorecard",
+      "title": "Masculine Identity Scorecard",
+      "target_query": "masculinity in american politics",
+      "meta_description": "Measure how modern cultural narratives align with your personal definition of masculinity.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your score shows strong alignment with traditional values but room to integrate contemporary perspectives.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "List five traits you value most.",
+          "Rate yourself 1\u201110 on each trait.",
+          "Note gaps you want to close."
+        ],
+        "mid": [
+          "Read one article on evolving masculinity weekly.",
+          "Practice a new trait in a real\u2011world scenario.",
+          "Document outcomes in a habit tracker."
+        ],
+        "high": [
+          "Complete the Sovereignty Framework modules on identity.",
+          "Mentor a peer to reinforce learned principles.",
+          "Publish a personal essay to solidify your stance."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-11-30T00:11:39.507490Z"
+    },
+    {
+      "slug": "products-to-sell-on-gumroad-calculator",
+      "title": "Products To Sell On Gumroad: Revenue Calculator",
+      "target_query": "products to sell on gumroad",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for products to sell on gumroad.",
+      "archetype": "revenue_calculator",
+      "formula_mode": "revenue_projection",
+      "bridge_offer": "compression",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'products to sell on gumroad', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-11-30T00:11:39.507490Z"
+    },
+    {
+      "slug": "savings-buffer-scorecard",
+      "title": "Savings Buffer Scorecard",
+      "target_query": "budget system for personal finance",
+      "meta_description": "Score your emergency fund strength and get actionable steps to reach a 6\u2011month buffer.",
+      "archetype": "financial_runway",
+      "direct_answer": "Your emergency fund covers 3.5 months of expenses, half the recommended safety net.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Calculate average monthly expenses.",
+          "Multiply by 3 to set a minimum buffer target.",
+          "Set up an automatic weekly transfer to savings."
+        ],
+        "mid": [
+          "Trim discretionary spending by 10%.",
+          "Increase savings transfer by the saved amount.",
+          "Re\u2011evaluate buffer progress monthly."
+        ],
+        "high": [
+          "Follow the Sovereignty Framework's cash\u2011flow mastery module.",
+          "Invest excess buffer in a high\u2011yield account.",
+          "Create a buffer\u2011maintenance SOP."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-11-30T00:11:39.507490Z"
     }
   ]
 }
