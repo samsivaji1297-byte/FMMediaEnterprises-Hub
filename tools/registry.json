@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-30T11:19:17.329886Z",
-  "count": 39,
+  "updated_at": "2026-11-30T23:37:20.821044Z",
+  "count": 42,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -2224,6 +2224,177 @@
       },
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'personal finance calculator saudi arabia', spot your primary bottleneck, and generate a calibrated action protocol.",
       "created_at": "2026-11-30T11:19:17.329602Z"
+    },
+    {
+      "slug": "self-improvement-in-modern-agentic-diagnostic",
+      "title": "Self Improvement In Modern Agentic: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "self-improvement in modern agentic system a survey",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self-improvement in modern agentic system a survey.",
+      "archetype": "sovereignty_diagnostic",
+      "formula_mode": "readiness_score",
+      "bridge_offer": "sovereignty",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in\u2014channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self-improvement in modern agentic system a survey', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-11-30T23:37:20.820721Z"
+    },
+    {
+      "slug": "how-many-sales-make-platinum-calculator",
+      "title": "How Many Sales Make Platinum: Revenue Calculator",
+      "target_query": "how many sales make a platinum record",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for how many sales make a platinum record.",
+      "archetype": "revenue_calculator",
+      "formula_mode": "revenue_projection",
+      "bridge_offer": "compression",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how many sales make a platinum record', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-11-30T23:37:20.820721Z"
+    },
+    {
+      "slug": "budget-buffer-scorecard",
+      "title": "Budget Buffer Scorecard",
+      "target_query": "financial runway calculator uk",
+      "meta_description": "Score your emergency fund strength and receive tiered actions to secure financial stability.",
+      "archetype": "financial_runway",
+      "direct_answer": "Your emergency fund covers 2.1 months of expenses, below the recommended 3\u20116 month buffer.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Set a target of 3 months of expenses.",
+          "Allocate 10% of each paycheck to a high\u2011yield savings account.",
+          "Track progress weekly."
+        ],
+        "mid": [
+          "Cut discretionary spending by 15% for the next 2 months.",
+          "Earn an extra $200 per month via side gigs.",
+          "Re\u2011evaluate buffer after 8 weeks."
+        ],
+        "high": [
+          "Adopt the Sovereignty Framework's wealth acceleration plan.",
+          "Invest surplus buffer in low\u2011risk index funds.",
+          "Create a diversified passive income portfolio to replace the buffer over time."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-11-30T23:37:20.820721Z"
     }
   ]
 }
