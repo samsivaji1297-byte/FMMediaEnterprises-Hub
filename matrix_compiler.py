@@ -939,6 +939,7 @@ def render_utility_page(util, all_utils):
 
     recalculate();
   </script>
+<script src="/FMMediaEnterprises-Hub/assets/js/trojan-embed.js" defer></script>
 </body>
 </html>"""
 
