@@ -11,3 +11,38 @@ GSC_CREDENTIALS_JSON - [get it from blogger-pipeline-509101-048f2d8c738a.json fi
 
 
 content_hub.html that sits at the base repo, latest code base came from this Gemini Chat: [https://gemini.google.com/app/8e64b06e15613a2c] - [Strategic Upgrades of Automation Engine], with a lot of the upgrades, and latest code base sitting inside of AI Google Studio called: [Further Upgrades for content_hub.html], link: [https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy]
+
+
+
+# Traffic Harvester & Content Hub — System Reference
+
+## Pipeline Scripts & Workflow
+
+### `demand_harvester.py`
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Latest Upgrades:** [AI Studio — Upgrades for demand_harvester.py](https://aistudio.google.com/prompts/10lMQ2HqYX3EujAAf11oZ8ZBHHA9BjlLn)
+
+### `matrix_compiler.py`
+* **Purpose:** Builds the hub page (`/tools/index.html`), compiles each interactive utility (`/tools/<slug>/index.html`) in a dark charcoal and vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates `sitemap.xml` and `robots.txt`.
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Latest Upgrades:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
+
+### `traffic_harvester.yml`
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+
+---
+
+## GitHub Actions Secrets
+
+| Secret Name | Value / Source |
+| :--- | :--- |
+| `GSC_SITE_URL` | `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/` |
+| `GSC_CREDENTIALS_JSON` | Full contents of `blogger-pipeline-509101-048f2d8c738a.json` (copy and paste the entire JSON file) |
+
+---
+
+## Base Repository UI
+
+### `content_hub.html` (Repo Root)
+* **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
+* **Latest Codebase:** [AI Studio — Further Upgrades for content_hub.html](https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy)
