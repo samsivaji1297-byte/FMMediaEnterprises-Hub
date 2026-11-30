@@ -10,6 +10,50 @@ REGISTRY_PATH = os.path.join(TOOLS_DIR, "registry.json")
 MAX_REGISTRY_UTILITIES = 100
 MAX_NEW_PER_RUN = 3
 PRUNE_AFTER_DAYS = 35
+MAX_CORE_TOKEN_OVERLAP = 0.70
+
+BLOCKED_NEW_SLUG_TOKENS = (
+    "login",
+    "sign-in",
+    "www-",
+    "scam",
+    "profile",
+    "dashboard",
+    "ebay",
+    "mcdonald"
+)
+
+FUNCTIONAL_SLUG_TOKENS = {
+    "calculator",
+    "scorecard",
+    "audit",
+    "diagnostic",
+    "analyzer",
+    "analyser",
+    "planner",
+    "plan",
+    "checklist",
+    "system",
+    "assessment",
+    "projection",
+    "tool",
+    "tracker",
+    "benchmark",
+    "framework",
+    "estimator",
+    "matrix",
+    "blueprint",
+    "check",
+    "evaluator",
+    "ratio",
+    "model",
+    "kit",
+    "worksheet"
+}
+
+STOPWORD_SLUG_TOKENS = {
+    "a", "an", "the", "for", "and", "of", "to", "in", "on", "with", "your", "from", "by"
+}
 
 
 def resolve_base_url():
@@ -77,6 +121,45 @@ def hub_page_url():
     return f"{BASE_URL}/{TOOLS_DIR}/index.html"
 
 
+def _core_slug_tokens(slug):
+    tokens = [t for t in str(slug).lower().strip("-").split("-") if t]
+    return {
+        t for t in tokens
+        if t not in FUNCTIONAL_SLUG_TOKENS and t not in STOPWORD_SLUG_TOKENS
+    }
+
+
+def is_valid_new_slug(slug, active_slugs):
+    """Guards against navigational/low-intent new slugs and near-duplicate core-token cannibalization."""
+    slug_low = str(slug).lower().strip()
+    if not slug_low:
+        return False
+
+    if any(bad in slug_low for bad in BLOCKED_NEW_SLUG_TOKENS):
+        return False
+
+    tokens = [t for t in slug_low.split("-") if t]
+    if len(tokens) < 2:
+        return False
+
+    if not any(t in FUNCTIONAL_SLUG_TOKENS for t in tokens):
+        return False
+
+    new_core = _core_slug_tokens(slug_low)
+    if not new_core:
+        return False
+
+    for existing_slug in active_slugs:
+        existing_core = _core_slug_tokens(existing_slug)
+        if not existing_core:
+            continue
+        overlap_ratio = len(new_core & existing_core) / len(new_core)
+        if overlap_ratio >= MAX_CORE_TOKEN_OVERLAP:
+            return False
+
+    return True
+
+
 def load_persistent_registry():
     if not os.path.exists(REGISTRY_PATH):
         return []
@@ -107,6 +190,7 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
     - Pins winners permanently (GSC clicks > 0 or impressions >= 10).
     - Protects all new URLs for PRUNE_AFTER_DAYS (35 days) and never prunes while site GSC is cold.
     - Prunes unpinned pages >= 35 days old with 0 clicks and < 5 impressions once GSC is active.
+    - Blocks vague, navigational, or >=70% overlapping brand-new slugs before adding to registry.
     - Adds up to MAX_NEW_PER_RUN (3) new utilities per daily run after initial bootstrap.
     """
     now = datetime.now(timezone.utc)
@@ -148,6 +232,7 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
     by_slug = {u["slug"]: u for u in kept}
     added_count = 0
     updated_count = 0
+    skipped_new_count = 0
 
     for u in fresh_utils:
         slug = str(u.get("slug", "")).strip()
@@ -162,6 +247,10 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
             by_slug[slug] = updated
             updated_count += 1
         elif len(by_slug) < MAX_REGISTRY_UTILITIES and added_count < effective_new_cap:
+            if not is_valid_new_slug(slug, by_slug.keys()):
+                print(f"[Compiler][Skip] Rejected low-intent or overlapping new slug '{slug}'")
+                skipped_new_count += 1
+                continue
             new_item = dict(u)
             new_item["created_at"] = now_iso
             by_slug[slug] = new_item
@@ -173,7 +262,8 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
     print(
         f"[Registry] Catalog: {len(final_list)} active | pinned winners: {pinned_count} | "
         f"updated: {updated_count} | newly added: {added_count} (cap/run={effective_new_cap}) | "
-        f"pruned: {len(pruned_slugs)} (gsc_active={gsc_active}, grace={PRUNE_AFTER_DAYS}d)"
+        f"skipped new: {skipped_new_count} | pruned: {len(pruned_slugs)} "
+        f"(gsc_active={gsc_active}, grace={PRUNE_AFTER_DAYS}d)"
     )
     if pruned_slugs:
         print(f"[Registry] Pruned zero-visibility URLs (>={PRUNE_AFTER_DAYS}d): {pruned_slugs}")
@@ -953,6 +1043,8 @@ def main():
     gsc_page_metrics = data.get("gsc_page_metrics", {})
     os.makedirs(TOOLS_DIR, exist_ok=True)
     existing_utilities = load_persistent_registry()
+    existing_slugs = {str(u.get("slug", "")).strip() for u in existing_utilities if u.get("slug")}
+
     utilities = merge_and_prune_utilities(existing_utilities, fresh_utilities, gsc_page_metrics)
     save_persistent_registry(utilities)
 
@@ -965,12 +1057,17 @@ def main():
     print("\nGenerated standalone asset kit URLs:")
     print(f"  Hub: {hub_page_url()}")
     for util in utilities:
-        util_dir = os.path.join(TOOLS_DIR, util["slug"])
+        slug = util["slug"]
+        if slug not in existing_slugs and not is_valid_new_slug(slug, existing_slugs):
+            print(f"[Compiler][Skip] Rejected low-intent or overlapping new slug '{slug}'")
+            continue
+        existing_slugs.add(slug)
+        util_dir = os.path.join(TOOLS_DIR, slug)
         os.makedirs(util_dir, exist_ok=True)
         out_path = os.path.join(util_dir, "index.html")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(render_utility_page(util, utilities))
-        print(f"  - [{util.get('archetype', 'kit')}] {utility_page_url(util['slug'])}")
+        print(f"  - [{util.get('archetype', 'kit')}] {utility_page_url(slug)}")
 
     write_sitemap_and_robots(utilities)
     print(f"\nCompiled {len(utilities)} distinct asset kits, hub index, sitemap.xml, and robots.txt.")
