@@ -107,6 +107,77 @@ WORD_BOUNDARY_BLOCKS = {
     "irs", "llc", "tax", "statement", "filing", "invoice", "contract", "agreement"
 }
 
+# Navigational, login/account, URL/domain lookup, brand/scam check, and unrelated third-party brand noise
+LOW_INTENT_NAV_PHRASES = (
+    "http://", "https://", "www.", "www-", "site:",
+    ".com", ".net", ".org", ".io", ".co/", ".app", ".so/", ".edu", ".gov",
+    "log in", "log-in", "sign in", "sign-in", "sign up", "sign-up",
+    "log out", "log-out", "my account", "forgot password", "reset password",
+    "customer service", "customer support", "contact us", "help center",
+    "rip off", "promo code", "discount code", "free download",
+    "cash app", "bank of america", "wells fargo", "credit karma", "home page"
+)
+
+LOW_INTENT_NAV_TOKENS = {
+    "login", "signin", "signup", "logout", "register", "registration",
+    "account", "profile", "dashboard", "portal", "settings", "password",
+    "www", "http", "https", "url", "website", "homepage", "domain",
+    "com", "org", "io",
+    "scam", "legit", "fraud", "ripoff", "trustpilot", "complaints", "bbb",
+    "refund", "unsubscribe", "coupon", "promo", "crack", "torrent", "nulled", "apk",
+    "ebay", "mcdonald", "mcdonalds", "amazon", "walmart", "target", "costco",
+    "starbucks", "etsy", "shopify", "paypal", "venmo", "cashapp", "zelle",
+    "robinhood", "coinbase", "binance", "fidelity", "vanguard", "schwab",
+    "chase", "turbotax", "quickbooks", "ynab", "tiktok", "instagram",
+    "facebook", "snapchat", "pinterest", "twitter", "reddit", "discord",
+    "twitch", "netflix", "spotify", "uber", "doordash", "airbnb", "linkedin",
+    "indeed", "glassdoor", "salesforce", "hubspot", "jira", "asana", "trello",
+    "slack", "zoom", "microsoft", "apple", "iphone", "android", "samsung"
+}
+
+BARE_PLATFORM_DOMAINS = {
+    "gumroad", "notion", "youtube", "google", "stripe", "patreon", "substack"
+}
+
+STOPWORDS = {
+    "a", "an", "and", "for", "how", "in", "is", "it", "my",
+    "of", "on", "the", "to", "with", "your"
+}
+
+STRICT_UTILITY_TOKENS = {
+    "calculator", "calculators",
+    "scorecard", "scorecards",
+    "audit", "audits",
+    "diagnostic", "diagnostics",
+    "planner", "planners",
+    "analyzer", "analyzers", "analyser", "analysers",
+    "optimizer", "optimizers", "optimiser", "optimisers",
+    "estimator", "evaluator",
+    "tracker", "trackers",
+    "checklist", "checklists",
+    "benchmark", "matrix",
+    "test", "tests"
+}
+
+UTILITY_SPECIFICITY_TOKENS = STRICT_UTILITY_TOKENS | {
+    "system", "systems", "framework", "frameworks", "tool", "tools", "index"
+}
+
+BROAD_ONLY_TOKENS = {
+    "self", "improvement", "personal", "finance", "financial", "wealth", "money",
+    "mindset", "business", "solo", "digital", "product", "products", "creator",
+    "masculinity", "masculine", "discipline", "focus", "habit", "habits", "work",
+    "life", "success", "growth", "building", "shift", "operator", "side", "hustle",
+    "system", "systems", "tool", "tools", "guide", "guides", "framework", "frameworks"
+}
+
+ACTIONABLE_METRIC_TOKENS = {
+    "fee", "fees", "runway", "burn", "pricing", "revenue", "income",
+    "savings", "payoff", "budget", "detox", "overthinking", "procrastination",
+    "composure", "execution", "bandwidth", "margin", "velocity", "sales",
+    "monetization", "conversion", "surplus", "buffer", "quit"
+}
+
 # Unambiguous domain anchors aligned with the four core utility pillars
 REQUIRED_DOMAIN_ANCHORS = [
     "self improvement",
@@ -375,7 +446,82 @@ CURATED_EVERGREEN_UTILITIES = [
 ]
 
 
+def is_low_intent_or_navigational(text):
+    raw = str(text or "").lower().strip()
+    if not raw:
+        return True
+    if any(pat in raw for pat in LOW_INTENT_NAV_PHRASES):
+        return True
+    normalized_space = re.sub(r"[^a-z0-9]+", " ", raw).strip()
+    if any(pat in normalized_space for pat in (
+        "log in", "sign in", "sign up", "log out", "my account",
+        "forgot password", "reset password", "customer service",
+        "customer support", "contact us", "help center", "rip off",
+        "promo code", "discount code", "free download", "cash app",
+        "bank of america", "wells fargo", "credit karma", "home page"
+    )):
+        return True
+    tokens = [t for t in normalized_space.split() if t]
+    if not tokens:
+        return True
+    if any(t in LOW_INTENT_NAV_TOKENS for t in tokens):
+        return True
+    if len(tokens) >= 2 and tokens[-1] in {"net", "co", "so", "app"} and tokens[-2] in BARE_PLATFORM_DOMAINS | {"www"}:
+        return True
+    if tokens[0] in BARE_PLATFORM_DOMAINS and len(tokens) <= 2 and all(
+        t in BARE_PLATFORM_DOMAINS | {"com", "net", "org", "io", "so", "co", "app", "home", "page", "site", "official"}
+        for t in tokens
+    ):
+        return True
+    return False
+
+
+def is_vague_or_generic_slug(slug):
+    tokens = [t for t in re.split(r"[^a-z0-9]+", str(slug or "").lower()) if t]
+    meaningful = [t for t in tokens if t not in STOPWORDS and len(t) > 1]
+    if len(meaningful) < 2:
+        return True
+    has_strict_utility = any(t in STRICT_UTILITY_TOKENS for t in meaningful)
+    non_utility = [t for t in meaningful if t not in UTILITY_SPECIFICITY_TOKENS]
+    if not has_strict_utility:
+        if len(meaningful) <= 2:
+            return True
+        if all(t in BROAD_ONLY_TOKENS for t in meaningful):
+            return True
+    if not non_utility:
+        return True
+    if len(non_utility) == 1 and non_utility[0] in BROAD_ONLY_TOKENS:
+        return True
+    return False
+
+
+def is_actionable_query(text):
+    raw = str(text or "").lower().strip()
+    if is_low_intent_or_navigational(raw):
+        return False
+    tokens = [t for t in re.split(r"[^a-z0-9]+", raw) if t]
+    meaningful = [t for t in tokens if t not in STOPWORDS and len(t) > 1]
+    if len(meaningful) < 2:
+        return False
+    has_utility = any(t in STRICT_UTILITY_TOKENS for t in meaningful)
+    non_utility = [t for t in meaningful if t not in UTILITY_SPECIFICITY_TOKENS]
+    if has_utility:
+        if not non_utility:
+            return False
+        if len(non_utility) == 1 and non_utility[0] in BROAD_ONLY_TOKENS:
+            return False
+        return True
+    if len(meaningful) == 2:
+        if any(t in ACTIONABLE_METRIC_TOKENS for t in meaningful) and not all(t in BROAD_ONLY_TOKENS for t in meaningful):
+            return True
+        return False
+    non_broad = [t for t in meaningful if t not in BROAD_ONLY_TOKENS]
+    return len(non_broad) >= 1
+
+
 def is_niche_relevant(text):
+    if is_low_intent_or_navigational(text):
+        return False
     low = " " + re.sub(r"\s+", " ", str(text).lower().strip()) + " "
     for bad in BLOCKED_PHRASES:
         token = bad.strip()
@@ -738,17 +884,30 @@ def _enrich_utility(raw_util, idx):
 
 
 def _build_query_utility(query, idx, forced_archetype=None):
+    if not is_niche_relevant(query) or not is_actionable_query(query):
+        return None
     cleaned = "".join(ch if ch.isalnum() or ch == " " else " " for ch in str(query).lower()).strip()
     words = [w for w in cleaned.split() if len(w) > 1]
     if words[:2] == ["how", "to"]:
         words = words[2:]
     if len(words) < 2:
         return None
-    slug = "-".join(words[:6])[:55].strip("-")
-    if not slug:
-        return None
 
     archetype = forced_archetype or _pick_archetype(str(query), idx)
+    suffix_slug_word = {
+        "revenue_calculator": "calculator",
+        "financial_runway": "analyzer",
+        "execution_audit": "audit",
+        "sovereignty_diagnostic": "diagnostic"
+    }[archetype]
+
+    slug_words = list(words[:5])
+    if not any(w in STRICT_UTILITY_TOKENS for w in slug_words):
+        slug_words.append(suffix_slug_word)
+    slug = "-".join(slug_words[:6])[:55].strip("-")
+    if not slug or is_low_intent_or_navigational(slug) or is_vague_or_generic_slug(slug):
+        return None
+
     suffix_label = {
         "revenue_calculator": "Revenue Calculator",
         "financial_runway": "Runway & Margin Analyzer",
@@ -782,7 +941,7 @@ GENERIC_SLUG_TOKENS = {
     "guide", "guides",
     "template", "templates",
     "estimator", "evaluator", "benchmark", "index", "matrix",
-    "fee", "fees", "revenue", "pricing", "income", "score",
+    "score",
     "a", "an", "and", "for", "how", "in", "my", "of", "on", "the", "to", "with", "your"
 }
 
@@ -883,7 +1042,17 @@ def _find_overlapping_slug(candidate_slug, reference_token_map, threshold=0.70):
     return None
 
 
-def deduplicate_utilities(utilities, existing_slugs=None, threshold=0.70):
+def _is_candidate_low_intent_or_vague(util, slug):
+    if is_low_intent_or_navigational(slug):
+        return "low-intent/navigational slug"
+    if is_low_intent_or_navigational(util.get("target_query", "")) or is_low_intent_or_navigational(util.get("title", "")):
+        return "low-intent/navigational query or title"
+    if is_vague_or_generic_slug(slug):
+        return "vague/generic slug lacking diagnostic or calculator specificity"
+    return None
+
+
+def deduplicate_utilities(utilities, existing_slugs=None, threshold=0.70, verbose=True):
     reference_tokens = {}
     for s in (existing_slugs or []):
         norm = _normalize_registry_slug(s)
@@ -897,9 +1066,15 @@ def deduplicate_utilities(utilities, existing_slugs=None, threshold=0.70):
         slug = _normalize_registry_slug(util.get("slug", "")) or _sanitize_slug(
             util.get("slug", ""), util.get("title", "") or util.get("target_query", "")
         )
+        reject_reason = _is_candidate_low_intent_or_vague(util, slug)
+        if reject_reason:
+            if verbose:
+                print(f"[Dedupe] Skipped {reject_reason} '{slug}'")
+            continue
         matched_slug = _find_overlapping_slug(slug, reference_tokens, threshold=threshold)
         if matched_slug:
-            print(f"[Dedupe] Skipped overlapping candidate '{slug}' (matches existing '{matched_slug}')")
+            if verbose:
+                print(f"[Dedupe] Skipped overlapping candidate '{slug}' (matches existing '{matched_slug}')")
             continue
         reference_tokens[slug] = _extract_core_slug_tokens(slug)
         kept.append(util)
@@ -926,9 +1101,10 @@ def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_pe
         title_key = util["title"].lower()
         if slug in seen_slugs or title_key in seen_titles:
             return False
+        if _is_candidate_low_intent_or_vague(util, slug):
+            return False
         matched_slug = _find_overlapping_slug(slug, dedupe_tokens, threshold=0.70)
         if matched_slug:
-            print(f"[Dedupe] Skipped overlapping candidate '{slug}' (matches existing '{matched_slug}')")
             return False
         seen_slugs.add(slug)
         seen_titles.add(title_key)
@@ -945,7 +1121,7 @@ def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_pe
         for idx, q in enumerate(raw_candidates):
             if len(buckets[arch]) >= 3:
                 break
-            if not is_niche_relevant(q):
+            if not is_niche_relevant(q) or not is_actionable_query(q):
                 continue
             if _pick_archetype(str(q), idx) != arch:
                 continue
@@ -980,20 +1156,26 @@ def balance_utilities(primary_utilities, raw_candidates, target_total=14, max_pe
 def _fallback_utilities_from_queries(raw_candidates, existing_slugs=None):
     selected = []
     seen_slugs = set()
+    arch_counts = {arch: 0 for arch in ARCHETYPE_ORDER}
 
     for idx, q in enumerate(raw_candidates):
-        if not is_niche_relevant(q):
+        if not is_niche_relevant(q) or not is_actionable_query(q):
             continue
         util = _build_query_utility(q, idx)
         if not util or util["slug"] in seen_slugs:
             continue
+        arch = util["archetype"]
+        if arch_counts.get(arch, 0) >= 4:
+            continue
         seen_slugs.add(util["slug"])
+        arch_counts[arch] = arch_counts.get(arch, 0) + 1
         selected.append(util)
-        if len(selected) >= 32:
+        if len(selected) >= 16:
             break
 
+    deduped_selected = deduplicate_utilities(selected, existing_slugs=existing_slugs, threshold=0.70, verbose=True)
     return balance_utilities(
-        selected,
+        deduped_selected,
         raw_candidates,
         target_total=14,
         max_per_archetype=4,
@@ -1064,23 +1246,29 @@ def filter_with_groq(raw_candidates, existing_slugs=None):
         print("[Groq] Missing GROQ_API_KEY — using niche-filtered balanced archetype fallback.")
         return _fallback_utilities_from_queries(raw_candidates, existing_slugs=existing_slugs)
 
-    filtered_pool = [c for c in raw_candidates if is_niche_relevant(c)][:160]
+    filtered_pool = [c for c in raw_candidates if is_niche_relevant(c) and is_actionable_query(c)][:160]
     if not filtered_pool:
-        filtered_pool = raw_candidates[:120]
+        filtered_pool = [c for c in raw_candidates if is_niche_relevant(c)][:120]
+
+    existing_preview = (existing_slugs or [])[:50]
+    existing_block = (
+        f"\n5. DO NOT repeat or closely duplicate these already-published slugs:\n{json.dumps(existing_preview)}\n"
+        if existing_preview else ""
+    )
 
     prompt = f"""You are a programmatic SEO and buyer-intent architect for a self-improvement, masculinity, mindset, personal finance, and solo-operator brand pointing toward two flagship offers: $27 Mental Sovereignty Framework ("sovereignty") and $197 The Compression System ("compression").
 Analyze these raw search & buyer-intent signals:
 {json.dumps(filtered_pool, indent=2)}
 
 RULES:
-1. DISCARD generic informational definitions ("what is...", "how to..."), accounting/tax/invoice/contract forms, Excel/spreadsheet/Python templates, vehicle GPS trackers, B2B payroll/HR software, and clinical/medical queries.
+1. DISCARD generic informational definitions ("what is...", "how to..."), login/account/profile/dashboard/URL/domain lookups (e.g., gumroad-com, sign-in), brand/scam checks, unrelated third-party brands (eBay, McDonald's, Amazon, etc.), accounting/tax/invoice/contract forms, Excel/spreadsheet/Python templates, vehicle GPS trackers, B2B payroll/HR software, and clinical/medical queries.
 2. KEEP ONLY high-intent user/buyer queries that justify a standalone interactive tool across 4 distinct archetypes:
    - "sovereignty_diagnostic" (mindset, self-recognition, masculinity, discipline, emotional control -> bridge_offer: "sovereignty")
    - "financial_runway" (personal finance, burn rate, savings buffer, wealth leverage -> bridge_offer: "sovereignty")
    - "revenue_calculator" (digital products, pricing, Gumroad launches, solo monetization -> bridge_offer: "compression")
    - "execution_audit" (time wasted, focus, dopamine control, workflow bottlenecks -> bridge_offer: "compression")
-3. Distribute 12 to 16 tools EVENLY across all 4 archetypes (3 to 4 per archetype — do NOT let any single archetype dominate). Use clean tool-style slugs (calculator, scorecard, audit, diagnostic, analyzer, planner) and never start a slug with "how-to-".
-4. For each tool, write a sharp 1-sentence "direct_answer" that immediately answers the user's underlying question, plus tailored "low", "mid", and "high" action protocols (3 steps each).
+3. Distribute 12 to 16 tools EVENLY across all 4 archetypes (3 to 4 per archetype — do NOT let any single archetype dominate). Use specific, descriptive tool-style slugs ending in calculator, scorecard, audit, diagnostic, analyzer, or planner (never vague bare phrases like "wealth-financial" and never start a slug with "how-to-").
+4. For each tool, write a sharp 1-sentence "direct_answer" that immediately answers the user's underlying question, plus tailored "low", "mid", and "high" action protocols (3 steps each).{existing_block}
 
 Return ONLY valid JSON:
 {{
@@ -1153,8 +1341,9 @@ Return ONLY valid JSON:
                         valid_utils.append(_enrich_utility(u, idx))
 
                 if valid_utils:
-                    print(f"[Groq] Succeeded with {model_name} (HTTP {status_code}, {len(valid_utils)} niche-valid utilities before balancing)")
-                    return balance_utilities(valid_utils, filtered_pool, target_total=14, max_per_archetype=4, existing_slugs=existing_slugs)
+                    print(f"[Groq] Succeeded with {model_name} (HTTP {status_code}, {len(valid_utils)} niche-valid utilities before deduplication/balancing)")
+                    deduped_utils = deduplicate_utilities(valid_utils, existing_slugs=existing_slugs, threshold=0.70, verbose=True)
+                    return balance_utilities(deduped_utils, filtered_pool, target_total=14, max_per_archetype=4, existing_slugs=existing_slugs)
 
                 print(f"[Groq] {model_name} HTTP {status_code} produced 0 niche-valid utilities. Content snippet: {str(content)[:300]}")
                 break
@@ -1195,12 +1384,12 @@ def main():
     gsc_hits, gsc_page_metrics = harvest_gsc_telemetry()
     gsc_queries = [item["query"] for item in gsc_hits]
 
-    combined_pool = gsc_queries + list(all_queries)
+    combined_pool = gsc_queries + [q for q in all_queries if is_actionable_query(q)]
     print(f"Total niche-filtered buyer & user intent signals harvested: {len(combined_pool)}")
 
     existing_slugs = load_existing_registry_slugs("tools/registry.json")
     utilities = filter_with_groq(combined_pool, existing_slugs=existing_slugs)
-    utilities = deduplicate_utilities(utilities, existing_slugs=existing_slugs, threshold=0.70)
+    utilities = deduplicate_utilities(utilities, existing_slugs=existing_slugs, threshold=0.70, verbose=True)
     output_payload = {
         "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "raw_signal_count": len(combined_pool),
