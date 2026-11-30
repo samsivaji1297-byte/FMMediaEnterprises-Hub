@@ -14,9 +14,9 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 
 
-# Traffic Harvester & Content Hub — System Reference
+# FMMediaEnterprises-Hub — Repository Documentation
 
-## Pipeline Scripts & Workflow
+## Python Engines
 
 ### `demand_harvester.py`
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
@@ -27,8 +27,16 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
 * **Latest Upgrades:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 
+---
+
+## Workflow & Base Repository UI
+
 ### `traffic_harvester.yml`
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+
+### `content_hub.html` (Repo Root)
+* **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
+* **Latest Codebase:** [AI Studio — Further Upgrades for content_hub.html](https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy)
 
 ---
 
@@ -38,11 +46,3 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 | :--- | :--- |
 | `GSC_SITE_URL` | `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/` |
 | `GSC_CREDENTIALS_JSON` | Full contents of `blogger-pipeline-509101-048f2d8c738a.json` (copy and paste the entire JSON file) |
-
----
-
-## Base Repository UI
-
-### `content_hub.html` (Repo Root)
-* **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
-* **Latest Codebase:** [AI Studio — Further Upgrades for content_hub.html](https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy)
