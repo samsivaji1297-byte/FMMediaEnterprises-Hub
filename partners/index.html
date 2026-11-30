@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FM Frameworks — Partner Syndicate & Swipe Vault</title>
+  <style>
+    body { background:#09090b; color:#f4f4f5; font-family:system-ui,-apple-system,sans-serif; max-width:820px; margin:40px auto; padding:0 20px; line-height:1.55; }
+    .card { background:#111114; border:1px solid #27272a; border-radius:10px; padding:20px; margin-bottom:20px; }
+    input { background:#09090b; border:1px solid #3f3f46; color:#fff; padding:10px 14px; border-radius:6px; width:260px; font-size:14px; }
+    button { background:#ffffff; color:#09090b; border:none; padding:10px 16px; border-radius:6px; font-weight:700; cursor:pointer; font-size:13px; }
+    button:hover { background:#e4e4e7; }
+    pre { background:#09090b; border:1px solid #27272a; padding:14px; border-radius:6px; white-space:pre-wrap; font-size:13px; color:#d4d4d8; }
+    .tag { display:inline-block; background:#1e1b4b; color:#818cf8; padding:3px 8px; border-radius:4px; font-size:11px; font-weight:700; text-transform:uppercase; margin-bottom:8px; }
+  </style>
+</head>
+<body>
+  <h1>⚡ FM Syndicate: 60% Commission Vault</h1>
+  <p style="color:#a1a1aa;">Earn <strong>$118.20 per sale</strong> on <em>The Compression System</em>. Enter your Gumroad Affiliate ID below to auto-inject your tracking link into every high-converting post template.</p>
+
+  <div class="card">
+    <label for="affId" style="display:block;font-size:12px;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">Your Gumroad Affiliate ID (from your ?a=xxxxxxx link)</label>
+    <input type="text" id="affId" placeholder="e.g. 8492014" />
+    <button onclick="updateLinks()">Inject My ID</button>
+    <p style="font-size:12px;color:#71717a;margin-top:10px;">Don't have an ID yet? <a href="https://fmframeworks.gumroad.com/affiliates" target="_blank" style="color:#60a5fa;">Register instantly here →</a></p>
+  </div>
+
+  <div id="vault"></div>
+
+  <script>
+    const SWIPES = [
+      {
+        platform: "Threads / X — Contrarian Hook",
+        body: "Most creators spend 6 months building a digital product nobody wants.\n\nYou don't have a creation problem. You have a compression problem.\n\nHere is the exact 90-minute protocol to strip the fluff, package a narrow operational fix, and deploy a live checkout asset today:\n\n{{LINK}}"
+      },
+      {
+        platform: "LinkedIn — Systems Authority",
+        body: "If your digital product requires 40 hours of video editing and a complex funnel before making $1, your architecture is broken.\n\nOver the past few months, we stripped product deployment down to a single 90-minute compression sprint:\n1. Identify one acute bottleneck\n2. Build a zero-fluff operational asset\n3. Deploy direct-to-checkout infrastructure\n\nFull system breakdown here:\n{{LINK}}"
+      },
+      {
+        platform: "Newsletter / Substack — Direct Callout",
+        body: "Tool of the week: The Compression System by FM Frameworks.\n\nIf you've been sitting on half-finished product ideas, this is the fastest execution framework to get a sellable asset live in 90 minutes without bloated SaaS overhead.\n\nGrab the system here: {{LINK}}"
+      }
+    ];
+
+    function renderVault(affId = "YOUR_ID") {
+      const baseUrl = `https://fmframeworks.gumroad.com/l/compression?a=${encodeURIComponent(affId)}&wanted=true`;
+      const container = document.getElementById("vault");
+      container.innerHTML = SWIPES.map((s, idx) => {
+        const text = s.body.replace("{{LINK}}", baseUrl);
+        return `
+          <div class="card">
+            <span class="tag">${s.platform}</span>
+            <pre id="swipe-${idx}">${text}</pre>
+            <button onclick="copySwipe(${idx}, this)">Copy Post + Tracking Link</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateLinks() {
+      const id = document.getElementById("affId").value.trim() || "YOUR_ID";
+      localStorage.setItem("fm_aff_id", id);
+      renderVault(id);
+    }
+
+    function copySwipe(idx, btn) {
+      const text = document.getElementById(`swipe-${idx}`).innerText;
+      navigator.clipboard.writeText(text);
+      btn.textContent = "✓ Copied with Your Link";
+      setTimeout(() => btn.textContent = "Copy Post + Tracking Link", 2000);
+    }
+
+    const saved = localStorage.getItem("fm_aff_id");
+    if (saved) document.getElementById("affId").value = saved;
+    renderVault(saved || "YOUR_ID");
+  </script>
+</body>
+</html>
