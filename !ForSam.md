@@ -31,6 +31,9 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ### `assets/js/trojan-embed.js`
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
 
+### `partners/index.html`
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+
 ---
 
 ## Workflow & Base Repository UI
