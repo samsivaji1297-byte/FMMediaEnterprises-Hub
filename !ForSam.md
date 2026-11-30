@@ -26,6 +26,12 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Latest Upgrades:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 
 ---
+## General Files
+
+### `assets/js/trojan-embed.js`
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+
+---
 
 ## Workflow & Base Repository UI
 
