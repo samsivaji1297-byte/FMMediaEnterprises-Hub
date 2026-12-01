@@ -28,6 +28,16 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ---
 ## General Files
 
+### `index.html` (this sits at base of the repo)
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/a5c0bd228d029ede)
+
+### `robots.txt` (this sits at base of the repo)
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/a5c0bd228d029ede)
+
+### `sitemap.xml` (this sits at base of the repo)
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/a5c0bd228d029ede)
+
+
 ### `assets/js/trojan-embed.js`
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
 
