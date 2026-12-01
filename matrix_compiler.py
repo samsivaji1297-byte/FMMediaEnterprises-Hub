@@ -64,6 +64,7 @@ def resolve_base_url():
 
 
 BASE_URL = resolve_base_url()
+GUMROAD_FLAGSHIP = "https://fmframeworks.gumroad.com/l/CompressionSystem?wanted=true"
 
 OFFER_BRIDGES = {
     "sovereignty": {
@@ -119,6 +120,151 @@ def utility_page_url(slug):
 
 def hub_page_url():
     return f"{BASE_URL}/{TOOLS_DIR}/index.html"
+
+
+def build_triangulated_jsonld(
+    title: str,
+    slug: str,
+    description: str,
+    category: str = "Execution Systems",
+    faq_items: list = None
+) -> str:
+    """Builds a stacked @graph JSON-LD block (SoftwareApplication + DefinedTerm + Dataset + FAQPage)."""
+    safe_slug = str(slug or "utility").strip()
+    safe_title = str(title or safe_slug).strip()
+    safe_desc = str(description or f"Interactive diagnostic calculator and execution utility for {safe_title}.").strip()
+    safe_category = str(category or "Execution Systems").strip()
+    page_url = f"{BASE_URL}/tools/{safe_slug}/"
+
+    faq_entities = []
+    if isinstance(faq_items, list):
+        for item in faq_items:
+            if isinstance(item, dict) and item.get("q") and item.get("a"):
+                faq_entities.append({
+                    "@type": "Question",
+                    "name": str(item["q"]).strip(),
+                    "acceptedAnswer": {
+                        "@type": "Answer",
+                        "text": str(item["a"]).strip()
+                    }
+                })
+
+    if not faq_entities:
+        faq_entities = [
+            {
+                "@type": "Question",
+                "name": f"What does {safe_title} calculate?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": safe_desc
+                }
+            },
+            {
+                "@type": "Question",
+                "name": f"Can I embed {safe_title} on my own website or Notion page?",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": f"Yes. Use the embed snippet on {page_url} to host this interactive utility on any webpage or Notion workspace."
+                }
+            }
+        ]
+
+    graph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "SoftwareApplication",
+                "@id": f"{page_url}#app",
+                "name": safe_title,
+                "url": page_url,
+                "applicationCategory": "BusinessApplication",
+                "operatingSystem": "Web",
+                "description": safe_desc,
+                "offers": {
+                    "@type": "Offer",
+                    "price": "0",
+                    "priceCurrency": "USD"
+                },
+                "publisher": {
+                    "@type": "Organization",
+                    "@id": f"{BASE_URL}/#org",
+                    "name": "FM Frameworks",
+                    "url": BASE_URL
+                }
+            },
+            {
+                "@type": "DefinedTerm",
+                "@id": f"{page_url}#term",
+                "name": safe_title,
+                "description": safe_desc,
+                "inDefinedTermSet": {
+                    "@type": "DefinedTermSet",
+                    "name": f"FM Frameworks {safe_category} Taxonomy",
+                    "url": f"{BASE_URL}/wiki/"
+                }
+            },
+            {
+                "@type": "Dataset",
+                "@id": f"{page_url}#dataset",
+                "name": f"{safe_title} Benchmark Rubric",
+                "description": f"Operational scoring parameters and diagnostic thresholds for {safe_title}.",
+                "creator": {"@id": f"{BASE_URL}/#org"},
+                "license": "https://creativecommons.org/licenses/by/4.0/"
+            },
+            {
+                "@type": "FAQPage",
+                "@id": f"{page_url}#faq",
+                "mainEntity": faq_entities
+            }
+        ]
+    }
+    return f'<script type="application/ld+json">\n{json.dumps(graph, indent=2)}\n</script>'
+
+
+def compile_llms_txt(tools_manifest: list, wiki_manifest: list = None, output_path: str = "llms.txt") -> None:
+    """Compiles a spec-compliant /llms.txt index at the repository root for AI search crawlers."""
+    wiki_manifest = wiki_manifest or []
+    updated_iso = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    lines = [
+        "# FM Frameworks & FM Media Enterprises Hub",
+        "",
+        "> Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.",
+        "",
+        f"Last Updated: {updated_iso}",
+        "",
+        "## Core Systems & Distribution",
+        f"- [Hub Home]({BASE_URL}/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.",
+        f"- [The Compression System]({GUMROAD_FLAGSHIP}): Flagship 90-minute execution system for building and shipping sellable digital products.",
+        f"- [Partner Syndicate]({BASE_URL}/partners/): Affiliate onboarding vault with pre-loaded referral copy for FM Frameworks products.",
+        "",
+        "## Interactive Diagnostic Tools"
+    ]
+
+    for item in (tools_manifest or []):
+        if not isinstance(item, dict):
+            continue
+        t_slug = str(item.get("slug") or "").strip()
+        if not t_slug:
+            continue
+        t_title = str(item.get("title") or t_slug).strip()
+        t_desc = str(item.get("description") or "Interactive diagnostic calculator and execution utility.").strip()
+        lines.append(f"- [{t_title}]({BASE_URL}/tools/{t_slug}/): {t_desc}")
+
+    if wiki_manifest:
+        lines.extend(["", "## Canonical Reference Wiki"])
+        for w in wiki_manifest:
+            if not isinstance(w, dict):
+                continue
+            w_slug = str(w.get("slug") or "").strip()
+            if not w_slug:
+                continue
+            w_title = str(w.get("title") or w_slug).strip()
+            w_desc = str(w.get("description") or "Canonical protocol specification and benchmark table.").strip()
+            lines.append(f"- [{w_title}]({BASE_URL}/wiki/{w_slug}/): {w_desc}")
+
+    with open(output_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines).strip() + "\n")
 
 
 def _core_slug_tokens(slug):
@@ -235,6 +381,8 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
     skipped_new_count = 0
 
     for u in fresh_utils:
+        if not isinstance(u, dict):
+            continue
         slug = str(u.get("slug", "")).strip()
         if not slug:
             continue
@@ -317,12 +465,12 @@ def build_tool_faqs(util):
         if len(cleaned) == 3:
             return cleaned
 
-    title = str(util.get("title", "this diagnostic")).strip()
-    query = str(util.get("target_query", title)).strip()
+    title = str(util.get("title") or "this diagnostic").strip()
+    query = str(util.get("target_query") or title).strip()
     archetype = util.get("archetype", "sovereignty_diagnostic")
     ctx = ARCHETYPE_FAQ_CONTEXT.get(archetype, ARCHETYPE_FAQ_CONTEXT["sovereignty_diagnostic"])
 
-    direct_answer = str(util.get("direct_answer", "")).strip()
+    direct_answer = str(util.get("direct_answer") or "").strip()
     if direct_answer and not direct_answer.endswith((".", "!", "?")):
         direct_answer += "."
 
@@ -418,15 +566,20 @@ def select_related_utilities(current_slug, current_archetype, all_utils):
 
 
 def render_utility_page(util, all_utils):
-    slug = util["slug"]
-    title = html.escape(util["title"])
-    desc = html.escape(util["meta_description"])
-    target_q = html.escape(util["target_query"])
-    archetype = util.get("archetype", "sovereignty_diagnostic")
-    archetype_badge = html.escape(ARCHETYPE_LABELS.get(archetype, "Interactive Asset Kit"))
-    direct_answer = html.escape(util.get("direct_answer", desc))
-    formula_mode = util.get("formula_mode", "readiness_score")
-    bridge = OFFER_BRIDGES.get(util.get("bridge_offer", "sovereignty"), OFFER_BRIDGES["sovereignty"])
+    slug = str(util.get("slug") or "utility").strip()
+    raw_title = str(util.get("title") or slug).strip()
+    raw_desc = str(util.get("meta_description") or f"Interactive diagnostic calculator and action protocol for {raw_title}.").strip()
+    raw_target_q = str(util.get("target_query") or raw_title).strip()
+
+    title = html.escape(raw_title)
+    desc = html.escape(raw_desc)
+    target_q = html.escape(raw_target_q)
+    archetype = util.get("archetype") or "sovereignty_diagnostic"
+    category = ARCHETYPE_LABELS.get(archetype, "Execution Systems")
+    archetype_badge = html.escape(category)
+    direct_answer = html.escape(str(util.get("direct_answer") or raw_desc).strip())
+    formula_mode = util.get("formula_mode") or "readiness_score"
+    bridge = OFFER_BRIDGES.get(util.get("bridge_offer") or "sovereignty", OFFER_BRIDGES["sovereignty"])
     canonical = utility_page_url(slug)
 
     kit_items = util.get("kit_items") or [
@@ -465,45 +618,20 @@ def render_utility_page(util, all_utils):
         for item in faq_items
     ])
 
-    schema_json = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": util["title"],
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web Browser",
-        "description": util["meta_description"],
-        "url": canonical,
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "FM Media Enterprises"
-        }
-    }, indent=2)
-
-    faq_schema_json = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {
-                "@type": "Question",
-                "name": item["q"],
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": item["a"]
-                }
-            }
-            for item in faq_items
-        ]
-    }, indent=2)
+    triangulated_jsonld = build_triangulated_jsonld(
+        title=raw_title,
+        slug=slug,
+        description=raw_desc,
+        category=category,
+        faq_items=faq_items
+    )
 
     inputs_html = ""
-    for inp in util.get("inputs", []):
-        inp_id = html.escape(inp["id"])
-        inp_label = html.escape(inp["label"])
+    for idx, inp in enumerate(util.get("inputs") or []):
+        if not isinstance(inp, dict):
+            continue
+        inp_id = html.escape(str(inp.get("id") or f"inp{idx + 1}"))
+        inp_label = html.escape(str(inp.get("label") or f"Metric {idx + 1}"))
         inp_min = inp.get("min", 1)
         inp_max = inp.get("max", 100)
         inp_def = inp.get("default", 50)
@@ -522,9 +650,9 @@ def render_utility_page(util, all_utils):
 
     related_list = select_related_utilities(slug, archetype, all_utils)
     sibling_links = "\n".join([
-        f"""<a class="mini-link" href="../{html.escape(s["slug"])}/">
+        f"""<a class="mini-link" href="../{html.escape(str(s.get("slug") or ""))}/">
           <span class="mini-type">{html.escape(ARCHETYPE_LABELS.get(s.get("archetype", ""), "Asset Kit"))}</span>
-          <strong>{html.escape(s["title"])} →</strong>
+          <strong>{html.escape(str(s.get("title") or s.get("slug") or ""))} →</strong>
         </a>"""
         for s in related_list
     ])
@@ -541,12 +669,6 @@ def render_utility_page(util, all_utils):
   <meta property="og:description" content="{desc}">
   <meta property="og:type" content="website">
   <meta property="og:url" content="{canonical}">
-  <script type="application/ld+json">
-{schema_json}
-  </script>
-  <script type="application/ld+json">
-{faq_schema_json}
-  </script>
   <style>
     :root {{
       --bg: #0d1117;
@@ -707,6 +829,7 @@ def render_utility_page(util, all_utils):
     .mini-link:hover {{ border-color: var(--accent); }}
     .mini-type {{ font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }}
   </style>
+{triangulated_jsonld}
 </head>
 <body>
   <div class="container">
@@ -779,7 +902,7 @@ def render_utility_page(util, all_utils):
 
   <script>
     const MODE = "{formula_mode}";
-    const TOOL_TITLE = {json.dumps(util["title"])};
+    const TOOL_TITLE = {json.dumps(raw_title)};
     const PROTOCOLS = {protocols_json};
     const KIT_ITEMS = {kit_json};
     let latestSummary = "";
@@ -947,9 +1070,11 @@ def render_utility_page(util, all_utils):
 def render_hub_page(utilities):
     cards = ""
     for u in utilities:
-        slug = u["slug"]
-        title = html.escape(u["title"])
-        desc = html.escape(u["meta_description"])
+        slug = str(u.get("slug") or "").strip()
+        if not slug:
+            continue
+        title = html.escape(str(u.get("title") or slug).strip())
+        desc = html.escape(str(u.get("meta_description") or f"Interactive diagnostic for {title}.").strip())
         arch = html.escape(ARCHETYPE_LABELS.get(u.get("archetype", ""), "Asset Kit"))
         cards += f"""
         <a class="card" href="{utility_page_url(slug)}">
@@ -1001,7 +1126,7 @@ def write_sitemap_and_robots(utilities):
     urls = [
         f"{BASE_URL}/",
         hub_page_url()
-    ] + [utility_page_url(u["slug"]) for u in utilities]
+    ] + [utility_page_url(u["slug"]) for u in utilities if u.get("slug")]
 
     url_entries = "\n".join([
         f"""  <url>
@@ -1055,10 +1180,13 @@ def main():
     with open(os.path.join(TOOLS_DIR, "index.html"), "w", encoding="utf-8") as f:
         f.write(render_hub_page(utilities))
 
+    tools_manifest = []
     print("\nGenerated standalone asset kit URLs:")
     print(f"  Hub: {hub_page_url()}")
     for util in utilities:
-        slug = util["slug"]
+        slug = str(util.get("slug") or "").strip()
+        if not slug:
+            continue
         if slug not in existing_slugs and not is_valid_new_slug(slug, existing_slugs):
             print(f"[Compiler][Skip] Rejected low-intent or overlapping new slug '{slug}'")
             continue
@@ -1068,10 +1196,16 @@ def main():
         out_path = os.path.join(util_dir, "index.html")
         with open(out_path, "w", encoding="utf-8") as f:
             f.write(render_utility_page(util, utilities))
+        tools_manifest.append({
+            "title": str(util.get("title") or slug).strip(),
+            "slug": slug,
+            "description": str(util.get("meta_description") or util.get("direct_answer") or "").strip()
+        })
         print(f"  - [{util.get('archetype', 'kit')}] {utility_page_url(slug)}")
 
     write_sitemap_and_robots(utilities)
-    print(f"\nCompiled {len(utilities)} distinct asset kits, hub index, sitemap.xml, and robots.txt.")
+    compile_llms_txt(tools_manifest)
+    print(f"\nCompiled {len(tools_manifest)} distinct asset kits, hub index, sitemap.xml, robots.txt, and llms.txt.")
 
 
 if __name__ == "__main__":
