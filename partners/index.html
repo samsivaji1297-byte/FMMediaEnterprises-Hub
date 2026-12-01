@@ -44,7 +44,7 @@
     ];
 
     function renderVault(affId = "YOUR_ID") {
-      const baseUrl = `https://fmframeworks.gumroad.com/l/compression?affiliate_id=${encodeURIComponent(affId)}&wanted=true`;
+      const baseUrl = `https://fmframeworks.gumroad.com/l/CompressionSystem?wanted=true&a=${encodeURIComponent(affId)}`;
       const container = document.getElementById("vault");
       container.innerHTML = SWIPES.map((s, idx) => {
         const text = s.body.replace("{{LINK}}", baseUrl);
