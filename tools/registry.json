@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01T23:21:39.392842Z",
-  "count": 48,
+  "updated_at": "2026-12-01T23:41:02.183891Z",
+  "count": 51,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -2735,6 +2735,177 @@
       },
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'personal finance form pdf', spot your primary bottleneck, and generate a calibrated action protocol.",
       "created_at": "2026-12-01T23:21:39.392491Z"
+    },
+    {
+      "slug": "self-help-vs-self-improvement-diagnostic",
+      "title": "Self Help Vs Self Improvement: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "self help vs self improvement",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self help vs self improvement.",
+      "archetype": "sovereignty_diagnostic",
+      "formula_mode": "readiness_score",
+      "bridge_offer": "sovereignty",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in\u2014channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self help vs self improvement', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-01T23:41:02.183551Z"
+    },
+    {
+      "slug": "financial-buffers-analyzer",
+      "title": "Financial Buffers Analyzer",
+      "target_query": "personal finance audit template",
+      "meta_description": "Analyze your emergency fund, burn rate, and runway to ensure financial stability.",
+      "archetype": "financial_runway",
+      "direct_answer": "Your current runway covers 4.2 months of expenses, below the recommended 6\u2011month safety net.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Gather your last three months of expense statements.",
+          "Calculate average monthly outflow.",
+          "Divide liquid savings by that average to get months of runway."
+        ],
+        "mid": [
+          "Set a target of 6\u2011month runway.",
+          "Automate a 10% income transfer to a high\u2011yield savings account.",
+          "Review and adjust monthly expenses to increase savings rate."
+        ],
+        "high": [
+          "Enroll in the Sovereignty Framework\u2019s wealth\u2011building module.",
+          "Implement advanced budgeting tools and investment automation.",
+          "Create multiple income streams using the Compression System."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-01T23:41:02.183551Z"
+    },
+    {
+      "slug": "deep-work-optimization-planner",
+      "title": "Deep\u2011Work Optimization Planner",
+      "target_query": "deep work 90 minutes",
+      "meta_description": "Design a daily schedule that maximizes 90\u2011minute deep\u2011work blocks for peak productivity.",
+      "archetype": "execution_audit",
+      "direct_answer": "Scheduling two 90\u2011minute deep\u2011work sessions at 9\u202fAM and 2\u202fPM yields a 40% productivity boost for most knowledge workers.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Identify two daily 90\u2011minute windows.",
+          "Eliminate meetings during those windows.",
+          "Prepare a task list for each block."
+        ],
+        "mid": [
+          "Use a timer to enforce strict start/stop.",
+          "Take 10\u2011minute breaks between blocks.",
+          "Review output quality at day\u2019s end."
+        ],
+        "high": [
+          "Adopt the Compression System\u2019s deep\u2011work sprint methodology.",
+          "Integrate AI\u2011assisted focus tools.",
+          "Scale to team\u2011wide deep\u2011work cycles."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-01T23:41:02.183551Z"
     }
   ]
 }
