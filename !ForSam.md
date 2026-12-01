@@ -25,6 +25,10 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
 * **Latest Upgrades:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 
+### `wiki_compiler.py`
+* **Purpose:** Canonical /wiki/<slug>/index.html pages: Crisp dark-mode specification entries (#121212 / #111114 surfaces with #38bdf8 / #00E5FF accents), structured with a Formal Definition, Core Formula / Operating Rule, Benchmark Table, FAQ section, cross-links to related /tools/ calculators, and your /go/compression/ CTA..
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+
 ---
 ## General Files
 
@@ -50,6 +54,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 ### `traffic_harvester.yml`
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Origin:** [AI Studio — Demand Harvestor and Matrix Compiler Work] (https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 
 ### `content_hub.html` (Repo Root)
 * **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
