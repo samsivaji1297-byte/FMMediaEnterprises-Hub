@@ -15,14 +15,14 @@
   </style>
 </head>
 <body>
-  <h1>⚡ FM Syndicate: 60% Commission Vault</h1>
-  <p style="color:#a1a1aa;">Earn <strong>$118.20 per sale</strong> on <em>The Compression System</em>. Enter your Gumroad Affiliate ID below to auto-inject your tracking link into every high-converting post template.</p>
+  <h1>⚡ FM Syndicate: Partner Swipe Vault</h1>
+  <p style="color:#a1a1aa;">Earn high-margin commissions on every referred sale of <em>The Compression System</em>. Enter your Gumroad Affiliate ID below to auto-inject your tracking link into every ready-to-post template.</p>
 
   <div class="card">
-    <label for="affId" style="display:block;font-size:12px;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">Your Gumroad Affiliate ID (from your ?a=xxxxxxx link)</label>
+    <label for="affId" style="display:block;font-size:12px;text-transform:uppercase;color:#a1a1aa;margin-bottom:8px;">Your Gumroad Affiliate ID (the number after /a/ in your affiliate link)</label>
     <input type="text" id="affId" placeholder="e.g. 8492014" />
     <button onclick="updateLinks()">Inject My ID</button>
-    <p style="font-size:12px;color:#71717a;margin-top:10px;">Don't have an ID yet? <a href="https://fmframeworks.gumroad.com/affiliates" target="_blank" style="color:#60a5fa;">Register instantly here →</a></p>
+    <p style="font-size:12px;color:#71717a;margin-top:10px;">Don't have an ID yet? <a href="https://fmframeworks.gumroad.com/affiliates" target="_blank" style="color:#60a5fa;">Register and view live commission rates here →</a></p>
   </div>
 
   <div id="vault"></div>
@@ -44,7 +44,7 @@
     ];
 
     function renderVault(affId = "YOUR_ID") {
-      const baseUrl = `https://fmframeworks.gumroad.com/l/compression?a=${encodeURIComponent(affId)}&wanted=true`;
+      const baseUrl = `https://fmframeworks.gumroad.com/l/compression?affiliate_id=${encodeURIComponent(affId)}&wanted=true`;
       const container = document.getElementById("vault");
       container.innerHTML = SWIPES.map((s, idx) => {
         const text = s.body.replace("{{LINK}}", baseUrl);
