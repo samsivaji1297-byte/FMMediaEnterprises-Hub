@@ -1,15 +1,21 @@
+from __future__ import annotations
+
+import html
+import json
 import os
+import random
+import re
 import sys
 import time
-import re
-import yaml
-import json
+import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
-from google.oauth2.credentials import Credentials
+
+import yaml
 from google.auth.transport.requests import Request
-from googleapiclient.discovery import build
 from google.genai import types
+from google.oauth2.credentials import Credentials
+from googleapiclient.discovery import build
 
 # --- Resolve Project Root & Path Configuration ---
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -27,6 +33,8 @@ BLOG_ID = os.environ.get("BLOGGER_BLOG_ID")
 CLIENT_ID = os.environ.get("BLOGGER_CLIENT_ID")
 CLIENT_SECRET = os.environ.get("BLOGGER_CLIENT_SECRET")
 REFRESH_TOKEN = os.environ.get("BLOGGER_REFRESH_TOKEN")
+
+LLMS_TXT_URL = "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/llms.txt"
 
 client = get_client()
 
@@ -53,8 +61,69 @@ def get_blogger_service():
 
 
 # ==============================================================================
-# 2. Markdown, Frontmatter & Schema Helpers
+# 2. Markdown, Frontmatter, Citations & Schema Helpers
 # ==============================================================================
+def fetch_canonical_citations() -> tuple[list[dict], str]:
+    """Fetches live llms.txt and returns parsed items + an HTML reference block."""
+    try:
+        req = urllib.request.Request(
+            LLMS_TXT_URL,
+            headers={"User-Agent": "FM-Blogger-CrossLinker/1.0"},
+        )
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            status_code = getattr(resp, "status", 200)
+            if status_code != 200:
+                print(f"[!] Warning: llms.txt returned HTTP {status_code}. Skipping canonical citations.")
+                return [], ""
+            raw = resp.read().decode("utf-8", errors="replace")
+    except Exception as e:
+        print(f"[!] Warning: Could not fetch canonical citations from {LLMS_TXT_URL}: {e}")
+        return [], ""
+
+    items = []
+    pattern = re.compile(r"^- \[([^\]]+)\]\((https?://[^\)]+)\):\s*(.+)$")
+    try:
+        for line in raw.splitlines():
+            m = pattern.match(line.strip())
+            if m:
+                title, url, desc = m.groups()
+                items.append({
+                    "title": title.strip(),
+                    "url": url.strip(),
+                    "desc": desc.strip(),
+                })
+    except Exception as e:
+        print(f"[!] Warning: Failed to parse llms.txt entries: {e}")
+        return [], ""
+
+    if not items:
+        return [], ""
+
+    wiki_items = [i for i in items if "/wiki/" in i["url"]]
+    tool_items = [i for i in items if "/tools/" in i["url"]]
+
+    selected = []
+    if wiki_items:
+        selected.append(random.choice(wiki_items))
+    if tool_items:
+        selected.append(random.choice(tool_items))
+    if not selected:
+        selected = random.sample(items, min(2, len(items)))
+
+    list_html = "\n".join(
+        f'<li><a href="{html.escape(item["url"], quote=True)}" target="_blank" rel="noopener"><strong>{html.escape(item["title"])}</strong></a> — {html.escape(item["desc"])}</li>'
+        for item in selected
+    )
+    citation_box = (
+        '<div style="margin:24px 0;padding:16px 20px;border-left:4px solid #38bdf8;'
+        'background:#161b22;color:#e6edf3;border-radius:6px;">'
+        '<p style="margin:0 0 8px;font-weight:700;">Canonical Reference &amp; Execution Tools (FM Frameworks)</p>'
+        f'<ul style="margin:0;padding-left:18px;">{list_html}</ul>'
+        "</div>"
+    )
+    return selected, citation_box
+
+
 def parse_markdown_file(filepath: Path):
     """
     Extracts YAML frontmatter and content body from a Markdown file.
@@ -159,12 +228,28 @@ def inject_json_ld_schema(title: str, html_body: str, tags: list, description: s
 # ==============================================================================
 # 3. Gemini Content Transformation (Model Cascade Integration)
 # ==============================================================================
-def transform_markdown_to_html(markdown_text: str, title: str) -> str:
+def transform_markdown_to_html(
+    markdown_text: str,
+    title: str,
+    citations: list[dict] | None = None,
+) -> str:
     """
     Converts raw Markdown into clean HTML using the config.py model cascade.
     Includes a lightweight local fallback if all Gemini API endpoints fail.
     """
     clean_md = strip_existing_json_ld(markdown_text)
+
+    citations_instruction = ""
+    if citations:
+        citation_lines = "\n".join(
+            f"- Title: {item['title']} | URL: {item['url']} | Description: {item['desc']}"
+            for item in citations
+        )
+        citations_instruction = (
+            "5. Naturally reference and link to these canonical FM Frameworks resources inside the article body "
+            "where contextually relevant using standard HTML <a href=\"...\"> anchor tags:\n"
+            f"{citation_lines}\n"
+        )
 
     prompt = f"""
 You are an expert digital content editor converting Markdown into clean HTML for a Blogger post.
@@ -176,7 +261,7 @@ Instructions:
 2. Maintain all original core points, links, tables, and voice, but polish readability, typography spacing, and inline layout where beneficial.
 3. Wrap headers in standard HTML tags (<h2>, <h3>). Use <p>, <table>, <thead>, <tbody>, <tr>, <th>, <td>, <ul>, <ol>, <li>, <blockquote>, and <strong> tags appropriately.
 4. DO NOT wrap the output in ```html ``` code fences or output any introductory/concluding conversational text. Output ONLY the raw HTML body.
-
+{citations_instruction}
 Markdown Body:
 {clean_md}
 """
@@ -204,12 +289,12 @@ Markdown Body:
         return clean_html_output(raw_response)
     except Exception as e:
         print(f"[!] Transformation cascade exhausted ({e}). Applying local markdown conversion fallback.")
-        html = clean_md
-        html = re.sub(r"^### (.*$)", r"<h3>\1</h3>", html, flags=re.MULTILINE)
-        html = re.sub(r"^## (.*$)", r"<h2>\1</h2>", html, flags=re.MULTILINE)
-        html = re.sub(r"^# (.*$)", r"<h1>\1</h1>", html, flags=re.MULTILINE)
-        html = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", html)
-        paragraphs = html.split("\n\n")
+        fallback_html = clean_md
+        fallback_html = re.sub(r"^### (.*$)", r"<h3>\1</h3>", fallback_html, flags=re.MULTILINE)
+        fallback_html = re.sub(r"^## (.*$)", r"<h2>\1</h2>", fallback_html, flags=re.MULTILINE)
+        fallback_html = re.sub(r"^# (.*$)", r"<h1>\1</h1>", fallback_html, flags=re.MULTILINE)
+        fallback_html = re.sub(r"\*\*(.*?)\*\*", r"<strong>\1</strong>", fallback_html)
+        paragraphs = fallback_html.split("\n\n")
         return "".join([f"<p>{p.strip()}</p>" for p in paragraphs if p.strip()])
 
 
@@ -286,11 +371,20 @@ def main():
         print(f"Status: {status}")
         print(f"Tags: {tags}")
 
-        html_content = transform_markdown_to_html(body, title)
+        citations, citation_box_html = fetch_canonical_citations()
+        if citations:
+            print(f"[*] Selected {len(citations)} canonical citation(s) from llms.txt.")
+        else:
+            print("[*] Proceeding without llms.txt canonical citations.")
+
+        html_content = transform_markdown_to_html(body, title, citations=citations)
 
         if not html_content:
             print(f"[!] Skipping {filepath.name} due to transformation failure.\n")
             continue
+
+        if citation_box_html:
+            html_content = f"{html_content}\n{citation_box_html}"
 
         html_content = inject_json_ld_schema(title, html_content, tags, description)
 
