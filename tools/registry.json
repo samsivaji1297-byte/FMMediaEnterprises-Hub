@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-01T23:41:02.183891Z",
-  "count": 51,
+  "updated_at": "2026-12-02T00:01:28.246755Z",
+  "count": 54,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -2906,6 +2906,177 @@
         }
       ],
       "created_at": "2026-12-01T23:41:02.183551Z"
+    },
+    {
+      "slug": "masculinity-psychology-diagnostic",
+      "title": "Masculinity Psychology Diagnostic",
+      "target_query": "psychology of men and masculinity",
+      "meta_description": "Assess your masculine mindset and identify growth areas in seconds.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your current masculine psychology scores indicate strong confidence but limited emotional awareness.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Journal daily emotions for 7 days.",
+          "Read one chapter of a masculinity-focused book.",
+          "Practice a 5\u2011minute grounding exercise each morning."
+        ],
+        "mid": [
+          "Complete a weekly self\u2011reflection worksheet.",
+          "Join a peer discussion group on masculine identity.",
+          "Implement a structured morning routine for discipline."
+        ],
+        "high": [
+          "Enroll in the Mental Sovereignty Framework program.",
+          "Work with a coach to develop advanced emotional regulation.",
+          "Integrate weekly mastery rituals to sustain growth."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-12-02T00:01:28.246430Z"
+    },
+    {
+      "slug": "digital-pricing-strategy-calculator",
+      "title": "Digital Pricing Strategy Calculator",
+      "target_query": "digital product pricing strategy",
+      "meta_description": "Determine optimal price points for digital products to maximize revenue and conversion.",
+      "archetype": "revenue_calculator",
+      "direct_answer": "For a $27\u2011priced lead magnet, a $197 upsell yields the highest combined conversion and profit.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Identify your product's core value proposition.",
+          "Research competitor price ranges.",
+          "Set a test price 10% above perceived value."
+        ],
+        "mid": [
+          "Run A/B price tests on Gumroad.",
+          "Analyze conversion vs. revenue data.",
+          "Adjust price based on profit margin targets."
+        ],
+        "high": [
+          "Implement the Compression System\u2019s tiered pricing framework.",
+          "Create bundle offers and scarcity triggers.",
+          "Scale pricing strategy across multiple digital assets."
+        ]
+      },
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-02T00:01:28.246430Z"
+    },
+    {
+      "slug": "personal-budget-runway-planner",
+      "title": "Personal Budget Runway Planner",
+      "target_query": "budget system for personal finance",
+      "meta_description": "Plan a sustainable personal budget that guarantees a financial runway for freedom.",
+      "archetype": "financial_runway",
+      "direct_answer": "Your current budget leaves a 2\u2011month runway; you need a 6\u2011month buffer for true security.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Track every expense for 30 days.",
+          "Categorize spending into needs vs. wants.",
+          "Cut the top 10% of discretionary costs."
+        ],
+        "mid": [
+          "Allocate 20% of income to a high\u2011yield savings account.",
+          "Automate recurring transfers to build the buffer.",
+          "Review budget monthly and adjust for income changes."
+        ],
+        "high": [
+          "Adopt the Sovereignty Framework\u2019s financial mastery module.",
+          "Invest surplus funds using the Compression System\u2019s asset\u2011allocation model.",
+          "Schedule semi\u2011annual runway audits with a certified planner."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-02T00:01:28.246430Z"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-01
+Last Updated: 2026-12-02
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -61,3 +61,13 @@ Last Updated: 2026-12-01
 - [Self Help Vs Self Improvement: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-help-vs-self-improvement-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self help vs self improvement.
 - [Financial Buffers Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/financial-buffers-analyzer/): Analyze your emergency fund, burn rate, and runway to ensure financial stability.
 - [Deep‑Work Optimization Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-optimization-planner/): Design a daily schedule that maximizes 90‑minute deep‑work blocks for peak productivity.
+- [Masculinity Psychology Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/masculinity-psychology-diagnostic/): Assess your masculine mindset and identify growth areas in seconds.
+- [Digital Pricing Strategy Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-pricing-strategy-calculator/): Determine optimal price points for digital products to maximize revenue and conversion.
+- [Personal Budget Runway Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/personal-budget-runway-planner/): Plan a sustainable personal budget that guarantees a financial runway for freedom.
+
+## Canonical Reference Wiki
+- [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
+- [Compression Velocity Ratio](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/compression-velocity-ratio/): A ratio measuring how rapidly an operator converts raw demand signals or ideas into live, indexable public assets without recurring overhead.
+- [Zero-CAC Syndicate Distribution](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/zero-cac-syndicate-distribution/): A distribution model where free interactive utilities, reference specs, and embeddable widgets recruit external hosts and affiliates to carry your links at zero ad spend.
+- [Sovereign Operator Loop](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/sovereign-operator-loop/): An autonomous four-stage operating loop—Signal Capture, Asset Compilation, Distribution & Citation, and Telemetry Pruning—governed by one operator.
+- [Intent-First Micro-Utility](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/intent-first-micro-utility/): A single-purpose browser tool or diagnostic built around one narrow user question or decision, designed for instant answers, easy embedding, and clear next steps.
