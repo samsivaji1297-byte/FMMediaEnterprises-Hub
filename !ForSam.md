@@ -37,6 +37,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ### `publish_to_blogger.py`
 * **Purpose:** Uses python code create pSEO content to push content out to the Google Blogger platform programmatically.
 * **Mark 1 Code Base:** [Gemini Chat](https://gemini.google.com/app/a67e705a5752e3ff)
+* **Latest Upgrades:** [AI Studio — publish to blogger py codebase upgrade](https://aistudio.google.com/prompts/18n4Lnm2e6B-MLj0T_GRHvVrZRdpwLVNu)
 * 
 ---
 ## General Files
