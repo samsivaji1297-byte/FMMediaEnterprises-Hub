@@ -38,10 +38,15 @@ jobs:
           python matrix_compiler.py
           python wiki_compiler.py
 
+      - name: Syndicate to Dev.to
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: python syndicator.py
+
       - name: Commit and push updated utilities
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add validated_demand.json tools/ wiki/ sitemap.xml robots.txt llms.txt
-          git diff --staged --quiet || git commit -m "chore: harvest demand & compile micro-utilities"
+          git add validated_demand.json tools/ wiki/ sitemap.xml robots.txt llms.txt syndication_log.json
+          git diff --staged --quiet || git commit -m "chore: harvest demand, compile wiki & syndicate"
           git push
