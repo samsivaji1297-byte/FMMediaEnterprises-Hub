@@ -33,6 +33,11 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Purpose:** How it works: Reads llms.txt, prioritizes un-syndicated /wiki/ specifications (then /tools/ utilities), publishes 1 article per run to Dev.to with canonical_url pointing back to your GitHub Pages URL (preventing duplicate-content penalties while passing high-authority external link signals), and records syndicated URLs in syndication_log.json so nothing is ever reposted.
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
 
+
+### `publish_to_blogger.py`
+* **Purpose:** Uses python code create pSEO content to push content out to the Google Blogger platform programmatically.
+* **Mark 1 Code Base:** [Gemini Chat](https://gemini.google.com/app/a67e705a5752e3ff)
+* 
 ---
 ## General Files
 
