@@ -1,5 +1,5 @@
-# SEO Research Signal: income control side hustle friction
-**Generated:** 2026-11-30 21:55:43 UTC
+# SEO Research Signal: paralyzed by choice productivity tools
+**Generated:** 2026-12-02 06:27:07 UTC
 **Engine:** DuckDuckGo Dual-Layer Scraper (Web + Forum Hybrid)
 ---
 
