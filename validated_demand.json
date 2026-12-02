@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-02T00:07:18.549787Z",
-  "raw_signal_count": 381,
+  "updated_at": "2026-12-02T22:59:42.848822Z",
+  "raw_signal_count": 383,
   "gsc_opportunities": [],
   "gsc_page_metrics": {
     "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-timer-tool/index.html": {
@@ -26,10 +26,10 @@
   },
   "utilities": [
     {
-      "slug": "the-mask-of-masculinity-pdf-diagnostic",
-      "title": "The Mask Of Masculinity Pdf: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "the mask of masculinity pdf",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for the mask of masculinity pdf.",
+      "slug": "crisis-of-masculinity-sociology-diagnostic",
+      "title": "Crisis Of Masculinity Sociology: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "crisis of masculinity sociology",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for crisis of masculinity sociology.",
       "archetype": "sovereignty_diagnostic",
       "formula_mode": "readiness_score",
       "bridge_offer": "sovereignty",
@@ -79,13 +79,13 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'the mask of masculinity pdf', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'crisis of masculinity sociology', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "content-creator-income-calculator",
-      "title": "Content Creator Income Calculator: Revenue Calculator",
-      "target_query": "content creator income calculator",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for content creator income calculator.",
+      "slug": "gumroad-fees-calculator",
+      "title": "Gumroad Fees: Revenue Calculator",
+      "target_query": "gumroad fees",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for gumroad fees.",
       "archetype": "revenue_calculator",
       "formula_mode": "revenue_projection",
       "bridge_offer": "compression",
@@ -135,31 +135,31 @@
           "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'content creator income calculator', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'gumroad fees', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "personal-finance-automation-planner",
-      "title": "Personal Finance Automation Planner",
-      "target_query": "how to automate personal finance system",
-      "meta_description": "Design an automated personal finance system that handles budgeting, saving, and investing with minimal effort.",
+      "slug": "wealth-buffer-analyzer",
+      "title": "Wealth Buffer Analyzer",
+      "target_query": "budget system for personal finance",
+      "meta_description": "Assess the strength of your savings buffer and get a plan to reach a 6\u2011month safety net.",
       "archetype": "financial_runway",
-      "direct_answer": "Automation can be achieved by linking income streams to budgeting apps, auto\u2011transfers to savings, and robo\u2011advisors for investing.",
+      "direct_answer": "A healthy wealth buffer should cover at least six months of essential living costs.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Choose a budgeting tool and connect your bank accounts.",
-          "Set up automatic transfers to a savings envelope.",
-          "Enable round\u2011up investing on everyday purchases."
+          "List your essential monthly expenses.",
+          "Multiply by six to find the target buffer amount.",
+          "Compare current savings to the target."
         ],
         "mid": [
-          "Configure rule\u2011based alerts for overspending.",
-          "Integrate a robo\u2011advisor for portfolio rebalancing.",
-          "Schedule monthly financial health reviews."
+          "Automate a 10% income transfer to a high\u2011yield savings account.",
+          "Cut one discretionary expense each month and redirect savings.",
+          "Review progress monthly and adjust contributions."
         ],
         "high": [
-          "Adopt the Sovereignty Framework\u2019s full automation suite.",
-          "Create custom scripts for tax\u2011optimized investing.",
-          "Partner with a certified finance coach for quarterly optimization."
+          "Apply the Compression System to create additional digital\u2011product income.",
+          "Allocate 30% of new revenue to accelerate buffer growth.",
+          "Invest surplus buffer in diversified assets for long\u2011term wealth."
         ]
       },
       "formula_mode": "wealth_ratio",
@@ -194,28 +194,28 @@
       ]
     },
     {
-      "slug": "deep-work-productivity-analyzer",
-      "title": "Deep Work Productivity Analyzer",
-      "target_query": "deep work rules for focused success",
-      "meta_description": "Measure how effectively you apply deep\u2011work principles and receive a customized improvement plan.",
+      "slug": "deep-work-session-planner",
+      "title": "Deep Work Session Planner",
+      "target_query": "deep work 90 minutes",
+      "meta_description": "Design optimal 90\u2011minute deep\u2011work sessions to maximize output on high\u2011value tasks.",
       "archetype": "execution_audit",
-      "direct_answer": "Your deep\u2011work effectiveness is determined by session length, distraction frequency, and output quality, which this analyzer evaluates.",
+      "direct_answer": "A 90\u2011minute deep\u2011work session should start with a clear goal, include a short break, and end with a quick review.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Record the number of deep\u2011work sessions per week.",
-          "Note average session duration and interruptions.",
-          "Get a baseline productivity score."
+          "Select one priority task for the session.",
+          "Set a timer for 90 minutes and eliminate distractions.",
+          "Spend the last 5 minutes noting what was accomplished."
         ],
         "mid": [
-          "Implement a distraction\u2011blocking tool during sessions.",
-          "Increase session length by 15 minutes each week.",
-          "Track output metrics (tasks completed, quality rating)."
+          "Break the 90 minutes into two 40\u2011minute focus blocks with a 5\u2011minute stretch break.",
+          "Use a task\u2011specific checklist to stay on track.",
+          "Review outcomes and adjust the next session\u2019s goal."
         ],
         "high": [
-          "Integrate findings into the Compression System\u2019s focus\u2011optimization workflow.",
-          "Deploy AI\u2011assisted task prioritization for deep\u2011work periods.",
-          "Review quarterly performance dashboards and iterate."
+          "Combine multiple 90\u2011minute blocks into a weekly deep\u2011work sprint using the Compression System.",
+          "Track cumulative output with a productivity dashboard.",
+          "Iterate the sprint structure based on performance data."
         ]
       },
       "formula_mode": "time_saved",
@@ -250,10 +250,10 @@
       ]
     },
     {
-      "slug": "self-improvement-record-overview-diagnostic",
-      "title": "Self Improvement Record Overview: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "self improvement record overview",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement record overview.",
+      "slug": "sovereignty-meaning-and-features-diagnostic",
+      "title": "Sovereignty Meaning And Features: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "sovereignty meaning and features",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for sovereignty meaning and features.",
       "archetype": "sovereignty_diagnostic",
       "formula_mode": "readiness_score",
       "bridge_offer": "sovereignty",
@@ -303,13 +303,13 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement record overview', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'sovereignty meaning and features', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "digital-product-school-calculator",
-      "title": "Digital Product School: Revenue Calculator",
-      "target_query": "digital product school",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for digital product school.",
+      "slug": "digital-product-service-systems-calculator",
+      "title": "Digital Product Service Systems: Revenue Calculator",
+      "target_query": "digital product service systems",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for digital product service systems.",
       "archetype": "revenue_calculator",
       "formula_mode": "revenue_projection",
       "bridge_offer": "compression",
@@ -359,13 +359,13 @@
           "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'digital product school', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'digital product service systems', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "wealth-creation-system-analyzer",
-      "title": "Wealth Creation System: Runway & Margin Analyzer",
-      "target_query": "wealth creation system",
-      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth creation system.",
+      "slug": "iwt-personal-finance-system-analyzer",
+      "title": "Iwt Personal Finance System: Runway & Margin Analyzer",
+      "target_query": "iwt personal finance system",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for iwt personal finance system.",
       "archetype": "financial_runway",
       "formula_mode": "wealth_ratio",
       "bridge_offer": "sovereignty",
@@ -415,16 +415,34 @@
           "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth creation system', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'iwt personal finance system', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "advanced-self-improvement-system-for-audit",
-      "title": "Advanced Self Improvement System For: Execution Bandwidth Audit",
-      "target_query": "advanced self improvement system for productivity",
-      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for advanced self improvement system for productivity.",
+      "slug": "solo-operator-productivity-planner",
+      "title": "Solo Operator Productivity Planner",
+      "target_query": "solo operator trainee",
+      "meta_description": "Create a weekly plan that balances service delivery, product creation, and personal growth for solo entrepreneurs.",
       "archetype": "execution_audit",
-      "formula_mode": "time_saved",
+      "direct_answer": "A balanced weekly plan allocates time for client work, product development, and self\u2011improvement in fixed blocks.",
       "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Map out all client commitments for the week.",
+          "Reserve two 2\u2011hour blocks for product creation.",
+          "Schedule one hour for reading or training."
+        ],
+        "mid": [
+          "Implement a daily 30\u2011minute deep\u2011work slot before email.",
+          "Use a task\u2011batching system for recurring admin work.",
+          "Track weekly output against targets."
+        ],
+        "high": [
+          "Adopt the Compression System\u2019s automation playbook.",
+          "Outsource low\u2011value tasks to free up 10\u2011hour weeks.",
+          "Scale by launching a digital product using the profit analyzer."
+        ]
+      },
+      "formula_mode": "time_saved",
       "inputs": [
         {
           "id": "inp1",
@@ -453,31 +471,13 @@
           "unit": "blocks",
           "weight": 1.0
         }
-      ],
-      "protocols": {
-        "low": [
-          "Eliminate non-essential notifications and batch communications into two 20-minute windows daily.",
-          "Protect one uninterrupted 90-minute execution block every morning before opening feeds.",
-          "Cut or automate the single repetitive task consuming the most weekly hours."
-        ],
-        "mid": [
-          "Standardize your top recurring workflow into a repeatable checklist or script to remove friction.",
-          "Stack deep-work blocks on your highest-energy days and push admin to low-energy hours.",
-          "Measure output by shipped assets per week rather than hours spent at the screen."
-        ],
-        "high": [
-          "Your execution cadence is tight\u2014delegate or script remaining maintenance steps to free 10+ hrs/wk.",
-          "Compress multi-week projects into single-sprint launches using repeatable templates.",
-          "Protect your recovered bandwidth strictly for high-leverage strategic moves."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'advanced self improvement system for productivity', spot your primary bottleneck, and generate a calibrated action protocol."
+      ]
     },
     {
-      "slug": "self-improvement-study-tips-diagnostic",
-      "title": "Self Improvement Study Tips: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "self improvement study tips",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement study tips.",
+      "slug": "production-of-masculinity-and-femininity-diagnostic",
+      "title": "Production Of Masculinity And Femininity: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "production of masculinity and femininity",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for production of masculinity and femininity.",
       "archetype": "sovereignty_diagnostic",
       "formula_mode": "readiness_score",
       "bridge_offer": "sovereignty",
@@ -527,13 +527,13 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement study tips', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'production of masculinity and femininity', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "get-gumroad-content-for-free-calculator",
-      "title": "Get Gumroad Content For Free: Revenue Calculator",
-      "target_query": "how to get gumroad content for free",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for how to get gumroad content for free.",
+      "slug": "squarespace-digital-products-pricing-calculator",
+      "title": "Squarespace Digital Products Pricing: Revenue Calculator",
+      "target_query": "squarespace digital products pricing",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for squarespace digital products pricing.",
       "archetype": "revenue_calculator",
       "formula_mode": "revenue_projection",
       "bridge_offer": "compression",
@@ -583,13 +583,13 @@
           "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how to get gumroad content for free', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'squarespace digital products pricing', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "personal-finance-author-analyzer",
-      "title": "Personal Finance Author: Runway & Margin Analyzer",
-      "target_query": "personal finance author",
-      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for personal finance author.",
+      "slug": "personal-finance-auditor-analyzer",
+      "title": "Personal Finance Auditor: Runway & Margin Analyzer",
+      "target_query": "personal finance auditor",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for personal finance auditor.",
       "archetype": "financial_runway",
       "formula_mode": "wealth_ratio",
       "bridge_offer": "sovereignty",
@@ -639,13 +639,13 @@
           "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'personal finance author', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'personal finance auditor', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "deep-work-flow-audit",
-      "title": "Deep Work Flow: Execution Bandwidth Audit",
-      "target_query": "deep work flow",
-      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for deep work flow.",
+      "slug": "deep-work-cal-newport-audit",
+      "title": "Deep Work Cal Newport: Execution Bandwidth Audit",
+      "target_query": "deep work cal newport",
+      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for deep work cal newport.",
       "archetype": "execution_audit",
       "formula_mode": "time_saved",
       "bridge_offer": "compression",
@@ -695,7 +695,7 @@
           "Protect your recovered bandwidth strictly for high-leverage strategic moves."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'deep work flow', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'deep work cal newport', spot your primary bottleneck, and generate a calibrated action protocol."
     }
   ]
 }
