@@ -1,23 +1,33 @@
-**🚀 Reel Hook:** *“Stop scrolling, stop stalling – build a self‑healing productivity hub in 3 moves.”*  
-**Caption:** *The tool‑saturation tax is stealing your day. Here’s how to crush it.*
+**Reel Hook & Caption**  
+🚀 *Stop letting 7‑plus apps steal your focus.*  
+💡 *One click = a whole productivity stack. Here’s how.*  
 
 ---
 
-**1️⃣ The Silent Tax**  
-Every extra app = +0.7 % daily cognitive load. After 9 apps you’re at ~6 %—that’s a full hour lost on a 10‑hour workday. The brain’s “stop‑signal” fires, and you freeze.  
-
-**2️⃣ The Self‑Healing Blueprint**  
-✅ Pick ONE “hub” (e.g., Notion, Coda, or a custom Airtable‑based canvas).  
-✅ Auto‑import tasks, calendar events, and notes via native connectors.  
-✅ Enable “auto‑resolve” rules: completed tasks auto‑archive, meeting notes auto‑tag, and overdue items auto‑escalate to a single inbox.  
-
-**3️⃣ Zero‑Click Execution**  
-Set a daily 5‑minute “sync pulse” that runs a Zapier/Make workflow: pulls new emails → creates tasks → assigns due dates based on calendar availability. No manual clicks, no choice fatigue.  
-
-**4️⃣ Immediate ROI**  
-🕒 Reclaim ~45 minutes/day.  
-💰 Translate to $2.5k‑$5k/month extra billable time (solo founder average rate $50‑$100/hr).  
-
-🔗 *Ready to build your self‑healing hub? Grab the Compression System →* https://fmframeworks.gumroad.com/l/CompressionSystem  
+**Post 1️⃣ – The “Tool‑Bloat” Trap**  
+You’ve got Notion for notes, Todoist for tasks, Zapier for automation, a calendar app, a habit tracker… and still feel *stuck*. Every new app adds a mental switch you must remember. That’s the **Cognitive Load Ceiling** – the point where your brain says “enough”.  
 
 ---
+
+**Post 2️⃣ – Why Decision‑Fatigue Kills Momentum**  
+Each app forces a tiny decision: “Which inbox do I check?” “Which list do I add this to?” Those micro‑decisions add up to ~2 hours of wasted mental energy per week. When you’re a solo founder, that’s lost revenue.  
+
+---
+
+**Post 3️⃣ – The One‑Click Solution**  
+Imagine a **single dashboard** that pulls tasks, notes, calendar events, and automations into one view. One click syncs everything, eliminates the switch‑cost, and frees up brain‑bandwidth for *real* work.  
+
+---
+
+**Post 4️⃣ – Quick‑Start Blueprint**  
+1️⃣ Pick a “hub” platform (e.g., Notion or Coda).  
+2️⃣ Use native API connectors or Zapier to pull in Todoist, Google Calendar, and habit data.  
+3️⃣ Build a **single‑click sync button** (Webhooks → Zapier → “Refresh All”).  
+4️⃣ Set a daily 5‑minute “Dashboard Review” habit.  
+
+💥 Result: 30 % more focused work time in the first week.  
+
+---
+
+**Call‑to‑Action**  
+Ready to collapse 8 tools into 1 click? Grab the **Compression System** – a $197 playbook that walks you through the exact setup. 👉 https://fmframeworks.gumroad.com/l/CompressionSystem
