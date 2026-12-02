@@ -68,3 +68,4 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 | :--- | :--- |
 | `GSC_SITE_URL` | `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/` |
 | `GSC_CREDENTIALS_JSON` | Full contents of `blogger-pipeline-509101-048f2d8c738a.json` (copy and paste the entire JSON file) |
+|DEVTO_API_KEY| Dev.to API Key | `https://dev.to/settings/extensions` (sign in using GitHub Account) | 
