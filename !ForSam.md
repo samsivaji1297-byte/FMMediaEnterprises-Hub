@@ -26,7 +26,11 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Latest Upgrades:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 
 ### `wiki_compiler.py`
-* **Purpose:** Canonical /wiki/<slug>/index.html pages: Crisp dark-mode specification entries (#121212 / #111114 surfaces with #38bdf8 / #00E5FF accents), structured with a Formal Definition, Core Formula / Operating Rule, Benchmark Table, FAQ section, cross-links to related /tools/ calculators, and your /go/compression/ CTA..
+* **Purpose:** Canonical /wiki/<slug>/index.html pages: Crisp dark-mode specification entries (#121212 / #111114 surfaces with #38bdf8 / #00E5FF accents), structured with a Formal Definition, Core Formula / Operating Rule, Benchmark Table, FAQ section, cross-links to related /tools/ calculators, and your /go/compression/ CTA.
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+
+### `syndicator.py`
+* **Purpose:** How it works: Reads llms.txt, prioritizes un-syndicated /wiki/ specifications (then /tools/ utilities), publishes 1 article per run to Dev.to with canonical_url pointing back to your GitHub Pages URL (preventing duplicate-content penalties while passing high-authority external link signals), and records syndicated URLs in syndication_log.json so nothing is ever reposted.
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
 
 ---
