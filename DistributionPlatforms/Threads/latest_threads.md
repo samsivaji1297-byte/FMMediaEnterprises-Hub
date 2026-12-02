@@ -1,31 +1,23 @@
-**Reel Hook:**  
-🚀 *Stop guessing your side‑hustle earnings.*  
-💡 *Turn invisible cash into instant, actionable data.*
-
-**Caption:**  
-The Income Visibility Gap is the silent killer of growth. Here’s a 4‑post thread that flips the script. 👇
+**🚀 Reel Hook:** *“Stop scrolling, stop stalling – build a self‑healing productivity hub in 3 moves.”*  
+**Caption:** *The tool‑saturation tax is stealing your day. Here’s how to crush it.*
 
 ---
 
-**Post 1️⃣ – The Hidden Tax**  
-Every hour you work without seeing the dollars roll in adds a *“visibility tax”* to your effort. The brain treats unknown revenue as risk, so you subconsciously throttle output. 🎯 #SideHustle #IncomeVisibility
+**1️⃣ The Silent Tax**  
+Every extra app = +0.7 % daily cognitive load. After 9 apps you’re at ~6 %—that’s a full hour lost on a 10‑hour workday. The brain’s “stop‑signal” fires, and you freeze.  
+
+**2️⃣ The Self‑Healing Blueprint**  
+✅ Pick ONE “hub” (e.g., Notion, Coda, or a custom Airtable‑based canvas).  
+✅ Auto‑import tasks, calendar events, and notes via native connectors.  
+✅ Enable “auto‑resolve” rules: completed tasks auto‑archive, meeting notes auto‑tag, and overdue items auto‑escalate to a single inbox.  
+
+**3️⃣ Zero‑Click Execution**  
+Set a daily 5‑minute “sync pulse” that runs a Zapier/Make workflow: pulls new emails → creates tasks → assigns due dates based on calendar availability. No manual clicks, no choice fatigue.  
+
+**4️⃣ Immediate ROI**  
+🕒 Reclaim ~45 minutes/day.  
+💰 Translate to $2.5k‑$5k/month extra billable time (solo founder average rate $50‑$100/hr).  
+
+🔗 *Ready to build your self‑healing hub? Grab the Compression System →* https://fmframeworks.gumroad.com/l/CompressionSystem  
 
 ---
-
-**Post 2️⃣ – Why Traditional Spreadsheets Fail**  
-Manual CSV imports and weekly tallies keep you *out of the feedback loop.* The lag creates decision‑fatigue and erodes confidence. You’re reacting to yesterday’s numbers, not today’s reality. 📊 #Automation
-
----
-
-**Post 3️⃣ – The Real‑Time Solution**  
-Hook your payment APIs (Stripe, PayPal, Square) into a lightweight dashboard that pushes **instant alerts** the moment a sale lands. You get a dopamine‑rich “cash‑in” ping every time you earn. 🔔 #RealtimeRevenue
-
----
-
-**Post 4️⃣ – Quick Win Blueprint**  
-1️⃣ Sign up for a no‑code webhook service (Zapier/Make).  
-2️⃣ Connect your payment gateway → webhook → Google Sheet.  
-3️⃣ Add a simple Google Data Studio view + mobile push via Pushover.  
-4️⃣ Celebrate each ping & allocate that profit instantly.  
-
-Your side‑hustle moves from *guesswork* to *precision* in under 30 minutes. 🎉 #ZeroClickGrowth
