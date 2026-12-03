@@ -10,8 +10,8 @@ from groq import Groq
 
 # Presets for high-velocity LPU execution first (Fallback to Gemini)
 GROQ_FIRST_CASCADE = [
+    {"provider": "groq", "model": "openai/gpt-oss-20b"},
     {"provider": "groq", "model": "openai/gpt-oss-120b"},
-    {"provider": "groq", "model": "llama-3.1-8b-instant"},
     {"provider": "gemini", "model": "gemini-3.8-flash"},
     {"provider": "gemini", "model": "gemini-3.6-flash"},
 ]
@@ -20,8 +20,8 @@ GROQ_FIRST_CASCADE = [
 GEMINI_FIRST_CASCADE = [
     {"provider": "gemini", "model": "gemini-3.8-flash"},
     {"provider": "gemini", "model": "gemini-3.6-flash"},
+    {"provider": "groq", "model": "openai/gpt-oss-20b"},
     {"provider": "groq", "model": "openai/gpt-oss-120b"},
-    {"provider": "groq", "model": "llama-3.1-8b-instant"},
 ]
 
 # Default global cascade chain (currently defaulted to GROQ_FIRST_CASCADE for maximum throughput)
