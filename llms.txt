@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-02
+Last Updated: 2026-12-03
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -70,6 +70,9 @@ Last Updated: 2026-12-02
 - [Crisis Of Masculinity Sociology: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/crisis-of-masculinity-sociology-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for crisis of masculinity sociology.
 - [Gumroad Fees: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/gumroad-fees-calculator/): Interactive revenue calculator and dynamic action protocol for gumroad fees.
 - [Wealth Buffer Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-buffer-analyzer/): Assess the strength of your savings buffer and get a plan to reach a 6‑month safety net.
+- [Black Masculinity Book Sociology: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/black-masculinity-book-sociology-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for black masculinity book sociology.
+- [Personal Finance Burn Rate Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/personal-finance-burn-rate-planner/): Plan how long your savings will last if you cut expenses.
+- [Digital Product Launch Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-launch-audit/): Audit your launch process to identify bottlenecks and improve efficiency.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
