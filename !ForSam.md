@@ -81,6 +81,10 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
 * **Latest Codebase:** [AI Studio — Further Upgrades for content_hub.html](https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy)
 
+
+### `ambush_engine.yml`
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/c4b8150c34fd1952)
+
 ---
 
 ## GitHub Actions Secrets
