@@ -13,7 +13,7 @@
             "how to automate business page messenger response"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-01T22:14:31.818572"
+        "last_scraped": "2026-12-03T03:26:34.363118"
     },
     "ai agents for *": {
         "extracted_intents": [
@@ -29,7 +29,7 @@
             "ai agents for healthcare"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-01T22:14:31.898893"
+        "last_scraped": "2026-12-03T03:26:34.444123"
     },
     "how to know if ready to *": {
         "extracted_intents": [
@@ -45,7 +45,7 @@
             "how to know if you are about to have a fever"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-01T22:14:31.989904"
+        "last_scraped": "2026-12-03T03:26:34.536318"
     },
     "stop procrastinating on *": {
         "extracted_intents": [
@@ -61,7 +61,7 @@
             "how to stop.procrastinating on phone"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-01T22:14:32.069405"
+        "last_scraped": "2026-12-03T03:26:34.612818"
     },
     "overcoming fear of starting *": {
         "extracted_intents": [
@@ -74,15 +74,15 @@
             "how to overcome fear of starting a new job",
             "how to overcome fear of starting a new relationship",
             "how to overcome fear of success",
-            "how to overcome fear of something"
+            "how to overcome fear of everything"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-01T22:14:32.156711"
+        "last_scraped": "2026-12-03T03:26:34.696291"
     },
     "time management system for entrepreneurs": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-12-01T22:14:32.237808"
+        "last_scraped": "2026-12-03T03:26:34.770296"
     },
     "when to quit day job for *": {
         "extracted_intents": [
@@ -90,11 +90,11 @@
             "how to quit job after first day"
         ],
         "intent_count": 2,
-        "last_scraped": "2026-12-01T22:14:32.339742"
+        "last_scraped": "2026-12-03T03:26:34.877925"
     },
     "overcoming hesitation to start building": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-12-01T22:14:32.425593"
+        "last_scraped": "2026-12-03T03:26:34.968271"
     }
 }
