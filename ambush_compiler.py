@@ -10,7 +10,7 @@ SITE_HOST = "samsivaji1297-byte.github.io"
 BASE_URL = f"https://{SITE_HOST}/FMMediaEnterprises-Hub"
 CTA_URL = f"{BASE_URL}/go/compression/?wanted=true&utm_source=ambush_tool"
 
-FAST_MODEL = "llama-3.1-8b-instant"
+FAST_MODEL = "openai/gpt-oss-20b"
 HEAVY_MODEL = "openai/gpt-oss-120b"
 MAX_NEW_TOOLS_PER_RUN = 2  # Protects domain quality & crawl budget
 
