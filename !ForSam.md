@@ -41,7 +41,12 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 
 ### `ambush_radar.py`
-* **Purpose:** It uses Python's standard library (urllib, xml.etree.ElementTree, json) so you don't even need extra pip packages. ── Google Trends RSS (US + AU) + embedded <ht:news_item> cause headlines, Reddit.json Rising Feeds (r/SaaS, r/Entrepreneur, r/AusFinance, r/productivity), Hacker News Algolia API (Show HN / Launch HN / top new points)
+* **Purpose:** It uses Python's standard library (urllib, xml.etree.ElementTree, json) so you don't even need extra pip packages. ── Google Trends RSS (US + AU) + embedded <ht:news_item> cause headlines, Reddit.json Rising Feeds (r/SaaS, r/Entrepreneur, r/AusFinance, r/productivity), Hacker News Algolia API (Show HN / Launch HN / top new points).
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/c4b8150c34fd1952)
+
+
+### `ambush_compiler.py`
+* **Purpose:** (Gatekeeper + Monopoly Tool Builder + IndexNow + Threads Hook) - Create ambush_compiler.py in the root of FMMediaEnterprises-Hub. It uses your verified Groq models (llama-3.1-8b-instant for fast filtering, openai/gpt-oss-120b for full tool + Threads generation), enforces your dark-charcoal/blue UI, updates tools/registry.json and sitemap.xml, pings IndexNow, and runs Darwinian pruning.
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/c4b8150c34fd1952)
 
 ---
