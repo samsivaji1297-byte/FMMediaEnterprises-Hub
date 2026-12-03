@@ -1,0 +1,251 @@
+{
+  "generated_at": "2026-12-03T23:51:16.793341+00:00",
+  "count": 35,
+  "signals": [
+    {
+      "source": "google_trends_US",
+      "query": "psychiatrist",
+      "velocity": "500+",
+      "catalyst_context": "Nick Reiner to file malpractice suit against psychiatrist, alleges medical care led to killing of parents | Nick Reiner\u2019s psychiatrist \u2018failed\u2019 him and his parents before killings, court document says | Nick Reiner\u2019s Psychiatrist \u2018Failed\u2019 Him Before His Parents\u2019 Killings, Lawyers Say",
+      "candidate_slug": "psychiatrist"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "wizards vs heat",
+      "velocity": "200+",
+      "catalyst_context": "Washington Wizards Face A Tough Task Against Miami Heat | Wizards vs. Heat Prediction, Odds and Best NBA Prop Bets for Thursday, Dec. 3 | Giannis Antetokounmpo Set to Suit Up Thursday - NBA News | Fantasy Basketball",
+      "candidate_slug": "wizards-vs-heat"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "immigration reform",
+      "velocity": "500+",
+      "catalyst_context": "\u2018Comprehensive Immigration Reform\u2019 Has Failed. Democrats Need a New Approach. | A realistic immigration deal is within reach \u2014 if Democrats actually want reform | Demonizing immigrants backfired. Is a new immigration policy possible?",
+      "candidate_slug": "immigration-reform"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "turnkeyzrg resigns michigan athletics search",
+      "velocity": "200+",
+      "catalyst_context": "Search Firm Involved In Michigan Athletics Director Search Resigns | Michigan signed Alberts' memo 3 days before background check completed | New University of Michigan president arrives in Ann Arbor, lauded by past colleagues",
+      "candidate_slug": "turnkeyzrg-resigns-michigan-athletics-search"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "tornado warning houston",
+      "velocity": "50000+",
+      "catalyst_context": "Tornado watch issued with severe storms possible in Houston-area: Forecast | Weather Impact Alert: Tornado Watch in effect until 10 p.m. | What to expect | Severe weather possible today along with warmer temperatures; but much colder conditions next week",
+      "candidate_slug": "tornado-warning-houston"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "avalanche vs red wings",
+      "velocity": "2000+",
+      "catalyst_context": "Avalanche at Red Wings projected lineups | Open Thread: Colorado Avalanche vs. Detroit Red Wings (5 p.m. MT) | Colorado Avalanche vs Detroit Red Wings Prediction, Picks & Odds | 03 Dec 2026",
+      "candidate_slug": "avalanche-vs-red-wings"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "sharks vs rangers",
+      "velocity": "2000+",
+      "catalyst_context": "Sharks at Rangers projected lineups | NY Rangers Need to Prevent a Repeat Performance of What Macklin Celebrini Did Last Year | How to watch Sharks vs. Rangers: TV channel and streaming options for December 3",
+      "candidate_slug": "sharks-vs-rangers"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "blue jackets vs hurricanes",
+      "velocity": "2000+",
+      "catalyst_context": "Projected Lineup: December 3 vs. Columbus | Blue Jackets vs Hurricanes Prediction, Picks, NHL Odds for Thursday, December 3 | Blue Jackets @ Hurricanes: Preview and Game Thread",
+      "candidate_slug": "blue-jackets-vs-hurricanes"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "panthers vs maple leafs",
+      "velocity": "1000+",
+      "catalyst_context": "Maple Leafs notebook: Bobrovsky to face Panthers, Cowan talks Edvinsson rumours | Bobrovsky to face Panthers for first time since joining Maple Leafs | Gameday 29: Florida Panthers at Toronto Maple Leafs",
+      "candidate_slug": "panthers-vs-maple-leafs"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "devils vs senators",
+      "velocity": "1000+",
+      "catalyst_context": "Game Preview: Devils at Senators \u2022 Dec 3, 2026 | New Jersey Devils | Something's Gotta Give: Ullmark And Hellebuyck Square Off In Ottawa | New Jersey Devils vs Ottawa Senators Prediction, Picks & Odds | 03 Dec 2026",
+      "candidate_slug": "devils-vs-senators"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "australia 10 test summer cricket",
+      "velocity": "200+",
+      "catalyst_context": "The Cummins question Australia can\u2019t ignore any longer | Pat Cummins 'may not be in best' Aussie XI in upcoming Test series amid harsh truth for captain",
+      "candidate_slug": "australia-10-test-summer-cricket"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "monash ivf",
+      "velocity": "500+",
+      "catalyst_context": "Breaking: Bank details, health records stolen in Monash IVF cyber hack | ASX live updates: ASX to open flat; Monash IVF patient records copied in breach | Fertility giant Monash IVF to pause trading on ASX after data breach",
+      "candidate_slug": "monash-ivf"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "bali",
+      "velocity": "200+",
+      "catalyst_context": "The Bali loophole being questioned as bad tourist behaviour rises | Banyan Group Unveils Two New Destinations for Banyan Tree Escape in Indonesia and Mexico | Forget Bali: Inside Indonesia's new private island resort",
+      "candidate_slug": "bali"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "steve witkoff",
+      "velocity": "100+",
+      "catalyst_context": "Trump's Ukraine negotiators face bipartisan pushback during closed-door Senate briefing | Russia has rebuffed U.S. calls to stop bombing Ukrainian civilians, Kushner says | Trump envoy says progress made in Ukraine talks, Democrats skeptical",
+      "candidate_slug": "steve-witkoff"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "penrith panthers",
+      "velocity": "1000+",
+      "catalyst_context": "Panthers tease blockbuster signing news...and fans have one name on their lips | Moses Leota commits to Panthers | Panthers star makes huge call on his future",
+      "candidate_slug": "penrith-panthers"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "chess",
+      "velocity": "1000+",
+      "catalyst_context": "Gukesh Dommaraju draws another blank as Javokhir Sindarov inches closer to world chess title | Gukesh vs Sindarov in Game 8 of Chess World Championship; ISSF World Cup Finals, Guwahati Masters underway: Indian Sports LIVE, December 3 | FIDE World Championship 2026 Game 8: Sindarov Holds Quick Draw, Pressure Builds As Gukesh Trails",
+      "candidate_slug": "chess"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "matt comyn",
+      "velocity": "500+",
+      "catalyst_context": "Bank boss backs negative gearing and capital gains changes in Labor budget | \u2018Speeches won\u2019t fix it\u2019: Beattie tells Labor to rethink economic blueprint | Bolt: Five body blows leave Albo facing the sack \u2013 and even Labor legend Bill Kelty can see it",
+      "candidate_slug": "matt-comyn"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "sam neill",
+      "velocity": "200+",
+      "catalyst_context": "Paramount\u2019s Remake Of Sam Neill\u2019s Horror Classic Hits Major Milestone After Divisive Set Photos | Paramount\u2019s Remake Of Sam Neill\u2019s Horror Classic Hits Major Milestone After Divisive Set Photos | The Fox review \u2013 talking animals are the least weird thing in this delightfully peculiar comedy",
+      "candidate_slug": "sam-neill"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "dow jones industrial average",
+      "velocity": "100+",
+      "catalyst_context": "Salesforce's Worst Day Since 2024 Drags the Dow | Why Is the US Stock Market Falling Today? Dow Drops 420 Points as Salesforce and Nvidia Slide | Salesforce, American Express Share Losses Contribute To Dow's 289-Point Drop",
+      "candidate_slug": "dow-jones-industrial-average"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "isa guha",
+      "velocity": "2000+",
+      "catalyst_context": "\u2018Cranky\u2019: Warner taken off air, replaced | Warner, Khawaja \u2018rested\u2019 again as awkward situation avoided | Fox calls in fan favourite as Warner sidelined amid sandpaper row",
+      "candidate_slug": "isa-guha"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Jensen Huang Bombs in the Senate",
+      "velocity": "points:47",
+      "catalyst_context": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
+      "candidate_slug": "jensen-huang-bombs-in-the-senate"
+    },
+    {
+      "source": "hacker_news",
+      "query": "macOS 27.3: New \"Accessibility\" Permission Warning Is Beyond Ridiculous",
+      "velocity": "points:122",
+      "catalyst_context": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
+      "candidate_slug": "macos-27-3-new-accessibility-permission-warning-is-beyond-ri"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Redmond WA Police secretly implemented AI mass surveillance",
+      "velocity": "points:192",
+      "catalyst_context": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
+      "candidate_slug": "redmond-wa-police-secretly-implemented-ai-mass-surveillance"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+      "velocity": "points:126",
+      "catalyst_context": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+      "candidate_slug": "unmodified-748b-deepseek-v4-1-flash-on-one-rtx-4090"
+    },
+    {
+      "source": "hacker_news",
+      "query": "How to hard-fork to save most funds in a quantum emergency (2024)",
+      "velocity": "points:114",
+      "catalyst_context": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
+      "candidate_slug": "how-to-hard-fork-to-save-most-funds-in-a-quantum-emergency-2"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Critical 21-year-old Linux flaw lets hackers bypass firewall rules",
+      "velocity": "points:75",
+      "catalyst_context": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
+      "candidate_slug": "critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall"
+    },
+    {
+      "source": "hacker_news",
+      "query": "NixOS 26.11",
+      "velocity": "points:310",
+      "catalyst_context": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+      "candidate_slug": "nixos-26-11"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Huang Says He Had Security Clearance but Did Not Report His Affair",
+      "velocity": "points:87",
+      "catalyst_context": "https://www.nytimes.com/2026/12/03/business/jensen-huang-security-clearance-testimony.html",
+      "candidate_slug": "huang-says-he-had-security-clearance-but-did-not-report-his-"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Flux 3.1 Image",
+      "velocity": "points:90",
+      "catalyst_context": "https://bfl.ai/blog/flux-3-1",
+      "candidate_slug": "flux-3-1-image"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Post-quantum key exchange in Tailscale v1.106",
+      "velocity": "points:247",
+      "catalyst_context": "https://tailscale.com/blog/pqc-key-exchange",
+      "candidate_slug": "post-quantum-key-exchange-in-tailscale-v1-106"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Goldman Sachs is seeing the first signs of AI taking American jobs",
+      "velocity": "points:101",
+      "catalyst_context": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
+      "candidate_slug": "goldman-sachs-is-seeing-the-first-signs-of-ai-taking-america"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Rex is now publicly available",
+      "velocity": "points:63",
+      "catalyst_context": "https://www.superlogical.com/rex",
+      "candidate_slug": "rex-is-now-publicly-available"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Prelude 9B open European model",
+      "velocity": "points:741",
+      "catalyst_context": "https://openeurollm.eu/blog/prelude-announcement",
+      "candidate_slug": "prelude-9b-open-european-model"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Rex is now available to everyone",
+      "velocity": "points:570",
+      "catalyst_context": "https://www.superlogical.com/updates/rex-available-to-everyone",
+      "candidate_slug": "rex-is-now-available-to-everyone"
+    },
+    {
+      "source": "hacker_news",
+      "query": "Show HN: ArkType 3.0 \u2013 Set-theoretic precompiled TS validator",
+      "velocity": "points:33",
+      "catalyst_context": "https://arktype.io/docs/blog/3.0",
+      "candidate_slug": "show-hn-arktype-3-0-set-theoretic-precompiled-ts-validator"
+    }
+  ]
+}
