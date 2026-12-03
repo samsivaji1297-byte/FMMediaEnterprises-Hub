@@ -1,5 +1,5 @@
-# SEO Research Signal: paralyzed by choice productivity tools
-**Generated:** 2026-12-02 06:27:07 UTC
+# SEO Research Signal: feeling stuck in career low agency
+**Generated:** 2026-12-03 10:56:03 UTC
 **Engine:** DuckDuckGo Dual-Layer Scraper (Web + Forum Hybrid)
 ---
 
