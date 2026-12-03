@@ -38,7 +38,12 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Purpose:** Uses python code create pSEO content to push content out to the Google Blogger platform programmatically.
 * **Mark 1 Code Base:** [Gemini Chat](https://gemini.google.com/app/a67e705a5752e3ff)
 * **Latest Upgrades:** [AI Studio — publish to blogger py codebase upgrade](https://aistudio.google.com/prompts/18n4Lnm2e6B-MLj0T_GRHvVrZRdpwLVNu)
-* 
+
+
+### `ambush_radar.py`
+* **Purpose:** It uses Python's standard library (urllib, xml.etree.ElementTree, json) so you don't even need extra pip packages. ── Google Trends RSS (US + AU) + embedded <ht:news_item> cause headlines, Reddit.json Rising Feeds (r/SaaS, r/Entrepreneur, r/AusFinance, r/productivity), Hacker News Algolia API (Show HN / Launch HN / top new points)
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/c4b8150c34fd1952)
+
 ---
 ## General Files
 
