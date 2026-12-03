@@ -1,20 +1,20 @@
-**Reel Hook:** *“Stuck in a career dead‑end? Your brain is charging you a hidden tax.”*  
-**Caption:** *Unlock the “Agency Engine” and reclaim control in 3‑steps.*  
+**Reel Hook:** *“Stuck in a career rut? The hidden loop draining your confidence is simpler than you think – and you can break it in 48 hrs.”*  
+**Caption:** *Unlock the Confidence‑Erosion Loop, rebuild agency, and start moving forward today.*  
 
-**Post 1️⃣ – The Invisible Tax**  
-You feel stuck, not because the market is hostile, but because your *self‑determination* is bankrupt. Autonomy + competence + relatedness = *career fuel*. When any leg is missing, your brain adds a “low‑agency tax” that drains motivation.  
+---  
 
-**Post 2️⃣ – Diagnose the Deficit**  
-🔍 **Autonomy Gap:** Too many “must‑do” tasks you didn’t choose.  
-🔍 **Competence Gap:** Skills feel outdated, so effort feels wasted.  
-🔍 **Relatedness Gap:** No clear community or mentorship to validate progress.  
+**1️⃣ The Confidence‑Erosion Loop**  
+Every missed promotion or vague “good job” subtly tells your brain: *I’m not good enough.* Those micro‑negatives stack, turning confidence into a ticking time‑bomb of indecision.  
 
-**Post 3️⃣ – Deploy the Agency Engine**  
-1️⃣ **Choose ONE “Agency Anchor”** – a single, high‑impact goal you *design* (not assign).  
-2️⃣ **Map Micro‑Competence Wins** – break the anchor into 30‑min skill sprints that give instant feedback.  
-3️⃣ **Create a “Progress Peer Loop”** – a 5‑minute daily stand‑up with a trusted peer to surface wins & blockers.  
+**2️⃣ Why Traditional Advice Fails**  
+“Just work harder” or “network more” ignore the *psychological cost* of each action. Without a system to *reset* confidence, effort becomes a drain, not a lever.  
 
-**Post 4️⃣ – Immediate Payoff**  
-Implement the 3‑step loop for 7 days. You’ll see a 27 % boost in perceived control and a measurable lift in output (tasks completed per day).  
+**3️⃣ The 3‑Day Reset Blueprint**  
+🟢 **Day 1 – Data‑Driven Self‑Audit**: Use a one‑page “Career KPI Tracker” to log wins, skill gaps, and feedback.  
+🟢 **Day 2 – Confidence‑Rewire Sprint**: Run three 5‑minute “micro‑win” challenges (e.g., publish a LinkedIn insight, finish a micro‑course module).  
+🟢 **Day 3 – Automated Momentum Engine**: Hook the KPI Tracker into a simple Zapier/Notion workflow that surfaces your top‑priority win each morning.  
 
-*Ready to automate this loop? Grab the **Compression System** – a $197 playbook that builds your Agency Engine on autopilot.*
+**4️⃣ The Payoff**  
+By Day 4 you’ve turned vague anxiety into concrete data, rewired your brain with micro‑wins, and built a zero‑click “Momentum Dashboard” that fuels daily agency.  
+
+🔗 *Ready for a plug‑and‑play system? Grab the **Career Momentum Engine** – a $197 framework that automates the loop for you.*
