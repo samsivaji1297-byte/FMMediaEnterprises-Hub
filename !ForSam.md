@@ -23,7 +23,9 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ### `matrix_compiler.py`
 * **Purpose:** Builds the hub page (`/tools/index.html`), compiles each interactive utility (`/tools/<slug>/index.html`) in a dark charcoal and vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates `sitemap.xml` and `robots.txt`.
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
-* **Latest Upgrades:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
+* **First Upgrade:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
+* **Latest Upgrades:** [AI Studio — Latest Matrix Compiler update and New guardrails](https://aistudio.google.com/prompts/1l0Wi4OKx-v1O5zEYH-c75-0-51VHAYyE)
+
 
 ### `wiki_compiler.py`
 * **Purpose:** Canonical /wiki/<slug>/index.html pages: Crisp dark-mode specification entries (#121212 / #111114 surfaces with #38bdf8 / #00E5FF accents), structured with a Formal Definition, Core Formula / Operating Rule, Benchmark Table, FAQ section, cross-links to related /tools/ calculators, and your /go/compression/ CTA.
@@ -42,6 +44,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ### `guardrails.py`
 * **Purpose:** Minimum floor check (defaults to 15 so your current baseline can't be wiped out). Anti-shrinkage check (refuses to overwrite if the new count is smaller than the existing count). Slug & URL preservation check (refuses to overwrite if any existing tool slug or sitemap <loc> URL would disappear). Additive merge helper (merges new entries by slug without silently dropping older ones).
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+* **Latest Upgrades:** [AI Studio — Latest Matrix Compiler update and New guardrails](https://aistudio.google.com/prompts/1l0Wi4OKx-v1O5zEYH-c75-0-51VHAYyE)
 
 ---
 ## General Files
