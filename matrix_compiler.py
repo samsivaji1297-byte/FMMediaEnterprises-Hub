@@ -3,6 +3,13 @@ import json
 import html
 import shutil
 from datetime import datetime, timezone
+from guardrails import (
+    load_existing_registry,
+    merge_registry_entries,
+    guarded_write_registry,
+    load_existing_sitemap_urls,
+    guarded_write_sitemap,
+)
 
 DEFAULT_BASE_URL = "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub"
 TOOLS_DIR = "tools"
