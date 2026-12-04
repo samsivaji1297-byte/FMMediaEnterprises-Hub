@@ -24,6 +24,9 @@ Last Updated: 2026-12-04
 - [Workflow Bottleneck Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/workflow-bottleneck-diagnostic/): Diagnose the biggest bottlenecks draining your productivity and get actionable fixes.
 - [Mindset Shift Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-shift-planner/): Plan daily practices to shift from employee to entrepreneurial mindset.
 - [Solo Operator Revenue Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/solo-operator-revenue-planner/): Plan monthly revenue targets for a solo‑operator digital business.
+- [Masculine Identity Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/masculine-identity-diagnostic/): Assess your masculine identity and pinpoint growth areas in minutes.
+- [Wealth Buffer Runway Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-buffer-runway-calculator/): Calculate how many months of expenses your savings will cover.
+- [Deep Work Flow Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-flow-analyzer/): Analyze your work flow to maximize deep‑work sessions and minimize context switching.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
