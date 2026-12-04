@@ -169,10 +169,6 @@ def merge_and_prune_registry(existing_items, new_ambush_items):
         if is_expired_ambush(item, now):
             if slug:
                 expired_slugs.add(slug)
-                html_path = f"tools/{slug}.html"
-                if os.path.exists(html_path):
-                    os.remove(html_path)
-                    print(f"[PRUNE] Removed expired ambush tool: {html_path}")
             continue
         active_items.append(item)
 
@@ -181,6 +177,24 @@ def merge_and_prune_registry(existing_items, new_ambush_items):
         by_slug[new_item["slug"]] = new_item
 
     merged = list(by_slug.values())
+
+    # Guard: ensure we never wipe out pre-existing entries unexpectedly
+    expected_min = max(0, len(existing_items) - len(expired_slugs))
+    if len(merged) < expected_min:
+        print(f"[GUARD] Registry merge count ({len(merged)}) below expected min ({expected_min}); keeping existing items.")
+        kept_slugs = {x.get("slug") for x in merged if x.get("slug")}
+        for item in existing_items:
+            s = item.get("slug")
+            if s and s not in kept_slugs and s not in expired_slugs:
+                merged.append(item)
+                kept_slugs.add(s)
+
+    for slug in expired_slugs:
+        html_path = f"tools/{slug}.html"
+        if os.path.exists(html_path):
+            os.remove(html_path)
+            print(f"[PRUNE] Removed expired ambush tool: {html_path}")
+
     return merged, expired_slugs
 
 
@@ -189,7 +203,7 @@ def update_sitemap_additively(active_ambush_slugs, expired_ambush_slugs, sitemap
     ET.register_namespace("", ns_uri)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
 
-    entries = {}  # loc -> lastmod
+    entries = {}
     if os.path.exists(sitemap_path):
         try:
             tree = ET.parse(sitemap_path)
@@ -204,17 +218,20 @@ def update_sitemap_additively(active_ambush_slugs, expired_ambush_slugs, sitemap
         except Exception as e:
             print(f"[WARN] Could not parse existing {sitemap_path}: {e}")
 
-    # Ensure core pages stay present without clobbering existing lastmod dates
+    prior_count = len(entries)
     entries.setdefault(f"{BASE_URL}/", today)
     entries.setdefault(f"{BASE_URL}/tools/", today)
 
-    # Remove expired ambush URLs
     for slug in expired_ambush_slugs:
         entries.pop(f"{BASE_URL}/tools/{slug}.html", None)
 
-    # Add or refresh active ambush URLs
     for slug in active_ambush_slugs:
         entries[f"{BASE_URL}/tools/{slug}.html"] = today
+
+    min_expected = max(0, prior_count - len(expired_ambush_slugs))
+    if len(entries) < min_expected:
+        print(f"[GUARD] Sitemap URL count ({len(entries)}) dropped unexpectedly; aborting sitemap write.")
+        return len(entries)
 
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -226,11 +243,12 @@ def update_sitemap_additively(active_ambush_slugs, expired_ambush_slugs, sitemap
 
     with open(sitemap_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+    return len(entries)
 
 
 def ping_indexnow(urls):
     if not INDEXNOW_KEY or not urls:
-        return
+        return "skipped"
     endpoint = "https://api.indexnow.org/indexnow"
     payload = {
         "host": SITE_HOST,
@@ -249,8 +267,10 @@ def ping_indexnow(urls):
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
             print(f"[OK] IndexNow status: {resp.status}")
+            return str(resp.status)
     except Exception as e:
         print(f"[WARN] IndexNow ping failed: {e}")
+        return f"failed ({e})"
 
 
 def main():
@@ -334,13 +354,19 @@ def main():
     active_ambush_slugs = [
         x.get("slug") for x in merged_registry if x.get("origin") == "ambush" and x.get("slug")
     ]
-    update_sitemap_additively(active_ambush_slugs, expired_slugs, "sitemap.xml")
+    sitemap_total = update_sitemap_additively(active_ambush_slugs, expired_slugs, "sitemap.xml")
 
     os.makedirs("data", exist_ok=True)
     with open(queue_path, "w", encoding="utf-8") as f:
         json.dump(threads_queue, f, indent=2)
 
-    ping_indexnow(new_urls)
+    indexnow_status = ping_indexnow(new_urls)
+
+    print("=== AMBUSH RUN SUMMARY ===")
+    print(f"Registry entries: {len(merged_registry)}")
+    print(f"Sitemap URLs: {sitemap_total}")
+    print(f"New ambush tools: {len(new_urls)}")
+    print(f"IndexNow status: {indexnow_status}")
 
 
 if __name__ == "__main__":
