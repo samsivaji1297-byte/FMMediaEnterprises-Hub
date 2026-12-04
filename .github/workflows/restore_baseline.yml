@@ -1,0 +1,63 @@
+name: Restore Baseline Before Cleanup
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Restore tools and sitemap from d2b1232 and strip off-lane entries
+        run: |
+          git checkout d2b1232 -- tools sitemap.xml
+          python - <<'EOF'
+          import json, os, xml.etree.ElementTree as ET
+
+          bad_slugs = {
+              "doordash-breach",
+              "macos-27-3-new-accessibility-permission-warning-is-beyond-ri",
+              "john-curtis-capital-gains-bill",
+          }
+
+          reg_path = "tools/registry.json"
+          if os.path.exists(reg_path):
+              with open(reg_path, "r", encoding="utf-8") as f:
+                  data = json.load(f)
+              if isinstance(data, list):
+                  cleaned = [x for x in data if (x.get("slug") if isinstance(x, dict) else x) not in bad_slugs]
+              elif isinstance(data, dict) and isinstance(data.get("tools"), list):
+                  cleaned = data
+                  cleaned["tools"] = [x for x in data["tools"] if (x.get("slug") if isinstance(x, dict) else x) not in bad_slugs]
+              else:
+                  cleaned = data
+              with open(reg_path, "w", encoding="utf-8") as f:
+                  json.dump(cleaned, f, indent=2)
+
+          sm_path = "sitemap.xml"
+          if os.path.exists(sm_path):
+              ns = "http://www.sitemaps.org/schemas/sitemap/0.9"
+              ET.register_namespace("", ns)
+              tree = ET.parse(sm_path)
+              root = tree.getroot()
+              for url_el in list(root.findall(f"{{{ns}}}url")):
+                  loc_el = url_el.find(f"{{{ns}}}loc")
+                  if loc_el is not None and loc_el.text and any(s in loc_el.text for s in bad_slugs):
+                      root.remove(url_el)
+              tree.write(sm_path, encoding="utf-8", xml_declaration=True)
+          EOF
+
+      - name: Commit and force-push restored main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: restore baseline tools and sitemap from d2b1232"
+          git push --force-with-lease origin HEAD:main
