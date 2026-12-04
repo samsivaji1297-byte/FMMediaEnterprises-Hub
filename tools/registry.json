@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T01:53:31.353112Z",
-  "count": 14,
+  "updated_at": "2026-12-04T02:59:22.866207Z",
+  "count": 17,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -799,6 +799,177 @@
         }
       ],
       "created_at": "2026-12-04T01:53:31.352944Z"
+    },
+    {
+      "slug": "masculine-identity-diagnostic",
+      "title": "Masculine Identity Diagnostic",
+      "target_query": "types of masculinity sociology",
+      "meta_description": "Assess your masculine identity and pinpoint growth areas in minutes.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your masculine identity scores show strengths in traditional traits but gaps in emotional expression.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Write down three daily actions that reflect your core masculine values.",
+          "Read a short article on emotional awareness for men.",
+          "Set a weekly reflection habit to track progress."
+        ],
+        "mid": [
+          "Complete a 7\u2011day journaling challenge focusing on strength and vulnerability.",
+          "Join an online community discussing modern masculinity.",
+          "Implement a weekly mentorship call to receive feedback."
+        ],
+        "high": [
+          "Enroll in the $27 Mental Sovereignty Framework for deep identity work.",
+          "Hire a personal coach to tailor a masculinity development plan.",
+          "Launch a personal project that embodies your refined masculine identity."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-12-04T02:59:22.866028Z"
+    },
+    {
+      "slug": "wealth-buffer-runway-calculator",
+      "title": "Wealth Buffer Runway Calculator",
+      "target_query": "personal finance runway calculator uk",
+      "meta_description": "Calculate how many months of expenses your savings will cover.",
+      "archetype": "financial_runway",
+      "direct_answer": "Based on your inputs, your current savings provide a 9\u2011month financial runway.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "List monthly essential expenses.",
+          "Enter total savings amount.",
+          "Divide savings by monthly expenses to get runway months."
+        ],
+        "mid": [
+          "Add discretionary spending to refine the runway.",
+          "Model a 10% expense reduction scenario.",
+          "Set a target runway of 12 months and calculate needed savings."
+        ],
+        "high": [
+          "Use the $27 Mental Sovereignty Framework to build a wealth\u2011preservation mindset.",
+          "Automate monthly savings transfers to reach the target buffer faster.",
+          "Invest surplus cash in low\u2011risk assets to extend runway."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-04T02:59:22.866028Z"
+    },
+    {
+      "slug": "deep-work-flow-analyzer",
+      "title": "Deep Work Flow Analyzer",
+      "target_query": "deep work flow",
+      "meta_description": "Analyze your work flow to maximize deep\u2011work sessions and minimize context switching.",
+      "archetype": "execution_audit",
+      "direct_answer": "Your current workflow includes 4 context switches per hour, cutting deep\u2011work efficiency by 30%.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Map out a typical work hour and note each switch.",
+          "Group similar tasks together to reduce switches.",
+          "Set a timer to enforce 45\u2011minute focus blocks."
+        ],
+        "mid": [
+          "Adopt the Pomodoro technique with 4\u2011task batches.",
+          "Create a \u201cno\u2011meeting\u201d deep\u2011work window each day.",
+          "Use a task\u2011management tool to prioritize deep tasks."
+        ],
+        "high": [
+          "Deploy the $197 Compression System\u2019s workflow automation templates.",
+          "Outsource routine tasks to free up deep\u2011work capacity.",
+          "Scale by building a personal operating system for repeatable deep\u2011work cycles."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-04T02:59:22.866028Z"
     }
   ]
 }

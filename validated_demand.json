@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04T01:53:31.285817Z",
+  "updated_at": "2026-12-04T02:59:22.790595Z",
   "raw_signal_count": 390,
   "gsc_opportunities": [],
   "gsc_page_metrics": {
@@ -26,28 +26,28 @@
   },
   "utilities": [
     {
-      "slug": "mindset-discipline-diagnostic",
-      "title": "Mindset Discipline Diagnostic",
-      "target_query": "emotional control test",
-      "meta_description": "Assess your emotional control and discipline level in minutes.",
+      "slug": "masculine-identity-diagnostic",
+      "title": "Masculine Identity Diagnostic",
+      "target_query": "types of masculinity sociology",
+      "meta_description": "Assess your masculine identity and pinpoint growth areas in minutes.",
       "archetype": "sovereignty_diagnostic",
-      "direct_answer": "Your current emotional control score indicates moderate discipline with key areas for improvement.",
+      "direct_answer": "Your masculine identity scores show strengths in traditional traits but gaps in emotional expression.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Identify three daily triggers that affect your emotions.",
-          "Log reactions in a simple notebook.",
-          "Implement a 5\u2011minute breathing reset when triggered."
+          "Write down three daily actions that reflect your core masculine values.",
+          "Read a short article on emotional awareness for men.",
+          "Set a weekly reflection habit to track progress."
         ],
         "mid": [
-          "Complete a weekly reflection worksheet to spot patterns.",
-          "Introduce a structured morning routine focused on mindset.",
-          "Practice a 10\u2011minute visualization of disciplined outcomes."
+          "Complete a 7\u2011day journaling challenge focusing on strength and vulnerability.",
+          "Join an online community discussing modern masculinity.",
+          "Implement a weekly mentorship call to receive feedback."
         ],
         "high": [
-          "Enroll in the Mental Sovereignty Framework for deep mastery.",
-          "Integrate advanced neuro\u2011feedback drills weekly.",
-          "Coach a peer group to reinforce disciplined habits."
+          "Enroll in the $27 Mental Sovereignty Framework for deep identity work.",
+          "Hire a personal coach to tailor a masculinity development plan.",
+          "Launch a personal project that embodies your refined masculine identity."
         ]
       },
       "formula_mode": "readiness_score",
@@ -82,28 +82,28 @@
       ]
     },
     {
-      "slug": "digital-product-revenue-calculator",
-      "title": "Digital Product Revenue Calculator",
-      "target_query": "digital product profit calculator",
-      "meta_description": "Estimate profit from a digital product after platform fees and marketing spend.",
+      "slug": "gumroad-price-optimizer",
+      "title": "Gumroad Price Optimizer",
+      "target_query": "gumroad fee per sale",
+      "meta_description": "Find the optimal price for your digital product after Gumroad fees and market demand.",
       "archetype": "revenue_calculator",
-      "direct_answer": "A $27 product sold 500 times with 8% Gumroad fees and $200 ads yields $10,150 profit.",
+      "direct_answer": "Pricing your product at $27 maximizes profit after Gumroad\u2019s 8.5% fee while staying attractive to buyers.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Set product price and expected sales volume.",
-          "Input Gumroad fee percentage.",
-          "Calculate gross profit."
+          "Identify your product\u2019s cost base.",
+          "Add a 20% margin and calculate final price.",
+          "Subtract Gumroad\u2019s fee to see net profit."
         ],
         "mid": [
-          "Add a modest ad budget and recalculate net profit.",
-          "Test a 10% price increase and compare outcomes.",
-          "Identify the most profitable price\u2011point."
+          "Research competitor pricing on Gumroad.",
+          "Test three price points (e.g., $19, $27, $35) with a small audience.",
+          "Analyze conversion rates to select the best price."
         ],
         "high": [
-          "Implement the Compression System to optimize funnel conversion.",
-          "Scale ads with retargeting for higher ROI.",
-          "Launch upsell bundles to double average order value."
+          "Implement the $197 Compression System to create tiered offers.",
+          "Run limited\u2011time discounts to boost urgency.",
+          "Scale by adding upsells and cross\u2011sell bundles."
         ]
       },
       "formula_mode": "revenue_projection",
@@ -138,28 +138,28 @@
       ]
     },
     {
-      "slug": "personal-finance-runway-calculator",
-      "title": "Personal Finance Runway Calculator",
-      "target_query": "financial runway calculator",
-      "meta_description": "Calculate how many months your savings will sustain your lifestyle.",
+      "slug": "wealth-buffer-runway-calculator",
+      "title": "Wealth Buffer Runway Calculator",
+      "target_query": "personal finance runway calculator uk",
+      "meta_description": "Calculate how many months of expenses your savings will cover.",
       "archetype": "financial_runway",
-      "direct_answer": "Based on your inputs, your current runway is 8 months before cash flow turns negative.",
+      "direct_answer": "Based on your inputs, your current savings provide a 9\u2011month financial runway.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Gather your last three months of expenses.",
-          "Input totals into the calculator.",
-          "Identify the biggest expense category."
+          "List monthly essential expenses.",
+          "Enter total savings amount.",
+          "Divide savings by monthly expenses to get runway months."
         ],
         "mid": [
-          "Trim discretionary spending by 10%.",
-          "Set up an automatic savings buffer equal to 3 months of expenses.",
-          "Re\u2011run the calculator to see extended runway."
+          "Add discretionary spending to refine the runway.",
+          "Model a 10% expense reduction scenario.",
+          "Set a target runway of 12 months and calculate needed savings."
         ],
         "high": [
-          "Implement the Sovereignty Framework\u2019s wealth\u2011building habits.",
-          "Invest surplus cash in low\u2011fee index funds.",
-          "Create a diversified income stream plan."
+          "Use the $27 Mental Sovereignty Framework to build a wealth\u2011preservation mindset.",
+          "Automate monthly savings transfers to reach the target buffer faster.",
+          "Invest surplus cash in low\u2011risk assets to extend runway."
         ]
       },
       "formula_mode": "wealth_ratio",
@@ -194,28 +194,28 @@
       ]
     },
     {
-      "slug": "focus-waste-execution-audit",
-      "title": "Focus Waste Execution Audit",
-      "target_query": "deep work vs shallow work",
-      "meta_description": "Audit how much of your day is spent in deep versus shallow work.",
+      "slug": "deep-work-flow-analyzer",
+      "title": "Deep Work Flow Analyzer",
+      "target_query": "deep work flow",
+      "meta_description": "Analyze your work flow to maximize deep\u2011work sessions and minimize context switching.",
       "archetype": "execution_audit",
-      "direct_answer": "You currently spend 2 hours in deep work and 6 hours in shallow tasks each day.",
+      "direct_answer": "Your current workflow includes 4 context switches per hour, cutting deep\u2011work efficiency by 30%.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Track activities for one workday using a timer.",
-          "Classify each block as deep or shallow.",
-          "Identify the top three shallow time sinks."
+          "Map out a typical work hour and note each switch.",
+          "Group similar tasks together to reduce switches.",
+          "Set a timer to enforce 45\u2011minute focus blocks."
         ],
         "mid": [
-          "Block two 90\u2011minute deep work sessions daily.",
-          "Eliminate one identified shallow activity.",
-          "Review productivity at week\u2019s end."
+          "Adopt the Pomodoro technique with 4\u2011task batches.",
+          "Create a \u201cno\u2011meeting\u201d deep\u2011work window each day.",
+          "Use a task\u2011management tool to prioritize deep tasks."
         ],
         "high": [
-          "Adopt the Compression System\u2019s workflow automation tools.",
-          "Batch all shallow tasks into a single daily slot.",
-          "Scale deep work blocks to 4 hours with focus\u2011enhancing rituals."
+          "Deploy the $197 Compression System\u2019s workflow automation templates.",
+          "Outsource routine tasks to free up deep\u2011work capacity.",
+          "Scale by building a personal operating system for repeatable deep\u2011work cycles."
         ]
       },
       "formula_mode": "time_saved",
@@ -250,28 +250,28 @@
       ]
     },
     {
-      "slug": "masculinity-identity-scorecard",
-      "title": "Masculinity Identity Scorecard",
-      "target_query": "what constitutes masculinity and femininity",
-      "meta_description": "Score your personal definition of masculinity against modern standards.",
+      "slug": "emotional-control-assessment",
+      "title": "Emotional Control Assessment",
+      "target_query": "emotional control examples",
+      "meta_description": "Quickly gauge your emotional regulation skills and get actionable steps.",
       "archetype": "sovereignty_diagnostic",
-      "direct_answer": "Your responses show a balanced view of masculinity that aligns with contemporary agency principles.",
+      "direct_answer": "You demonstrate strong rational responses but often react impulsively under stress.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Read a concise article on modern masculinity.",
-          "Answer the 5\u2011question self\u2011assessment.",
-          "Note one area you\u2019d like to strengthen."
+          "Pause and count to ten before reacting to a trigger.",
+          "Write down the trigger and your immediate feeling.",
+          "Rate your response on a 1\u20115 scale."
         ],
         "mid": [
-          "Join a community discussion on masculine identity.",
-          "Apply a weekly journaling prompt on masculine values.",
-          "Track progress with a simple spreadsheet."
+          "Practice daily 5\u2011minute breathing exercises.",
+          "Use a journal to track triggers and alternative responses.",
+          "Review patterns weekly to identify recurring stressors."
         ],
         "high": [
-          "Take the full Sovereignty Framework program.",
-          "Work with a mentor to refine your masculine expression.",
-          "Create a personal manifesto and share it publicly."
+          "Enroll in the $27 Mental Sovereignty Framework for advanced emotional mastery.",
+          "Work with a therapist or coach to rewire reactive patterns.",
+          "Teach the techniques to a small group to reinforce mastery."
         ]
       },
       "formula_mode": "readiness_score",
@@ -306,28 +306,28 @@
       ]
     },
     {
-      "slug": "gumroad-launch-scorecard",
-      "title": "Gumroad Launch Scorecard",
-      "target_query": "how to promote gumroad product",
-      "meta_description": "Score your Gumroad product launch readiness across copy, funnel, and traffic.",
+      "slug": "digital-product-profit-calculator",
+      "title": "Digital Product Profit Calculator",
+      "target_query": "how much can you make selling digital products",
+      "meta_description": "Estimate net profit for any digital product based on price, volume, and platform fees.",
       "archetype": "revenue_calculator",
-      "direct_answer": "Your launch scores 62/100, strong on product description but weak on traffic sourcing.",
+      "direct_answer": "Selling 200 units at $27 each on Gumroad yields approximately $4,860 net profit after fees.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Audit product headline for clarity.",
-          "Add a single social post announcing the launch.",
-          "Collect 5 email leads via a simple opt\u2011in."
+          "Set a target sales volume.",
+          "Multiply by your product price.",
+          "Subtract platform fees (e.g., 8.5% for Gumroad)."
         ],
         "mid": [
-          "Create a three\u2011step sales funnel page.",
-          "Run a low\u2011budget Facebook ad to drive traffic.",
-          "Implement a post\u2011purchase thank\u2011you email sequence."
+          "Add estimated transaction costs and taxes.",
+          "Include marketing spend to get net profit.",
+          "Create a simple profit dashboard to monitor weekly."
         ],
         "high": [
-          "Deploy the Compression System\u2019s full funnel architecture.",
-          "Integrate automated email nurture with upsells.",
-          "Scale traffic with multi\u2011channel paid campaigns."
+          "Use the $197 Compression System to build a launch funnel.",
+          "Automate email sequences to increase conversion.",
+          "Expand to multiple platforms (Shopify, Payhip) for diversification."
         ]
       },
       "formula_mode": "revenue_projection",
@@ -362,28 +362,28 @@
       ]
     },
     {
-      "slug": "wealth-building-potential-analyzer",
-      "title": "Wealth\u2011Building Potential Analyzer",
-      "target_query": "wealth building potential calculator",
-      "meta_description": "Estimate your capacity to generate wealth based on income, savings, and leverage.",
+      "slug": "personal-wealth-leverage-analyzer",
+      "title": "Personal Wealth Leverage Analyzer",
+      "target_query": "wealth building assets",
+      "meta_description": "Identify which assets give you the highest leverage toward wealth creation.",
       "archetype": "financial_runway",
-      "direct_answer": "Your current profile suggests a moderate potential to build wealth, with a 12% annual growth ceiling.",
+      "direct_answer": "Your highest leverage asset is your skill\u2011based service business, offering a 3\u2011to\u20111 return on time invested.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Record monthly net income and savings rate.",
-          "Enter data into the analyzer.",
-          "Note the suggested savings increase."
+          "List all current assets (cash, skills, property).",
+          "Assign a rough ROI percentage to each.",
+          "Highlight the top two with the highest ROI."
         ],
         "mid": [
-          "Increase savings rate by 5%.",
-          "Explore a side\u2011hustle to add $500/month.",
-          "Re\u2011evaluate the analyzer for new projections."
+          "Research scaling opportunities for your top skill asset.",
+          "Create a 6\u2011month plan to increase billable hours by 20%.",
+          "Allocate a portion of cash to a complementary investment."
         ],
         "high": [
-          "Adopt the Sovereignty Framework\u2019s asset\u2011allocation strategy.",
-          "Leverage tax\u2011advantaged accounts.",
-          "Scale with a digital product launch using Compression System."
+          "Apply the $27 Mental Sovereignty Framework to develop disciplined scaling habits.",
+          "Launch a digital product based on your skill to multiply leverage.",
+          "Reinvest profits into diversified high\u2011leverage assets."
         ]
       },
       "formula_mode": "wealth_ratio",
@@ -418,31 +418,13 @@
       ]
     },
     {
-      "slug": "dopamine-detox-efficiency-planner",
-      "title": "Dopamine Detox Efficiency Planner",
-      "target_query": "does dopamine detox work",
-      "meta_description": "Plan a 7\u2011day dopamine detox and measure its impact on focus and mood.",
+      "slug": "deep-work-timer-audit",
+      "title": "Deep Work Timer: Execution Bandwidth Audit",
+      "target_query": "deep work timer",
+      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for deep work timer.",
       "archetype": "execution_audit",
-      "direct_answer": "A structured 7\u2011day detox can improve focus by up to 25% and reduce cravings for digital stimuli.",
-      "bridge_offer": "compression",
-      "protocols": {
-        "low": [
-          "Identify three high\u2011dopamine triggers (social media, gaming, snacks).",
-          "Set a 24\u2011hour limit on each.",
-          "Log mood and focus each evening."
-        ],
-        "mid": [
-          "Replace triggers with low\u2011stimulus activities (reading, walking).",
-          "Use a timer to enforce 90\u2011minute focus blocks.",
-          "Review weekly progress and adjust limits."
-        ],
-        "high": [
-          "Integrate the Compression System\u2019s habit\u2011stacking modules.",
-          "Combine detox with a high\u2011output digital product sprint.",
-          "Track long\u2011term performance gains in a dashboard."
-        ]
-      },
       "formula_mode": "time_saved",
+      "bridge_offer": "compression",
       "inputs": [
         {
           "id": "inp1",
@@ -471,34 +453,34 @@
           "unit": "blocks",
           "weight": 1.0
         }
-      ]
-    },
-    {
-      "slug": "self-recognition-audit",
-      "title": "Self\u2011Recognition Audit",
-      "target_query": "why is self recognition system important",
-      "meta_description": "Audit how well you recognize and reward your own achievements.",
-      "archetype": "sovereignty_diagnostic",
-      "direct_answer": "Self\u2011recognition drives motivation; currently you acknowledge achievements only 30% of the time.",
-      "bridge_offer": "sovereignty",
+      ],
       "protocols": {
         "low": [
-          "List recent wins in a note app.",
-          "Celebrate each win with a 2\u2011minute pause.",
-          "Set a daily reminder to reflect on progress."
+          "Eliminate non-essential notifications and batch communications into two 20-minute windows daily.",
+          "Protect one uninterrupted 90-minute execution block every morning before opening feeds.",
+          "Cut or automate the single repetitive task consuming the most weekly hours."
         ],
         "mid": [
-          "Create a visual board of milestones.",
-          "Implement a weekly self\u2011review meeting.",
-          "Introduce a small reward system for completed goals."
+          "Standardize your top recurring workflow into a repeatable checklist or script to remove friction.",
+          "Stack deep-work blocks on your highest-energy days and push admin to low-energy hours.",
+          "Measure output by shipped assets per week rather than hours spent at the screen."
         ],
         "high": [
-          "Integrate the Sovereignty Framework\u2019s recognition modules.",
-          "Partner with an accountability coach.",
-          "Design a personal KPI dashboard for continuous feedback."
+          "Your execution cadence is tight\u2014delegate or script remaining maintenance steps to free 10+ hrs/wk.",
+          "Compress multi-week projects into single-sprint launches using repeatable templates.",
+          "Protect your recovered bandwidth strictly for high-leverage strategic moves."
         ]
       },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'deep work timer', spot your primary bottleneck, and generate a calibrated action protocol."
+    },
+    {
+      "slug": "configure-self-improvement-system-diagnostic",
+      "title": "Configure Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "configure self improvement system",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for configure self improvement system.",
+      "archetype": "sovereignty_diagnostic",
       "formula_mode": "readiness_score",
+      "bridge_offer": "sovereignty",
       "inputs": [
         {
           "id": "inp1",
@@ -527,31 +509,49 @@
           "unit": "/100",
           "weight": 1.2
         }
-      ]
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in\u2014channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'configure self improvement system', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "pricing-strategy-analyzer",
-      "title": "Pricing Strategy Analyzer",
-      "target_query": "digital product pricing strategy",
-      "meta_description": "Analyze optimal pricing tiers for your digital product based on value and market data.",
+      "slug": "solo-creator-revenue-planner",
+      "title": "Solo Creator Revenue Planner",
+      "target_query": "how many sales calls to make a sale",
+      "meta_description": "Plan the sales activities needed for a solo creator to hit revenue goals.",
       "archetype": "revenue_calculator",
-      "direct_answer": "A tiered pricing model ($27 basic, $97 premium, $197 elite) maximizes both volume and revenue.",
+      "direct_answer": "To earn $5,000, you need roughly 185 sales at $27 each, which translates to 37 qualified calls assuming a 20% close rate.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "List core features of your product.",
-          "Assign a perceived value score to each feature.",
-          "Set a baseline price equal to 10% of total value."
+          "Define your monthly revenue target.",
+          "Calculate required units sold at your price point.",
+          "Estimate calls needed using a 20% close rate."
         ],
         "mid": [
-          "Create a premium tier adding two high\u2011value bonuses.",
-          "Test price points with a small audience.",
-          "Analyze conversion rates for each tier."
+          "Create a simple outreach script.",
+          "Schedule 5 outreach calls per day.",
+          "Track conversion metrics and adjust call volume."
         ],
         "high": [
-          "Implement the Compression System\u2019s price\u2011testing framework.",
-          "Launch a limited\u2011time bundle to drive urgency.",
-          "Iterate pricing quarterly based on data."
+          "Implement the $197 Compression System to build a sales funnel.",
+          "Use automated webinars to pre\u2011qualify leads.",
+          "Hire a virtual assistant to scale outreach."
         ]
       },
       "formula_mode": "revenue_projection",
@@ -586,28 +586,28 @@
       ]
     },
     {
-      "slug": "wealth-building-quick-start-analyzer",
-      "title": "Wealth\u2011Building Quick\u2011Start Analyzer",
-      "target_query": "how to build wealth fast",
-      "meta_description": "Analyze fast\u2011track wealth strategies tailored to your current resources.",
+      "slug": "financial-freedom-runway-planner",
+      "title": "Financial Freedom Runway Planner",
+      "target_query": "personal finance operating system",
+      "meta_description": "Plan the steps needed to achieve financial independence and track progress.",
       "archetype": "financial_runway",
-      "direct_answer": "Combining high\u2011margin digital products with disciplined savings can accelerate wealth building within 12 months.",
+      "direct_answer": "You need to increase net savings by 15% monthly to reach financial independence in 7 years.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Identify one skill you can monetize online.",
-          "Create a $27 digital product around it.",
-          "Allocate 20% of profits to an emergency fund."
+          "Calculate current net monthly savings.",
+          "Set a modest 5% increase target for the next month.",
+          "Track the change in a simple spreadsheet."
         ],
         "mid": [
-          "Launch a second product with a $97 price point.",
-          "Invest surplus cash in a diversified index fund.",
-          "Re\u2011run the analyzer for updated timeline."
+          "Implement a budget audit to cut non\u2011essential costs by 10%.",
+          "Increase income via a side gig or freelance work.",
+          "Re\u2011calculate runway after each month\u2019s adjustments."
         ],
         "high": [
-          "Enroll in the Mental Sovereignty Framework for mindset mastery.",
-          "Scale product line using the Compression System.",
-          "Leverage profits into real\u2011estate or equity investments."
+          "Enroll in the $27 Mental Sovereignty Framework to solidify disciplined financial habits.",
+          "Automate investment contributions to compound growth.",
+          "Create a passive\u2011income stream using the Compression System."
         ]
       },
       "formula_mode": "wealth_ratio",
@@ -642,31 +642,13 @@
       ]
     },
     {
-      "slug": "workflow-bottleneck-diagnostic",
-      "title": "Workflow Bottleneck Diagnostic",
-      "target_query": "time wasted focus test results",
-      "meta_description": "Diagnose the biggest bottlenecks draining your productivity and get actionable fixes.",
+      "slug": "detox-dopamine-levels-audit",
+      "title": "Detox Dopamine Levels: Execution Bandwidth Audit",
+      "target_query": "how to detox dopamine levels",
+      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for how to detox dopamine levels.",
       "archetype": "execution_audit",
-      "direct_answer": "Your primary bottleneck is frequent email checking, costing an estimated 1.5 hours daily.",
-      "bridge_offer": "compression",
-      "protocols": {
-        "low": [
-          "Record email check frequency for three days.",
-          "Set a single 30\u2011minute window for email.",
-          "Measure time saved after implementation."
-        ],
-        "mid": [
-          "Use email filters to prioritize important messages.",
-          "Adopt a task manager to capture ideas without opening email.",
-          "Review weekly to refine the window."
-        ],
-        "high": [
-          "Deploy the Compression System\u2019s automated inbox triage.",
-          "Integrate AI\u2011driven task routing.",
-          "Scale by delegating low\u2011value email handling to a virtual assistant."
-        ]
-      },
       "formula_mode": "time_saved",
+      "bridge_offer": "compression",
       "inputs": [
         {
           "id": "inp1",
@@ -695,119 +677,25 @@
           "unit": "blocks",
           "weight": 1.0
         }
-      ]
-    },
-    {
-      "slug": "mindset-shift-planner",
-      "title": "Mindset Shift Planner",
-      "target_query": "mindset shift techniques",
-      "meta_description": "Plan daily practices to shift from employee to entrepreneurial mindset.",
-      "archetype": "sovereignty_diagnostic",
-      "direct_answer": "Consistent daily visualization and ownership exercises can rewire your mindset within 30 days.",
-      "bridge_offer": "sovereignty",
+      ],
       "protocols": {
         "low": [
-          "Write a one\u2011sentence entrepreneurial vision.",
-          "Read it each morning for 2 minutes.",
-          "Log any resistance feelings."
+          "Eliminate non-essential notifications and batch communications into two 20-minute windows daily.",
+          "Protect one uninterrupted 90-minute execution block every morning before opening feeds.",
+          "Cut or automate the single repetitive task consuming the most weekly hours."
         ],
         "mid": [
-          "Add a 15\u2011minute daily planning session focused on revenue\u2011generating tasks.",
-          "Track completed tasks in a habit tracker.",
-          "Review weekly progress and adjust goals."
+          "Standardize your top recurring workflow into a repeatable checklist or script to remove friction.",
+          "Stack deep-work blocks on your highest-energy days and push admin to low-energy hours.",
+          "Measure output by shipped assets per week rather than hours spent at the screen."
         ],
         "high": [
-          "Follow the Sovereignty Framework\u2019s deep\u2011work and identity modules.",
-          "Join a mastermind group for accountability.",
-          "Create a personal brand roadmap and execute."
+          "Your execution cadence is tight\u2014delegate or script remaining maintenance steps to free 10+ hrs/wk.",
+          "Compress multi-week projects into single-sprint launches using repeatable templates.",
+          "Protect your recovered bandwidth strictly for high-leverage strategic moves."
         ]
       },
-      "formula_mode": "readiness_score",
-      "inputs": [
-        {
-          "id": "inp1",
-          "label": "Self-Directed Standards vs External Validation (1-100)",
-          "min": 1,
-          "max": 100,
-          "default": 58,
-          "unit": "/100",
-          "weight": 1.25
-        },
-        {
-          "id": "inp2",
-          "label": "Impulse & Dopamine Control Under Stress (1-100)",
-          "min": 1,
-          "max": 100,
-          "default": 52,
-          "unit": "/100",
-          "weight": 1.15
-        },
-        {
-          "id": "inp3",
-          "label": "Daily Follow-Through Without Motivation (1-100)",
-          "min": 1,
-          "max": 100,
-          "default": 60,
-          "unit": "/100",
-          "weight": 1.2
-        }
-      ]
-    },
-    {
-      "slug": "solo-operator-revenue-planner",
-      "title": "Solo Operator Revenue Planner",
-      "target_query": "solo business starten",
-      "meta_description": "Plan monthly revenue targets for a solo\u2011operator digital business.",
-      "archetype": "revenue_calculator",
-      "direct_answer": "A realistic target for a solo operator is $3,000\u2013$5,000 per month after 3 months of consistent launches.",
-      "bridge_offer": "compression",
-      "protocols": {
-        "low": [
-          "List three digital products you can create quickly.",
-          "Set a price of $27 for each.",
-          "Aim for 100 sales per product in the first month."
-        ],
-        "mid": [
-          "Add an upsell at $97 for a premium bundle.",
-          "Run a low\u2011budget ad campaign to reach 500 prospects.",
-          "Track conversion and adjust pricing."
-        ],
-        "high": [
-          "Implement the Compression System\u2019s full funnel and automation.",
-          "Create a membership tier for recurring revenue.",
-          "Scale ad spend based on proven ROI."
-        ]
-      },
-      "formula_mode": "revenue_projection",
-      "inputs": [
-        {
-          "id": "inp1",
-          "label": "Offer Price Point ($)",
-          "min": 10,
-          "max": 500,
-          "default": 47,
-          "unit": "$",
-          "weight": 1.0
-        },
-        {
-          "id": "inp2",
-          "label": "Target Weekly Buyers",
-          "min": 1,
-          "max": 100,
-          "default": 12,
-          "unit": "sales",
-          "weight": 1.0
-        },
-        {
-          "id": "inp3",
-          "label": "Distribution Consistency (%)",
-          "min": 10,
-          "max": 100,
-          "default": 60,
-          "unit": "%",
-          "weight": 1.0
-        }
-      ]
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how to detox dopamine levels', spot your primary bottleneck, and generate a calibrated action protocol."
     }
   ]
 }
