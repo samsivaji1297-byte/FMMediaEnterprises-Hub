@@ -12,6 +12,9 @@ SITE_HOST = "samsivaji1297-byte.github.io"
 BASE_URL = f"https://{SITE_HOST}/FMMediaEnterprises-Hub"
 CTA_URL = f"{BASE_URL}/go/compression/?wanted=true&utm_source=ambush_tool"
 
+AMBUSH_SUBDIR = "tools/ambush"
+AMBUSH_URL_PREFIX = f"{BASE_URL}/{AMBUSH_SUBDIR}"
+
 FAST_MODEL = "openai/gpt-oss-20b"
 HEAVY_MODEL = "openai/gpt-oss-120b"
 MAX_NEW_TOOLS_PER_RUN = 2
@@ -66,11 +69,13 @@ def clean_html_output(raw_text):
 
 def gatekeeper_filter(signals):
     sys_prompt = (
-        "You are a zero-to-one niche monopoly gatekeeper for FM Media Enterprises (solo creator, "
-        "automation, execution systems, and practical micro-utilities). Select ONLY signals with "
-        "concrete structural friction or breaking shifts that justify an interactive browser "
-        "calculator/estimator/audit and connect logically to solo execution or digital product "
-        "leverage. Reject pure news, sports, politics, and celebrity gossip. "
+        "You are a strict niche gatekeeper for FM Media Enterprises. "
+        "ONLY approve signals directly within: mindset, personal productivity, focus/attention, "
+        "habit/identity execution, daily routines, time/energy bottlenecks, or practical solo-operator "
+        "workflows where an interactive browser calculator, diagnostic, or tracker helps. "
+        "STRICTLY REJECT data breaches, cybersecurity news, tax/legislation/politics, crypto/stock price "
+        "spikes, generic hardware/GPU specs, celebrity news, or broad news that lacks a clear "
+        "mindset or productivity angle. Return an empty list if no signal fits well. "
         "Return valid JSON only: "
         '{"approved": [{"candidate_slug": "...", "tool_title": "...", "target_keyword": "...", "angle": "..."}]}'
     )
@@ -81,7 +86,8 @@ def gatekeeper_filter(signals):
 
 def build_metadata_and_threads(candidate, original_signal):
     sys_prompt = (
-        "Generate concise metadata and a 4-post Meta Threads narrative for a micro-utility landing page. "
+        "Generate concise metadata and a 4-post Meta Threads narrative for a mindset or productivity "
+        "micro-utility landing page. "
         "Threads rules: NO hashtags, NO markdown asterisks or bold syntax, plain conversational text, "
         "post 1 opens with a sharp first-principles hook, posts 2-3 share practical mechanics, and "
         "post 4 sets up the diagnostic link. "
@@ -159,16 +165,30 @@ def is_expired_ambush(item, now):
         return False
 
 
+def get_ambush_file_path(item):
+    rel_path = item.get("path")
+    if rel_path:
+        return rel_path
+    slug = item.get("slug", "")
+    return f"{AMBUSH_SUBDIR}/{slug}.html" if slug else ""
+
+
+def get_ambush_url(item):
+    url = item.get("url")
+    if url:
+        return url
+    slug = item.get("slug", "")
+    return f"{AMBUSH_URL_PREFIX}/{slug}.html" if slug else ""
+
+
 def merge_and_prune_registry(existing_items, new_ambush_items):
     now = datetime.now(timezone.utc)
-    expired_slugs = set()
+    expired_items = []
     active_items = []
 
     for item in existing_items:
-        slug = item.get("slug", "")
         if is_expired_ambush(item, now):
-            if slug:
-                expired_slugs.add(slug)
+            expired_items.append(item)
             continue
         active_items.append(item)
 
@@ -178,27 +198,30 @@ def merge_and_prune_registry(existing_items, new_ambush_items):
 
     merged = list(by_slug.values())
 
-    # Guard: ensure we never wipe out pre-existing entries unexpectedly
-    expected_min = max(0, len(existing_items) - len(expired_slugs))
+    expected_min = max(0, len(existing_items) - len(expired_items))
     if len(merged) < expected_min:
         print(f"[GUARD] Registry merge count ({len(merged)}) below expected min ({expected_min}); keeping existing items.")
         kept_slugs = {x.get("slug") for x in merged if x.get("slug")}
         for item in existing_items:
             s = item.get("slug")
-            if s and s not in kept_slugs and s not in expired_slugs:
+            if s and s not in kept_slugs and item not in expired_items:
                 merged.append(item)
                 kept_slugs.add(s)
 
-    for slug in expired_slugs:
-        html_path = f"tools/{slug}.html"
-        if os.path.exists(html_path):
-            os.remove(html_path)
-            print(f"[PRUNE] Removed expired ambush tool: {html_path}")
+    expired_urls = []
+    for item in expired_items:
+        file_path = get_ambush_file_path(item)
+        if file_path and os.path.exists(file_path):
+            os.remove(file_path)
+            print(f"[PRUNE] Removed expired ambush tool: {file_path}")
+        url = get_ambush_url(item)
+        if url:
+            expired_urls.append(url)
 
-    return merged, expired_slugs
+    return merged, expired_urls
 
 
-def update_sitemap_additively(active_ambush_slugs, expired_ambush_slugs, sitemap_path="sitemap.xml"):
+def update_sitemap_additively(active_ambush_urls, expired_ambush_urls, sitemap_path="sitemap.xml"):
     ns_uri = "http://www.sitemaps.org/schemas/sitemap/0.9"
     ET.register_namespace("", ns_uri)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
@@ -222,13 +245,13 @@ def update_sitemap_additively(active_ambush_slugs, expired_ambush_slugs, sitemap
     entries.setdefault(f"{BASE_URL}/", today)
     entries.setdefault(f"{BASE_URL}/tools/", today)
 
-    for slug in expired_ambush_slugs:
-        entries.pop(f"{BASE_URL}/tools/{slug}.html", None)
+    for url in expired_ambush_urls:
+        entries.pop(url, None)
 
-    for slug in active_ambush_slugs:
-        entries[f"{BASE_URL}/tools/{slug}.html"] = today
+    for url in active_ambush_urls:
+        entries[url] = today
 
-    min_expected = max(0, prior_count - len(expired_ambush_slugs))
+    min_expected = max(0, prior_count - len(expired_ambush_urls))
     if len(entries) < min_expected:
         print(f"[GUARD] Sitemap URL count ({len(entries)}) dropped unexpectedly; aborting sitemap write.")
         return len(entries)
@@ -304,14 +327,15 @@ def main():
         except Exception:
             threads_queue = []
 
-    os.makedirs("tools", exist_ok=True)
+    os.makedirs(AMBUSH_SUBDIR, exist_ok=True)
 
     for item in approved:
         slug = re.sub(r"[^a-z0-9-]+", "-", item.get("candidate_slug", "").lower()).strip("-")[:65]
         if not slug:
             continue
         raw_sig = signal_lookup.get(item.get("candidate_slug"), {})
-        tool_url = f"{BASE_URL}/tools/{slug}.html"
+        rel_file = f"{AMBUSH_SUBDIR}/{slug}.html"
+        tool_url = f"{AMBUSH_URL_PREFIX}/{slug}.html"
 
         try:
             meta = build_metadata_and_threads(item, raw_sig)
@@ -322,12 +346,14 @@ def main():
                 print(f"[WARN] Invalid HTML output for {slug}; skipping.")
                 continue
 
-            with open(f"tools/{slug}.html", "w", encoding="utf-8") as f:
+            with open(rel_file, "w", encoding="utf-8") as f:
                 f.write(html_code)
 
             new_urls.append(tool_url)
             new_ambush_items.append({
                 "slug": slug,
+                "path": rel_file,
+                "url": tool_url,
                 "title": item.get("tool_title", slug),
                 "keyword": item.get("target_keyword", ""),
                 "origin": "ambush",
@@ -348,13 +374,13 @@ def main():
         except Exception as e:
             print(f"[WARN] Failed compiling {slug}: {e}")
 
-    merged_registry, expired_slugs = merge_and_prune_registry(existing_registry, new_ambush_items)
+    merged_registry, expired_urls = merge_and_prune_registry(existing_registry, new_ambush_items)
     save_registry(merged_registry, container_type, "tools/registry.json")
 
-    active_ambush_slugs = [
-        x.get("slug") for x in merged_registry if x.get("origin") == "ambush" and x.get("slug")
+    active_ambush_urls = [
+        get_ambush_url(x) for x in merged_registry if x.get("origin") == "ambush" and get_ambush_url(x)
     ]
-    sitemap_total = update_sitemap_additively(active_ambush_slugs, expired_slugs, "sitemap.xml")
+    sitemap_total = update_sitemap_additively(active_ambush_urls, expired_urls, "sitemap.xml")
 
     os.makedirs("data", exist_ok=True)
     with open(queue_path, "w", encoding="utf-8") as f:
