@@ -1,32 +1,67 @@
 {
-  "generated_at": "2026-12-04T00:44:34.451788+00:00",
-  "count": 35,
+  "generated_at": "2026-12-04T01:02:41.302742+00:00",
+  "count": 34,
   "signals": [
     {
       "source": "google_trends_US",
+      "query": "acc sportsmanship fines clemson virginia",
+      "velocity": "1000+",
+      "catalyst_context": "ACC penalizes Clemson, Virginia, Virginia Tech, suspends five players | 2 Clemson Players Suspended for South Carolina Scuffle on Video After LaNorris Sellers Hit Late | ACC suspends football players from Clemson, Virginia and Virginia Tech a half each for fighting",
+      "candidate_slug": "acc-sportsmanship-fines-clemson-virginia"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "kara lawson",
+      "velocity": "200+",
+      "catalyst_context": "Duke player power rankings: Blackwell surges as Scheyer tightens the rotation | The path to a Final Four berth is simple for Duke basketball after two major victories | Duke women's basketball falls in national polls following UConn loss",
+      "candidate_slug": "kara-lawson"
+    },
+    {
+      "source": "google_trends_US",
       "query": "nebraska volleyball schedule",
-      "velocity": "500+",
+      "velocity": "1000+",
       "catalyst_context": "VB Preview: NCAA First & Second Round - University of Nebraska - Official Athletics Website | Breaking down SDSU volleyball vs. Miami | #SummitVB Weekly Notes NCAA Tournament Edition",
       "candidate_slug": "nebraska-volleyball-schedule"
     },
     {
       "source": "google_trends_US",
       "query": "netflix kennedy series",
-      "velocity": "200+",
-      "catalyst_context": "\u2018Kennedy\u2019 First Look: Michael Fassbender on Powerhouse Patriarch of America\u2019s First Family | \u2018Kennedy\u2019 Drama Series Gets Netflix Release Date; First-Look Photos | \u2018Kennedy\u2019 First Look: Michael Fassbender Transforms into Joe Kennedy Sr. in Netflix Drama Chronicling the Rise of American Dynasty",
+      "velocity": "500+",
+      "catalyst_context": "\u2018Kennedy\u2019 First Look: Michael Fassbender on Powerhouse Patriarch of America\u2019s First Family | \u2018Kennedy\u2019: Netflix Series About Iconic American Family Sets Release Date, Drops First Look Photos | \u2018Kennedy\u2019 Drama Series Gets Netflix Release Date; First-Look Photos",
       "candidate_slug": "netflix-kennedy-series"
     },
     {
       "source": "google_trends_US",
       "query": "pitt volleyball",
       "velocity": "200+",
-      "catalyst_context": "Know Before You Go: NCAA Tournament First & Second Rounds | Pitt volleyball is confident \u2014 and not bogged down by the past \u2014 with the NCAA tournament on the horizon | What more can Olivia Babcock do to bring Pitt its first NCAA volleyball title?",
+      "catalyst_context": "Follow Live: #1 Pitt Volleyball vs. Coppin State | What more can Olivia Babcock do to bring Pitt its first NCAA volleyball title? | The dominance of Pitt women\u2019s volleyball in their quest for a national championship",
       "candidate_slug": "pitt-volleyball"
     },
     {
       "source": "google_trends_US",
+      "query": "john curtis capital gains bill",
+      "velocity": "1000+",
+      "catalyst_context": "New Bill Would Double the Capital Gains Tax Exclusion for Homeowners | Warner introduces bill to lower tax burden for longtime homeowners, open housing market | The Home Equity Tax Trap: Outdated Capital Gains Rules Keep 600,000 Homes Off the Market Each Year, Study Finds",
+      "candidate_slug": "john-curtis-capital-gains-bill"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "dawn staley",
+      "velocity": "200+",
+      "catalyst_context": "Tessa Johnson has become the sharpshooter Dawn Staley\u2019s Gamecocks depend on | Tessa Johnson of South Carolina is AP women\u2019s college basketball player of the week | South Carolina women's basketball star labeled as taking \"biggest jump\" in National Player of the Year race",
+      "candidate_slug": "dawn-staley"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "women's college basketball",
+      "velocity": "1000+",
+      "catalyst_context": "Florida's Tammi Reiss cites 'culture,' 'standards' in decision to dismiss players | Florida women\u2019s basketball dismisses three players, including star guard Kiyomi McMiller | Gainesville Police investigate fight involving UF women\u2019s basketball players; sworn complaint filed against Kiyomi McMiller",
+      "candidate_slug": "women-s-college-basketball"
+    },
+    {
+      "source": "google_trends_US",
       "query": "cavaliers vs bulls",
-      "velocity": "10000+",
+      "velocity": "20000+",
       "catalyst_context": "Cavs at Bulls Through the Lens | Cleveland Cavaliers vs. Chicago Bulls Live NBA Updates, Scores and Highlights | Cavs at Bulls: Preview, how to watch, odds, and injury report",
       "candidate_slug": "cavaliers-vs-bulls"
     },
@@ -38,45 +73,52 @@
       "candidate_slug": "abortion"
     },
     {
-      "source": "google_trends_US",
-      "query": "blackhawks vs predators",
+      "source": "google_trends_AU",
+      "query": "josh addo-carr",
       "velocity": "2000+",
-      "catalyst_context": "PREVIEW: Blackhawks Look to Stay Hot Against Predators | Chicago Blackhawks vs Nashville Predators Prediction, Picks & Odds | 03 Dec 2026 | Blackhawks Vs Predators: Projected Lineup, How To Watch, & More Ahead Of Game 29",
-      "candidate_slug": "blackhawks-vs-predators"
+      "catalyst_context": "Addo-Carr signs with Wests Tigers following Eels exit | Club Statement: Parramatta Eels release Josh Addo-Carr | Ryles eyes big roster win as key signing looms; Foran's $900k play after shock exit Transfer Talk",
+      "candidate_slug": "josh-addo-carr"
     },
     {
-      "source": "google_trends_US",
-      "query": "doordash breach",
-      "velocity": "10000+",
-      "catalyst_context": "DoorDash says customers' personal data was accessed in AI-assisted cybersecurity breach | DoorDash says some customer data breached in AI cyberattack | DoorDash says AI-powered attack exposed user contact information",
-      "candidate_slug": "doordash-breach"
+      "source": "google_trends_AU",
+      "query": "bulls vs cavaliers",
+      "velocity": "500+",
+      "catalyst_context": "Cleveland Cavaliers vs. Chicago Bulls Live NBA Updates, Scores and Highlights | Cavaliers vs. Bulls Prediction, Odds and Best NBA Prop Bets for Thursday, Dec. 3 | Surging Bulls host skidding Cavaliers in Thursday rematch",
+      "candidate_slug": "bulls-vs-cavaliers"
     },
     {
-      "source": "google_trends_US",
-      "query": "capitals vs oilers",
-      "velocity": "1000+",
-      "catalyst_context": "GR8 Eight Gets Eight from From Oilers | Capitals vs Oilers Prediction, Picks, NHL Odds for Thursday, December 3 | How to watch Capitals vs. Oilers: TV channel and streaming options for December 3",
-      "candidate_slug": "capitals-vs-oilers"
+      "source": "google_trends_AU",
+      "query": "law",
+      "velocity": "200+",
+      "catalyst_context": "King County judge blocks WA Initiative 638 implementation | Judge Blocks Washington State\u2019s Transgender Sports Ban for Now | Students rally at Bellingham City Hall while awaiting court decision on I-638",
+      "candidate_slug": "law"
     },
     {
-      "source": "google_trends_US",
-      "query": "sabres vs flames",
-      "velocity": "1000+",
-      "catalyst_context": "Sabres at Flames projected lineups | Game #28 Preview & Open Thread: Sabres at Flames | Flames\u2019 Huska on possibility of 11-7 lineup vs. Sabres: \u2018An option\u2019",
-      "candidate_slug": "sabres-vs-flames"
+      "source": "google_trends_AU",
+      "query": "woolworths group",
+      "velocity": "200+",
+      "catalyst_context": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds | Woolies to pay the price for faking discounts | Supermarket prices leaving shoppers worse off; more ball-tampering allegations; and the PM\u2019s reading list",
+      "candidate_slug": "woolworths-group"
     },
     {
-      "source": "google_trends_US",
-      "query": "cbs news",
-      "velocity": "2000+",
-      "catalyst_context": "Trump issues more than 60 pardons and commutations | Trump Pardons Clean Air Act Violators, Drug Offenders | Trump grants pardons and commutations to more than 60 people",
-      "candidate_slug": "cbs-news"
+      "source": "google_trends_AU",
+      "query": "south australia vs tasmania",
+      "velocity": "200+",
+      "catalyst_context": "Victoria election 2026 live results: votes tracker and state seat and upper house counts | VIDEO: News in 90 Seconds | Minns warns federal Labor are on notice after Victorian landslide",
+      "candidate_slug": "south-australia-vs-tasmania"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "mclaren red bull $14m showdown",
+      "velocity": "100+",
+      "catalyst_context": "Oscar Piastri finds form ahead of $14m F1 showdown between McLaren and Red Bull | 'Hope we can be more in the fight' in Abu Dhabi \u2013 Verstappen | Verstappen hunts record sixth win in seven years at season finale",
+      "candidate_slug": "mclaren-red-bull-14m-showdown"
     },
     {
       "source": "google_trends_AU",
       "query": "rams vs chiefs",
-      "velocity": "200+",
-      "catalyst_context": "NFL Futures Betting Guide: Finding Value in Wild Card & Stage of Elimination Markets | Kalshi promo code SPORTSLINE55: Get $55 bonus for Nuggets vs. 76ers, Alabama vs. Miami, NBA on Wednesday | NFL Prediction Market Promos: Best Offers for Trading on 2026 Season",
+      "velocity": "500+",
+      "catalyst_context": "Week 13 Thursday Night Football highlights: Chiefs to visit the Rams | NFL Thursday Night Football preview: Rams are getting hot, but face another tough game vs. Chiefs | Rams vs. Chiefs prediction: Can LA extend winning streak up against Patrick Mahomes, Kansas City?",
       "candidate_slug": "rams-vs-chiefs"
     },
     {
@@ -97,55 +139,20 @@
       "source": "google_trends_AU",
       "query": "russia",
       "velocity": "200+",
-      "catalyst_context": "Russia summons UK and French ambassadors over dubious \u2018transcript\u2019 of supposed plot to extend Ukraine war | Why is Russia making a big deal over a fake Burnham-Macron call? | Fake call between Macron and Burnham feeds Putin\u2019s propaganda pantomime",
+      "catalyst_context": "Rubio warns Ukraine war risks spreading into other countries | Russia isn\u2019t serious about peace in Ukraine, Rubio tells NATO | Rubio warns war risks spreading as Russian drones hit embassies",
       "candidate_slug": "russia"
     },
     {
-      "source": "google_trends_AU",
-      "query": "david warner usman khawaja rested fox",
-      "velocity": "2000+",
-      "catalyst_context": "\u2018Cranky\u2019: Warner taken off air, replaced | Warner, Khawaja \u2018rested\u2019 again as awkward situation avoided | Fox calls in fan favourite as Warner sidelined amid sandpaper row",
-      "candidate_slug": "david-warner-usman-khawaja-rested-fox"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "elina svitolina gael monfils split",
-      "velocity": "200+",
-      "catalyst_context": "Elina Svitolina expands on how Russian invasion of Ukraine affected marriage to Ga\u00ebl Monfils | Ukrainian tennis star Svitolina talks war and personal life in 2-hour YouTube interview | Svitolina in fresh controversy as interviewer compares Sabalenka to a man",
-      "candidate_slug": "elina-svitolina-gael-monfils-split"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "heat vs wizards",
-      "velocity": "500+",
-      "catalyst_context": "Wizards vs. Heat Prediction, Odds and Best NBA Prop Bets for Thursday, Dec. 3 | Giannis Antetokounmpo (leg) available Thursday | Pelle Larsson injury update ahead of Wizards",
-      "candidate_slug": "heat-vs-wizards"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "victoria vs queensland",
-      "velocity": "200+",
-      "catalyst_context": "Victoria v Queensland - Australian Sheffield Shield, Match 17 - Cricket Score Centre - Live Cricket Scores | \u2018Incredibly dour\u2019: Cricket Australia gets their wish after $10m failure | Intrigue over MCG pitch as Chandrasinghe ton lifts Vics",
-      "candidate_slug": "victoria-vs-queensland"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "sandi toksvig",
-      "velocity": "100+",
-      "catalyst_context": "Sandi Toksvig \u2018didn\u2019t feel well treated\u2019 on \u2018eye-wateringly boring\u2019 Bake Off | Sandi Toksvig Reveals Why She Quit \u2018The Great British Baking Show,\u2019 Says She Didn\u2019t Feel Well-Treated | \u2018Great British Baking Show\u2019 host explains \u2018complicated\u2019 reasons why she left",
-      "candidate_slug": "sandi-toksvig"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "chris mitchell abc unfair dismissal",
-      "velocity": "100+",
-      "catalyst_context": "An ABC staffer booked a holiday to visit his elderly parents. They sacked him while he was gone | An ABC staffer booked a holiday to visit his elderly parents. They sacked him while he was gone | ABC Must Reinstate NewsRadio Casual And Pay $35,115.86",
-      "candidate_slug": "chris-mitchell-abc-unfair-dismissal"
+      "source": "hacker_news",
+      "query": "Personal Finance in Claude",
+      "velocity": "points:33",
+      "catalyst_context": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
+      "candidate_slug": "personal-finance-in-claude"
     },
     {
       "source": "hacker_news",
       "query": "Nvidia CEO faces ridicule and rebuke from both parties over affair scandal",
-      "velocity": "points:28",
+      "velocity": "points:44",
       "catalyst_context": "https://www.reuters.com/world/china/us-senators-grill-nvidia-ceo-jensen-huang-over-china-first-public-hearing-2026-12-03/",
       "candidate_slug": "nvidia-ceo-faces-ridicule-and-rebuke-from-both-parties-over-"
     },
@@ -158,36 +165,29 @@
     },
     {
       "source": "hacker_news",
-      "query": "macOS 27.3: New \"Accessibility\" Permission Warning Is Beyond Ridiculous",
-      "velocity": "points:185",
-      "catalyst_context": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
-      "candidate_slug": "macos-27-3-new-accessibility-permission-warning-is-beyond-ri"
-    },
-    {
-      "source": "hacker_news",
       "query": "Redmond WA Police secretly implemented AI mass surveillance",
-      "velocity": "points:212",
+      "velocity": "points:216",
       "catalyst_context": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
       "candidate_slug": "redmond-wa-police-secretly-implemented-ai-mass-surveillance"
     },
     {
       "source": "hacker_news",
       "query": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-      "velocity": "points:152",
+      "velocity": "points:160",
       "catalyst_context": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
       "candidate_slug": "unmodified-748b-deepseek-v4-1-flash-on-one-rtx-4090"
     },
     {
       "source": "hacker_news",
       "query": "How to hard-fork to save most funds in a quantum emergency (2024)",
-      "velocity": "points:116",
+      "velocity": "points:122",
       "catalyst_context": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
       "candidate_slug": "how-to-hard-fork-to-save-most-funds-in-a-quantum-emergency-2"
     },
     {
       "source": "hacker_news",
       "query": "Critical 21-year-old Linux flaw lets hackers bypass firewall rules",
-      "velocity": "points:85",
+      "velocity": "points:87",
       "catalyst_context": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
       "candidate_slug": "critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall"
     },
@@ -201,28 +201,28 @@
     {
       "source": "hacker_news",
       "query": "NixOS 26.11",
-      "velocity": "points:340",
+      "velocity": "points:346",
       "catalyst_context": "https://nixos.org/blog/announcements/2026/nixos-2611/",
       "candidate_slug": "nixos-26-11"
     },
     {
       "source": "hacker_news",
       "query": "Huang Says He Had Security Clearance but Did Not Report His Affair",
-      "velocity": "points:88",
+      "velocity": "points:89",
       "catalyst_context": "https://www.nytimes.com/2026/12/03/business/jensen-huang-security-clearance-testimony.html",
       "candidate_slug": "huang-says-he-had-security-clearance-but-did-not-report-his-"
     },
     {
       "source": "hacker_news",
       "query": "Flux 3.1 Image",
-      "velocity": "points:94",
+      "velocity": "points:98",
       "catalyst_context": "https://bfl.ai/blog/flux-3-1",
       "candidate_slug": "flux-3-1-image"
     },
     {
       "source": "hacker_news",
       "query": "Post-quantum key exchange in Tailscale v1.106",
-      "velocity": "points:269",
+      "velocity": "points:280",
       "catalyst_context": "https://tailscale.com/blog/pqc-key-exchange",
       "candidate_slug": "post-quantum-key-exchange-in-tailscale-v1-106"
     },
@@ -239,13 +239,6 @@
       "velocity": "points:63",
       "catalyst_context": "https://www.superlogical.com/rex",
       "candidate_slug": "rex-is-now-publicly-available"
-    },
-    {
-      "source": "hacker_news",
-      "query": "Prelude 9B open European model",
-      "velocity": "points:787",
-      "catalyst_context": "https://openeurollm.eu/blog/prelude-announcement",
-      "candidate_slug": "prelude-9b-open-european-model"
     }
   ]
 }
