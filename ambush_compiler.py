@@ -1,7 +1,9 @@
 import json
 import os
 import re
+import urllib.error
 import urllib.request
+import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
 GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")
@@ -12,10 +14,13 @@ CTA_URL = f"{BASE_URL}/go/compression/?wanted=true&utm_source=ambush_tool"
 
 FAST_MODEL = "openai/gpt-oss-20b"
 HEAVY_MODEL = "openai/gpt-oss-120b"
-MAX_NEW_TOOLS_PER_RUN = 2  # Protects domain quality & crawl budget
+MAX_NEW_TOOLS_PER_RUN = 2
+AMBUSH_MAX_AGE_DAYS = 21
+
+USER_AGENT = "Mozilla/5.0 (compatible; FMMediaAmbushBot/1.0)"
 
 
-def call_groq(model, system_prompt, user_prompt, json_mode=False, temperature=0.3):
+def call_groq(model, system_prompt, user_prompt, json_mode=False, temperature=0.3, max_tokens=8192):
     url = "https://api.groq.com/openai/v1/chat/completions"
     payload = {
         "model": model,
@@ -24,6 +29,7 @@ def call_groq(model, system_prompt, user_prompt, json_mode=False, temperature=0.
             {"role": "user", "content": user_prompt},
         ],
         "temperature": temperature,
+        "max_tokens": max_tokens,
     }
     if json_mode:
         payload["response_format"] = {"type": "json_object"}
@@ -34,11 +40,11 @@ def call_groq(model, system_prompt, user_prompt, json_mode=False, temperature=0.
         headers={
             "Authorization": f"Bearer {GROQ_API_KEY}",
             "Content-Type": "application/json",
-            "User-Agent": "Mozilla/5.0 (compatible; FMMediaAmbushBot/1.0)",
+            "User-Agent": USER_AGENT,
         },
     )
     try:
-        with urllib.request.urlopen(req, timeout=45) as resp:
+        with urllib.request.urlopen(req, timeout=60) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         return data["choices"][0]["message"]["content"]
     except urllib.error.HTTPError as e:
@@ -46,41 +52,180 @@ def call_groq(model, system_prompt, user_prompt, json_mode=False, temperature=0.
         raise RuntimeError(f"Groq HTTP {e.code}: {err_body}") from e
 
 
+def clean_html_output(raw_text):
+    text = (raw_text or "").strip()
+    text = re.sub(r"^```(?:html)?\s*", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s*```$", "", text).strip()
+    idx = text.lower().find("<!doctype html")
+    if idx == -1:
+        idx = text.lower().find("<html")
+    if idx > 0:
+        text = text[idx:]
+    return text
+
+
 def gatekeeper_filter(signals):
     sys_prompt = (
-        "You are a ruthless zero-to-one niche monopoly gatekeeper for a solo creator & automation "
-        "brand (FM Media Enterprises). Review candidate signals and select ONLY those representing "
-        "structural friction (pricing changes, new AI/software launches, tax/rate/rule shifts, "
-        "execution bottlenecks) that can be solved by an interactive browser calculator, audit, or "
-        "estimator AND logically bridge to a digital product execution system. Reject all sports, "
-        "celebrity gossip, politics, and pure news. Return JSON: "
+        "You are a zero-to-one niche monopoly gatekeeper for FM Media Enterprises (solo creator, "
+        "automation, execution systems, and practical micro-utilities). Select ONLY signals with "
+        "concrete structural friction or breaking shifts that justify an interactive browser "
+        "calculator/estimator/audit and connect logically to solo execution or digital product "
+        "leverage. Reject pure news, sports, politics, and celebrity gossip. "
+        "Return valid JSON only: "
         '{"approved": [{"candidate_slug": "...", "tool_title": "...", "target_keyword": "...", "angle": "..."}]}'
     )
-    user_prompt = json.dumps(signals[:25])
-    raw = call_groq(FAST_MODEL, sys_prompt, user_prompt, json_mode=True, temperature=0.1)
+    raw = call_groq(FAST_MODEL, sys_prompt, json.dumps(signals[:25]), json_mode=True, temperature=0.1, max_tokens=2048)
     parsed = json.loads(raw)
     return parsed.get("approved", [])[:MAX_NEW_TOOLS_PER_RUN]
 
 
-def build_tool_and_thread(candidate, original_signal):
+def build_metadata_and_threads(candidate, original_signal):
     sys_prompt = (
-        "You are an elite conversion engineer. Build a standalone, single-file HTML5 interactive "
-        "micro-utility solving the user's exact breaking friction point. "
-        "Design rules: dark charcoal background (#121212), card surface (#1E1E1E), crisp white text "
-        "(#F5F5F5), vibrant electric blue accents (#0066FF), mobile-responsive CSS, zero external "
-        "JS libraries. CRITICAL: Include rich static semantic HTML explanation, exact breakdown/formula "
-        "table, and FAQ text so AI search crawlers (OAI-SearchBot) can index the full value without "
-        "executing JS, alongside working interactive JS inputs/sliders. Include JSON-LD "
-        "SoftwareApplication schema in <head>. Include a high-contrast CTA button linking to "
-        f"'{CTA_URL}' framing The Compression System as the fast execution upgrade. "
-        "Also generate a 4-post Meta Threads narrative sequence (no hashtags, no markdown asterisks) "
-        "with a first-principles hook in post 1, tactical insight in posts 2-3, and the tool URL in post 4. "
-        'Return strict JSON: {"html": "<!DOCTYPE html>...", "meta_description": "...", '
-        '"threads_posts": ["post1", "post2", "post3", "post4"]}'
+        "Generate concise metadata and a 4-post Meta Threads narrative for a micro-utility landing page. "
+        "Threads rules: NO hashtags, NO markdown asterisks or bold syntax, plain conversational text, "
+        "post 1 opens with a sharp first-principles hook, posts 2-3 share practical mechanics, and "
+        "post 4 sets up the diagnostic link. "
+        "Return valid JSON only: "
+        '{"meta_description": "...", "threads_posts": ["post 1", "post 2", "post 3", "post 4"]}'
     )
-    user_prompt = json.dumps({"approved": candidate, "raw_signal": original_signal})
-    raw = call_groq(HEAVY_MODEL, sys_prompt, user_prompt, json_mode=True, temperature=0.35)
+    raw = call_groq(
+        FAST_MODEL,
+        sys_prompt,
+        json.dumps({"approved": candidate, "raw_signal": original_signal}),
+        json_mode=True,
+        temperature=0.35,
+        max_tokens=2048,
+    )
     return json.loads(raw)
+
+
+def build_standalone_html(candidate, meta_description, tool_url, original_signal):
+    sys_prompt = (
+        "Output ONLY a complete, valid, standalone single-file HTML5 document (no markdown fences, no commentary). "
+        "Theme: dark charcoal #121212 background, #1E1E1E cards, #F5F5F5 text, #0066FF electric blue "
+        "accents, mobile-responsive layout, zero external JS libraries. "
+        "Include: "
+        "1) JSON-LD SoftwareApplication schema in <head> with exact 'url': '" + tool_url + "' (never use example.com). "
+        "2) Interactive inputs/sliders with live JS calculation updates. "
+        "3) Static semantic HTML explanation, formula/breakdown table, and FAQ readable without executing JS. "
+        "4) Primary CTA button/link pointing to '" + CTA_URL + "' to upgrade with The Compression System."
+    )
+    user_prompt = json.dumps({
+        "tool_title": candidate.get("tool_title"),
+        "target_keyword": candidate.get("target_keyword"),
+        "angle": candidate.get("angle"),
+        "meta_description": meta_description,
+        "tool_url": tool_url,
+        "raw_signal": original_signal,
+    })
+    raw_html = call_groq(HEAVY_MODEL, sys_prompt, user_prompt, json_mode=False, temperature=0.3, max_tokens=8192)
+    return clean_html_output(raw_html)
+
+
+def load_registry(path="tools/registry.json"):
+    if not os.path.exists(path):
+        return [], "list"
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if isinstance(data, list):
+            return data, "list"
+        if isinstance(data, dict) and isinstance(data.get("tools"), list):
+            return data["tools"], "dict"
+    except Exception as e:
+        print(f"[WARN] Could not parse {path}: {e}")
+    return [], "list"
+
+
+def save_registry(items, container_type, path="tools/registry.json"):
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    payload = {"tools": items} if container_type == "dict" else items
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(payload, f, indent=2)
+
+
+def is_expired_ambush(item, now):
+    if item.get("origin") != "ambush":
+        return False
+    created_str = item.get("created_at")
+    if not created_str:
+        return False
+    try:
+        created_dt = datetime.fromisoformat(created_str.replace("Z", "+00:00"))
+        if created_dt.tzinfo is None:
+            created_dt = created_dt.replace(tzinfo=timezone.utc)
+        return (now - created_dt) > timedelta(days=AMBUSH_MAX_AGE_DAYS)
+    except Exception:
+        return False
+
+
+def merge_and_prune_registry(existing_items, new_ambush_items):
+    now = datetime.now(timezone.utc)
+    expired_slugs = set()
+    active_items = []
+
+    for item in existing_items:
+        slug = item.get("slug", "")
+        if is_expired_ambush(item, now):
+            if slug:
+                expired_slugs.add(slug)
+                html_path = f"tools/{slug}.html"
+                if os.path.exists(html_path):
+                    os.remove(html_path)
+                    print(f"[PRUNE] Removed expired ambush tool: {html_path}")
+            continue
+        active_items.append(item)
+
+    by_slug = {item.get("slug"): item for item in active_items if item.get("slug")}
+    for new_item in new_ambush_items:
+        by_slug[new_item["slug"]] = new_item
+
+    merged = list(by_slug.values())
+    return merged, expired_slugs
+
+
+def update_sitemap_additively(active_ambush_slugs, expired_ambush_slugs, sitemap_path="sitemap.xml"):
+    ns_uri = "http://www.sitemaps.org/schemas/sitemap/0.9"
+    ET.register_namespace("", ns_uri)
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    entries = {}  # loc -> lastmod
+    if os.path.exists(sitemap_path):
+        try:
+            tree = ET.parse(sitemap_path)
+            root = tree.getroot()
+            for url_el in root.findall(f"{{{ns_uri}}}url"):
+                loc_el = url_el.find(f"{{{ns_uri}}}loc")
+                lastmod_el = url_el.find(f"{{{ns_uri}}}lastmod")
+                if loc_el is not None and loc_el.text:
+                    loc = loc_el.text.strip()
+                    lastmod = lastmod_el.text.strip() if (lastmod_el is not None and lastmod_el.text) else today
+                    entries[loc] = lastmod
+        except Exception as e:
+            print(f"[WARN] Could not parse existing {sitemap_path}: {e}")
+
+    # Ensure core pages stay present without clobbering existing lastmod dates
+    entries.setdefault(f"{BASE_URL}/", today)
+    entries.setdefault(f"{BASE_URL}/tools/", today)
+
+    # Remove expired ambush URLs
+    for slug in expired_ambush_slugs:
+        entries.pop(f"{BASE_URL}/tools/{slug}.html", None)
+
+    # Add or refresh active ambush URLs
+    for slug in active_ambush_slugs:
+        entries[f"{BASE_URL}/tools/{slug}.html"] = today
+
+    lines = [
+        '<?xml version="1.0" encoding="UTF-8"?>',
+        f'<urlset xmlns="{ns_uri}">',
+    ]
+    for loc, lastmod in entries.items():
+        lines.append(f"  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>")
+    lines.append("</urlset>")
+
+    with open(sitemap_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
 
 def ping_indexnow(urls):
@@ -97,7 +242,10 @@ def ping_indexnow(urls):
         req = urllib.request.Request(
             endpoint,
             data=json.dumps(payload).encode("utf-8"),
-            headers={"Content-Type": "application/json; charset=utf-8"},
+            headers={
+                "Content-Type": "application/json; charset=utf-8",
+                "User-Agent": USER_AGENT,
+            },
         )
         with urllib.request.urlopen(req, timeout=15) as resp:
             print(f"[OK] IndexNow status: {resp.status}")
@@ -105,123 +253,91 @@ def ping_indexnow(urls):
         print(f"[WARN] IndexNow ping failed: {e}")
 
 
-def prune_and_save_registry(tools_list):
-    now = datetime.now(timezone.utc)
-    kept = []
-    for item in tools_list:
-        created_str = item.get("created_at")
-        origin = item.get("origin", "evergreen")
-        max_age_days = 21 if origin == "ambush" else 35
-
-        if created_str:
-            try:
-                created_dt = datetime.fromisoformat(created_str.replace("Z", "+00:00"))
-                if (now - created_dt) > timedelta(days=max_age_days):
-                    file_path = f"tools/{item['slug']}.html"
-                    if os.path.exists(file_path):
-                        os.remove(file_path)
-                    print(f"[PRUNE] Removed expired {origin} tool: {item['slug']}")
-                    continue
-            except Exception:
-                pass
-        kept.append(item)
-
-    os.makedirs("tools", exist_ok=True)
-    with open("tools/registry.json", "w", encoding="utf-8") as f:
-        json.dump(kept, f, indent=2)
-    return kept
-
-
-def rebuild_sitemap(kept_tools):
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    urls = [
-        f"  <url><loc>{BASE_URL}/</loc><lastmod>{today}</lastmod></url>",
-        f"  <url><loc>{BASE_URL}/tools/</loc><lastmod>{today}</lastmod></url>",
-    ]
-    for t in kept_tools:
-        lastmod = (t.get("created_at") or today)[:10]
-        urls.append(
-            f"  <url><loc>{BASE_URL}/tools/{t['slug']}.html</loc><lastmod>{lastmod}</lastmod></url>"
-        )
-    xml = (
-        '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "\n".join(urls)
-        + "\n</urlset>\n"
-    )
-    with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(xml)
-
-
 def main():
     if not GROQ_API_KEY:
         print("[ERROR] Missing GROQ_API_KEY")
         return
 
-    with open("data/ambush_candidates.json", "r", encoding="utf-8") as f:
+    candidates_path = "data/ambush_candidates.json"
+    if not os.path.exists(candidates_path):
+        print(f"[INFO] No {candidates_path} found; nothing to compile.")
+        return
+
+    with open(candidates_path, "r", encoding="utf-8") as f:
         candidates = json.load(f).get("signals", [])
 
-    registry = []
-    if os.path.exists("tools/registry.json"):
-        with open("tools/registry.json", "r", encoding="utf-8") as f:
-            loaded = json.load(f)
-            registry = loaded if isinstance(loaded, list) else loaded.get("tools", [])
-
-    approved = gatekeeper_filter(candidates)
+    existing_registry, container_type = load_registry("tools/registry.json")
+    approved = gatekeeper_filter(candidates) if candidates else []
     print(f"[INFO] Gatekeeper approved {len(approved)} ambush targets.")
 
     signal_lookup = {s["candidate_slug"]: s for s in candidates}
     new_urls = []
-    threads_queue = []
-
-    if os.path.exists("data/ambush_threads_queue.json"):
-        with open("data/ambush_threads_queue.json", "r", encoding="utf-8") as f:
-            threads_queue = json.load(f)
-
-    os.makedirs("tools", exist_ok=True)
+    new_ambush_items = []
     now_iso = datetime.now(timezone.utc).isoformat()
 
-    for item in approved:
-        slug = re.sub(r"[^a-z0-9-]+", "-", item["candidate_slug"].lower()).strip("-")
-        raw_sig = signal_lookup.get(item["candidate_slug"], {})
+    threads_queue = []
+    queue_path = "data/ambush_threads_queue.json"
+    if os.path.exists(queue_path):
         try:
-            bundle = build_tool_and_thread(item, raw_sig)
-            html_code = bundle.get("html", "")
-            if "<html" not in html_code.lower():
+            with open(queue_path, "r", encoding="utf-8") as f:
+                threads_queue = json.load(f)
+        except Exception:
+            threads_queue = []
+
+    os.makedirs("tools", exist_ok=True)
+
+    for item in approved:
+        slug = re.sub(r"[^a-z0-9-]+", "-", item.get("candidate_slug", "").lower()).strip("-")[:65]
+        if not slug:
+            continue
+        raw_sig = signal_lookup.get(item.get("candidate_slug"), {})
+        tool_url = f"{BASE_URL}/tools/{slug}.html"
+
+        try:
+            meta = build_metadata_and_threads(item, raw_sig)
+            meta_desc = meta.get("meta_description", item.get("angle", ""))
+            html_code = build_standalone_html(item, meta_desc, tool_url, raw_sig)
+
+            if "<!doctype html" not in html_code.lower() and "<html" not in html_code.lower():
+                print(f"[WARN] Invalid HTML output for {slug}; skipping.")
                 continue
 
-            file_path = f"tools/{slug}.html"
-            with open(file_path, "w", encoding="utf-8") as f:
+            with open(f"tools/{slug}.html", "w", encoding="utf-8") as f:
                 f.write(html_code)
 
-            tool_url = f"{BASE_URL}/tools/{slug}.html"
             new_urls.append(tool_url)
-
-            registry.append({
+            new_ambush_items.append({
                 "slug": slug,
-                "title": item["tool_title"],
-                "keyword": item["target_keyword"],
+                "title": item.get("tool_title", slug),
+                "keyword": item.get("target_keyword", ""),
                 "origin": "ambush",
                 "created_at": now_iso,
             })
 
-            posts = bundle.get("threads_posts", [])
-            if posts:
-                posts[-1] = f"{posts[-1]}\n\nRun the free diagnostic here: {tool_url}"
+            posts = meta.get("threads_posts", [])
+            if isinstance(posts, list) and posts:
+                posts[-1] = f"{posts[-1].strip()}\n\nRun the interactive check here: {tool_url}"
                 threads_queue.append({
                     "slug": slug,
                     "created_at": now_iso,
                     "posted": False,
                     "posts": posts,
                 })
+
             print(f"[STRIKE] Compiled ambush tool: {tool_url}")
         except Exception as e:
             print(f"[WARN] Failed compiling {slug}: {e}")
 
-    kept_tools = prune_and_save_registry(registry)
-    rebuild_sitemap(kept_tools)
+    merged_registry, expired_slugs = merge_and_prune_registry(existing_registry, new_ambush_items)
+    save_registry(merged_registry, container_type, "tools/registry.json")
 
-    with open("data/ambush_threads_queue.json", "w", encoding="utf-8") as f:
+    active_ambush_slugs = [
+        x.get("slug") for x in merged_registry if x.get("origin") == "ambush" and x.get("slug")
+    ]
+    update_sitemap_additively(active_ambush_slugs, expired_slugs, "sitemap.xml")
+
+    os.makedirs("data", exist_ok=True)
+    with open(queue_path, "w", encoding="utf-8") as f:
         json.dump(threads_queue, f, indent=2)
 
     ping_indexnow(new_urls)
