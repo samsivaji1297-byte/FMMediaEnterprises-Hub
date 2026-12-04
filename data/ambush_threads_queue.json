@@ -9,5 +9,27 @@
       "Add your revenue per million tokens and watch the ROI flip in seconds. Spot the break\u2011even point and decide if scaling makes sense before you buy hardware.",
       "Unlock the full estimator here: https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/go/compression/?wanted=true&utm_source=ambush_tool\n\nRun the free diagnostic here: https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/unmodified-748b-deepseek-v4-1-flash-on-one-rtx-4090.html"
     ]
+  },
+  {
+    "slug": "doordash-breach",
+    "created_at": "2026-12-04T00:44:37.143194+00:00",
+    "posted": false,
+    "posts": [
+      "Every dollar you lose in a breach is a dollar you never earned. Imagine your cash flow, your reputation, and your legal bills all collapsing in a single moment.",
+      "Our calculator walks you through three key steps: input the breach size, choose your industry, and see a detailed cost breakdown\u2014losses, fines, and recovery expenses.",
+      "Then we add a risk multiplier based on your compliance level and the breach type, giving you a realistic total impact and a clear action plan.",
+      "Ready to see your numbers? Click the link to run the free assessment and protect your business before the next breach hits.\n\nRun the interactive check here: https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/doordash-breach.html"
+    ]
+  },
+  {
+    "slug": "macos-27-3-new-accessibility-permission-warning-is-beyond-ri",
+    "created_at": "2026-12-04T00:44:37.143194+00:00",
+    "posted": false,
+    "posts": [
+      "Why every solo dev should audit their app's accessibility permissions before the next macOS update. It\u2019s not just about compliance\u2014unnecessary permissions expose users and create maintenance headaches.",
+      "First, run the audit tool. It scans your bundle for any frameworks that request Accessibility. Then review the list and remove unused frameworks or add explicit usage descriptions to keep the app lean.",
+      "Next, test on a clean machine. If the app still requests permissions, you know something is still flagged. Use the tool\u2019s report to pinpoint the culprit and adjust your code accordingly.",
+      "Want to see if your app is over-permissioned? Try the free audit now: https://example.com/audit?slug=macos-27-3-new-accessibility-permission-warning-is-beyond-ri\n\nRun the interactive check here: https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/macos-27-3-new-accessibility-permission-warning-is-beyond-ri.html"
+    ]
   }
 ]
