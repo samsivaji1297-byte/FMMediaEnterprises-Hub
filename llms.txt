@@ -10,13 +10,20 @@ Last Updated: 2026-12-04
 - [Partner Syndicate](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/partners/): Affiliate onboarding vault with pre-loaded referral copy for FM Frameworks products.
 
 ## Interactive Diagnostic Tools
-- [Data Breach Impact Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/doordash-breach/): Interactive diagnostic calculator and execution utility.
-- [MacOS Accessibility Permission Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/macos-27-3-new-accessibility-permission-warning-is-beyond-ri/): Interactive diagnostic calculator and execution utility.
-- [Capital Gains Tax Estimator for Homeowners](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/john-curtis-capital-gains-bill/): Interactive diagnostic calculator and execution utility.
-- [Personal Finance in Claude](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/personal-finance-in-claude/): Interactive diagnostic calculator and execution utility.
-- [Mindset Shift Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-shift-diagnostic/): Identify the exact mindset adjustments you need to unlock personal sovereignty.
-- [Creator Earnings Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/creator-earnings-calculator/): Estimate monthly revenue from digital creator platforms and plan scaling strategies.
-- [Wealth Building Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-calculator/): Calculate how much you need to save and invest to achieve financial sovereignty.
+- [Mindset Discipline Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-discipline-diagnostic/): Assess your emotional control and discipline level in minutes.
+- [Digital Product Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-revenue-calculator/): Estimate profit from a digital product after platform fees and marketing spend.
+- [Personal Finance Runway Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/personal-finance-runway-calculator/): Calculate how many months your savings will sustain your lifestyle.
+- [Focus Waste Execution Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/focus-waste-execution-audit/): Audit how much of your day is spent in deep versus shallow work.
+- [Masculinity Identity Scorecard](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/masculinity-identity-scorecard/): Score your personal definition of masculinity against modern standards.
+- [Gumroad Launch Scorecard](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/gumroad-launch-scorecard/): Score your Gumroad product launch readiness across copy, funnel, and traffic.
+- [Wealth‑Building Potential Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-potential-analyzer/): Estimate your capacity to generate wealth based on income, savings, and leverage.
+- [Dopamine Detox Efficiency Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/dopamine-detox-efficiency-planner/): Plan a 7‑day dopamine detox and measure its impact on focus and mood.
+- [Self‑Recognition Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-recognition-audit/): Audit how well you recognize and reward your own achievements.
+- [Pricing Strategy Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/pricing-strategy-analyzer/): Analyze optimal pricing tiers for your digital product based on value and market data.
+- [Wealth‑Building Quick‑Start Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-quick-start-analyzer/): Analyze fast‑track wealth strategies tailored to your current resources.
+- [Workflow Bottleneck Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/workflow-bottleneck-diagnostic/): Diagnose the biggest bottlenecks draining your productivity and get actionable fixes.
+- [Mindset Shift Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-shift-planner/): Plan daily practices to shift from employee to entrepreneurial mindset.
+- [Solo Operator Revenue Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/solo-operator-revenue-planner/): Plan monthly revenue targets for a solo‑operator digital business.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
