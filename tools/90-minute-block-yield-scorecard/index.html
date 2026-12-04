@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>90-Minute Block Yield Scorecard | 90-Minute Execution Yield (0–100)</title>
+  <meta name="description" content="Grade your 90-Minute Execution Yield (0–100), pinpoint your primary execution bottleneck, and compress output with zero overhead." />
+  <link rel="canonical" href="https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/90-minute-block-yield-scorecard/" />
+  <meta property="og:title" content="90-Minute Block Yield Scorecard" />
+  <meta property="og:description" content="Calculate your 90-Minute Execution Yield (0–100) and isolate your primary execution bottleneck in 30 seconds." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/90-minute-block-yield-scorecard/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "90-Minute Block Yield Scorecard",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "description": "Interactive diagnostic calculator that scores 90-Minute Execution Yield from 0 to 100, identifies primary execution bottlenecks, and outputs a zero-overhead compression protocol.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #121212;
+      --surface: #1E1E1E;
+      --surface-elevated: #252525;
+      --border: #2E2E2E;
+      --text: #F5F5F5;
+      --text-muted: #A3A3A3;
+      --accent: #0066FF;
+      --accent-hover: #0052CC;
+      --accent-glow: rgba(0, 102, 255, 0.18);
+      --danger: #EF4444;
+      --warn: #F59E0B;
+      --ok: #10B981;
+      --radius: 12px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.55;
+      padding: 24px 16px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .topbar a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .topbar a:hover {
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: #60A5FA;
+      border: 1px solid rgba(0, 102, 255, 0.35);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 640px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .field-val {
+      font-family: var(--mono);
+      color: #60A5FA;
+      font-size: 0.95rem;
+    }
+
+    .field-hint {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      background: #2E2E2E;
+      border-radius: 999px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--text);
+      cursor: pointer;
+    }
+
+    select, input[type="text"] {
+      width: 100%;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: var(--font);
+      outline: none;
+    }
+
+    select:focus, input[type="text"]:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 14px 20px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 22px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    .results {
+      display: none;
+      border-color: rgba(0, 102, 255, 0.45);
+    }
+
+    .results.active {
+      display: block;
+    }
+
+    .score-banner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .score-number {
+      font-family: var(--mono);
+      font-size: 3.1rem;
+      font-weight: 800;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .score-number span {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .bottleneck-box {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      max-width: 340px;
+    }
+
+    .bottleneck-tag {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #60A5FA;
+      margin-top: 2px;
+    }
+
+    .protocol-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 22px;
+    }
+
+    .protocol-list li {
+      background: var(--surface-elevated);
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.93rem;
+    }
+
+    .actions-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .actions-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 16px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: background 0.15s ease;
+    }
+
+    .btn-cta:hover {
+      background: var(--accent-hover);
+    }
+
+    .receipt-preview {
+      margin-top: 18px;
+      background: #141414;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .direct-answer {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 18px;
+      margin-top: 24px;
+    }
+
+    .direct-answer strong {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <a href="../../">← FM Media Enterprises Hub</a>
+      <span>Zero-Overhead Leverage</span>
+    </div>
+
+    <span class="badge">90-Minute Execution Diagnostic</span>
+    <h1>90-Minute Block Yield Scorecard</h1>
+    <p class="subtitle">
+      Grade your <strong>90-Minute Execution Yield (0–100)</strong>, isolate the exact bottleneck bleeding output, and lock in your next-block compression fix.
+    </p>
+
+    <div class="card">
+      <div class="grid">
+        <div class="field" style="grid-column: 1 / -1;">
+          <div class="field-header">
+            <label for="targetName">Block Target Deliverable</label>
+          </div>
+          <input type="text" id="targetName" placeholder="e.g., Ship landing page, publish 4-post sequence, wire guardrail script" />
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="clarity">Target Definition Clarity</label>
+            <span class="field-val" id="clarityVal">8 / 10</span>
+          </div>
+          <input type="range" id="clarity" min="1" max="10" value="8" />
+          <span class="field-hint">1 = vague browsing · 10 = single binary finish line</span>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="focusMins">Uninterrupted Focus Minutes</label>
+            <span class="field-val" id="focusMinsVal">70 min</span>
+          </div>
+          <input type="range" id="focusMins" min="0" max="90" step="5" value="70" />
+          <span class="field-hint">Actual deep execution minutes inside the 90m window</span>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="switches">Context Switches &amp; Tab Bleed</label>
+            <span class="field-val" id="switchesVal">2</span>
+          </div>
+          <input type="range" id="switches" min="0" max="12" value="2" />
+          <span class="field-hint">Times you checked feeds, messages, or unrelated tabs</span>
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="outputState">Concrete Shipped Output</label>
+          </div>
+          <select id="outputState">
+            <option value="shipped">Shipped Live / Complete Artifact</option>
+            <option value="partial" selected>Partial Draft / In-Progress Build</option>
+            <option value="none">Zero Artifact (Planning / Tweaking Loop)</option>
+          </select>
+          <span class="field-hint">Did an irreversible asset exist when the timer hit 90:00?</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" id="calculateBtn" type="button">Calculate 90-Minute Execution Yield</button>
+    </div>
+
+    <div class="card results" id="resultsCard" aria-live="polite">
+      <div class="score-banner">
+        <div>
+          <div class="score-label">90-Minute Execution Yield</div>
+          <div class="score-number" id="yieldScore">0<span> / 100</span></div>
+        </div>
+        <div class="bottleneck-box">
+          <div class="score-label">Primary Bottleneck Tag</div>
+          <div class="bottleneck-tag" id="bottleneckTag">—</div>
+        </div>
+      </div>
+
+      <div class="score-label">Next-Block Compression Protocol</div>
+      <ul class="protocol-list" id="protocolList"></ul>
+
+      <div class="actions-row">
+        <button class="btn-secondary" id="copyScorecardBtn" type="button">Copy Scorecard Log</button>
+        <a class="btn-cta" id="offerCta" href="https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/go/compression/?wanted=true&utm_source=scorecard&utm_medium=tool&utm_campaign=90min_yield" target="_blank" rel="noopener">
+          Compress Output: The Compression System →
+        </a>
+      </div>
+
+      <pre class="receipt-preview" id="receiptPreview"></pre>
+    </div>
+
+    <div class="direct-answer">
+      <strong>Benchmark Summary:</strong> A high <strong>90-Minute Execution Yield</strong> comes from a single defined output, uninterrupted focus minutes, zero tab bleed, and zero-overhead leverage rather than longer hours. Bookmark this scorecard and grade every 90-minute rep to eliminate drift.
+    </div>
+  </div>
+
+  <script>
+    const clarityEl = document.getElementById("clarity");
+    const focusMinsEl = document.getElementById("focusMins");
+    const switchesEl = document.getElementById("switches");
+    const outputStateEl = document.getElementById("outputState");
+    const targetNameEl = document.getElementById("targetName");
+
+    const clarityVal = document.getElementById("clarityVal");
+    const focusMinsVal = document.getElementById("focusMinsVal");
+    const switchesVal = document.getElementById("switchesVal");
+
+    clarityEl.addEventListener("input", () => {
+      clarityVal.textContent = `${clarityEl.value} / 10`;
+    });
+
+    focusMinsEl.addEventListener("input", () => {
+      focusMinsVal.textContent = `${focusMinsEl.value} min`;
+    });
+
+    switchesEl.addEventListener("input", () => {
+      switchesVal.textContent = switchesEl.value;
+    });
+
+    function diagnoseBlock() {
+      const clarity = Number(clarityEl.value);
+      const focusMins = Number(focusMinsEl.value);
+      const switches = Number(switchesEl.value);
+      const outputState = outputStateEl.value;
+      const target = targetNameEl.value.trim() || "Untitled 90-Minute Block";
+
+      const clarityPts = (clarity / 10) * 20;
+      const focusPts = (focusMins / 90) * 35;
+      const switchPenalty = Math.min(20, switches * 2.2);
+      const focusDisciplinePts = Math.max(0, 20 - switchPenalty);
+      const outputPts = outputState === "shipped" ? 25 : outputState === "partial" ? 12 : 0;
+
+      const rawScore = Math.round(clarityPts + focusPts + focusDisciplinePts + outputPts);
+      const score = Math.max(0, Math.min(100, rawScore));
+
+      let bottleneck = "Zero-Overhead Execution Cadence";
+      let protocols = [];
+
+      if (outputState === "none") {
+        bottleneck = "Over-Engineering & Patchwork Loop";
+        protocols = [
+          "Freeze architecture tweaks before minute 1 and define one binary shipped file.",
+          "Cut setup friction so execution starts inside the first 120 seconds.",
+          "Deploy The Compression System to package repeatable output in a single 90-minute window."
+        ];
+      } else if (switches >= 4) {
+        bottleneck = "Context & Tab Bleed";
+        protocols = [
+          "Close all non-execution tabs and lock phone out of reach for 90 minutes.",
+          "Keep a scratchpad beside you to dump stray ideas without switching windows.",
+          "Re-score your next block immediately at 90:00 and keep switches under 2."
+        ];
+      } else if (clarity <= 5) {
+        bottleneck = "Vague Target Definition";
+        protocols = [
+          "Write the exact deliverable filename or URL at the top of the block before starting.",
+          "Strip secondary nice-to-have tasks until only one finish line remains.",
+          "Follow The 90-Minute Protocol to lock daily single-target execution."
+        ];
+      } else if (focusMins < 55) {
+        bottleneck = "Fragmented Sprint Continuity";
+        protocols = [
+          "Batch communication and admin checks strictly outside your 90-minute window.",
+          "Use a hard 90-minute countdown timer with zero mid-block task switching.",
+          "Aim for 75+ uninterrupted minutes on the next rep to push Yield past 85."
+        ];
+      } else if (score >= 80) {
+        bottleneck = "High-Leverage Output (Ready to Scale)";
+        protocols = [
+          "Deploy The Compression System to turn high-yield 90-minute blocks into sellable assets.",
+          "Standardize this exact cadence daily via The 90-Minute Protocol.",
+          "Eliminate remaining low-leverage manual steps to widen zero-overhead output."
+        ];
+      } else {
+        bottleneck = "Partial Ship Drag";
+        protocols = [
+          "Scope the deliverable 30% tighter so it reaches 'Shipped Live' inside 90 minutes.",
+          "Eliminate manual copy-paste stitching in favor of complete single-pass execution.",
+          "Log your 0–100 Yield score after every block to track compounding lift."
+        ];
+      }
+
+      document.getElementById("yieldScore").innerHTML = `${score}<span> / 100</span>`;
+      document.getElementById("bottleneckTag").textContent = bottleneck;
+
+      const listEl = document.getElementById("protocolList");
+      listEl.innerHTML = protocols.map(item => `<li>${item}</li>`).join("");
+
+      const today = new Date().toISOString().slice(0, 10);
+      const receipt = [
+        `90-MINUTE BLOCK YIELD SCORECARD | ${today}`,
+        `Target: ${target}`,
+        `90-Minute Execution Yield: ${score}/100`,
+        `Primary Bottleneck: ${bottleneck}`,
+        `Metrics: Clarity ${clarity}/10 | Focus ${focusMins}/90m | Switches ${switches} | Output ${outputState.toUpperCase()}`,
+        `Next Fix: ${protocols[0]}`,
+        `Tool: https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/90-minute-block-yield-scorecard/`
+      ].join("\n");
+
+      document.getElementById("receiptPreview").textContent = receipt;
+      document.getElementById("resultsCard").classList.add("active");
+    }
+
+    document.getElementById("calculateBtn").addEventListener("click", diagnoseBlock);
+
+    document.getElementById("copyScorecardBtn").addEventListener("click", async () => {
+      const text = document.getElementById("receiptPreview").textContent;
+      const btn = document.getElementById("copyScorecardBtn");
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = "Copied Scorecard Log ✓";
+        setTimeout(() => { btn.textContent = "Copy Scorecard Log"; }, 2000);
+      } catch (err) {
+        btn.textContent = "Select & Copy Above";
+      }
+    });
+  </script>
+</body>
+</html>
