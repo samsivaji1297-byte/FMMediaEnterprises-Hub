@@ -4,6 +4,7 @@ import html
 import shutil
 from datetime import datetime, timezone
 from guardrails import (
+    GuardrailError,
     load_existing_registry,
     merge_registry_entries,
     guarded_write_registry,
@@ -14,6 +15,7 @@ from guardrails import (
 DEFAULT_BASE_URL = "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub"
 TOOLS_DIR = "tools"
 REGISTRY_PATH = os.path.join(TOOLS_DIR, "registry.json")
+MIN_REGISTRY_UTILITIES = 17
 MAX_REGISTRY_UTILITIES = 100
 MAX_NEW_PER_RUN = 3
 PRUNE_AFTER_DAYS = 35
@@ -314,18 +316,12 @@ def is_valid_new_slug(slug, active_slugs):
 
 
 def load_persistent_registry():
-    if not os.path.exists(REGISTRY_PATH):
-        return []
     try:
-        with open(REGISTRY_PATH, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if isinstance(data, list):
-            return [u for u in data if isinstance(u, dict) and u.get("slug")]
-        if isinstance(data, dict) and isinstance(data.get("utilities"), list):
-            return [u for u in data["utilities"] if isinstance(u, dict) and u.get("slug")]
-    except Exception as e:
-        print(f"[Registry] Failed to read {REGISTRY_PATH}; rebuilding from validated_demand.json: {e}")
-    return []
+        entries = load_existing_registry(REGISTRY_PATH)
+        return [u for u in entries if isinstance(u, dict) and u.get("slug")]
+    except GuardrailError as e:
+        print(f"[Registry][ERROR] {e}")
+        raise
 
 
 def _find_page_metrics(slug, gsc_page_metrics):
@@ -339,35 +335,28 @@ def _find_page_metrics(slug, gsc_page_metrics):
 
 def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
     """
-    Daily-safe persistence:
-    - Pins winners permanently (GSC clicks > 0 or impressions >= 10).
-    - Protects all new URLs for PRUNE_AFTER_DAYS (35 days) and never prunes while site GSC is cold.
-    - Prunes unpinned pages >= 35 days old with 0 clicks and < 5 impressions once GSC is active.
-    - Blocks vague, navigational, or >=70% overlapping brand-new slugs before adding to registry.
-    - Adds up to MAX_NEW_PER_RUN (3) new utilities per daily run after initial bootstrap.
+    Additive, anti-shrinkage registry merger wired to guardrails.py:
+    - Preserves 100% of existing slugs (zero silent pruning or shrinkage).
+    - Pins GSC winners permanently (clicks > 0 or impressions >= 10).
+    - Gates brand-new slugs through is_valid_new_slug() and MAX_NEW_PER_RUN (3) per run.
+    - Merges additively via guardrails.merge_registry_entries().
     """
-    now = datetime.now(timezone.utc)
-    now_iso = now.isoformat().replace("+00:00", "Z")
+    now_iso = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
     gsc_active = isinstance(gsc_page_metrics, dict) and len(gsc_page_metrics) > 0
     effective_new_cap = MAX_REGISTRY_UTILITIES if len(existing_utils) == 0 else MAX_NEW_PER_RUN
 
-    kept = []
+    preserved_existing = []
     seen_slugs = set()
-    pruned_slugs = []
 
     for u in existing_utils:
+        if not isinstance(u, dict):
+            continue
         slug = str(u.get("slug", "")).strip()
         if not slug or slug in seen_slugs:
             continue
         item = dict(u)
-        created_str = item.get("created_at") or now_iso
-        item["created_at"] = created_str
-
-        try:
-            created_dt = datetime.fromisoformat(created_str.replace("Z", "+00:00"))
-        except Exception:
-            created_dt = now
-        age_days = max(0, (now - created_dt).days)
+        if not item.get("created_at"):
+            item["created_at"] = now_iso
 
         metrics = _find_page_metrics(slug, gsc_page_metrics)
         clicks = int((metrics or {}).get("clicks", 0))
@@ -375,14 +364,11 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
         if clicks > 0 or impressions >= 10:
             item["pinned"] = True
 
-        if (not item.get("pinned")) and gsc_active and age_days >= PRUNE_AFTER_DAYS and clicks == 0 and impressions < 5:
-            pruned_slugs.append(slug)
-            continue
-
         seen_slugs.add(slug)
-        kept.append(item)
+        preserved_existing.append(item)
 
-    by_slug = {u["slug"]: u for u in kept}
+    approved_incoming = []
+    known_slugs = set(seen_slugs)
     added_count = 0
     updated_count = 0
     skipped_new_count = 0
@@ -393,59 +379,53 @@ def merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics):
         slug = str(u.get("slug", "")).strip()
         if not slug:
             continue
-        if slug in by_slug:
-            existing_item = by_slug[slug]
-            updated = dict(u)
-            updated["created_at"] = existing_item["created_at"]
-            if existing_item.get("pinned"):
-                updated["pinned"] = True
-            by_slug[slug] = updated
+        if slug in seen_slugs:
+            approved_incoming.append(dict(u))
             updated_count += 1
-        elif len(by_slug) < MAX_REGISTRY_UTILITIES and added_count < effective_new_cap:
-            if not is_valid_new_slug(slug, by_slug.keys()):
+        elif len(known_slugs) < MAX_REGISTRY_UTILITIES and added_count < effective_new_cap:
+            if not is_valid_new_slug(slug, known_slugs):
                 print(f"[Compiler][Skip] Rejected low-intent or overlapping new slug '{slug}'")
                 skipped_new_count += 1
                 continue
             new_item = dict(u)
-            new_item["created_at"] = now_iso
-            by_slug[slug] = new_item
-            kept.append(new_item)
+            if not new_item.get("created_at"):
+                new_item["created_at"] = now_iso
+            approved_incoming.append(new_item)
+            known_slugs.add(slug)
             added_count += 1
 
-    final_list = [by_slug[u["slug"]] for u in kept]
+    final_list = merge_registry_entries(preserved_existing, approved_incoming)
     pinned_count = sum(1 for u in final_list if u.get("pinned"))
     print(
         f"[Registry] Catalog: {len(final_list)} active | pinned winners: {pinned_count} | "
         f"updated: {updated_count} | newly added: {added_count} (cap/run={effective_new_cap}) | "
-        f"skipped new: {skipped_new_count} | pruned: {len(pruned_slugs)} "
-        f"(gsc_active={gsc_active}, grace={PRUNE_AFTER_DAYS}d)"
+        f"skipped new: {skipped_new_count} | pruned: 0 (anti-shrinkage enforced, gsc_active={gsc_active})"
     )
-    if pruned_slugs:
-        print(f"[Registry] Pruned zero-visibility URLs (>={PRUNE_AFTER_DAYS}d): {pruned_slugs}")
     return final_list
 
 
 def save_persistent_registry(utilities):
-    payload = {
-        "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
-        "count": len(utilities),
-        "utilities": utilities
-    }
-    with open(REGISTRY_PATH, "w", encoding="utf-8") as f:
-        json.dump(payload, f, indent=2)
+    return guarded_write_registry(
+        candidate_entries=utilities,
+        registry_path=REGISTRY_PATH,
+        min_floor=MIN_REGISTRY_UTILITIES,
+        preserve_container_dict=True,
+    )
 
 
 def cleanup_stale_folders(active_slugs):
     if not os.path.isdir(TOOLS_DIR):
         return
-    removed = 0
+    untracked = []
     for entry in os.listdir(TOOLS_DIR):
         full_path = os.path.join(TOOLS_DIR, entry)
         if os.path.isdir(full_path) and entry not in active_slugs:
-            shutil.rmtree(full_path, ignore_errors=True)
-            removed += 1
-    if removed:
-        print(f"[Cleanup] Removed {removed} pruned/stale utility folder(s) from {TOOLS_DIR}/.")
+            untracked.append(entry)
+    if untracked:
+        print(
+            f"[Cleanup] Preserved {len(untracked)} non-registry folder(s) in {TOOLS_DIR}/ "
+            f"(anti-deletion safeguard): {untracked[:10]}"
+        )
 
 
 def _fit_word_range(sentences, min_words=45, max_words=60, pad_sentence=""):
@@ -1129,28 +1109,25 @@ def render_hub_page(utilities):
 
 
 def write_sitemap_and_robots(utilities):
-    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    urls = [
+    existing_urls = load_existing_sitemap_urls("sitemap.xml")
+    desired_urls = [
         f"{BASE_URL}/",
         hub_page_url()
     ] + [utility_page_url(u["slug"]) for u in utilities if u.get("slug")]
 
-    url_entries = "\n".join([
-        f"""  <url>
-    <loc>{u}</loc>
-    <lastmod>{today}</lastmod>
-    <changefreq>weekly</changefreq>
-  </url>"""
-        for u in urls
-    ])
+    candidate_urls = []
+    seen = set()
+    for url in existing_urls + desired_urls:
+        clean = str(url).strip()
+        if clean and clean not in seen:
+            seen.add(clean)
+            candidate_urls.append(clean)
 
-    sitemap_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{url_entries}
-</urlset>"""
-
-    with open("sitemap.xml", "w", encoding="utf-8") as f:
-        f.write(sitemap_xml)
+    guarded_write_sitemap(
+        candidate_urls=candidate_urls,
+        sitemap_path="sitemap.xml",
+        min_floor=MIN_REGISTRY_UTILITIES,
+    )
 
     robots_txt = f"""User-agent: *
 Allow: /
@@ -1162,26 +1139,32 @@ Sitemap: {BASE_URL}/sitemap.xml
 
 
 def main():
-    if not os.path.exists("validated_demand.json"):
-        raise FileNotFoundError("validated_demand.json not found. Run demand_harvester.py first.")
-
-    with open("validated_demand.json", "r", encoding="utf-8") as f:
-        data = json.load(f)
-
-    fresh_utilities = data.get("utilities", [])
-    if not fresh_utilities:
-        print("No utilities found in validated_demand.json.")
-        return
-
-    gsc_page_metrics = data.get("gsc_page_metrics", {})
     os.makedirs(TOOLS_DIR, exist_ok=True)
     existing_utilities = load_persistent_registry()
-    existing_slugs = {str(u.get("slug", "")).strip() for u in existing_utilities if u.get("slug")}
+
+    fresh_utilities = []
+    gsc_page_metrics = {}
+    if os.path.exists("validated_demand.json"):
+        try:
+            with open("validated_demand.json", "r", encoding="utf-8") as f:
+                data = json.load(f)
+            fresh_utilities = data.get("utilities", []) if isinstance(data, dict) else []
+            gsc_page_metrics = data.get("gsc_page_metrics", {}) if isinstance(data, dict) else {}
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Invalid JSON in validated_demand.json: {exc}") from exc
+    elif not existing_utilities:
+        raise FileNotFoundError("validated_demand.json not found. Run demand_harvester.py first.")
+    else:
+        print("[Compiler][Warn] validated_demand.json not found; recompiling from existing tools/registry.json.")
+
+    if not fresh_utilities and not existing_utilities:
+        print("No utilities found in validated_demand.json or tools/registry.json.")
+        return
 
     utilities = merge_and_prune_utilities(existing_utilities, fresh_utilities, gsc_page_metrics)
     save_persistent_registry(utilities)
 
-    active_slugs = {u["slug"] for u in utilities}
+    active_slugs = {str(u.get("slug") or "").strip() for u in utilities if u.get("slug")}
     cleanup_stale_folders(active_slugs)
 
     with open(os.path.join(TOOLS_DIR, "index.html"), "w", encoding="utf-8") as f:
@@ -1194,10 +1177,6 @@ def main():
         slug = str(util.get("slug") or "").strip()
         if not slug:
             continue
-        if slug not in existing_slugs and not is_valid_new_slug(slug, existing_slugs):
-            print(f"[Compiler][Skip] Rejected low-intent or overlapping new slug '{slug}'")
-            continue
-        existing_slugs.add(slug)
         util_dir = os.path.join(TOOLS_DIR, slug)
         os.makedirs(util_dir, exist_ok=True)
         out_path = os.path.join(util_dir, "index.html")
