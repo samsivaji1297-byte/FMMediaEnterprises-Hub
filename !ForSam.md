@@ -39,6 +39,9 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 * **Mark 1 Code Base:** [Gemini Chat](https://gemini.google.com/app/a67e705a5752e3ff)
 * **Latest Upgrades:** [AI Studio — publish to blogger py codebase upgrade](https://aistudio.google.com/prompts/18n4Lnm2e6B-MLj0T_GRHvVrZRdpwLVNu)
 
+### `guardrails.py`
+* **Purpose:** Minimum floor check (defaults to 15 so your current baseline can't be wiped out). Anti-shrinkage check (refuses to overwrite if the new count is smaller than the existing count). Slug & URL preservation check (refuses to overwrite if any existing tool slug or sitemap <loc> URL would disappear). Additive merge helper (merges new entries by slug without silently dropping older ones).
+* **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
 
 ---
 ## General Files
