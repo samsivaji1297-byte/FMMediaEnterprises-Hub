@@ -36,3 +36,16 @@ jobs:
           git add tools/ data/ sitemap.xml
           git diff --staged --quiet || git commit -m "chore(ambush): deploy real-time micro-utilities & prune stale"
           git push
+
+      - name: Print Ambush Run Scorecard
+        run: |
+          python - <<'EOF'
+          import json, xml.etree.ElementTree as ET
+          reg = json.load(open("tools/registry.json", encoding="utf-8"))
+          reg_count = len(reg["tools"]) if isinstance(reg, dict) and "tools" in reg else len(reg)
+          root = ET.parse("sitemap.xml").getroot()
+          url_count = len(root.findall("{http://www.sitemaps.org/schemas/sitemap/0.9}url"))
+          print(f"Registry entries: {reg_count}")
+          print(f"Sitemap URLs: {url_count}")
+          EOF
+          grep -E "(New ambush tools:|IndexNow status:)" ambush_compiler.log || true
