@@ -1,11 +1,32 @@
 {
-  "generated_at": "2026-12-04T01:02:41.302742+00:00",
+  "generated_at": "2026-12-04T01:10:24.525979+00:00",
   "count": 34,
   "signals": [
     {
       "source": "google_trends_US",
-      "query": "acc sportsmanship fines clemson virginia",
+      "query": "behemoth",
       "velocity": "1000+",
+      "catalyst_context": "\u2018Behemoth!\u2019 Review: Pedro Pascal at a Charming, Restless Tempo | Pedro Pascal and the team from \u2018Behemoth!\u2019 on their love letter to L.A.\u2019s session musicians | Pedro Pascal finds a home in 'Behemoth!' as a nomadic cellist",
+      "candidate_slug": "behemoth"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "jon watts",
+      "velocity": "200+",
+      "catalyst_context": "\u2018Star Wars\u2019 Screen Tests A Go In Bay Area \u2013 The Dish | Begun, the \u2018Star Wars Episode X\u2019 Casting, Has | Here Are Some of the Rumored Actors Auditioning for Star Wars: Episode 10's Lead Roles",
+      "candidate_slug": "jon-watts"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "tesla autopilot hardware",
+      "velocity": "500+",
+      "catalyst_context": "Musk: HW3 FSD Owners Can Transfer to HW4 With New-Car Discount | Tesla Hardware 3 Owners May Move FSD to New Cars at a Discount, Musk Says | Musk promises Tesla HW3 owners a discount, not the self-driving they paid for",
+      "candidate_slug": "tesla-autopilot-hardware"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "acc sportsmanship fines clemson virginia",
+      "velocity": "2000+",
       "catalyst_context": "ACC penalizes Clemson, Virginia, Virginia Tech, suspends five players | 2 Clemson Players Suspended for South Carolina Scuffle on Video After LaNorris Sellers Hit Late | ACC suspends football players from Clemson, Virginia and Virginia Tech a half each for fighting",
       "candidate_slug": "acc-sportsmanship-fines-clemson-virginia"
     },
@@ -18,10 +39,17 @@
     },
     {
       "source": "google_trends_US",
-      "query": "nebraska volleyball schedule",
-      "velocity": "1000+",
-      "catalyst_context": "VB Preview: NCAA First & Second Round - University of Nebraska - Official Athletics Website | Breaking down SDSU volleyball vs. Miami | #SummitVB Weekly Notes NCAA Tournament Edition",
-      "candidate_slug": "nebraska-volleyball-schedule"
+      "query": "max klare",
+      "velocity": "200+",
+      "catalyst_context": "Eli Stowers or Ollie Gordon II: Who Should I Start in Week 13? Fantasy Football | Who Should I Start for Fantasy Football Week 12? Travis Kelce, Colston Loveland, Dallas Goedert, Sam LaPorta, Dalton Kincaid, Jake Ferguson, Dawson Knox, Rome Odunze, Luther Burden III | Jalen McMillan or Kaytron Allen: Who Should I Start in Week 13? Fantasy Football",
+      "candidate_slug": "max-klare"
+    },
+    {
+      "source": "google_trends_US",
+      "query": "uk volleyball",
+      "velocity": "200+",
+      "catalyst_context": "No. 1-Seeded Cards Open NCAA Tournament Against Southeast Missouri State | Skinner, Volleyball Cats Ready for NCAA Tournament | No. 1 Kentucky VB hosts Furman for NCAA Tournament first-round matchup",
+      "candidate_slug": "uk-volleyball"
     },
     {
       "source": "google_trends_US",
@@ -32,45 +60,45 @@
     },
     {
       "source": "google_trends_US",
-      "query": "pitt volleyball",
-      "velocity": "200+",
-      "catalyst_context": "Follow Live: #1 Pitt Volleyball vs. Coppin State | What more can Olivia Babcock do to bring Pitt its first NCAA volleyball title? | The dominance of Pitt women\u2019s volleyball in their quest for a national championship",
-      "candidate_slug": "pitt-volleyball"
-    },
-    {
-      "source": "google_trends_US",
-      "query": "john curtis capital gains bill",
+      "query": "nebraska volleyball schedule",
       "velocity": "1000+",
-      "catalyst_context": "New Bill Would Double the Capital Gains Tax Exclusion for Homeowners | Warner introduces bill to lower tax burden for longtime homeowners, open housing market | The Home Equity Tax Trap: Outdated Capital Gains Rules Keep 600,000 Homes Off the Market Each Year, Study Finds",
-      "candidate_slug": "john-curtis-capital-gains-bill"
+      "catalyst_context": "VB Preview: NCAA First & Second Round - University of Nebraska - Official Athletics Website | Breaking down SDSU volleyball vs. Miami | #SummitVB Weekly Notes NCAA Tournament Edition",
+      "candidate_slug": "nebraska-volleyball-schedule"
     },
     {
       "source": "google_trends_US",
       "query": "dawn staley",
-      "velocity": "200+",
+      "velocity": "500+",
       "catalyst_context": "Tessa Johnson has become the sharpshooter Dawn Staley\u2019s Gamecocks depend on | Tessa Johnson of South Carolina is AP women\u2019s college basketball player of the week | South Carolina women's basketball star labeled as taking \"biggest jump\" in National Player of the Year race",
       "candidate_slug": "dawn-staley"
     },
     {
-      "source": "google_trends_US",
-      "query": "women's college basketball",
-      "velocity": "1000+",
-      "catalyst_context": "Florida's Tammi Reiss cites 'culture,' 'standards' in decision to dismiss players | Florida women\u2019s basketball dismisses three players, including star guard Kiyomi McMiller | Gainesville Police investigate fight involving UF women\u2019s basketball players; sworn complaint filed against Kiyomi McMiller",
-      "candidate_slug": "women-s-college-basketball"
+      "source": "google_trends_AU",
+      "query": "penrith weather",
+      "velocity": "100+",
+      "catalyst_context": "Weather report for Penrith | Weather report for Penrith | Weather report for Penrith",
+      "candidate_slug": "penrith-weather"
     },
     {
-      "source": "google_trends_US",
-      "query": "cavaliers vs bulls",
-      "velocity": "20000+",
-      "catalyst_context": "Cavs at Bulls Through the Lens | Cleveland Cavaliers vs. Chicago Bulls Live NBA Updates, Scores and Highlights | Cavs at Bulls: Preview, how to watch, odds, and injury report",
-      "candidate_slug": "cavaliers-vs-bulls"
+      "source": "google_trends_AU",
+      "query": "masood zakaria",
+      "velocity": "100+",
+      "catalyst_context": "Sydney underworld figure\u2019s murder charges dropped in bombshell plea deal | Bombshell as murder charges dropped against alleged Alameddine figure",
+      "candidate_slug": "masood-zakaria"
     },
     {
-      "source": "google_trends_US",
-      "query": "abortion",
-      "velocity": "1000+",
-      "catalyst_context": "Ohio bill requiring school students to watch anti-abortion video is heading to Gov. DeWine's desk | Legislators pass \u2018Baby Olivia Act\u2019 requiring schools to show anti-abortion group\u2019s video | Ohio lawmakers approve bill requiring pro-life video to be shown in schools",
-      "candidate_slug": "abortion"
+      "source": "google_trends_AU",
+      "query": "scott selwood",
+      "velocity": "100+",
+      "catalyst_context": "AFL great engaged, ex reveals \u2018blindside\u2019",
+      "candidate_slug": "scott-selwood"
+    },
+    {
+      "source": "google_trends_AU",
+      "query": "stanley tucci",
+      "velocity": "100+",
+      "catalyst_context": "\u2018MobLand\u2019 Adds Stanley Tucci As Series Regular, Confirms Season 3 Returning Cast | Tom Hardy\u2019s \u2018MobLand\u2019 Officially Casts \u2018Hunger Games\u2019 Star as the Series\u2019 Biggest Villain Yet | TV News: Mobland, Body, Drop, Emily, Samurai",
+      "candidate_slug": "stanley-tucci"
     },
     {
       "source": "google_trends_AU",
@@ -88,17 +116,17 @@
     },
     {
       "source": "google_trends_AU",
-      "query": "law",
-      "velocity": "200+",
-      "catalyst_context": "King County judge blocks WA Initiative 638 implementation | Judge Blocks Washington State\u2019s Transgender Sports Ban for Now | Students rally at Bellingham City Hall while awaiting court decision on I-638",
-      "candidate_slug": "law"
+      "query": "woolworths group",
+      "velocity": "500+",
+      "catalyst_context": "Breaking: Woolworths misled customers with fake discounts, court finds | Woolies found to have misled millions with \"prices dropped\" campaign | Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds",
+      "candidate_slug": "woolworths-group"
     },
     {
       "source": "google_trends_AU",
-      "query": "woolworths group",
+      "query": "law",
       "velocity": "200+",
-      "catalyst_context": "Woolworths misled Australian shoppers by promoting illusory discounts, federal court finds | Woolies to pay the price for faking discounts | Supermarket prices leaving shoppers worse off; more ball-tampering allegations; and the PM\u2019s reading list",
-      "candidate_slug": "woolworths-group"
+      "catalyst_context": "Judge Blocks Washington State\u2019s Transgender Sports Ban for Now | King County judge blocks WA Initiative 638 implementation | King County judge could put Washington's voter-approved girls' sports law on hold today",
+      "candidate_slug": "law"
     },
     {
       "source": "google_trends_AU",
@@ -115,93 +143,72 @@
       "candidate_slug": "mclaren-red-bull-14m-showdown"
     },
     {
-      "source": "google_trends_AU",
-      "query": "rams vs chiefs",
-      "velocity": "500+",
-      "catalyst_context": "Week 13 Thursday Night Football highlights: Chiefs to visit the Rams | NFL Thursday Night Football preview: Rams are getting hot, but face another tough game vs. Chiefs | Rams vs. Chiefs prediction: Can LA extend winning streak up against Patrick Mahomes, Kansas City?",
-      "candidate_slug": "rams-vs-chiefs"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "andrew mountbatten-windsor",
-      "velocity": "500+",
-      "catalyst_context": "\u2018No longer appropriate\u2019: Andrew\u2019s reputation cops another blow | Andrew stripped of Freedom of City of London | Andrew Mountbatten-Windsor faces fresh blow after failing \u2018to relinquish\u2019 honour",
-      "candidate_slug": "andrew-mountbatten-windsor"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "new south wales vs western australia",
-      "velocity": "200+",
-      "catalyst_context": "'Wild Thing' Morris delivers hot speed in searing heat | Match summary: New South Wales v Western Australia | 'Wild Thing' Morris back with speed in Sydney scorcher",
-      "candidate_slug": "new-south-wales-vs-western-australia"
-    },
-    {
-      "source": "google_trends_AU",
-      "query": "russia",
-      "velocity": "200+",
-      "catalyst_context": "Rubio warns Ukraine war risks spreading into other countries | Russia isn\u2019t serious about peace in Ukraine, Rubio tells NATO | Rubio warns war risks spreading as Russian drones hit embassies",
-      "candidate_slug": "russia"
-    },
-    {
       "source": "hacker_news",
       "query": "Personal Finance in Claude",
-      "velocity": "points:33",
+      "velocity": "points:34",
       "catalyst_context": "https://claude.com/resources/articles/introducing-personal-finance-in-claude",
       "candidate_slug": "personal-finance-in-claude"
     },
     {
       "source": "hacker_news",
       "query": "Nvidia CEO faces ridicule and rebuke from both parties over affair scandal",
-      "velocity": "points:44",
+      "velocity": "points:49",
       "catalyst_context": "https://www.reuters.com/world/china/us-senators-grill-nvidia-ceo-jensen-huang-over-china-first-public-hearing-2026-12-03/",
       "candidate_slug": "nvidia-ceo-faces-ridicule-and-rebuke-from-both-parties-over-"
     },
     {
       "source": "hacker_news",
       "query": "Jensen Huang Bombs in the Senate",
-      "velocity": "points:62",
+      "velocity": "points:63",
       "catalyst_context": "https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031",
       "candidate_slug": "jensen-huang-bombs-in-the-senate"
     },
     {
       "source": "hacker_news",
+      "query": "Honeypots that hack the hacking agent back",
+      "velocity": "points:27",
+      "catalyst_context": "https://github.com/NebuSec/ArtexPot",
+      "candidate_slug": "honeypots-that-hack-the-hacking-agent-back"
+    },
+    {
+      "source": "hacker_news",
       "query": "Redmond WA Police secretly implemented AI mass surveillance",
-      "velocity": "points:216",
+      "velocity": "points:218",
       "catalyst_context": "https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/",
       "candidate_slug": "redmond-wa-police-secretly-implemented-ai-mass-surveillance"
     },
     {
       "source": "hacker_news",
       "query": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
-      "velocity": "points:160",
+      "velocity": "points:164",
       "catalyst_context": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
       "candidate_slug": "unmodified-748b-deepseek-v4-1-flash-on-one-rtx-4090"
     },
     {
       "source": "hacker_news",
       "query": "How to hard-fork to save most funds in a quantum emergency (2024)",
-      "velocity": "points:122",
+      "velocity": "points:123",
       "catalyst_context": "https://ethresear.ch/t/how-to-hard-fork-to-save-most-users-funds-in-a-quantum-emergency/18901",
       "candidate_slug": "how-to-hard-fork-to-save-most-funds-in-a-quantum-emergency-2"
     },
     {
       "source": "hacker_news",
       "query": "Critical 21-year-old Linux flaw lets hackers bypass firewall rules",
-      "velocity": "points:87",
+      "velocity": "points:88",
       "catalyst_context": "https://www.bleepingcomputer.com/news/security/critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall-rules/",
       "candidate_slug": "critical-21-year-old-linux-flaw-lets-hackers-bypass-firewall"
     },
     {
       "source": "hacker_news",
       "query": "Wikimedia Australia's Indigenous and Cultural Intellectual Property initiative",
-      "velocity": "points:26",
+      "velocity": "points:27",
       "catalyst_context": "https://en.wikipedia.org/wiki/Wikipedia:Village_pump_(WMF)#Serious_concerns_about_Wikimedia_Australia%27s_Indigenous_and_Cultural_Intellectual_Property_initiative",
       "candidate_slug": "wikimedia-australia-s-indigenous-and-cultural-intellectual-p"
     },
     {
       "source": "hacker_news",
       "query": "NixOS 26.11",
-      "velocity": "points:346",
+      "velocity": "points:352",
       "catalyst_context": "https://nixos.org/blog/announcements/2026/nixos-2611/",
       "candidate_slug": "nixos-26-11"
     },
@@ -222,7 +229,7 @@
     {
       "source": "hacker_news",
       "query": "Post-quantum key exchange in Tailscale v1.106",
-      "velocity": "points:280",
+      "velocity": "points:283",
       "catalyst_context": "https://tailscale.com/blog/pqc-key-exchange",
       "candidate_slug": "post-quantum-key-exchange-in-tailscale-v1-106"
     },
@@ -232,13 +239,6 @@
       "velocity": "points:103",
       "catalyst_context": "https://finance.yahoo.com/markets/article/goldman-sachs-is-seeing-the-first-signs-of-ai-taking-american-jobs-191438734.html",
       "candidate_slug": "goldman-sachs-is-seeing-the-first-signs-of-ai-taking-america"
-    },
-    {
-      "source": "hacker_news",
-      "query": "Rex is now publicly available",
-      "velocity": "points:63",
-      "catalyst_context": "https://www.superlogical.com/rex",
-      "candidate_slug": "rex-is-now-publicly-available"
     }
   ]
 }
