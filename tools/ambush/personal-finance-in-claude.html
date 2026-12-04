@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Finance in Claude – AI‑Powered Productivity Tool</title>
+<style>
+:root{
+    --bg:#121212;
+    --card:#1E1E1E;
+    --text:#F5F5F5;
+    --accent:#0066FF;
+    --radius:8px;
+    --gap:1rem;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,Arial,sans-serif;
+    line-height:1.6;
+    padding:var(--gap);
+}
+h1,h2,h3{color:var(--accent);}
+a{color:var(--accent);text-decoration:none;}
+.container{
+    max-width:960px;
+    margin:auto;
+    display:flex;
+    flex-direction:column;
+    gap:var(--gap);
+}
+.card{
+    background:var(--card);
+    border-radius:var(--radius);
+    padding:1.5rem;
+    box-shadow:0 2px 6px rgba(0,0,0,0.4);
+}
+.input-group{
+    display:flex;
+    flex-direction:column;
+    margin-bottom:1rem;
+}
+.input-group label{
+    margin-bottom:.5rem;
+}
+.input-group input,
+.input-group output{
+    padding:.5rem;
+    border:none;
+    border-radius:4px;
+    background:#2a2a2a;
+    color:var(--text);
+}
+input[type=range]{
+    -webkit-appearance:none;
+    width:100%;
+    background:transparent;
+}
+input[type=range]::-webkit-slider-runnable-track{
+    height:6px;
+    background:#444;
+    border-radius:3px;
+}
+input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;
+    width:16px;
+    height:16px;
+    background:var(--accent);
+    border-radius:50%;
+    margin-top:-5px;
+}
+button.cta{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+    padding:.75rem 1.5rem;
+    border-radius:var(--radius);
+    font-size:1rem;
+    cursor:pointer;
+    transition:background .2s;
+}
+button.cta:hover{
+    background:#0055cc;
+}
+@media (max-width:600px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:var(--gap);
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+th,td{
+    padding:.5rem;
+    border:1px solid #333;
+    text-align:left;
+}
+th{
+    background:#2a2a2a;
+}
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Personal Finance in Claude",
+  "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/ambush/personal-finance-in-claude.html",
+  "description": "Boost your personal finance game with Personal Finance in Claude—an AI‑powered productivity tool that helps you track, budget, and grow your money effortlessly.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "Web",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD",
+    "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/go/compression/?wanted=true&utm_source=ambush_tool",
+    "availability": "https://schema.org/InStock"
+  }
+}
+</script>
+</head>
+<body>
+<div class="container">
+    <header class="card">
+        <h1>Personal Finance in Claude</h1>
+        <p>AI‑powered productivity tool for managing your finances—track, budget, and grow your money effortlessly.</p>
+    </header>
+
+    <section class="card">
+        <h2>Interactive Savings Calculator</h2>
+        <p>Adjust the sliders or type values to see how long it will take to reach your savings goal.</p>
+        <div class="grid">
+            <div class="input-group">
+                <label for="income">Monthly Income ($)</label>
+                <input type="number" id="income" min="0" value="5000">
+            </div>
+            <div class="input-group">
+                <label for="expenses">Monthly Expenses ($)</label>
+                <input type="number" id="expenses" min="0" value="3000">
+            </div>
+            <div class="input-group">
+                <label for="rate">Annual Interest Rate (%) <output id="rateVal">5</output></label>
+                <input type="range" id="rate" min="0" max="15" step="0.1" value="5">
+            </div>
+            <div class="input-group">
+                <label for="goal">Savings Goal ($)</label>
+                <input type="number" id="goal" min="0" value="20000">
+            </div>
+        </div>
+        <p id="result" style="margin-top:1rem;font-weight:bold;">Months to reach goal: <span>—</span></p>
+    </section>
+
+    <section class="card">
+        <h2>How It Works</h2>
+        <p>The tool uses a simple compound‑interest formula to estimate the time needed to achieve your target savings.</p>
+        <table>
+            <thead>
+                <tr><th>Variable</th><th>Definition</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>I</td><td>Monthly Income</td></tr>
+                <tr><td>E</td><td>Monthly Expenses</td></tr>
+                <tr><td>S</td><td>Monthly Savings = I − E</td></tr>
+                <tr><td>r</td><td>Annual interest rate (decimal)</td></tr>
+                <tr><td>n</td><td>Number of months to reach goal</td></tr>
+                <tr><td>G</td><td>Goal amount</td></tr>
+            </tbody>
+        </table>
+        <p>Formula:</p>
+        <pre style="background:#2a2a2a;padding:.75rem;border-radius:4px;">
+G = S * [((1 + r/12) ^ n) - 1] / (r/12)
+</pre>
+        <p>We solve for <code>n</code> using iterative approximation in JavaScript, but the underlying math remains the same.</p>
+    </section>
+
+    <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <h3>Is my data stored?</h3>
+        <p>No. All calculations happen locally in your browser; nothing is sent to a server.</p>
+        <h3>Can I use this tool on mobile?</h3>
+        <p>Yes. The layout is responsive and works on phones, tablets, and desktops.</p>
+        <h3>What if I have irregular income?</h3>
+        <p>Enter an average monthly amount. For more precise planning, adjust the numbers as your situation changes.</p>
+    </section>
+
+    <footer class="card" style="text-align:center;">
+        <a href="https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/go/compression/?wanted=true&utm_source=ambush_tool">
+            <button class="cta">Upgrade with The Compression System</button>
+        </a>
+    </footer>
+</div>
+
+<script>
+(function(){
+    const incomeEl=document.getElementById('income');
+    const expensesEl=document.getElementById('expenses');
+    const rateEl=document.getElementById('rate');
+    const rateValEl=document.getElementById('rateVal');
+    const goalEl=document.getElementById('goal');
+    const resultEl=document.querySelector('#result span');
+
+    function calculate(){
+        const I=parseFloat(incomeEl.value)||0;
+        const E=parseFloat(expensesEl.value)||0;
+        const S=I-E;
+        const r=parseFloat(rateEl.value)/100;
+        const G=parseFloat(goalEl.value)||0;
+
+        if(S<=0 || G<=0){
+            resultEl.textContent='—';
+            return;
+        }
+
+        // iterative approach to find n
+        let n=0;
+        let balance=0;
+        const monthlyRate=r/12;
+        while(balance<G && n<1000){
+            balance+=S;
+            balance*=1+monthlyRate;
+            n++;
+        }
+        resultEl.textContent=n;
+    }
+
+    // update rate display
+    rateEl.addEventListener('input',()=>{rateValEl.textContent=rateEl.value;});
+    // recalc on any change
+    [incomeEl,expensesEl,rateEl,goalEl].forEach(el=>el.addEventListener('input',calculate));
+
+    // initial display
+    rateValEl.textContent=rateEl.value;
+    calculate();
+})();
+</script>
+</body>
+</html>
