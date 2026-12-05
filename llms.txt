@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-04
+Last Updated: 2026-12-05
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -30,6 +30,9 @@ Last Updated: 2026-12-04
 - [Emotional Control Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/emotional-control-analyzer/): Evaluate your emotional regulation skills and get a roadmap to stronger composure.
 - [Start Solo Business: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/start-solo-business-calculator/): Interactive revenue calculator and dynamic action protocol for how to start a solo business.
 - [Savings Burn Rate Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/savings-burn-rate-analyzer/): Determine how quickly you are depleting savings and where to optimize.
+- [Mindset Resilience Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-resilience-diagnostic/): Assess your mental resilience and discover steps to strengthen discipline and emotional control.
+- [Wealth Leverage Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-leverage-analyzer/): Assess how effectively you’re leveraging assets to accelerate wealth creation.
+- [Deep Work Space: Execution Bandwidth Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-space-audit/): Interactive execution bandwidth audit and dynamic action protocol for deep work space.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.

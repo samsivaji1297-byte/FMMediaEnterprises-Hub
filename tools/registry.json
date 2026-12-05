@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-04T23:36:29.170500Z",
-  "count": 20,
+  "updated_at": "2026-12-05T10:24:59.905236Z",
+  "count": 23,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -1141,6 +1141,177 @@
         }
       ],
       "created_at": "2026-12-04T23:36:29.169992Z"
+    },
+    {
+      "slug": "mindset-resilience-diagnostic",
+      "title": "Mindset Resilience Diagnostic",
+      "target_query": "mindset shift techniques",
+      "meta_description": "Assess your mental resilience and discover steps to strengthen discipline and emotional control.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your current mindset resilience score is moderate, indicating room for growth in discipline and emotional regulation.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Identify three daily habits that drain your focus.",
+          "Replace each with a 5‑minute mindfulness practice.",
+          "Track mood shifts in a simple journal."
+        ],
+        "mid": [
+          "Implement a weekly 30‑minute reflection session.",
+          "Add a structured goal‑setting framework (SMART) to your routine.",
+          "Use a habit‑stacking app to reinforce new behaviors."
+        ],
+        "high": [
+          "Enroll in the Mental Sovereignty Framework program.",
+          "Integrate advanced emotional control drills with a coach.",
+          "Create a personal mastery roadmap and review monthly."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-12-05T10:24:59.904652Z"
+    },
+    {
+      "slug": "wealth-leverage-analyzer",
+      "title": "Wealth Leverage Analyzer",
+      "target_query": "wealth building techniques through investing",
+      "meta_description": "Assess how effectively you’re leveraging assets to accelerate wealth creation.",
+      "archetype": "financial_runway",
+      "direct_answer": "Your current leverage ratio is 1.2x, indicating modest use of assets for growth.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Identify one asset you can invest in this month.",
+          "Allocate 5% of disposable income to that asset.",
+          "Track performance weekly."
+        ],
+        "mid": [
+          "Diversify across three asset classes (stocks, real estate, digital products).",
+          "Set a quarterly rebalancing schedule.",
+          "Use a simple ROI calculator to monitor returns."
+        ],
+        "high": [
+          "Apply advanced leverage strategies taught in the Sovereignty Framework.",
+          "Partner with a mentor to structure high‑impact investments.",
+          "Scale to a multi‑asset portfolio targeting 3‑year wealth acceleration."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-05T10:24:59.904652Z"
+    },
+    {
+      "slug": "deep-work-space-audit",
+      "title": "Deep Work Space: Execution Bandwidth Audit",
+      "target_query": "deep work space",
+      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for deep work space.",
+      "archetype": "execution_audit",
+      "formula_mode": "time_saved",
+      "bridge_offer": "compression",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Eliminate non-essential notifications and batch communications into two 20-minute windows daily.",
+          "Protect one uninterrupted 90-minute execution block every morning before opening feeds.",
+          "Cut or automate the single repetitive task consuming the most weekly hours."
+        ],
+        "mid": [
+          "Standardize your top recurring workflow into a repeatable checklist or script to remove friction.",
+          "Stack deep-work blocks on your highest-energy days and push admin to low-energy hours.",
+          "Measure output by shipped assets per week rather than hours spent at the screen."
+        ],
+        "high": [
+          "Your execution cadence is tight—delegate or script remaining maintenance steps to free 10+ hrs/wk.",
+          "Compress multi-week projects into single-sprint launches using repeatable templates.",
+          "Protect your recovered bandwidth strictly for high-leverage strategic moves."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'deep work space', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-05T10:24:59.904652Z"
     }
   ]
 }
