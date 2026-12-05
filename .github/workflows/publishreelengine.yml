@@ -23,7 +23,7 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
-          pip install google-genai groq playwright requests
+          pip install google-genai groq playwright requests edge-tts
           playwright install chromium
 
       - name: Run Reel Generation Engine
@@ -33,6 +33,14 @@ jobs:
         working-directory: ContentFactory/reels
         run: |
           python generate_reel.py
+
+      - name: Upload Preview Artifact (Manual Runs)
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-reel-preview
+          path: ContentFactory/reels/output/output-reel.mp4
+          retention-days: 3
 
       - name: Commit Rendered Video with Audio for CDN Access
         run: |
