@@ -6,6 +6,7 @@ if str(repo_root) not in sys.path:
     sys.path.insert(0, str(repo_root))
 
 import asyncio
+import concurrent.futures
 import inspect
 import json
 import math
@@ -24,9 +25,9 @@ except ImportError:
 
 
 DEFAULT_TTS_VOICE = os.getenv("REEL_TTS_VOICE", "en-US-ChristopherNeural")
-DEFAULT_TTS_RATE = os.getenv("REEL_TTS_RATE", "+6%")
-SEGMENT_GAP_SEC = 0.18
-OUTRO_PAD_SEC = 0.35
+DEFAULT_TTS_RATE = os.getenv("REEL_TTS_RATE", "+8%")
+SEGMENT_GAP_SEC = 0.22
+OUTRO_PAD_SEC = 0.22
 FPS = 30
 
 
@@ -42,36 +43,75 @@ def ensure_dependencies():
 def generate_modular_reel_content() -> dict:
     angles = [
         {
-            "hook": "YOUR CONTENT ENGINE IS DRAINING YOUR TIME",
-            "point1": "WRITING EVERY POST MANUALLY",
-            "point2": "ZERO DISTRIBUTION PIPELINES",
-            "point3": "IGNORING AUTOMATION ARCHITECTURE",
-            "footer": "COMMENT FM FOR THE WORKFLOW"
+            "product": "The Compression System",
+            "focus": "Cutting weeks of overthinking into one 90-minute digital product build sprint.",
+            "hook": "STOP SPENDING WEEKS PLANNING ONE DIGITAL PRODUCT",
+            "point1": "COMPRESS THE BUILD INTO ONE 90-MINUTE SPRINT",
+            "point2": "USE A SIMPLE OFFER STRUCTURE INSTEAD OF TINKERING",
+            "point3": "SHIP A CONCRETE PRODUCT PEOPLE CAN BUY TODAY",
+            "footer": "GRAB THE COMPRESSION SYSTEM IN MY BIO",
         },
         {
-            "hook": "STOP WASTING 10 HOURS A WEEK ON CONTENT",
-            "point1": "BUILD A 90-MINUTE ROUTINE",
-            "point2": "LET PYTHON HANDLE THE HEAVY LIFTING",
-            "point3": "DEPLOY REELS ON AUTOPILOT",
-            "footer": "COMMENT FM FOR THE BLUEPRINT"
+            "product": "The Compression System",
+            "focus": "Shipping a real offer fast instead of getting stuck in endless prep and tweaks.",
+            "hook": "OVERTHINKING IS KILLING YOUR DIGITAL PRODUCT",
+            "point1": "CUT OUT MONTHS OF ENDLESS RESEARCH AND PREP",
+            "point2": "FOLLOW ONE CLEAR STRUCTURE FROM IDEA TO OFFER",
+            "point3": "FINISH AND LAUNCH IN JUST 90 MINUTES",
+            "footer": "LINK IN BIO FOR THE COMPRESSION SYSTEM",
         },
         {
-            "hook": "THE SYSTEM I USE TO RUN MY BUSINESS ON AUTO-PILOT",
-            "point1": "PROGRAMMATIC SEO MATRIX",
-            "point2": "HEADLESS API CONTENT FACTORY",
-            "point3": "RECURSIVE CRON SCHEDULING",
-            "footer": "COMMENT FM FOR THE SYSTEM"
-        }
+            "product": "The Compression System",
+            "focus": "Using a clean, simple offer structure over complex funnels or huge courses.",
+            "hook": "YOU DO NOT NEED A HUGE COURSE TO MAKE SALES",
+            "point1": "SOLVE ONE REAL PROBLEM IN 90 MINUTES",
+            "point2": "SKIP FANCY TECH AND BUILD A CLEAN OFFER",
+            "point3": "PUT A REAL PRODUCT LIVE BEFORE TONIGHT",
+            "footer": "GET THE COMPRESSION SYSTEM AT THE LINK IN BIO",
+        },
+        {
+            "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+            "focus": "Protecting one daily 90-minute focus block and building identity through execution.",
+            "hook": "STOP WAITING FOR MOTIVATION TO GET WORK DONE",
+            "point1": "PROTECT ONE 90-MINUTE FOCUS BLOCK EVERY MORNING",
+            "point2": "TRACK EVERY COMPLETED DAY FOR 30 DAYS STRAIGHT",
+            "point3": "LET DAILY EXECUTION REWIRE YOUR IDENTITY",
+            "footer": "START THE 90-MINUTE PROTOCOL IN MY BIO",
+        },
+        {
+            "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+            "focus": "Tracking 30-day consistency so daily proof replaces broken habits.",
+            "hook": "CONSISTENCY BREAKS WHEN YOU HAVE NO DAILY SYSTEM",
+            "point1": "LOCK IN ONE DISTRACTION-FREE 90-MINUTE BLOCK",
+            "point2": "LOG YOUR PROOF INSIDE THE 30-DAY TRACKER",
+            "point3": "BECOME SOMEONE WHO FINISHES WHAT THEY START",
+            "footer": "GET THE 30-DAY TRACKER AT THE LINK IN BIO",
+        },
+        {
+            "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+            "focus": "Why one focused 90-minute block beats scattered busywork over 30 days.",
+            "hook": "NINETY MINUTES A DAY BEATS TEN HOURS OF BUSYWORK",
+            "point1": "PICK ONE GOAL FOR YOUR DAILY 90-MINUTE BLOCK",
+            "point2": "CHECK OFF EACH DAY ON YOUR 30-DAY TRACKER",
+            "point3": "BUILD REAL MOMENTUM THROUGH DAILY PROOF",
+            "footer": "LINK IN BIO FOR THE 90-MINUTE PROTOCOL",
+        },
     ]
 
     selected = random.choice(angles)
 
     prompt = f"""
-    You are an elite social media growth architect. Create a dead-simple, highly engaging Instagram Reel script.
-    The language MUST be basic, zero-jargon, and immediately understandable to anyone scrolling.
-    Keep every field concise and natural when spoken aloud (no hashtags, emojis, or slash characters).
+    You are an elite short-form video scriptwriter.
+    Write a tight, punchy, plain-spoken Instagram Reel script anchored around this exact product and angle:
+    - Product: {selected['product']}
+    - Core Angle: {selected['focus']}
 
-    Return ONLY valid JSON matching this exact structure with no extra markdown or fluff:
+    Rules:
+    1. Zero jargon, zero hype, zero fluff. Short, spoken-friendly lines (5 to 10 words per field).
+    2. Do not use hashtags, emojis, slashes, or markdown.
+    3. Keep footerLabel frictionless and point clearly to the bio/link for {selected['product']}.
+
+    Return ONLY valid JSON matching this exact schema (use this blueprint as your quality bar):
     {{
       "hookText": "{selected['hook']}",
       "point1": "{selected['point1']}",
@@ -150,54 +190,152 @@ def _probe_audio_duration(audio_path: Path) -> float:
         return 0.0
 
 
+def _trim_wav_silence(input_wav: Path, work_dir: Path, tag: str) -> tuple[Path, float]:
+    """Strip leading and trailing dead silence while preserving internal speech pacing."""
+    raw_dur = _probe_audio_duration(input_wav)
+    if raw_dur <= 0.4:
+        return input_wav, 0.0
+
+    lead_wav = work_dir / f"{tag}_lead.wav"
+    final_wav = work_dir / f"{tag}_trimmed.wav"
+
+    try:
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(input_wav),
+                "-af", "silenceremove=start_periods=1:start_duration=0:start_threshold=-50dB",
+                "-ar", "44100", "-ac", "1",
+                str(lead_wav),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+        lead_dur = _probe_audio_duration(lead_wav)
+        if lead_dur <= 0.25:
+            return input_wav, 0.0
+        lead_trimmed = max(0.0, raw_dur - lead_dur)
+
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", str(lead_wav),
+                "-af", "areverse,silenceremove=start_periods=1:start_duration=0:start_threshold=-50dB,areverse",
+                "-ar", "44100", "-ac", "1",
+                str(final_wav),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=True,
+        )
+        final_dur = _probe_audio_duration(final_wav)
+        if final_dur <= 0.25:
+            return lead_wav, lead_trimmed
+
+        return final_wav, lead_trimmed
+    except Exception:
+        return input_wav, 0.0
+
+
 def _normalize_word_token(token: str) -> str:
     return re.sub(r"[^\w']+", "", token.lower())
 
 
-def _align_word_timings(display_text: str, duration_sec: float, raw_word_events: list[dict]) -> list[dict]:
+def _subtokens(token: str) -> list[str]:
+    parts = re.findall(r"[a-z0-9']+", token.lower())
+    if parts:
+        return parts
+    norm = _normalize_word_token(token)
+    return [norm] if norm else []
+
+
+def _tokens_match(sub_tok: str, ev_word: str) -> bool:
+    ev_norm = _normalize_word_token(ev_word)
+    if not sub_tok or not ev_norm:
+        return False
+    return (
+        ev_norm == sub_tok
+        or sub_tok.startswith(ev_norm)
+        or ev_norm.startswith(sub_tok)
+    )
+
+
+def _align_word_timings(
+    display_text: str,
+    duration_sec: float,
+    raw_word_events: list[dict],
+    lead_trimmed_sec: float = 0.0,
+) -> list[dict]:
     tokens = [t for t in str(display_text).split() if t.strip()]
     if not tokens:
         return []
 
-    duration_sec = max(duration_sec, 0.35)
+    duration_sec = max(duration_sec, 0.30)
 
-    # Try aligning edge-tts WordBoundary timestamps to display tokens
+    shifted_events: list[dict] = []
+    for ev in raw_word_events:
+        s = max(0.0, float(ev["start"]) - lead_trimmed_sec)
+        e = max(s + 0.04, float(ev["end"]) - lead_trimmed_sec)
+        if s < duration_sec:
+            shifted_events.append({
+                "word": str(ev.get("word", "")).strip(),
+                "start": min(s, duration_sec - 0.04),
+                "end": min(e, duration_sec),
+            })
+
     matched_slots: list[dict | None] = [None] * len(tokens)
-    if raw_word_events:
+    if shifted_events:
         ev_idx = 0
         for tok_idx, tok in enumerate(tokens):
-            norm_tok = _normalize_word_token(tok)
-            if not norm_tok:
+            parts = _subtokens(tok)
+            if not parts:
                 continue
-            search_idx = ev_idx
-            while search_idx < len(raw_word_events):
-                ev_norm = _normalize_word_token(raw_word_events[search_idx].get("word", ""))
-                if ev_norm and (ev_norm == norm_tok or norm_tok.startswith(ev_norm) or ev_norm.startswith(norm_tok)):
-                    ev = raw_word_events[search_idx]
-                    s = max(0.0, min(duration_sec - 0.05, float(ev["start"])))
-                    e = max(s + 0.06, min(duration_sec, float(ev["end"])))
-                    matched_slots[tok_idx] = {"word": tok, "start": s, "end": e}
-                    ev_idx = search_idx + 1
+
+            max_search = min(len(shifted_events), ev_idx + 5)
+            found_idx = None
+            for search_idx in range(ev_idx, max_search):
+                if _tokens_match(parts[0], shifted_events[search_idx]["word"]):
+                    found_idx = search_idx
                     break
-                search_idx += 1
+
+            if found_idx is None:
+                continue
+
+            slot_start = shifted_events[found_idx]["start"]
+            slot_end = shifted_events[found_idx]["end"]
+            ev_cursor = found_idx + 1
+
+            # Consume remaining parts of hyphenated/compound tokens (e.g. "90-MINUTE", "30-DAY")
+            for sub in parts[1:]:
+                sub_limit = min(len(shifted_events), ev_cursor + 2)
+                for s_idx in range(ev_cursor, sub_limit):
+                    if _tokens_match(sub, shifted_events[s_idx]["word"]):
+                        slot_end = max(slot_end, shifted_events[s_idx]["end"])
+                        ev_cursor = s_idx + 1
+                        break
+
+            matched_slots[tok_idx] = {
+                "word": tok,
+                "start": max(0.0, min(duration_sec - 0.04, slot_start)),
+                "end": max(slot_start + 0.05, min(duration_sec, slot_end)),
+            }
+            ev_idx = ev_cursor
 
     matched_count = sum(1 for item in matched_slots if item is not None)
     if matched_count >= max(1, math.ceil(len(tokens) * 0.5)):
-        # Fill any unmatched slots by interpolating between neighboring matched anchors
-        result = []
+        result: list[dict] = []
         for idx, tok in enumerate(tokens):
             slot = matched_slots[idx]
             if slot is not None:
                 result.append(slot)
                 continue
 
-            prev_end = 0.02
+            prev_end = 0.0
             for p in range(idx - 1, -1, -1):
                 if matched_slots[p] is not None:
                     prev_end = matched_slots[p]["end"]
                     break
 
-            next_start = duration_sec - 0.02
+            next_start = duration_sec
             next_idx = len(tokens)
             for n in range(idx + 1, len(tokens)):
                 if matched_slots[n] is not None:
@@ -207,28 +345,39 @@ def _align_word_timings(display_text: str, duration_sec: float, raw_word_events:
 
             gap_count = max(1, next_idx - idx)
             step = max(0.05, (next_start - prev_end) / gap_count)
-            s = min(duration_sec - 0.05, prev_end)
+            s = min(duration_sec - 0.04, prev_end)
             e = min(duration_sec, s + step)
-            item = {"word": tok, "start": s, "end": max(s + 0.05, e)}
+            item = {"word": tok, "start": s, "end": max(s + 0.04, e)}
             matched_slots[idx] = item
             result.append(item)
-        return result
+    else:
+        weights = [max(2, len(_normalize_word_token(tok)) + 1) for tok in tokens]
+        total_weight = sum(weights)
+        usable_dur = max(0.25, duration_sec - 0.02)
+        cursor = 0.0
+        result = []
+        for tok, w in zip(tokens, weights):
+            span = usable_dur * (w / total_weight)
+            result.append({
+                "word": tok,
+                "start": cursor,
+                "end": min(duration_sec, cursor + max(0.05, span)),
+            })
+            cursor += span
 
-    # Fallback: proportional character-weight distribution across duration
-    weights = [max(2, len(_normalize_word_token(tok)) + 1) for tok in tokens]
-    total_weight = sum(weights)
-    usable_start = 0.04
-    usable_dur = max(0.25, duration_sec - 0.08)
-    cursor = usable_start
-    result = []
-    for tok, w in zip(tokens, weights):
-        span = usable_dur * (w / total_weight)
-        result.append({
-            "word": tok,
-            "start": cursor,
-            "end": min(duration_sec, cursor + max(0.06, span)),
-        })
-        cursor += span
+    # Enforce clean, non-overlapping contiguous active spans per spoken word
+    for i in range(len(result)):
+        result[i]["start"] = max(0.0, min(duration_sec - 0.04, result[i]["start"]))
+        if i < len(result) - 1:
+            next_start = max(result[i]["start"] + 0.04, result[i + 1]["start"])
+            gap = next_start - result[i]["end"]
+            if 0.0 < gap <= 0.24:
+                result[i]["end"] = next_start
+            elif result[i]["end"] > next_start:
+                result[i]["end"] = next_start
+        else:
+            result[i]["end"] = duration_sec
+
     return result
 
 
@@ -257,7 +406,7 @@ async def _synthesize_edge_segment_async(text: str, mp3_path: Path, voice: str, 
                 word_events.append({
                     "word": word_text,
                     "start": offset_sec,
-                    "end": offset_sec + max(dur_sec, 0.08),
+                    "end": offset_sec + max(dur_sec, 0.07),
                 })
 
     if not audio_bytes:
@@ -273,8 +422,6 @@ def _run_async(coro):
     except RuntimeError:
         return asyncio.run(coro)
 
-    # Safe fallback if invoked inside an already-running event loop
-    import concurrent.futures
     with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
         return pool.submit(asyncio.run, coro).result()
 
@@ -296,10 +443,10 @@ def _generate_silent_fallback_audio(output_path: Path, duration_seconds: float):
 def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Path, list[dict], float]:
     segment_specs = [
         {"id": "hook", "badge": "// SYSTEM DIAGNOSTIC", "text": content["hookText"]},
-        {"id": "point1", "badge": "01 // BOTTLENECK", "text": content["point1"]},
-        {"id": "point2", "badge": "02 // LEVERAGE", "text": content["point2"]},
-        {"id": "point3", "badge": "03 // AUTOPILOT", "text": content["point3"]},
-        {"id": "footer", "badge": "// TAKE ACTION", "text": content["footerLabel"]},
+        {"id": "point1", "badge": "01 // CORE SHIFT", "text": content["point1"]},
+        {"id": "point2", "badge": "02 // EXECUTION", "text": content["point2"]},
+        {"id": "point3", "badge": "03 // COMPOUNDING", "text": content["point3"]},
+        {"id": "footer", "badge": "// NEXT STEP", "text": content["footerLabel"]},
     ]
 
     temp_audio_dir = output_dir / "audio_segments"
@@ -312,7 +459,7 @@ def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Pa
     if edge_tts is not None and shutil.which("ffmpeg") and shutil.which("ffprobe"):
         try:
             wav_paths: list[Path] = []
-            segment_raw_events: list[tuple[float, list[dict]]] = []
+            segment_meta: list[tuple[float, list[dict], float]] = []
 
             for idx, spec in enumerate(segment_specs):
                 spoken_text = _sanitize_for_tts(spec["text"])
@@ -321,7 +468,7 @@ def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Pa
 
                 last_err = None
                 word_events: list[dict] = []
-                for attempt in range(2):
+                for _ in range(2):
                     try:
                         word_events = _run_async(
                             _synthesize_edge_segment_async(
@@ -339,7 +486,6 @@ def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Pa
                 if last_err is not None:
                     raise last_err
 
-                # Decode to PCM WAV so duration measurement and concatenation are sample-accurate
                 subprocess.run(
                     [
                         "ffmpeg", "-y", "-i", str(seg_mp3),
@@ -351,14 +497,16 @@ def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Pa
                     check=True,
                 )
 
-                seg_dur = _probe_audio_duration(seg_wav)
+                trimmed_wav, lead_trimmed = _trim_wav_silence(
+                    seg_wav, temp_audio_dir, f"seg_{idx}_{spec['id']}"
+                )
+                seg_dur = _probe_audio_duration(trimmed_wav)
                 if seg_dur <= 0:
-                    raise RuntimeError(f"ffprobe returned invalid duration for {seg_wav}")
+                    raise RuntimeError(f"ffprobe returned invalid duration for {trimmed_wav}")
 
-                wav_paths.append(seg_wav)
-                segment_raw_events.append((seg_dur, word_events))
+                wav_paths.append(trimmed_wav)
+                segment_meta.append((seg_dur, word_events, lead_trimmed))
 
-            # Concatenate all segments with clean breathing pauses via FFmpeg filter_complex
             ffmpeg_cmd = ["ffmpeg", "-y"]
             for wp in wav_paths:
                 ffmpeg_cmd.extend(["-i", str(wp)])
@@ -385,11 +533,11 @@ def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Pa
 
             timeline = []
             cursor = 0.0
-            for idx, (spec, (seg_dur, raw_events)) in enumerate(zip(segment_specs, segment_raw_events)):
+            for idx, (spec, (seg_dur, raw_events, lead_trimmed)) in enumerate(zip(segment_specs, segment_meta)):
                 pad = OUTRO_PAD_SEC if idx == len(segment_specs) - 1 else SEGMENT_GAP_SEC
                 seg_start = cursor
                 seg_end = seg_start + seg_dur
-                words = _align_word_timings(spec["text"], seg_dur, raw_events)
+                words = _align_word_timings(spec["text"], seg_dur, raw_events, lead_trimmed)
                 for w in words:
                     w["start"] = round(seg_start + w["start"], 4)
                     w["end"] = round(seg_start + w["end"], 4)
@@ -417,11 +565,11 @@ def generate_voiceover_and_timeline(content: dict, output_dir: Path) -> tuple[Pa
     cursor = 0.0
     for idx, spec in enumerate(segment_specs):
         word_count = max(1, len(spec["text"].split()))
-        seg_dur = max(2.0, word_count * 0.36 + 0.55)
+        seg_dur = max(1.5, word_count * 0.32 + 0.35)
         pad = OUTRO_PAD_SEC if idx == len(segment_specs) - 1 else SEGMENT_GAP_SEC
         seg_start = cursor
         seg_end = seg_start + seg_dur
-        words = _align_word_timings(spec["text"], seg_dur, [])
+        words = _align_word_timings(spec["text"], seg_dur, [], 0.0)
         for w in words:
             w["start"] = round(seg_start + w["start"], 4)
             w["end"] = round(seg_start + w["end"], 4)
@@ -479,7 +627,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       overflow: hidden;
     }
 
-    /* Ambient Motion Background */
     .bg-orb {
       position: absolute;
       border-radius: 999px;
@@ -515,7 +662,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       z-index: 1;
     }
 
-    /* Top HUD & Segmented Progress Rail */
     .top-hud {
       position: absolute;
       top: 108px;
@@ -603,7 +749,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 999px;
     }
 
-    /* Main Stage */
     .stage {
       position: absolute;
       top: 280px;
@@ -628,46 +773,44 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       will-change: transform, opacity;
     }
 
-    /* Typography & Spoken-Word Highlight */
     .word-span {
       display: inline-block;
-      margin-right: 0.24em;
-      padding: 2px 6px;
+      margin-right: 0.22em;
+      padding: 2px 8px;
       border-radius: 12px;
-      color: rgba(248, 250, 252, 0.56);
+      color: rgba(248, 250, 252, 0.50);
       transform-origin: center bottom;
       will-change: transform, color, background-color;
     }
 
     .word-span.spoken {
-      color: #FFFFFF;
+      color: #F8FAFC;
     }
 
     .word-span.active-blue {
       color: #FFFFFF;
-      background: rgba(0, 102, 255, 0.28);
-      box-shadow: inset 0 -4px 0 #0066FF, 0 8px 24px rgba(0, 102, 255, 0.24);
+      background: rgba(0, 102, 255, 0.34);
+      box-shadow: inset 0 -4px 0 #0066FF, 0 8px 24px rgba(0, 102, 255, 0.28);
     }
 
     .word-span.active-gold {
       color: #FFFFFF;
-      background: rgba(245, 158, 11, 0.24);
-      box-shadow: inset 0 -4px 0 #F59E0B, 0 8px 24px rgba(245, 158, 11, 0.22);
+      background: rgba(245, 158, 11, 0.30);
+      box-shadow: inset 0 -4px 0 #F59E0B, 0 8px 24px rgba(245, 158, 11, 0.26);
     }
 
-    /* BEAT 0: Hook */
     .hook-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 44px;
+      gap: 42px;
     }
 
     .hook-gauge-card {
       position: relative;
-      width: 310px;
-      height: 310px;
+      width: 300px;
+      height: 300px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -703,9 +846,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .hook-headline {
-      font-size: 80px;
+      font-size: 76px;
       font-weight: 900;
-      line-height: 1.09;
+      line-height: 1.1;
       letter-spacing: -0.035em;
       text-transform: uppercase;
       max-width: 920px;
@@ -718,18 +861,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       box-shadow: 0 0 24px rgba(0, 102, 255, 0.45);
     }
 
-    /* BEAT 1-3: Surface Motion Cards */
     .motion-card {
       position: relative;
       background: linear-gradient(165deg, #1E1E1E 0%, #171717 100%);
       border: 1px solid rgba(255, 255, 255, 0.11);
       border-radius: 36px;
-      padding: 64px 56px;
+      padding: 62px 54px;
       box-shadow: 0 32px 80px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 36px;
+      gap: 34px;
     }
 
     .card-left-rail {
@@ -752,7 +894,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       position: absolute;
       top: 12px;
       right: 40px;
-      font-size: 170px;
+      font-size: 168px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -0.06em;
@@ -781,9 +923,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .card-headline {
-      font-size: 70px;
+      font-size: 66px;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.03em;
       text-transform: uppercase;
     }
@@ -793,32 +935,30 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       background: rgba(18, 18, 18, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.08);
       border-radius: 24px;
-      padding: 28px 32px;
+      padding: 26px 30px;
     }
 
-    /* BEAT 4: Footer CTA Spotlight */
     .cta-spotlight-card {
-      background: linear-gradient(155deg, rgba(0, 102, 255, 0.16) 0%, #1E1E1E 48%, rgba(245, 158, 11, 0.14) 100%);
-      border: 1px solid rgba(245, 158, 11, 0.36);
+      background: linear-gradient(155deg, rgba(0, 102, 255, 0.18) 0%, #1E1E1E 48%, rgba(245, 158, 11, 0.16) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.42);
       border-radius: 36px;
-      padding: 68px 56px;
+      padding: 66px 54px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 34px;
+      gap: 32px;
       box-shadow: 0 32px 90px rgba(0, 0, 0, 0.62), 0 0 70px rgba(0, 102, 255, 0.18);
     }
 
     .cta-headline {
-      font-size: 72px;
+      font-size: 68px;
       font-weight: 900;
-      line-height: 1.1;
+      line-height: 1.12;
       letter-spacing: -0.03em;
       text-transform: uppercase;
     }
 
-    /* Voice Visualizer */
     .voice-eq {
       position: absolute;
       bottom: 262px;
@@ -840,18 +980,17 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       opacity: 0.75;
     }
 
-    /* Semantic Footer CTA Bar */
     footer#reel-footer {
       position: absolute;
       bottom: 112px;
       left: 72px;
       right: 72px;
-      height: 108px;
+      height: 110px;
       z-index: 12;
       background: #1E1E1E;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
       border-radius: 26px;
-      padding: 0 34px;
+      padding: 0 32px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -864,48 +1003,57 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 240px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.16) 50%, transparent 100%);
-      transform: translateX(-320px) skewX(-20deg);
+      width: 260px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%);
+      transform: translateX(-340px) skewX(-20deg);
       pointer-events: none;
     }
 
     .footer-left {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 18px;
+      min-width: 0;
+      flex: 1;
     }
 
     .footer-tag {
-      padding: 10px 18px;
+      flex-shrink: 0;
+      padding: 10px 16px;
       border-radius: 12px;
       background: rgba(245, 158, 11, 0.16);
       border: 1px solid rgba(245, 158, 11, 0.45);
       color: #F59E0B;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
     }
 
     .footer-label-text {
-      font-size: 28px;
+      font-size: 25px;
       font-weight: 800;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       color: #F8FAFC;
       text-transform: uppercase;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .footer-arrow-pill {
-      width: 54px;
-      height: 54px;
+      flex-shrink: 0;
+      margin-left: 16px;
+      width: 56px;
+      height: 56px;
       border-radius: 16px;
       background: #0066FF;
       display: flex;
       align-items: center;
       justify-content: center;
       box-shadow: 0 8px 24px rgba(0, 102, 255, 0.45);
+      will-change: transform, background-color, box-shadow;
     }
   </style>
 </head>
@@ -933,8 +1081,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <!-- BEAT 0: HOOK -->
       <section class="beat-scene" id="beat-hook">
         <div class="hook-wrap">
-          <div class="hook-gauge-card" id="hook-gauge-card">
-            <svg width="286" height="286" viewBox="0 0 286 286">
+          <div class="hook-gauge-card">
+            <svg width="276" height="276" viewBox="0 0 286 286">
               <defs>
                 <linearGradient id="hookGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#0066FF" />
@@ -947,8 +1095,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
                 stroke-dasharray="791.68" stroke-dashoffset="791.68" transform="rotate(-90 143 143)" />
             </svg>
             <div class="hook-gauge-center">
-              <div class="hook-gauge-num" id="hook-metric-num">0%</div>
-              <div class="hook-gauge-sub">TIME DRAIN</div>
+              <div class="hook-gauge-num" id="hook-metric-num">90M</div>
+              <div class="hook-gauge-sub">EXECUTION</div>
             </div>
           </div>
 
@@ -957,12 +1105,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- BEAT 1: POINT 1 (Node Flow SVG) -->
+      <!-- BEAT 1: POINT 1 -->
       <section class="beat-scene" id="beat-point1">
         <div class="motion-card">
           <div class="card-left-rail"></div>
           <div class="card-watermark">01</div>
-          <div class="card-kicker">PILLAR 01 // FRICTION POINT</div>
+          <div class="card-kicker">PILLAR 01 // CORE SHIFT</div>
           <div class="card-headline" id="words-point1"></div>
           <div class="accent-divider" id="p1-divider" style="width: 100%;"></div>
           <div class="card-svg-box">
@@ -973,22 +1121,22 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <circle cx="120" cy="64" r="24" fill="#1E1E1E" stroke="#0066FF" stroke-width="4" />
               <circle id="p1-pulse-1" cx="120" cy="64" r="32" fill="none" stroke="#0066FF" stroke-width="2" opacity="0.5" />
               <circle cx="390" cy="64" r="24" fill="#1E1E1E" stroke="#F59E0B" stroke-width="4" />
-              <circle cx="660" cy="64" r="24" fill="#1E1E1E" stroke="rgba(255,255,255,0.28)" stroke-width="4" />
+              <circle cx="660" cy="64" r="24" fill="#1E1E1E" stroke="#38BDF8" stroke-width="4" />
               <circle id="p1-packet" cx="120" cy="64" r="9" fill="#F59E0B" />
-              <text x="120" y="116" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">INPUT</text>
-              <text x="390" y="116" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">BOTTLENECK</text>
-              <text x="660" y="116" text-anchor="middle" fill="#64748B" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">OUTPUT</text>
+              <text x="120" y="116" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">START</text>
+              <text x="390" y="116" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">90M FOCUS</text>
+              <text x="660" y="116" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">SHIPPED</text>
             </svg>
           </div>
         </div>
       </section>
 
-      <!-- BEAT 2: POINT 2 (Throughput Metric Bars SVG) -->
+      <!-- BEAT 2: POINT 2 -->
       <section class="beat-scene" id="beat-point2">
         <div class="motion-card">
           <div class="card-left-rail"></div>
           <div class="card-watermark">02</div>
-          <div class="card-kicker">PILLAR 02 // VELOCITY ENGINE</div>
+          <div class="card-kicker">PILLAR 02 // EXECUTION</div>
           <div class="card-headline" id="words-point2"></div>
           <div class="accent-divider" id="p2-divider" style="width: 100%;"></div>
           <div class="card-svg-box">
@@ -1009,18 +1157,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
               <rect id="p2-bar-3" x="385" y="136" width="90" height="0" rx="12" fill="url(#barBlue)" />
               <rect id="p2-bar-4" x="535" y="136" width="90" height="0" rx="12" fill="url(#barGold)" />
               <text id="p2-metric-label" x="670" y="76" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="36" font-weight="700">10X</text>
-              <text x="670" y="108" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">SCALE</text>
+              <text x="670" y="108" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700">PROOF</text>
             </svg>
           </div>
         </div>
       </section>
 
-      <!-- BEAT 3: POINT 3 (Automation Sparkline & Connected Nodes SVG) -->
+      <!-- BEAT 3: POINT 3 -->
       <section class="beat-scene" id="beat-point3">
         <div class="motion-card">
           <div class="card-left-rail gold"></div>
           <div class="card-watermark gold">03</div>
-          <div class="card-kicker gold">PILLAR 03 // AUTOPILOT LOOP</div>
+          <div class="card-kicker gold">PILLAR 03 // COMPOUNDING</div>
           <div class="card-headline" id="words-point3"></div>
           <div class="accent-divider" id="p3-divider" style="width: 100%;"></div>
           <div class="card-svg-box">
@@ -1047,8 +1195,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       <!-- BEAT 4: CTA SPOTLIGHT -->
       <section class="beat-scene" id="beat-footer">
-        <div class="cta-spotlight-card">
-          <div class="card-kicker gold">SYSTEM DEPLOYMENT // ACTION STEP</div>
+        <div class="cta-spotlight-card" id="cta-spotlight-card">
+          <div class="card-kicker gold">LINK IN BIO // NEXT STEP</div>
           <div class="cta-headline" id="words-footer"></div>
           <div class="accent-divider" style="width: 260px;"></div>
           <svg id="cta-chevrons" width="120" height="84" viewBox="0 0 120 84">
@@ -1059,18 +1207,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </section>
     </main>
 
-    <!-- Deterministic Voice-Activity Equalizer -->
     <div class="voice-eq" id="voice-eq"></div>
 
-    <!-- Bottom Call-To-Action Footer -->
     <footer id="reel-footer">
       <div class="footer-shimmer" id="footer-shimmer"></div>
       <div class="footer-left">
-        <span class="footer-tag">ACTION</span>
+        <span class="footer-tag" id="footer-tag">BIO LINK</span>
         <span class="footer-label-text" id="footer-static-label"></span>
       </div>
-      <div class="footer-arrow-pill">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+      <div class="footer-arrow-pill" id="footer-arrow-pill">
+        <svg id="footer-arrow-svg" width="26" height="26" viewBox="0 0 24 24" fill="none">
           <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
@@ -1091,7 +1237,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       return 1 + c3 * t * t * t + c1 * t * t;
     };
 
-    // Build top segmented progress bars
     const progressRailEl = document.getElementById("progress-rail");
     const segFillEls = [];
     TIMELINE.forEach((seg) => {
@@ -1106,7 +1251,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       segFillEls.push({ seg, fill });
     });
 
-    // Build word spans for every segment
     const wordDomMap = {};
     TIMELINE.forEach((seg) => {
       const container = document.getElementById(`words-${seg.id}`);
@@ -1123,7 +1267,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       wordDomMap[seg.id] = spans;
     });
 
-    // Build 28 voice equalizer bars
     const eqContainer = document.getElementById("voice-eq");
     const eqBars = [];
     for (let i = 0; i < 28; i++) {
@@ -1133,7 +1276,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       eqBars.push(bar);
     }
 
-    // Set static footer text
     document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel || "";
 
     const orbBlue = document.getElementById("orb-blue");
@@ -1145,15 +1287,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     const hudClock = document.getElementById("hud-clock");
     const footerEl = document.getElementById("reel-footer");
     const footerShimmer = document.getElementById("footer-shimmer");
+    const footerTag = document.getElementById("footer-tag");
+    const footerArrowPill = document.getElementById("footer-arrow-pill");
+    const footerArrowSvg = document.getElementById("footer-arrow-svg");
 
     function updateWordHighlights(seg, t, isGoldTheme) {
       const spans = wordDomMap[seg.id] || [];
       const activeClass = isGoldTheme ? "active-gold" : "active-blue";
       spans.forEach(({ el, data }, idx) => {
-        const isCurrent = t >= data.start && t <= data.end + 0.04;
-        const isSpoken = t > data.end + 0.04;
-        const enterLocal = clamp01((t - seg.start + 0.12 - idx * 0.03) / 0.22);
-        const popY = (1 - easeOutCubic(enterLocal)) * 16;
+        const isCurrent = t >= data.start && t < data.end;
+        const isSpoken = t >= data.end;
+        const enterLocal = clamp01((t - seg.start + 0.14 - idx * 0.025) / 0.18);
+        const popY = (1 - easeOutCubic(enterLocal)) * 14;
 
         el.classList.remove("active-blue", "active-gold", "spoken");
         if (isCurrent) {
@@ -1172,9 +1317,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
 
       // 1. Background drift (immediate motion from frame 0)
-      orbBlue.style.transform = `translate3d(${(Math.sin(t * 0.7) * 44).toFixed(2)}px, ${(Math.cos(t * 0.55) * 38).toFixed(2)}px, 0)`;
-      orbGold.style.transform = `translate3d(${(Math.cos(t * 0.65) * -42).toFixed(2)}px, ${(Math.sin(t * 0.5) * 36).toFixed(2)}px, 0)`;
-      const gridY = -((t * 32) % 72);
+      orbBlue.style.transform = `translate3d(${(Math.sin(t * 0.75) * 44).toFixed(2)}px, ${(Math.cos(t * 0.6) * 38).toFixed(2)}px, 0)`;
+      orbGold.style.transform = `translate3d(${(Math.cos(t * 0.7) * -42).toFixed(2)}px, ${(Math.sin(t * 0.55) * 36).toFixed(2)}px, 0)`;
+      const gridY = -((t * 34) % 72);
       gridOverlay.style.transform = `translate3d(0, ${gridY.toFixed(2)}px, 0)`;
 
       // 2. Active segment resolution
@@ -1204,7 +1349,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         fill.style.width = `${pct.toFixed(2)}%`;
       });
 
-      // 4. Scene transitions (immediate visibility on frame 0 for Hook!)
+      // 4. Snappy beat transitions with zero dead gaps
       TIMELINE.forEach((seg, idx) => {
         const sceneEl = document.getElementById(`beat-${seg.id}`);
         if (!sceneEl) return;
@@ -1214,18 +1359,16 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         let scale = 1;
 
         if (idx === activeIdx) {
-          // Ensure hook is already visibly animating on frame 0 (t=0 -> enter=0.45)
-          const enterBase = idx === 0 ? (t + 0.16) / 0.34 : (t - seg.start + 0.06) / 0.30;
+          const enterBase = idx === 0 ? (t + 0.14) / 0.26 : (t - seg.start + 0.04) / 0.22;
           const enterP = easeOutBack(enterBase);
-          opacity = idx === 0 ? Math.max(0.88, clamp01(enterBase * 1.4)) : clamp01(enterBase * 1.6);
-          translateY = (1 - enterP) * 44;
-          scale = 0.96 + 0.04 * enterP;
+          opacity = idx === 0 ? Math.max(0.90, clamp01(enterBase * 1.5)) : clamp01(enterBase * 1.8);
+          translateY = (1 - enterP) * 38;
+          scale = 0.965 + 0.035 * enterP;
 
-          // Subtle exit fade only at the very end of non-final slots
-          if (idx < TIMELINE.length - 1 && t > seg.slotEnd - 0.12) {
-            const exitP = clamp01((t - (seg.slotEnd - 0.12)) / 0.12);
+          if (idx < TIMELINE.length - 1 && t > seg.slotEnd - 0.11) {
+            const exitP = clamp01((t - (seg.slotEnd - 0.11)) / 0.11);
             opacity *= (1 - exitP);
-            translateY -= exitP * 24;
+            translateY -= exitP * 22;
           }
         }
 
@@ -1239,36 +1382,34 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
       // 5. Beat-specific SVG motion graphics
       const hookSeg = TIMELINE[0];
-      const hookLocal = clamp01((t - hookSeg.start + 0.25) / Math.max(0.6, hookSeg.end - hookSeg.start));
-      const hookArcVal = easeOutCubic(hookLocal) * 0.87;
+      const hookLocal = clamp01((t - hookSeg.start + 0.20) / Math.max(0.45, hookSeg.end - hookSeg.start));
+      const hookArcVal = easeOutCubic(hookLocal) * 0.90;
       const circumference = 791.68;
       document.getElementById("hook-arc").setAttribute("stroke-dashoffset", (circumference * (1 - hookArcVal)).toFixed(2));
-      document.getElementById("hook-outer-ring").setAttribute("transform", `rotate(${(t * 28).toFixed(2)} 143 143)`);
-      document.getElementById("hook-metric-num").textContent = `${Math.round(hookArcVal * 100)}%`;
+      document.getElementById("hook-outer-ring").setAttribute("transform", `rotate(${(t * 32).toFixed(2)} 143 143)`);
+      document.getElementById("hook-metric-num").textContent = `${Math.round(hookArcVal * 100)}M`;
       document.getElementById("hook-divider").style.width = `${(140 + easeOutCubic(hookLocal) * 320).toFixed(1)}px`;
 
-      // Point 1: Node flow SVG
       const p1Seg = TIMELINE[1];
-      const p1Local = clamp01((t - p1Seg.start) / Math.max(0.5, p1Seg.end - p1Seg.start));
-      document.getElementById("p1-flow-line").setAttribute("stroke-dashoffset", (-t * 110).toFixed(2));
-      const packetX = 120 + ((p1Local * 1.4) % 1) * 540;
+      const p1Local = clamp01((t - p1Seg.start) / Math.max(0.45, p1Seg.end - p1Seg.start));
+      document.getElementById("p1-flow-line").setAttribute("stroke-dashoffset", (-t * 120).toFixed(2));
+      const packetX = 120 + ((p1Local * 1.45) % 1) * 540;
       document.getElementById("p1-packet").setAttribute("cx", packetX.toFixed(2));
-      const p1PulseR = 26 + ((t * 1.5) % 1) * 16;
+      const p1PulseR = 26 + ((t * 1.6) % 1) * 16;
       document.getElementById("p1-pulse-1").setAttribute("r", p1PulseR.toFixed(2));
-      document.getElementById("p1-pulse-1").setAttribute("opacity", (1 - ((t * 1.5) % 1)).toFixed(2));
+      document.getElementById("p1-pulse-1").setAttribute("opacity", (1 - ((t * 1.6) % 1)).toFixed(2));
       document.getElementById("p1-divider").style.width = `${(easeOutCubic(p1Local * 1.8) * 100).toFixed(1)}%`;
 
-      // Point 2: Throughput Bars SVG
       const p2Seg = TIMELINE[2];
-      const p2Local = clamp01((t - p2Seg.start) / Math.max(0.5, p2Seg.end - p2Seg.start));
+      const p2Local = clamp01((t - p2Seg.start) / Math.max(0.45, p2Seg.end - p2Seg.start));
       const barTargets = [
         { id: "p2-bar-1", h: 36, delay: 0.0 },
-        { id: "p2-bar-2", h: 64, delay: 0.1 },
-        { id: "p2-bar-3", h: 92, delay: 0.2 },
-        { id: "p2-bar-4", h: 122, delay: 0.3 },
+        { id: "p2-bar-2", h: 64, delay: 0.08 },
+        { id: "p2-bar-3", h: 92, delay: 0.16 },
+        { id: "p2-bar-4", h: 122, delay: 0.24 },
       ];
       barTargets.forEach((b) => {
-        const bp = easeOutBack((p2Local - b.delay) / 0.55);
+        const bp = easeOutBack((p2Local - b.delay) / 0.50);
         const h = Math.max(0, b.h * bp);
         const el = document.getElementById(b.id);
         el.setAttribute("height", h.toFixed(2));
@@ -1278,9 +1419,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.getElementById("p2-metric-label").textContent = `${scaleMult}X`;
       document.getElementById("p2-divider").style.width = `${(easeOutCubic(p2Local * 1.8) * 100).toFixed(1)}%`;
 
-      // Point 3: Sparkline SVG
       const p3Seg = TIMELINE[3];
-      const p3Local = clamp01((t - p3Seg.start) / Math.max(0.5, p3Seg.end - p3Seg.start));
+      const p3Local = clamp01((t - p3Seg.start) / Math.max(0.45, p3Seg.end - p3Seg.start));
       const sparkP = easeOutCubic(p3Local * 1.25);
       document.getElementById("p3-spark-path").setAttribute("stroke-dashoffset", (720 * (1 - sparkP)).toFixed(2));
       const haloR = 16 + ((t * 1.8) % 1) * 18;
@@ -1288,13 +1428,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.getElementById("p3-end-halo").setAttribute("opacity", (1 - ((t * 1.8) % 1)).toFixed(2));
       document.getElementById("p3-divider").style.width = `${(easeOutCubic(p3Local * 1.8) * 100).toFixed(1)}%`;
 
-      // Point 4 (Footer Spotlight): Animated chevrons
-      const chevBob1 = Math.sin(t * 7.0) * 5;
-      const chevBob2 = Math.sin(t * 7.0 - 0.8) * 5;
+      // Closing CTA chevrons bounce cleanly into the footer
+      const chevBob1 = Math.sin(t * 8.0) * 6;
+      const chevBob2 = Math.sin(t * 8.0 - 0.85) * 6;
       document.getElementById("chev-1").setAttribute("transform", `translate(0 ${chevBob1.toFixed(2)})`);
       document.getElementById("chev-2").setAttribute("transform", `translate(0 ${chevBob2.toFixed(2)})`);
 
-      // 6. Voice Equalizer Strip (active during spoken bounds)
+      // 6. Voice Equalizer Strip
       const isSpeaking = t >= activeSeg.start && t <= activeSeg.end;
       eqBars.forEach((bar, idx) => {
         const wave = Math.abs(Math.sin(t * 11.5 + idx * 0.55) * Math.cos(t * 5.2 - idx * 0.3));
@@ -1303,24 +1443,49 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         bar.style.opacity = isSpeaking ? "0.92" : "0.35";
       });
 
-      // 7. Footer CTA Highlight & Shimmer Sweep
+      // 7. Deterministic Footer CTA Motion (subtle baseline + heightened closing beat)
       const isFooterBeat = activeSeg.id === "footer";
       if (isFooterBeat) {
-        const fLocal = clamp01((t - activeSeg.start) / Math.max(0.4, activeSeg.end - activeSeg.start));
-        footerEl.style.borderColor = "rgba(245, 158, 11, 0.85)";
-        footerEl.style.boxShadow = "0 20px 55px rgba(0, 102, 255, 0.32), 0 0 36px rgba(245, 158, 11, 0.25)";
-        footerEl.style.transform = `scale(${(1 + 0.02 * Math.sin(fLocal * Math.PI)).toFixed(4)})`;
-        const shimmerX = -320 + fLocal * 1500;
+        const fElapsed = Math.max(0, t - activeSeg.start);
+        const fSpan = Math.max(0.4, activeSeg.slotEnd - activeSeg.start);
+        const fLocal = clamp01(fElapsed / fSpan);
+        const pulse = 1.022 + 0.014 * Math.sin(fElapsed * 7.5);
+        const borderGlow = 0.72 + 0.25 * Math.sin(fElapsed * 6.5);
+        const shimmerCycle = (fElapsed * 1.35) % 1;
+        const shimmerX = -340 + shimmerCycle * 1560;
+        const arrowSlide = Math.sin(fElapsed * 8.5) * 4.5;
+
+        footerEl.style.borderColor = `rgba(245, 158, 11, ${borderGlow.toFixed(3)})`;
+        footerEl.style.boxShadow = "0 20px 60px rgba(0, 102, 255, 0.38), 0 0 42px rgba(245, 158, 11, 0.28)";
+        footerEl.style.transform = `scale(${pulse.toFixed(4)})`;
         footerShimmer.style.transform = `translateX(${shimmerX.toFixed(1)}px) skewX(-20deg)`;
+        footerTag.style.background = "rgba(245, 158, 11, 0.26)";
+        footerTag.style.boxShadow = "0 0 20px rgba(245, 158, 11, 0.35)";
+        footerArrowPill.style.background = "linear-gradient(135deg, #0066FF 0%, #F59E0B 100%)";
+        footerArrowPill.style.transform = `scale(${(1.04 + 0.05 * Math.sin(fElapsed * 8.5)).toFixed(4)})`;
+        footerArrowSvg.style.transform = `translateX(${arrowSlide.toFixed(2)}px)`;
+
+        const spotScale = 1 + 0.010 * Math.sin(fLocal * Math.PI);
+        document.getElementById("cta-spotlight-card").style.transform = `scale(${spotScale.toFixed(4)})`;
       } else {
-        footerEl.style.borderColor = "rgba(255, 255, 255, 0.14)";
+        const idleCycle = (t % 3.4) / 3.4;
+        const idleShimmer = idleCycle < 0.35 ? (-340 + (idleCycle / 0.35) * 1560) : -340;
+        const idlePulse = 1 + 0.004 * Math.sin(t * 3.2);
+        const idleArrowX = Math.sin(t * 4.2) * 2.2;
+
+        footerEl.style.borderColor = "rgba(255, 255, 255, 0.16)";
         footerEl.style.boxShadow = "0 20px 50px rgba(0, 0, 0, 0.52)";
-        footerEl.style.transform = "scale(1)";
-        footerShimmer.style.transform = "translateX(-320px) skewX(-20deg)";
+        footerEl.style.transform = `scale(${idlePulse.toFixed(4)})`;
+        footerShimmer.style.transform = `translateX(${idleShimmer.toFixed(1)}px) skewX(-20deg)`;
+        footerTag.style.background = "rgba(245, 158, 11, 0.16)";
+        footerTag.style.boxShadow = "none";
+        footerArrowPill.style.background = "#0066FF";
+        footerArrowPill.style.transform = "scale(1)";
+        footerArrowSvg.style.transform = `translateX(${idleArrowX.toFixed(2)}px)`;
+        document.getElementById("cta-spotlight-card").style.transform = "scale(1)";
       }
     };
 
-    // Render initial frame immediately
     window.seekToTime(0);
   </script>
 </body>
