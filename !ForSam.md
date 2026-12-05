@@ -42,6 +42,10 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ### `guardrails.py`
 * **Purpose:** Minimum floor check (defaults to 15 so your current baseline can't be wiped out). Anti-shrinkage check (refuses to overwrite if the new count is smaller than the existing count). Slug & URL preservation check (refuses to overwrite if any existing tool slug or sitemap <loc> URL would disappear). Additive merge helper (merges new entries by slug without silently dropping older ones).
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+* **Latest Upgrades:** [AI Studio — Upgrading Reel Generation Engine](https://aistudio.google.com/prompts/1IxAeeoBRJglt1Ru3o24199KrOycRKgNa)
+
+### `ContentFactory/reels/generate_reel.py`
+* **Purpose:** Upgraded ContentFactory/reels/generate_reel.py: Preserves all existing contracts (config imports, generate_modular_reel_content(), render_modular_reel(content), template.html, and ContentFactory/reels/output/output-reel.mp4), upgrades audio to neural edge-tts narration with ffprobe-measured segment timings and FFmpeg anullsrc fallback, and renders a deterministic 1080x1920 @ 30 fps dark-mode motion-graphics canvas via window.seekToTime(t).
 * **Latest Upgrades:** [AI Studio — Latest Matrix Compiler update and New guardrails](https://aistudio.google.com/prompts/1l0Wi4OKx-v1O5zEYH-c75-0-51VHAYyE)
 
 ---
