@@ -37,6 +37,9 @@ Last Updated: 2026-12-06
 - [Self Improvement Talks: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-improvement-talks-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement talks.
 - [Digital Product Pricing Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-pricing-analyzer/): Determine optimal price points for your digital goods to maximize revenue.
 - [Wealth Builder Potential Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-builder-potential-analyzer/): Analyze your current assets and habits to estimate long‑term wealth creation potential.
+- [Discipline Exam Scorecard](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/discipline-exam-scorecard/): Gauge your self‑discipline level and get actionable steps to raise your performance.
+- [How Does Gumroad Digital Product: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/how-does-gumroad-digital-product-calculator/): Interactive revenue calculator and dynamic action protocol for how does gumroad digital product look.
+- [Personal Finance Question Paper: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/personal-finance-question-paper-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for personal finance question paper.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.

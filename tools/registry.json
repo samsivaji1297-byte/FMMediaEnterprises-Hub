@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-06T00:58:37.291867Z",
-  "count": 27,
+  "updated_at": "2026-12-06T10:04:55.913327Z",
+  "count": 30,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -1510,6 +1510,177 @@
         }
       ],
       "created_at": "2026-12-06T00:58:37.291437Z"
+    },
+    {
+      "slug": "discipline-exam-scorecard",
+      "title": "Discipline Exam Scorecard",
+      "target_query": "discipline exam score release",
+      "meta_description": "Gauge your self‑discipline level and get actionable steps to raise your performance.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your discipline score is 48/100, indicating inconsistent habit execution and focus lapses.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Pick one habit to practice daily for 7 days.",
+          "Use a simple checklist to mark completion.",
+          "Reward yourself with a small treat after the week."
+        ],
+        "mid": [
+          "Build a habit stack linking the new habit to an existing routine.",
+          "Track streaks in a habit‑tracking app.",
+          "Review weekly progress and adjust the habit difficulty."
+        ],
+        "high": [
+          "Implement a quarterly discipline audit with measurable KPIs.",
+          "Hire an accountability partner or coach.",
+          "Integrate advanced time‑blocking software to automate habit cues."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-12-06T10:04:55.912840Z"
+    },
+    {
+      "slug": "how-does-gumroad-digital-product-calculator",
+      "title": "How Does Gumroad Digital Product: Revenue Calculator",
+      "target_query": "how does gumroad digital product look",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for how does gumroad digital product look.",
+      "archetype": "revenue_calculator",
+      "formula_mode": "revenue_projection",
+      "bridge_offer": "compression",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how does gumroad digital product look', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-06T10:04:55.912840Z"
+    },
+    {
+      "slug": "personal-finance-question-paper-analyzer",
+      "title": "Personal Finance Question Paper: Runway & Margin Analyzer",
+      "target_query": "personal finance question paper",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for personal finance question paper.",
+      "archetype": "financial_runway",
+      "formula_mode": "wealth_ratio",
+      "bridge_offer": "sovereignty",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
+          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
+          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
+        ],
+        "mid": [
+          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
+          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
+          "Cap fixed lifestyle overhead while scaling independent income streams."
+        ],
+        "high": [
+          "Your runway gives you high strategic leverage—deploy excess capital into cash-flowing assets.",
+          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
+          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'personal finance question paper', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-06T10:04:55.912840Z"
     }
   ]
 }
