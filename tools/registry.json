@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-05T10:24:59.905236Z",
-  "count": 23,
+  "count": 24,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -1312,6 +1312,32 @@
       },
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'deep work space', spot your primary bottleneck, and generate a calibrated action protocol.",
       "created_at": "2026-12-05T10:24:59.904652Z"
+    },
+    {
+      "slug": "90-minute-block-yield-scorecard",
+      "title": "90-Minute Block Yield Scorecard",
+      "target_query": "90 minute block yield scorecard",
+      "meta_description": "Grade your 90-Minute Execution Yield (0-100), pinpoint your primary execution bottleneck, and compress output with zero overhead.",
+      "archetype": "execution_yield_scorecard",
+      "direct_answer": "A high 90-Minute Execution Yield comes from a single defined output, uninterrupted focus minutes, zero tab bleed, and zero-overhead leverage rather than longer hours.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Cut open tabs and notifications before starting the next 90-minute block.",
+          "Define one concrete shipped artifact before minute one begins.",
+          "Audit where focus leaked and run a single compressed 90-minute recovery rep."
+        ],
+        "mid": [
+          "Lock a single primary bottleneck tag per block instead of juggling side tasks.",
+          "Remove manual setup friction so the first 15 minutes go straight to execution.",
+          "Log your 0-100 Execution Yield score immediately after each block to track lift."
+        ],
+        "high": [
+          "Deploy The Compression System to turn high-yield 90-minute blocks into repeatable assets.",
+          "Follow The 90-Minute Protocol to standardize daily execution cadence.",
+          "Eliminate low-leverage recurring tasks to widen zero-overhead output."
+        ]
+      }
     }
   ]
 }
