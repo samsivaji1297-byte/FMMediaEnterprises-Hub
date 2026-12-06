@@ -12,7 +12,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 ## Python Engines
 ### IG Reel Pipeline / Workflow
-Files used are: .github/workflows/publishreelengine.yml and python generate_reel.py
+Files used are: .github/workflows/publishreelengine.yml and python ContentFactory/reels/publish_reel.py and ContentFactory/reels/generate_reel.py
 
 
 ## Python Engines
