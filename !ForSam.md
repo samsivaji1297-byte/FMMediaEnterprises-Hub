@@ -1,5 +1,3 @@
-demand_harvester.py file created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac], with the latest upgrades, file sitting in AI Studio chat name: [Upgrades for demand_harvester.py], link: [https://aistudio.google.com/prompts/10lMQ2HqYX3EujAAf11oZ8ZBHHA9BjlLn]
-
 matrix_compiler.py file created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac]
 What it does for me: [It builds your hub page (/tools/index.html), compiles each interactive utility (/tools/<slug>/index.html) in your dark charcoal & vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates sitemap.xml and robots.txt:], the latest upgrades come from AI Studio chat name: [Demand Harvestor and Matrix Compiler Work], link: [https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U]
 
@@ -13,9 +11,14 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 # FMMediaEnterprises-Hub — Repository Documentation
 
 ## Python Engines
+### IG Reel Pipeline / Workflow
+Files used are: .github/workflows/publishreelengine.yml and python generate_reel.py
+
+
+## Python Engines
 
 ### `demand_harvester.py`
-* **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Origin:** [Gemini Chat - Traffic Harvesting Loop (1) - Initial Setup](https://gemini.google.com/app/08d3d27b91c02dac)
 * **Latest Upgrades:** [AI Studio — Upgrades for demand_harvester.py](https://aistudio.google.com/prompts/10lMQ2HqYX3EujAAf11oZ8ZBHHA9BjlLn)
 
 ### `matrix_compiler.py`
