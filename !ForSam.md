@@ -51,6 +51,9 @@ Files used are: .github/workflows/publishreelengine.yml and python ContentFactor
 * **Purpose:** Upgraded ContentFactory/reels/generate_reel.py: Preserves all existing contracts (config imports, generate_modular_reel_content(), render_modular_reel(content), template.html, and ContentFactory/reels/output/output-reel.mp4), upgrades audio to neural edge-tts narration with ffprobe-measured segment timings and FFmpeg anullsrc fallback, and renders a deterministic 1080x1920 @ 30 fps dark-mode motion-graphics canvas via window.seekToTime(t).
 * **Latest Upgrades:** [AI Studio — Upgrading Reel Generation Engine](https://aistudio.google.com/prompts/1IxAeeoBRJglt1Ru3o24199KrOycRKgNa)
 
+### `ContentFactory/reels/publish_reel.py`
+* **Latest Upgrades:** [AI Studio — Upgrading Reel Generation Engine](https://aistudio.google.com/prompts/1IxAeeoBRJglt1Ru3o24199KrOycRKgNa)
+
 ---
 ## General Files
 
