@@ -7,6 +7,7 @@ if str(repo_root) not in sys.path:
 
 import asyncio
 import concurrent.futures
+from datetime import datetime, timezone
 import inspect
 import json
 import math
@@ -24,11 +25,27 @@ except ImportError:
     edge_tts = None
 
 
-DEFAULT_TTS_VOICE = os.getenv("REEL_TTS_VOICE", "en-US-ChristopherNeural")
-DEFAULT_TTS_RATE = os.getenv("REEL_TTS_RATE", "+9%")
-SEGMENT_GAP_SEC = 0.16
-OUTRO_PAD_SEC = 0.22
+DEFAULT_TTS_VOICE = os.getenv("REEL_TTS_VOICE", "en-AU-WilliamMultilingualNeural")
+FALLBACK_TTS_VOICES = [
+    DEFAULT_TTS_VOICE,
+    "en-AU-NatashaNeural",
+    "en-AU-WilliamNeural",
+]
+SEGMENT_GAP_SEC = 0.14
+OUTRO_PAD_SEC = 0.20
 FPS = 30
+VISUAL_METAPHOR_SET = "split_timeline_flow_tracker_v4"
+
+# Per-beat prosody keeps the Australian neural delivery dynamic instead of flat
+BEAT_PROSODY = {
+    "hook": {"rate": "+10%", "pitch": "+2Hz"},
+    "lockin": {"rate": "+6%", "pitch": "-1Hz"},
+    "point1": {"rate": "+8%", "pitch": "+0Hz"},
+    "point2": {"rate": "+9%", "pitch": "+1Hz"},
+    "point3": {"rate": "+8%", "pitch": "+0Hz"},
+    "takeaway": {"rate": "+5%", "pitch": "-1Hz"},
+    "footer": {"rate": "+9%", "pitch": "+1Hz"},
+}
 
 
 def ensure_dependencies():
@@ -43,118 +60,134 @@ def ensure_dependencies():
 def generate_modular_reel_content() -> dict:
     angles = [
         {
+            "angle_id": "comp_overresearch_sprint",
+            "hook_style": "bottleneck_callout",
             "product": "The Compression System",
             "theme": "compression",
-            "focus": "Cutting weeks of overthinking into one 90-minute digital product build sprint.",
-            "hook": "STOP SPENDING WEEKS PLANNING ONE DIGITAL PRODUCT",
-            "lockin": "MOST CREATORS STALL BECAUSE THEY BUILD TOO BIG BEFORE TESTING.",
-            "point1": "COMPRESS THE BUILD INTO ONE 90-MINUTE SPRINT",
-            "point2": "USE A SIMPLE OFFER STRUCTURE INSTEAD OF TINKERING",
-            "point3": "SHIP A CONCRETE PRODUCT PEOPLE CAN BUY TODAY",
-            "proof": "THIS SIMPLE STRUCTURE WORKS FOR ANY SKILL AND TURNS IDEAS INTO LIVE OFFERS FAST.",
-            "footer": "GRAB THE COMPRESSION SYSTEM IN MY BIO",
-            "leftPills": ["90-MIN SPRINT", "ZERO TINKERING"],
-            "rightPills": ["CLEAR OFFER", "FAST LAUNCH", "REAL SALES"],
+            "focus": "Turning weeks of over-researching into one focused 90-minute product sprint.",
+            "hook": "Stop spending three weeks researching one digital product.",
+            "lockin": "Over-researching feels productive, yet it keeps your offer stuck in drafts.",
+            "point1": "Pick one concrete problem and lock a 90-minute build sprint.",
+            "point2": "Map the fix into three clear steps instead of endless tweaking.",
+            "point3": "Package it simply and publish a live checkout link tonight.",
+            "takeaway": "Speed beats perfection. A shipped 90-minute offer beats a flawless draft nobody buys.",
+            "footer": "Grab The Compression System at the link in my bio.",
+            "beforeLabel": "3 weeks stuck in drafts",
+            "afterLabel": "90-min sprint to live offer",
         },
         {
+            "angle_id": "comp_tweak_trap",
+            "hook_style": "cost_of_inaction",
             "product": "The Compression System",
             "theme": "compression",
-            "focus": "Shipping a real offer fast instead of getting stuck in endless prep and tweaks.",
-            "hook": "OVERTHINKING IS KILLING YOUR DIGITAL PRODUCT",
-            "lockin": "YOU DO NOT NEED ANOTHER MONTH OF RESEARCH TO START SELLING.",
-            "point1": "CUT OUT MONTHS OF ENDLESS RESEARCH AND PREP",
-            "point2": "FOLLOW ONE CLEAR STRUCTURE FROM IDEA TO OFFER",
-            "point3": "FINISH AND LAUNCH IN JUST 90 MINUTES",
-            "proof": "ONE FOCUSED SPRINT REPLACES WEEKS OF DOUBT WITH A REAL ASSET ONLINE.",
-            "footer": "LINK IN BIO FOR THE COMPRESSION SYSTEM",
-            "leftPills": ["NO OVERTHINKING", "ONE CLEAN FLOW"],
-            "rightPills": ["BUILT FAST", "READY TO SELL", "ZERO BLOAT"],
+            "focus": "Eliminating endless tweaking so a simple offer actually ships.",
+            "hook": "Endless tweaking is quietly killing your digital product.",
+            "lockin": "Every week you polish colours and tech, someone else ships first.",
+            "point1": "Cut the bloat and build only what solves the core bottleneck.",
+            "point2": "Follow one simple offer structure from rough idea to asset.",
+            "point3": "Put a real offer in front of buyers before overthinking hits.",
+            "takeaway": "Save this: clarity comes from shipping version one, not staring at a blank doc.",
+            "footer": "Get The Compression System via the link in my bio.",
+            "beforeLabel": "Tweaking tech & colours",
+            "afterLabel": "Clean offer shipped fast",
         },
         {
+            "angle_id": "comp_course_myth",
+            "hook_style": "contrarian_truth",
             "product": "The Compression System",
             "theme": "compression",
-            "focus": "Using a clean, simple offer structure over complex funnels or huge courses.",
-            "hook": "YOU DO NOT NEED A HUGE COURSE TO MAKE SALES",
-            "lockin": "PEOPLE BUY CLEAR SOLUTIONS TO ONE PROBLEM, NOT HOURS OF FLUFF.",
-            "point1": "SOLVE ONE REAL PROBLEM IN 90 MINUTES",
-            "point2": "SKIP FANCY TECH AND BUILD A CLEAN OFFER",
-            "point3": "PUT A REAL PRODUCT LIVE BEFORE TONIGHT",
-            "proof": "SIMPLE OFFERS LAUNCH FASTER, CONVERT CLEANER, AND BUILD REAL MOMENTUM.",
-            "footer": "GET THE COMPRESSION SYSTEM AT THE LINK IN BIO",
-            "leftPills": ["ONE PROBLEM", "CLEAN OFFER"],
-            "rightPills": ["NO FUNNEL MAZE", "SHIPPED TODAY", "BUYER READY"],
+            "focus": "Replacing bloated courses with a sharp 90-minute solution.",
+            "hook": "You don't need a massive course to make your first online sales.",
+            "lockin": "Buyers pay for fast relief from one problem, not twenty hours of fluff.",
+            "point1": "Compress your best skill into one focused 90-minute build.",
+            "point2": "Turn the solution into a clear, step-by-step digital guide.",
+            "point3": "Launch it today and refine it with real buyer feedback.",
+            "takeaway": "Small, concrete offers sell faster than bloated courses you never finish.",
+            "footer": "Link in bio for The Compression System.",
+            "beforeLabel": "Bloated 20-hour course",
+            "afterLabel": "Focused 90-min product",
         },
         {
+            "angle_id": "proto_motivation_trap",
+            "hook_style": "bottleneck_callout",
             "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
             "theme": "protocol",
-            "focus": "Protecting one daily 90-minute focus block and building identity through execution.",
-            "hook": "STOP WAITING FOR MOTIVATION TO GET WORK DONE",
-            "lockin": "MOTIVATION FADES FAST, SO HIGH PERFORMERS RELY ON ONE DAILY BLOCK.",
-            "point1": "PROTECT ONE 90-MINUTE FOCUS BLOCK EVERY MORNING",
-            "point2": "TRACK EVERY COMPLETED DAY FOR 30 DAYS STRAIGHT",
-            "point3": "LET DAILY EXECUTION REWIRE YOUR IDENTITY",
-            "proof": "IT WORKS FOR ANY GOAL AND BUILDS FOCUS, PROOF, AND REAL DISCIPLINE.",
-            "footer": "START THE 90-MINUTE PROTOCOL IN MY BIO",
-            "leftPills": ["1 DAILY BLOCK", "30-DAY PROOF"],
-            "rightPills": ["DEEP FOCUS", "STREAK BUILT", "NEW IDENTITY"],
+            "focus": "Replacing unreliable motivation with one protected daily 90-minute block.",
+            "hook": "Waiting for motivation is why your goals keep stalling out.",
+            "lockin": "Motivation disappears by Tuesday, so you need one non-negotiable daily block.",
+            "point1": "Protect a single 90-minute focus block before distractions hit.",
+            "point2": "Close every tab and execute just one needle-moving priority.",
+            "point3": "Log every completed day inside a 30-day identity tracker.",
+            "takeaway": "Save this: discipline isn't a mood. It's 90 protected minutes stacked for 30 days.",
+            "footer": "Start The 90-Minute Protocol at the link in my bio.",
+            "beforeLabel": "Waiting to feel ready",
+            "afterLabel": "90m block logged daily",
         },
         {
+            "angle_id": "proto_streak_break",
+            "hook_style": "diagnostic_pain",
             "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
             "theme": "protocol",
-            "focus": "Tracking 30-day consistency so daily proof replaces broken habits.",
-            "hook": "CONSISTENCY BREAKS WHEN YOU HAVE NO DAILY SYSTEM",
-            "lockin": "WHEN EVERY DAY LOOKS RANDOM, YOUR BRAIN DEFAULTS BACK TO DISTRACTION.",
-            "point1": "LOCK IN ONE DISTRACTION-FREE 90-MINUTE BLOCK",
-            "point2": "LOG YOUR PROOF INSIDE THE 30-DAY TRACKER",
-            "point3": "BECOME SOMEONE WHO FINISHES WHAT THEY START",
-            "proof": "THIRTY VISIBLE CHECKMARKS TURN EFFORT INTO AN UNBREAKABLE DAILY HABIT.",
-            "footer": "GET THE 30-DAY TRACKER AT THE LINK IN BIO",
-            "leftPills": ["ZERO GUESSWORK", "DAILY CHECK-IN"],
-            "rightPills": ["CLEAR HABIT", "VISIBLE PROOF", "REAL FOLLOW-THROUGH"],
+            "focus": "Tracking 30-day visual proof so routines don't collapse by day four.",
+            "hook": "Most routines fail on day four because nothing tracks the proof.",
+            "lockin": "When effort stays invisible, your brain defaults straight back to busywork.",
+            "point1": "Set one clear daily target for your 90-minute execution block.",
+            "point2": "Skip scattered half-hours and finish deep work in one sitting.",
+            "point3": "Check off all 30 days to rebuild how you see yourself.",
+            "takeaway": "Send this to someone restarting Monday: 30 days of proof rewires your identity.",
+            "footer": "Get the 30-Day Identity Tracker in my bio.",
+            "beforeLabel": "Busy all day, zero proof",
+            "afterLabel": "30-day visible streak",
         },
         {
+            "angle_id": "proto_busywork_math",
+            "hook_style": "contrarian_truth",
             "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
             "theme": "protocol",
-            "focus": "Why one focused 90-minute block beats scattered busywork over 30 days.",
-            "hook": "NINETY MINUTES A DAY BEATS TEN HOURS OF BUSYWORK",
-            "lockin": "MOST PEOPLE STAY BUSY ALL DAY WITHOUT MOVING THEIR MAIN GOAL.",
-            "point1": "PICK ONE GOAL FOR YOUR DAILY 90-MINUTE BLOCK",
-            "point2": "CHECK OFF EACH DAY ON YOUR 30-DAY TRACKER",
-            "point3": "BUILD REAL MOMENTUM THROUGH DAILY PROOF",
-            "proof": "ONE PROTECTED BLOCK EACH DAY COMPOUNDS INTO UNDENIABLE RESULTS IN 30 DAYS.",
-            "footer": "LINK IN BIO FOR THE 90-MINUTE PROTOCOL",
-            "leftPills": ["ONE MAIN GOAL", "90 MIN DAILY"],
-            "rightPills": ["LESS BUSYWORK", "HIGH OUTPUT", "30-DAY STREAK"],
+            "focus": "Why one daily 90-minute execution block outperforms 10 hours of busywork.",
+            "hook": "Ninety focused minutes beats ten hours of scattered busywork.",
+            "lockin": "Checking messages all day feels busy, yet moves nothing important forward.",
+            "point1": "Block 90 uninterrupted minutes on your calendar every single morning.",
+            "point2": "Stay locked on one priority until the 90-minute timer ends.",
+            "point3": "Track each completed block across 30 days for compounding output.",
+            "takeaway": "Bookmark this rule: win the first 90 minutes, and you win the day.",
+            "footer": "Grab The 90-Minute Protocol via my bio link.",
+            "beforeLabel": "10 hrs scattered busywork",
+            "afterLabel": "90 mins deep execution",
         },
     ]
 
     selected = random.choice(angles)
 
     prompt = f"""
-    You are an elite short-form video scriptwriter using a high-retention script format:
-    1. hookText: Pattern-interrupt hook (5-9 words).
-    2. lockInText: Underrated 1-sentence lock-in right after the hook explaining why it matters (9-13 words).
-    3. point1: Step 1 (5-9 words).
-    4. point2: Step 2 (5-9 words).
-    5. point3: Step 3 (5-9 words).
-    6. proofText: Short payoff sentence explaining why this works reliably (9-13 words).
-    7. footerLabel: Frictionless bio/link CTA for {selected['product']} (5-8 words).
-
-    Product & Angle:
+    You are an elite short-form video scriptwriter using natural spoken Australian/everyday conversational English.
+    Write a tight, high-retention Instagram Reel script anchored around this exact product and angle:
     - Product: {selected['product']}
-    - Focus: {selected['focus']}
+    - Angle: {selected['focus']}
 
-    Rules:
-    - Plain-spoken, zero jargon, zero hype, zero hashtags, emojis, slashes, or markdown.
-    - Return ONLY valid JSON matching this exact schema:
+    Strict writing rules:
+    1. Write in NATURAL SENTENCE CASE with natural contractions (don't, you'll, it's, isn't) and punctuation so text-to-speech sounds conversational, NOT robotic or all-caps.
+    2. Zero jargon, zero hype, zero emojis, zero hashtags, zero markdown.
+    3. Keep lines punchy and short:
+       - hookText: Tension-first concrete opener calling out a specific bottleneck (7-11 words).
+       - lockInText: 1 punchy lock-in sentence raising stakes right after the hook (9-13 words).
+       - point1, point2, point3: 3 crisp action steps (7-11 words each).
+       - takeawayText: High-signal, quotable "save or send this" contrast insight (10-14 words).
+       - footerLabel: Frictionless bio/link CTA for {selected['product']} (6-10 words).
+       - beforeLabel: 3-5 word "Before" bottleneck label.
+       - afterLabel: 3-5 word "After" outcome label.
+
+    Return ONLY valid JSON matching this exact schema:
     {{
       "hookText": "{selected['hook']}",
       "lockInText": "{selected['lockin']}",
       "point1": "{selected['point1']}",
       "point2": "{selected['point2']}",
       "point3": "{selected['point3']}",
-      "proofText": "{selected['proof']}",
-      "footerLabel": "{selected['footer']}"
+      "takeawayText": "{selected['takeaway']}",
+      "footerLabel": "{selected['footer']}",
+      "beforeLabel": "{selected['beforeLabel']}",
+      "afterLabel": "{selected['afterLabel']}"
     }}
     """
 
@@ -192,6 +225,8 @@ def generate_modular_reel_content() -> dict:
 
     parsed = json.loads(cleaned_text.strip())
     return {
+        "angle_id": selected["angle_id"],
+        "hook_style": selected["hook_style"],
         "product": selected["product"],
         "theme": selected["theme"],
         "hookText": str(parsed.get("hookText") or selected["hook"]).strip(),
@@ -199,10 +234,10 @@ def generate_modular_reel_content() -> dict:
         "point1": str(parsed.get("point1") or selected["point1"]).strip(),
         "point2": str(parsed.get("point2") or selected["point2"]).strip(),
         "point3": str(parsed.get("point3") or selected["point3"]).strip(),
-        "proofText": str(parsed.get("proofText") or selected["proof"]).strip(),
+        "takeawayText": str(parsed.get("takeawayText") or selected["takeaway"]).strip(),
         "footerLabel": str(parsed.get("footerLabel") or selected["footer"]).strip(),
-        "leftPills": selected["leftPills"],
-        "rightPills": selected["rightPills"],
+        "beforeLabel": str(parsed.get("beforeLabel") or selected["beforeLabel"]).strip(),
+        "afterLabel": str(parsed.get("afterLabel") or selected["afterLabel"]).strip(),
     }
 
 
@@ -217,40 +252,48 @@ def _normalize_content_payload(content: dict) -> dict:
     )
     default_theme = "protocol" if is_protocol else "compression"
 
-    default_lockin = (
-        "MOTIVATION FADES FAST, SO ONE PROTECTED 90-MINUTE BLOCK MAKES CONSISTENCY AUTOMATIC."
-        if is_protocol
-        else "MOST CREATORS STALL FOR WEEKS BECAUSE THEY OVERBUILD INSTEAD OF SHIPPING FAST."
-    )
-    default_proof = (
-        "ONE DAILY EXECUTION BLOCK COMPOUNDS INTO UNDENIABLE IDENTITY PROOF IN 30 DAYS."
-        if is_protocol
-        else "THIS SIMPLE 90-MINUTE STRUCTURE TURNS OVERTHINKING INTO A REAL PRODUCT TODAY."
-    )
-
     return {
+        "angle_id": str(content.get("angle_id") or f"custom_{default_theme}").strip(),
+        "hook_style": str(content.get("hook_style") or "custom").strip(),
         "product": str(content.get("product") or default_product).strip(),
         "theme": str(content.get("theme") or default_theme).strip(),
-        "hookText": str(content.get("hookText") or "STOP WASTING WEEKS ON WHAT TAKES 90 MINUTES").strip(),
-        "lockInText": str(content.get("lockInText") or default_lockin).strip(),
-        "point1": str(content.get("point1") or "LOCK IN ONE 90-MINUTE SPRINT").strip(),
-        "point2": str(content.get("point2") or "FOLLOW ONE SIMPLE STRUCTURE").strip(),
-        "point3": str(content.get("point3") or "SHIP CONCRETE PROOF TODAY").strip(),
-        "proofText": str(content.get("proofText") or default_proof).strip(),
-        "footerLabel": str(content.get("footerLabel") or f"GET {default_product.upper()} IN MY BIO").strip(),
-        "leftPills": content.get("leftPills") or (
-            ["1 DAILY BLOCK", "30-DAY PROOF"] if is_protocol else ["90-MIN SPRINT", "ZERO TINKERING"]
-        ),
-        "rightPills": content.get("rightPills") or (
-            ["DEEP FOCUS", "STREAK BUILT", "NEW IDENTITY"] if is_protocol else ["CLEAR OFFER", "FAST LAUNCH", "REAL SALES"]
-        ),
+        "hookText": str(content.get("hookText") or "Stop wasting weeks on what takes 90 minutes.").strip(),
+        "lockInText": str(content.get("lockInText") or (
+            "Motivation fades fast, so one protected 90-minute block makes consistency automatic."
+            if is_protocol
+            else "Overthinking keeps your offer in drafts while simple builds ship fast."
+        )).strip(),
+        "point1": str(content.get("point1") or "Lock in one focused 90-minute execution block.").strip(),
+        "point2": str(content.get("point2") or "Follow one repeatable structure without tinkering.").strip(),
+        "point3": str(content.get("point3") or "Ship concrete proof you can measure today.").strip(),
+        "takeawayText": str(content.get("takeawayText") or (
+            "Save this: 90 focused minutes stacked for 30 days beats scattered busywork."
+            if is_protocol
+            else "Save this: a shipped 90-minute offer beats a polished draft nobody sees."
+        )).strip(),
+        "footerLabel": str(content.get("footerLabel") or f"Get {default_product} at the link in my bio.").strip(),
+        "beforeLabel": str(content.get("beforeLabel") or (
+            "Scattered busywork" if is_protocol else "Weeks of overthinking"
+        )).strip(),
+        "afterLabel": str(content.get("afterLabel") or (
+            "30-day daily proof" if is_protocol else "90-min live offer"
+        )).strip(),
     }
 
 
-def _sanitize_for_tts(text: str) -> str:
+def _prepare_tts_text(text: str) -> str:
+    """Keep natural conversational casing/punctuation so neural TTS inflects naturally."""
     cleaned = re.sub(r"[#*_`~|]+", " ", str(text or ""))
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
-    return cleaned or "Next step."
+    if not cleaned:
+        return "Next step."
+    # If caller passed ALL-CAPS legacy text, lowercase non-acronyms to restore natural cadence
+    letters = [c for c in cleaned if c.isalpha()]
+    if letters and sum(1 for c in letters if c.isupper()) / len(letters) > 0.85:
+        cleaned = cleaned.lower().capitalize()
+    if cleaned[-1] not in ".!?":
+        cleaned += "."
+    return cleaned
 
 
 def _probe_audio_duration(audio_path: Path) -> float:
@@ -355,16 +398,23 @@ def _align_word_timings(
 
     duration_sec = max(duration_sec, 0.30)
 
+    # Shift WordBoundary offsets by trimmed lead time and merge split contraction suffixes
     shifted_events: list[dict] = []
     for ev in raw_word_events:
+        w_txt = str(ev.get("word", "")).strip()
+        if not w_txt:
+            continue
         s = max(0.0, float(ev["start"]) - lead_trimmed_sec)
         e = max(s + 0.04, float(ev["end"]) - lead_trimmed_sec)
-        if s < duration_sec:
-            shifted_events.append({
-                "word": str(ev.get("word", "")).strip(),
-                "start": min(s, duration_sec - 0.04),
-                "end": min(e, duration_sec),
-            })
+        if s >= duration_sec:
+            continue
+        s = min(s, duration_sec - 0.04)
+        e = min(e, duration_sec)
+        if shifted_events and w_txt.startswith("'") and len(w_txt) <= 3:
+            shifted_events[-1]["word"] += w_txt
+            shifted_events[-1]["end"] = max(shifted_events[-1]["end"], e)
+        else:
+            shifted_events.append({"word": w_txt, "start": s, "end": e})
 
     matched_slots: list[dict | None] = [None] * len(tokens)
     if shifted_events:
@@ -464,7 +514,7 @@ def _align_word_timings(
 
 
 def _build_caption_chunks(words: list[dict], seg_slot_end: float) -> list[dict]:
-    """Group spoken words into crisp 1-3 word caption chunks like top-performing Reels."""
+    """Group spoken words into crisp 1-3 word caption chunks."""
     if not words:
         return []
 
@@ -504,14 +554,15 @@ def _build_caption_chunks(words: list[dict], seg_slot_end: float) -> list[dict]:
     return formatted
 
 
-async def _synthesize_edge_segment_async(text: str, mp3_path: Path, voice: str, rate: str) -> list[dict]:
+async def _synthesize_edge_segment_async(
+    text: str, mp3_path: Path, voice: str, rate: str, pitch: str
+) -> list[dict]:
     kwargs = {"rate": rate}
-    try:
-        sig = inspect.signature(edge_tts.Communicate.__init__)
-        if "boundary" in sig.parameters:
-            kwargs["boundary"] = "WordBoundary"
-    except Exception:
-        pass
+    sig = inspect.signature(edge_tts.Communicate.__init__)
+    if "pitch" in sig.parameters:
+        kwargs["pitch"] = pitch
+    if "boundary" in sig.parameters:
+        kwargs["boundary"] = "WordBoundary"
 
     communicate = edge_tts.Communicate(text, voice, **kwargs)
     audio_bytes = bytearray()
@@ -563,14 +614,14 @@ def _generate_silent_fallback_audio(output_path: Path, duration_seconds: float):
     )
 
 
-def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) -> tuple[Path, list[dict], float]:
+def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) -> tuple[Path, list[dict], float, str]:
     segment_specs = [
-        {"id": "hook", "badge": "// HOOK", "text": normalized_content["hookText"]},
-        {"id": "lockin", "badge": "// LOCK-IN ZONE", "text": normalized_content["lockInText"]},
-        {"id": "point1", "badge": "01 // STEP ONE", "text": normalized_content["point1"]},
-        {"id": "point2", "badge": "02 // STEP TWO", "text": normalized_content["point2"]},
-        {"id": "point3", "badge": "03 // STEP THREE", "text": normalized_content["point3"]},
-        {"id": "proof", "badge": "// WHY IT WORKS", "text": normalized_content["proofText"]},
+        {"id": "hook", "badge": "// THE BOTTLENECK", "text": normalized_content["hookText"]},
+        {"id": "lockin", "badge": "// BEFORE VS AFTER", "text": normalized_content["lockInText"]},
+        {"id": "point1", "badge": "01 // SPRINT BLOCK", "text": normalized_content["point1"]},
+        {"id": "point2", "badge": "02 // SYSTEM FLOW", "text": normalized_content["point2"]},
+        {"id": "point3", "badge": "03 // PROOF STACK", "text": normalized_content["point3"]},
+        {"id": "takeaway", "badge": "// SAVE OR SEND", "text": normalized_content["takeawayText"]},
         {"id": "footer", "badge": "// LINK IN BIO", "text": normalized_content["footerLabel"]},
     ]
 
@@ -582,116 +633,150 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
     master_audio_path = output_dir / "voiceover.mp3"
 
     if edge_tts is not None and shutil.which("ffmpeg") and shutil.which("ffprobe"):
-        try:
-            wav_paths: list[Path] = []
-            segment_meta: list[tuple[float, list[dict], float]] = []
+        # Deduplicate voice preference list preserving order
+        voice_candidates = list(dict.fromkeys(FALLBACK_TTS_VOICES))
 
-            for idx, spec in enumerate(segment_specs):
-                spoken_text = _sanitize_for_tts(spec["text"])
-                seg_mp3 = temp_audio_dir / f"seg_{idx}_{spec['id']}.mp3"
-                seg_wav = temp_audio_dir / f"seg_{idx}_{spec['id']}.wav"
+        for chosen_voice in voice_candidates:
+            try:
+                wav_paths: list[Path] = []
+                segment_meta: list[tuple[float, list[dict], float]] = []
 
-                last_err = None
-                word_events: list[dict] = []
-                for _ in range(2):
-                    try:
-                        word_events = _run_async(
-                            _synthesize_edge_segment_async(
-                                spoken_text,
-                                seg_mp3,
-                                DEFAULT_TTS_VOICE,
-                                DEFAULT_TTS_RATE,
+                for idx, spec in enumerate(segment_specs):
+                    spoken_text = _prepare_tts_text(spec["text"])
+                    prosody = BEAT_PROSODY.get(spec["id"], {"rate": "+8%", "pitch": "+0Hz"})
+                    seg_mp3 = temp_audio_dir / f"seg_{idx}_{spec['id']}.mp3"
+                    seg_wav = temp_audio_dir / f"seg_{idx}_{spec['id']}.wav"
+
+                    last_err = None
+                    word_events: list[dict] = []
+                    for _ in range(2):
+                        try:
+                            word_events = _run_async(
+                                _synthesize_edge_segment_async(
+                                    spoken_text,
+                                    seg_mp3,
+                                    chosen_voice,
+                                    prosody["rate"],
+                                    prosody["pitch"],
+                                )
                             )
-                        )
-                        last_err = None
-                        break
-                    except Exception as exc:
-                        last_err = exc
+                            last_err = None
+                            break
+                        except Exception as exc:
+                            last_err = exc
 
-                if last_err is not None:
-                    raise last_err
+                    if last_err is not None:
+                        raise last_err
 
-                subprocess.run(
-                    [
-                        "ffmpeg", "-y", "-i", str(seg_mp3),
-                        "-ar", "44100", "-ac", "1",
-                        str(seg_wav),
-                    ],
-                    stdout=subprocess.DEVNULL,
-                    stderr=subprocess.DEVNULL,
-                    check=True,
+                    subprocess.run(
+                        [
+                            "ffmpeg", "-y", "-i", str(seg_mp3),
+                            "-ar", "44100", "-ac", "1",
+                            str(seg_wav),
+                        ],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        check=True,
+                    )
+
+                    trimmed_wav, lead_trimmed = _trim_wav_silence(
+                        seg_wav, temp_audio_dir, f"seg_{idx}_{spec['id']}"
+                    )
+                    seg_dur = _probe_audio_duration(trimmed_wav)
+                    if seg_dur <= 0:
+                        raise RuntimeError(f"ffprobe returned invalid duration for {trimmed_wav}")
+
+                    wav_paths.append(trimmed_wav)
+                    segment_meta.append((seg_dur, word_events, lead_trimmed))
+
+                # Concatenate segments with tight pauses + apply studio vocal mastering chain
+                ffmpeg_cmd = ["ffmpeg", "-y"]
+                for wp in wav_paths:
+                    ffmpeg_cmd.extend(["-i", str(wp)])
+
+                filter_parts = []
+                concat_inputs = []
+                for i in range(len(wav_paths)):
+                    pad_dur = OUTRO_PAD_SEC if i == len(wav_paths) - 1 else SEGMENT_GAP_SEC
+                    filter_parts.append(
+                        f"[{i}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,apad=pad_dur={pad_dur:.3f}[a{i}]"
+                    )
+                    concat_inputs.append(f"[a{i}]")
+
+                vocal_chain = (
+                    "highpass=f=85,"
+                    "equalizer=f=160:t=q:w=1.2:g=2.5,"
+                    "equalizer=f=3200:t=q:w=1.5:g=2.0,"
+                    "acompressor=threshold=-18dB:ratio=2.8:attack=12:release=120:makeup=2,"
+                    "loudnorm=I=-14:TP=-1.5:LRA=7"
                 )
-
-                trimmed_wav, lead_trimmed = _trim_wav_silence(
-                    seg_wav, temp_audio_dir, f"seg_{idx}_{spec['id']}"
+                filter_complex = (
+                    ";".join(filter_parts)
+                    + f";{''.join(concat_inputs)}concat=n={len(wav_paths)}:v=0:a=1[rawv];"
+                    + f"[rawv]{vocal_chain}[outa]"
                 )
-                seg_dur = _probe_audio_duration(trimmed_wav)
-                if seg_dur <= 0:
-                    raise RuntimeError(f"ffprobe returned invalid duration for {trimmed_wav}")
+                mastered_cmd = ffmpeg_cmd + [
+                    "-filter_complex", filter_complex,
+                    "-map", "[outa]",
+                    "-c:a", "libmp3lame", "-b:a", "192k",
+                    str(master_audio_path),
+                ]
+                try:
+                    subprocess.run(mastered_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+                except subprocess.CalledProcessError:
+                    # Safe fallback to plain concat if any filter flag differs on runner FFmpeg
+                    plain_fc = ";".join(filter_parts) + f";{''.join(concat_inputs)}concat=n={len(wav_paths)}:v=0:a=1[outa]"
+                    subprocess.run(
+                        ffmpeg_cmd + [
+                            "-filter_complex", plain_fc,
+                            "-map", "[outa]",
+                            "-c:a", "libmp3lame", "-b:a", "192k",
+                            str(master_audio_path),
+                        ],
+                        stdout=subprocess.DEVNULL,
+                        stderr=subprocess.DEVNULL,
+                        check=True,
+                    )
 
-                wav_paths.append(trimmed_wav)
-                segment_meta.append((seg_dur, word_events, lead_trimmed))
+                measured_total = _probe_audio_duration(master_audio_path)
 
-            ffmpeg_cmd = ["ffmpeg", "-y"]
-            for wp in wav_paths:
-                ffmpeg_cmd.extend(["-i", str(wp)])
+                timeline = []
+                cursor = 0.0
+                for idx, (spec, (seg_dur, raw_events, lead_trimmed)) in enumerate(zip(segment_specs, segment_meta)):
+                    pad = OUTRO_PAD_SEC if idx == len(segment_specs) - 1 else SEGMENT_GAP_SEC
+                    seg_start = cursor
+                    seg_end = seg_start + seg_dur
+                    words = _align_word_timings(spec["text"], seg_dur, raw_events, lead_trimmed)
+                    for w in words:
+                        w["start"] = round(seg_start + w["start"], 4)
+                        w["end"] = round(seg_start + w["end"], 4)
+                    slot_end = round(seg_end + pad, 4)
+                    timeline.append({
+                        "id": spec["id"],
+                        "badge": spec["badge"],
+                        "text": spec["text"],
+                        "start": round(seg_start, 4),
+                        "end": round(seg_end, 4),
+                        "slotEnd": slot_end,
+                        "words": words,
+                        "chunks": _build_caption_chunks(words, slot_end),
+                    })
+                    cursor = seg_end + pad
 
-            filter_parts = []
-            concat_inputs = []
-            for i in range(len(wav_paths)):
-                pad_dur = OUTRO_PAD_SEC if i == len(wav_paths) - 1 else SEGMENT_GAP_SEC
-                filter_parts.append(
-                    f"[{i}:a]aresample=44100,aformat=sample_fmts=fltp:channel_layouts=mono,apad=pad_dur={pad_dur:.3f}[a{i}]"
-                )
-                concat_inputs.append(f"[a{i}]")
+                total_duration = max(measured_total, cursor)
+                shutil.rmtree(temp_audio_dir, ignore_errors=True)
+                print(f"Generated mastered edge-tts voiceover ({chosen_voice}): {total_duration:.2f}s across {len(timeline)} beats.")
+                return master_audio_path, timeline, total_duration, chosen_voice
 
-            filter_complex = ";".join(filter_parts) + f";{''.join(concat_inputs)}concat=n={len(wav_paths)}:v=0:a=1[outa]"
-            ffmpeg_cmd.extend([
-                "-filter_complex", filter_complex,
-                "-map", "[outa]",
-                "-c:a", "libmp3lame", "-b:a", "192k",
-                str(master_audio_path),
-            ])
-            subprocess.run(ffmpeg_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+            except Exception as exc:
+                print(f"[WARN] Voice '{chosen_voice}' synthesis failed ({exc}). Trying next fallback...")
 
-            measured_total = _probe_audio_duration(master_audio_path)
-
-            timeline = []
-            cursor = 0.0
-            for idx, (spec, (seg_dur, raw_events, lead_trimmed)) in enumerate(zip(segment_specs, segment_meta)):
-                pad = OUTRO_PAD_SEC if idx == len(segment_specs) - 1 else SEGMENT_GAP_SEC
-                seg_start = cursor
-                seg_end = seg_start + seg_dur
-                words = _align_word_timings(spec["text"], seg_dur, raw_events, lead_trimmed)
-                for w in words:
-                    w["start"] = round(seg_start + w["start"], 4)
-                    w["end"] = round(seg_start + w["end"], 4)
-                slot_end = round(seg_end + pad, 4)
-                timeline.append({
-                    "id": spec["id"],
-                    "badge": spec["badge"],
-                    "text": spec["text"],
-                    "start": round(seg_start, 4),
-                    "end": round(seg_end, 4),
-                    "slotEnd": slot_end,
-                    "words": words,
-                    "chunks": _build_caption_chunks(words, slot_end),
-                })
-                cursor = seg_end + pad
-
-            total_duration = max(measured_total, cursor)
-            shutil.rmtree(temp_audio_dir, ignore_errors=True)
-            print(f"Generated edge-tts voiceover ({DEFAULT_TTS_VOICE}): {total_duration:.2f}s across {len(timeline)} beats.")
-            return master_audio_path, timeline, total_duration
-
-        except Exception as exc:
-            print(f"[WARN] edge-tts voiceover failed ({exc}); falling back to silent anullsrc track.")
-
+    # Safe fallback to FFmpeg anullsrc when offline / edge-tts unavailable
     timeline = []
     cursor = 0.0
     for idx, spec in enumerate(segment_specs):
         word_count = max(1, len(spec["text"].split()))
-        seg_dur = max(1.4, word_count * 0.29 + 0.30)
+        seg_dur = max(1.4, word_count * 0.28 + 0.28)
         pad = OUTRO_PAD_SEC if idx == len(segment_specs) - 1 else SEGMENT_GAP_SEC
         seg_start = cursor
         seg_end = seg_start + seg_dur
@@ -718,14 +803,14 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
     if probed > 0:
         total_duration = max(total_duration, probed)
     shutil.rmtree(temp_audio_dir, ignore_errors=True)
-    return master_audio_path, timeline, total_duration
+    return master_audio_path, timeline, total_duration, "anullsrc_fallback"
 
 
 HTML_TEMPLATE = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Programmatic Motion Reel Engine</title>
+  <title>Programmatic Motion Reel Studio</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
 
@@ -767,14 +852,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       height: 780px;
       top: -150px;
       left: -170px;
-      background: radial-gradient(circle, rgba(0, 102, 255, 0.30) 0%, rgba(0, 102, 255, 0) 70%);
+      background: radial-gradient(circle, rgba(0, 102, 255, 0.34) 0%, rgba(0, 102, 255, 0) 70%);
     }
     .orb-gold {
       width: 720px;
       height: 720px;
       bottom: 60px;
       right: -180px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%);
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0) 70%);
     }
 
     .grid-overlay {
@@ -874,385 +959,390 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 999px;
     }
 
-    /* Top Kinetic Headline Banner (Reference 00:00-00:05 & 00:22 & 00:32) */
-    .top-headline-wrap {
-      position: absolute;
-      top: 222px;
-      left: 68px;
-      right: 68px;
-      z-index: 16;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      will-change: transform, opacity;
-    }
-
-    .top-headline-box {
-      position: relative;
-      display: inline-block;
-      padding: 14px 28px;
-      border-radius: 18px;
-    }
-
-    .top-headline-bg {
-      position: absolute;
-      inset: 0;
-      border-radius: 18px;
-      background: linear-gradient(90deg, #0066FF 0%, #0052CC 100%);
-      box-shadow: 0 12px 36px rgba(0, 102, 255, 0.35);
-      transform-origin: left center;
-      z-index: 0;
-    }
-
-    .top-headline-text {
-      position: relative;
-      z-index: 1;
-      font-size: 52px;
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
-    }
-
-    .top-sub-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: #F59E0B;
-      text-transform: uppercase;
-    }
-
-    /* Center Stage (Unified Living Diagram + Pattern Interrupts) */
+    /* Stage */
     .stage {
       position: absolute;
-      top: 410px;
+      top: 230px;
       left: 68px;
       right: 68px;
-      bottom: 420px;
+      bottom: 415px;
       z-index: 10;
       display: flex;
       align-items: center;
       justify-content: center;
     }
 
-    /* Persistent Living Blueprint Window */
-    .blueprint-shell {
+    .beat-scene {
       position: absolute;
-      width: 840px;
-      background: linear-gradient(175deg, #1E1E1E 0%, #151517 100%);
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      border-radius: 30px;
-      padding: 34px 36px 36px;
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      z-index: 12;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+      opacity: 0;
+      pointer-events: none;
       will-change: transform, opacity;
     }
 
-    .bp-header {
+    /* BEAT 0: Hook Instant Contrast Snap */
+    .hook-container {
       display: flex;
+      flex-direction: column;
+      gap: 36px;
       align-items: center;
-      justify-content: space-between;
-      padding-bottom: 20px;
-      margin-bottom: 22px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      text-align: center;
     }
 
-    .bp-title-group {
+    .hook-contrast-strip {
       display: flex;
-      align-items: center;
-      gap: 14px;
+      width: 100%;
+      gap: 16px;
     }
 
-    .bp-dots {
+    .contrast-box {
+      flex: 1;
+      padding: 22px 24px;
+      border-radius: 22px;
+      background: #1E1E1E;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
       display: flex;
+      flex-direction: column;
       gap: 8px;
-    }
-    .bp-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-    }
-    .bp-dot.b { background: #0066FF; }
-    .bp-dot.g { background: #F59E0B; }
-
-    .bp-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #F8FAFC;
-      text-transform: uppercase;
+      text-align: left;
     }
 
-    .bp-badge {
+    .contrast-box.bad {
+      border-color: rgba(239, 68, 68, 0.50);
+      background: linear-gradient(155deg, rgba(239, 68, 68, 0.14) 0%, #1E1E1E 75%);
+    }
+
+    .contrast-box.good {
+      border-color: rgba(0, 102, 255, 0.65);
+      background: linear-gradient(155deg, rgba(0, 102, 255, 0.22) 0%, #1E1E1E 75%);
+      box-shadow: 0 18px 46px rgba(0, 102, 255, 0.20);
+    }
+
+    .contrast-tag {
       font-family: 'JetBrains Mono', monospace;
       font-size: 18px;
       font-weight: 700;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(0, 102, 255, 0.18);
-      border: 1px solid rgba(0, 102, 255, 0.45);
-      color: #38BDF8;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .contrast-box.bad .contrast-tag { color: #F87171; }
+    .contrast-box.good .contrast-tag { color: #F59E0B; }
+
+    .contrast-val {
+      font-size: 27px;
+      font-weight: 800;
+      color: #FFFFFF;
+      text-transform: uppercase;
+      line-height: 1.18;
     }
 
-    .bp-rows {
+    .hook-hero-title {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .hook-snap-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%);
+      box-shadow: 0 0 28px rgba(0, 102, 255, 0.55);
+      width: 420px;
+    }
+
+    /* BEAT 1: Before vs After Split Metaphor */
+    .split-metaphor-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .split-cards-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .split-state-card {
+      padding: 32px 28px;
+      border-radius: 28px;
+      background: #1E1E1E;
+      border: 2px solid rgba(255, 255, 255, 0.12);
       display: flex;
       flex-direction: column;
       gap: 14px;
     }
 
-    .bp-row {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      padding: 16px 20px;
-      border-radius: 18px;
-      background: rgba(18, 18, 18, 0.65);
-      border: 1.5px solid rgba(255, 255, 255, 0.07);
-      overflow: hidden;
-      will-change: transform, border-color, background-color, opacity;
+    .split-state-card.before {
+      border-color: rgba(239, 68, 68, 0.42);
+      opacity: 0.85;
     }
 
-    .bp-row-fill {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 0%;
-      opacity: 0.16;
-      pointer-events: none;
+    .split-state-card.after {
+      border-color: #F59E0B;
+      background: linear-gradient(160deg, rgba(0, 102, 255, 0.22) 0%, #1E1E1E 65%);
+      box-shadow: 0 24px 60px rgba(0, 102, 255, 0.22);
     }
 
-    .bp-marker {
-      position: relative;
-      z-index: 2;
-      flex-shrink: 0;
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      background: rgba(255, 255, 255, 0.14);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .split-state-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-size: 19px;
       font-weight: 700;
-      color: #121212;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
     }
+    .split-state-card.before .split-state-label { color: #F87171; }
+    .split-state-card.after .split-state-label { color: #F59E0B; }
 
-    .bp-row-body {
-      position: relative;
-      z-index: 2;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .bp-row-label {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.18;
-      color: rgba(248, 250, 252, 0.35);
+    .split-state-title {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.15;
+      color: #FFFFFF;
       text-transform: uppercase;
     }
 
-    .bp-skeleton-bars {
-      display: flex;
-      gap: 8px;
-      height: 6px;
-    }
-    .bp-sk-bar {
-      height: 6px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-    }
-
-    /* Orbiting Hook Satellites (Reference 00:02) */
-    .sat-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      z-index: 11;
-    }
-
-    .sat-card {
-      position: absolute;
-      width: 220px;
-      padding: 18px 20px;
+    .lockin-callout {
+      padding: 44px 44px;
+      border-radius: 32px;
       background: #1E1E1E;
-      border: 1.5px solid rgba(0, 102, 255, 0.50);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
-      text-align: center;
-      will-change: transform, opacity;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.60);
     }
 
-    .sat-card-num {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 700;
-      color: #F59E0B;
-      margin-bottom: 6px;
-    }
-
-    .sat-card-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: #F8FAFC;
+    .lockin-callout-text {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
       text-transform: uppercase;
+      color: #F8FAFC;
     }
 
-    /* Lock-In Pattern Interrupt Card (Reference 00:06-00:09) */
-    .lockin-stage {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 15;
-      pointer-events: none;
-    }
-
-    .lockin-card {
-      width: 100%;
-      background: linear-gradient(155deg, rgba(0, 102, 255, 0.20) 0%, #1E1E1E 50%, rgba(245, 158, 11, 0.14) 100%);
-      border: 2px solid rgba(245, 158, 11, 0.52);
+    /* BEAT 2-4: Distinct Motion Cards */
+    .surface-card {
+      position: relative;
+      background: linear-gradient(165deg, #1E1E1E 0%, #16171B 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
       border-radius: 34px;
-      padding: 58px 50px;
-      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.72), 0 0 60px rgba(0, 102, 255, 0.16);
+      padding: 54px 48px;
+      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       display: flex;
       flex-direction: column;
-      gap: 30px;
-      will-change: transform, opacity;
+      gap: 32px;
+      overflow: hidden;
     }
 
-    .lockin-kicker {
+    .card-kicker {
       font-family: 'JetBrains Mono', monospace;
       font-size: 22px;
       font-weight: 700;
       letter-spacing: 0.18em;
-      color: #F59E0B;
+      color: #0066FF;
       text-transform: uppercase;
     }
+    .card-kicker.gold { color: #F59E0B; }
 
-    .lockin-headline {
-      font-size: 62px;
+    .card-headline {
+      font-size: 56px;
       font-weight: 900;
       line-height: 1.12;
       letter-spacing: -0.03em;
-      color: #FFFFFF;
       text-transform: uppercase;
+      color: #FFFFFF;
     }
 
-    .lockin-meter-wrap {
-      display: flex;
-      align-items: center;
-      gap: 20px;
+    .card-visual-panel {
+      background: rgba(18, 18, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 24px;
+      padding: 28px 30px;
     }
 
-    .lockin-meter-track {
-      flex: 1;
-      height: 12px;
+    /* Timeline Sprint Metaphor (Beat 2) */
+    .tl-track-wrap {
+      position: relative;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.09);
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      overflow: hidden;
+      margin: 26px 14px 36px;
     }
-
-    .lockin-meter-fill {
+    .tl-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
       background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%);
+      box-shadow: 0 0 22px rgba(0, 102, 255, 0.55);
     }
-
-    .lockin-meter-val {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 24px;
-      font-weight: 700;
-      color: #38BDF8;
+    .tl-nodes-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: -48px;
+      position: relative;
+      z-index: 2;
     }
-
-    /* Split-Screen Proof Pills (Reference 00:21-00:25) */
-    .split-stack {
-      position: absolute;
-      top: 50%;
-      width: 390px;
+    .tl-node {
       display: flex;
       flex-direction: column;
-      gap: 20px;
-      z-index: 14;
-      pointer-events: none;
-    }
-    .split-stack.left {
-      left: 0;
-      transform: translateY(-50%);
-    }
-    .split-stack.right {
-      right: 0;
-      transform: translateY(-50%);
-    }
-
-    .split-pill {
-      padding: 26px 28px;
-      border-radius: 22px;
-      background: #1E1E1E;
-      border: 2px solid rgba(245, 158, 11, 0.55);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.62);
-      display: flex;
       align-items: center;
+      gap: 12px;
+    }
+    .tl-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: #1E1E1E;
+      border: 4px solid rgba(255, 255, 255, 0.22);
+    }
+    .tl-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #94A3B8;
+    }
+    .tl-sub-labels {
+      display: flex;
       justify-content: space-between;
-      will-change: transform, opacity;
+      margin-top: 12px;
     }
-
-    .split-pill.blue {
-      border-color: rgba(0, 102, 255, 0.65);
-    }
-
-    .split-pill-text {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: #FFFFFF;
+    .tl-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: #64748B;
       text-transform: uppercase;
     }
 
-    .split-pill-tag {
-      width: 14px;
-      height: 36px;
-      border-radius: 999px;
-      background: #F59E0B;
+    /* 30-Day Tracker Grid / Checklist (Beat 4) */
+    .day-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 10px;
     }
-    .split-pill.blue .split-pill-tag {
-      background: #0066FF;
+    .day-cell {
+      aspect-ratio: 1;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.35);
     }
 
-    /* Tangible Asset Fan-Out CTA (Reference 00:31-00:38) */
+    .check-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      background: rgba(30, 30, 30, 0.72);
+      border: 1.5px solid rgba(255, 255, 255, 0.09);
+    }
+    .check-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 18px;
+      color: #121212;
+    }
+    .check-txt {
+      font-size: 24px;
+      font-weight: 800;
+      color: #E2E8F0;
+      text-transform: uppercase;
+    }
+
+    /* BEAT 5: Save / Share Takeaway Card */
+    .takeaway-card {
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.16) 0%, #1E1E1E 50%, rgba(0, 102, 255, 0.16) 100%);
+      border: 2px solid rgba(245, 158, 11, 0.58);
+      border-radius: 36px;
+      padding: 64px 52px;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.70), 0 0 70px rgba(245, 158, 11, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 34px;
+      align-items: flex-start;
+    }
+
+    .takeaway-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 700;
+      color: #F59E0B;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .takeaway-quote {
+      font-size: 56px;
+      font-weight: 900;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+    }
+
+    .takeaway-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F59E0B 0%, #0066FF 100%);
+      width: 100%;
+    }
+
+    /* BEAT 6: Tangible Asset Fan-Out CTA */
     .fan-stage {
-      position: absolute;
-      inset: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 36px;
-      z-index: 15;
-      pointer-events: none;
+      gap: 28px;
+    }
+
+    .fan-headline {
+      font-size: 54px;
+      font-weight: 900;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      text-align: center;
+      color: #FFFFFF;
+      max-width: 880px;
     }
 
     .fan-cards-wrap {
       position: relative;
       width: 880px;
-      height: 560px;
+      height: 460px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1260,12 +1350,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     .fan-card {
       position: absolute;
-      width: 270px;
-      height: 370px;
+      width: 255px;
+      height: 345px;
       background: linear-gradient(170deg, #24262D 0%, #17181C 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
       border-radius: 22px;
-      padding: 24px 22px;
+      padding: 22px 20px;
       box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72);
       display: flex;
       flex-direction: column;
@@ -1313,11 +1403,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.12);
     }
-    .fan-line.hi {
-      background: rgba(245, 158, 11, 0.45);
-    }
+    .fan-line.hi { background: rgba(245, 158, 11, 0.48); }
 
-    /* Rapid 1-3 Word Synchronized Captions (Reference 00:00-00:38 bottom captions) */
+    /* Rapid 1-3 Word Synchronized Captions */
     .caption-box {
       position: absolute;
       bottom: 292px;
@@ -1336,29 +1424,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      padding: 12px 28px;
+      gap: 10px;
+      padding: 12px 26px;
       border-radius: 20px;
-      background: rgba(18, 18, 18, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      background: rgba(18, 18, 18, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
       will-change: transform, opacity;
     }
 
     .cap-word {
-      font-size: 46px;
+      font-size: 44px;
       font-weight: 900;
       letter-spacing: -0.025em;
+      text-transform: uppercase;
       color: rgba(248, 250, 252, 0.62);
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
       padding: 2px 8px;
       border-radius: 10px;
     }
-
-    .cap-word.spoken {
-      color: #FFFFFF;
-    }
-
+    .cap-word.spoken { color: #FFFFFF; }
     .cap-word.active {
       color: #FFFFFF;
       background: rgba(0, 102, 255, 0.42);
@@ -1378,7 +1462,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       justify-content: center;
       gap: 9px;
     }
-
     .eq-bar {
       width: 8px;
       height: 8px;
@@ -1387,7 +1470,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       opacity: 0.75;
     }
 
-    /* Animated Bottom CTA Footer */
+    /* Semantic Footer CTA Bar */
     footer#reel-footer {
       position: absolute;
       bottom: 106px;
@@ -1440,9 +1523,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     }
 
     .footer-label-text {
-      font-size: 25px;
+      font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       color: #F8FAFC;
       text-transform: uppercase;
       white-space: nowrap;
@@ -1475,7 +1558,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="hud-meta-row">
         <div class="hud-pill">
           <div class="hud-dot" id="hud-dot"></div>
-          <div class="hud-badge-text" id="hud-badge">// HOOK</div>
+          <div class="hud-badge-text" id="hud-badge">// THE BOTTLENECK</div>
         </div>
         <div class="hud-timer">
           <span class="hud-step-count" id="hud-step">01 / 07</span>
@@ -1485,71 +1568,125 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       <div class="progress-rail" id="progress-rail"></div>
     </header>
 
-    <div class="top-headline-wrap" id="top-headline-wrap">
-      <div class="top-sub-kicker" id="top-sub-kicker"></div>
-      <div class="top-headline-box">
-        <div class="top-headline-bg" id="top-headline-bg"></div>
-        <div class="top-headline-text" id="top-headline-text"></div>
-      </div>
-    </div>
-
     <main class="stage">
-      <!-- Orbiting Hook Satellites -->
-      <div class="sat-layer" id="sat-layer">
-        <svg width="860" height="860" viewBox="0 0 860 860" style="position:absolute;">
-          <circle id="sat-ring" cx="430" cy="430" r="370" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-dasharray="10 14" />
-        </svg>
-        <div class="sat-card" id="sat-0"><div class="sat-card-num">01</div><div class="sat-card-title" id="sat-t0">90M SPRINT</div></div>
-        <div class="sat-card" id="sat-1"><div class="sat-card-num">02</div><div class="sat-card-title" id="sat-t1">ONE SYSTEM</div></div>
-        <div class="sat-card" id="sat-2"><div class="sat-card-num">03</div><div class="sat-card-title" id="sat-t2">DAILY PROOF</div></div>
-        <div class="sat-card" id="sat-3"><div class="sat-card-num">04</div><div class="sat-card-title" id="sat-t3">LIVE ASSET</div></div>
-      </div>
-
-      <!-- Persistent Living Blueprint UI Window -->
-      <section class="blueprint-shell" id="blueprint-shell">
-        <div class="bp-header">
-          <div class="bp-title-group">
-            <div class="bp-dots">
-              <div class="bp-dot b"></div>
-              <div class="bp-dot g"></div>
-              <div class="bp-dot"></div>
+      <!-- BEAT 0: Hook Instant Contrast Snap -->
+      <section class="beat-scene" id="scene-hook">
+        <div class="hook-container">
+          <div class="hook-contrast-strip">
+            <div class="contrast-box bad">
+              <div class="contrast-tag">✕ BOTTLENECK</div>
+              <div class="contrast-val" id="hook-before-text"></div>
             </div>
-            <div class="bp-title" id="bp-title">SYSTEM BLUEPRINT</div>
+            <div class="contrast-box good">
+              <div class="contrast-tag">✓ 90-MIN FIX</div>
+              <div class="contrast-val" id="hook-after-text"></div>
+            </div>
           </div>
-          <div class="bp-badge" id="bp-badge">90-MIN ENGINE</div>
+          <div class="hook-hero-title" id="hook-headline"></div>
+          <div class="hook-snap-bar" id="hook-snap-bar"></div>
         </div>
-        <div class="bp-rows" id="bp-rows"></div>
       </section>
 
-      <!-- Lock-In Pattern Interrupt Card -->
-      <section class="lockin-stage" id="lockin-stage">
-        <div class="lockin-card" id="lockin-card">
-          <div class="lockin-kicker">// LOCK-IN ZONE</div>
-          <div class="lockin-headline" id="lockin-headline"></div>
-          <div class="lockin-meter-wrap">
-            <div class="lockin-meter-track">
-              <div class="lockin-meter-fill" id="lockin-meter-fill"></div>
+      <!-- BEAT 1: Before vs After Split Metaphor -->
+      <section class="beat-scene" id="scene-lockin">
+        <div class="split-metaphor-wrap">
+          <div class="split-cards-grid">
+            <div class="split-state-card before" id="split-card-before">
+              <div class="split-state-label">✕ OLD DEFAULT</div>
+              <div class="split-state-title" id="lockin-before-txt"></div>
             </div>
-            <div class="lockin-meter-val" id="lockin-meter-val">90M</div>
+            <div class="split-state-card after" id="split-card-after">
+              <div class="split-state-label">✓ NEW SYSTEM</div>
+              <div class="split-state-title" id="lockin-after-txt"></div>
+            </div>
+          </div>
+          <div class="lockin-callout">
+            <div class="lockin-callout-text" id="lockin-text"></div>
           </div>
         </div>
       </section>
 
-      <!-- Split-Screen Proof Stacks -->
-      <div class="split-stack left" id="split-left-stack"></div>
-      <div class="split-stack right" id="split-right-stack"></div>
+      <!-- BEAT 2: 90-Minute Timeline Sprint Block -->
+      <section class="beat-scene" id="scene-point1">
+        <div class="surface-card">
+          <div class="card-kicker">01 // 90-MINUTE TIMELINE BLOCK</div>
+          <div class="card-headline" id="p1-text"></div>
+          <div class="card-visual-panel">
+            <div class="tl-track-wrap">
+              <div class="tl-fill" id="tl-fill"></div>
+            </div>
+            <div class="tl-nodes-row">
+              <div class="tl-node"><div class="tl-dot" id="tl-node-0"></div><div class="tl-time">00M</div></div>
+              <div class="tl-node"><div class="tl-dot" id="tl-node-1"></div><div class="tl-time">30M</div></div>
+              <div class="tl-node"><div class="tl-dot" id="tl-node-2"></div><div class="tl-time">60M</div></div>
+              <div class="tl-node"><div class="tl-dot" id="tl-node-3"></div><div class="tl-time">90M</div></div>
+            </div>
+            <div class="tl-sub-labels">
+              <span class="tl-sub" id="tl-lbl-0">LOCK SCOPE</span>
+              <span class="tl-sub" id="tl-lbl-1">DEEP BUILD</span>
+              <span class="tl-sub" id="tl-lbl-2">SHIP PROOF</span>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <!-- Tangible Deliverable Fan-Out CTA -->
-      <section class="fan-stage" id="fan-stage">
-        <div class="fan-cards-wrap" id="fan-cards-wrap"></div>
-        <svg id="cta-chevrons" width="120" height="72" viewBox="0 0 120 72">
-          <path id="chev-1" d="M 30 10 L 60 32 L 90 10" fill="none" stroke="#0066FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-          <path id="chev-2" d="M 30 34 L 60 56 L 90 34" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
+      <!-- BEAT 3: Step-by-Step System Flow (SVG) -->
+      <section class="beat-scene" id="scene-point2">
+        <div class="surface-card">
+          <div class="card-kicker">02 // SYSTEM EXECUTION FLOW</div>
+          <div class="card-headline" id="p2-text"></div>
+          <div class="card-visual-panel">
+            <svg width="100%" height="146" viewBox="0 0 780 146">
+              <line x1="120" y1="64" x2="660" y2="64" stroke="rgba(255,255,255,0.12)" stroke-width="5" stroke-linecap="round" />
+              <line id="flow-line-anim" x1="120" y1="64" x2="660" y2="64" stroke="#0066FF" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round" />
+              <circle id="flow-n0" cx="120" cy="64" r="26" fill="#1E1E1E" stroke="#0066FF" stroke-width="4" />
+              <circle id="flow-n1" cx="390" cy="64" r="26" fill="#1E1E1E" stroke="#38BDF8" stroke-width="4" />
+              <circle id="flow-n2" cx="660" cy="64" r="26" fill="#1E1E1E" stroke="#F59E0B" stroke-width="4" />
+              <circle id="flow-packet" cx="120" cy="64" r="10" fill="#F59E0B" />
+              <text id="flow-t0" x="120" y="122" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">INPUT</text>
+              <text id="flow-t1" x="390" y="122" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">STRUCTURE</text>
+              <text id="flow-t2" x="660" y="122" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">ASSET</text>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEAT 4: Product-Adaptive Proof Stack (30-Day Tracker OR Launch Checklist) -->
+      <section class="beat-scene" id="scene-point3">
+        <div class="surface-card">
+          <div class="card-kicker gold" id="p3-kicker">03 // COMPOUNDING PROOF</div>
+          <div class="card-headline" id="p3-text"></div>
+          <div class="card-visual-panel" id="p3-tracker-wrap" style="display:none;">
+            <div class="day-grid" id="p3-day-grid"></div>
+          </div>
+          <div class="card-visual-panel" id="p3-checklist-wrap" style="display:none;">
+            <div class="check-rows" id="p3-check-rows"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BEAT 5: High-Signal Save / Share Takeaway -->
+      <section class="beat-scene" id="scene-takeaway">
+        <div class="takeaway-card">
+          <div class="takeaway-pill">★ SAVE / SEND THIS</div>
+          <div class="takeaway-quote" id="takeaway-text"></div>
+          <div class="takeaway-bar" id="takeaway-bar"></div>
+        </div>
+      </section>
+
+      <!-- BEAT 6: Tangible Deliverable Fan-Out CTA -->
+      <section class="beat-scene" id="scene-footer">
+        <div class="fan-stage">
+          <div class="fan-headline" id="footer-hero-text"></div>
+          <div class="fan-cards-wrap" id="fan-cards-wrap"></div>
+          <svg id="cta-chevrons" width="120" height="72" viewBox="0 0 120 72">
+            <path id="chev-1" d="M 30 10 L 60 32 L 90 10" fill="none" stroke="#0066FF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="chev-2" d="M 30 34 L 60 56 L 90 34" fill="none" stroke="#F59E0B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
       </section>
     </main>
 
-    <!-- Snappy 1-3 Word Synchronized Captions -->
     <div class="caption-box" id="caption-box">
       <div class="caption-line" id="caption-line"></div>
     </div>
@@ -1585,7 +1722,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       return 1 + c3 * t * t * t + c1 * t * t;
     };
 
-    // 1. Build Progress Rail
+    // Progress rail
     const progressRailEl = document.getElementById("progress-rail");
     const segFillEls = [];
     TIMELINE.forEach((seg) => {
@@ -1599,113 +1736,80 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       segFillEls.push({ seg, fill });
     });
 
-    // 2. Build Persistent Blueprint Rows
-    document.getElementById("bp-title").textContent = IS_PROTOCOL ? "90-MIN PROTOCOL // 30 DAYS" : "COMPRESSION SYSTEM";
-    document.getElementById("bp-badge").textContent = IS_PROTOCOL ? "30-DAY TRACKER" : "90-MIN SPRINT";
+    // Populate beat texts
+    document.getElementById("hook-before-text").textContent = PAYLOAD.beforeLabel;
+    document.getElementById("hook-after-text").textContent = PAYLOAD.afterLabel;
+    document.getElementById("hook-headline").textContent = TIMELINE[0].text;
 
-    const satTitles = IS_PROTOCOL
-      ? ["90M BLOCK", "ZERO NOISE", "30-DAY LOG", "NEW IDENTITY"]
-      : ["90M SPRINT", "CLEAN OFFER", "ZERO TINKER", "LIVE PRODUCT"];
-    satTitles.forEach((lbl, i) => {
-      document.getElementById(`sat-t${i}`).textContent = lbl;
-    });
+    document.getElementById("lockin-before-txt").textContent = PAYLOAD.beforeLabel;
+    document.getElementById("lockin-after-txt").textContent = PAYLOAD.afterLabel;
+    document.getElementById("lockin-text").textContent = TIMELINE[1].text;
 
-    const rowSpecs = [
-      { id: "hook", color: "#EF4444", tag: "HOOK", text: TIMELINE[0].text },
-      { id: "lockin", color: "#F59E0B", tag: "LOCK", text: TIMELINE[1].text },
-      { id: "point1", color: "#0066FF", tag: "01", text: TIMELINE[2].text },
-      { id: "point2", color: "#38BDF8", tag: "02", text: TIMELINE[3].text },
-      { id: "point3", color: "#F59E0B", tag: "03", text: TIMELINE[4].text },
-      { id: "footer", color: "#10B981", tag: "CTA", text: TIMELINE[6].text },
-    ];
+    document.getElementById("p1-text").textContent = TIMELINE[2].text;
+    document.getElementById("p2-text").textContent = TIMELINE[3].text;
+    document.getElementById("p3-text").textContent = TIMELINE[4].text;
+    document.getElementById("takeaway-text").textContent = TIMELINE[5].text;
+    document.getElementById("footer-hero-text").textContent = TIMELINE[6].text;
+    document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel;
 
-    const bpRowsEl = document.getElementById("bp-rows");
-    const bpRowEls = [];
-    rowSpecs.forEach((spec, idx) => {
-      const row = document.createElement("div");
-      row.className = "bp-row";
-      const fill = document.createElement("div");
-      fill.className = "bp-row-fill";
-      fill.style.background = spec.color;
+    if (IS_PROTOCOL) {
+      document.getElementById("tl-lbl-0").textContent = "LOCK BLOCK";
+      document.getElementById("tl-lbl-1").textContent = "ZERO TABS";
+      document.getElementById("tl-lbl-2").textContent = "LOG DAY";
+      document.getElementById("flow-t0").textContent = "BLOCK";
+      document.getElementById("flow-t1").textContent = "EXECUTE";
+      document.getElementById("flow-t2").textContent = "TRACKER";
+      document.getElementById("p3-kicker").textContent = "03 // 30-DAY IDENTITY TRACKER";
+      document.getElementById("p3-tracker-wrap").style.display = "block";
+    } else {
+      document.getElementById("flow-t0").textContent = "PROBLEM";
+      document.getElementById("flow-t1").textContent = "OFFER MAP";
+      document.getElementById("flow-t2").textContent = "LIVE LINK";
+      document.getElementById("p3-kicker").textContent = "03 // 90-MIN LAUNCH CHECKLIST";
+      document.getElementById("p3-checklist-wrap").style.display = "block";
+    }
 
-      const marker = document.createElement("div");
-      marker.className = "bp-marker";
-      marker.textContent = spec.tag;
+    // Build 30-Day Tracker cells
+    const dayCells = [];
+    const dayGridEl = document.getElementById("p3-day-grid");
+    for (let d = 1; d <= 30; d++) {
+      const cell = document.createElement("div");
+      cell.className = "day-cell";
+      cell.textContent = String(d).padStart(2, "0");
+      dayGridEl.appendChild(cell);
+      dayCells.push(cell);
+    }
 
-      const body = document.createElement("div");
-      body.className = "bp-row-body";
-
+    // Build 3 Launch Checklist rows (for Compression System)
+    const checkRows = [];
+    const checkSpecs = ["ONE CORE PROBLEM DEFINED", "CLEAN 3-STEP SOLUTION BUILT", "CHECKOUT LINK PUBLISHED"];
+    const checkRowsEl = document.getElementById("p3-check-rows");
+    checkSpecs.forEach((txt) => {
+      const r = document.createElement("div");
+      r.className = "check-row";
+      const box = document.createElement("div");
+      box.className = "check-box";
       const label = document.createElement("div");
-      label.className = "bp-row-label";
-      label.textContent = spec.text;
-
-      const sk = document.createElement("div");
-      sk.className = "bp-skeleton-bars";
-      const b1 = document.createElement("div");
-      b1.className = "bp-sk-bar";
-      b1.style.width = `${55 + ((idx * 17) % 35)}%`;
-      const b2 = document.createElement("div");
-      b2.className = "bp-sk-bar";
-      b2.style.width = `${22 + ((idx * 11) % 25)}%`;
-      sk.appendChild(b1);
-      sk.appendChild(b2);
-
-      body.appendChild(label);
-      body.appendChild(sk);
-      row.appendChild(fill);
-      row.appendChild(marker);
-      row.appendChild(body);
-      bpRowsEl.appendChild(row);
-      bpRowEls.push({ spec, row, fill, marker, label, b1, b2 });
+      label.className = "check-txt";
+      label.textContent = txt;
+      r.appendChild(box);
+      r.appendChild(label);
+      checkRowsEl.appendChild(r);
+      checkRows.push({ row: r, box, label });
     });
 
-    // 3. Populate Lock-In & Split Pills & Fan-Out Deliverable Cards
-    document.getElementById("lockin-headline").textContent = TIMELINE[1].text;
-    document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel || "";
-
-    const leftStackEl = document.getElementById("split-left-stack");
-    const leftPillEls = [];
-    (PAYLOAD.leftPills || []).forEach((txt) => {
-      const card = document.createElement("div");
-      card.className = "split-pill blue";
-      const sp = document.createElement("div");
-      sp.className = "split-pill-text";
-      sp.textContent = txt;
-      const bar = document.createElement("div");
-      bar.className = "split-pill-tag";
-      card.appendChild(sp);
-      card.appendChild(bar);
-      leftStackEl.appendChild(card);
-      leftPillEls.push(card);
-    });
-
-    const rightStackEl = document.getElementById("split-right-stack");
-    const rightPillEls = [];
-    (PAYLOAD.rightPills || []).forEach((txt) => {
-      const card = document.createElement("div");
-      card.className = "split-pill";
-      const sp = document.createElement("div");
-      sp.className = "split-pill-text";
-      sp.textContent = txt;
-      const bar = document.createElement("div");
-      bar.className = "split-pill-tag";
-      card.appendChild(sp);
-      card.appendChild(bar);
-      rightStackEl.appendChild(card);
-      rightPillEls.push(card);
-    });
-
+    // Build 4 Deliverable Fan-Out Cards
     const fanWrapEl = document.getElementById("fan-cards-wrap");
     const fanCardSpecs = IS_PROTOCOL
       ? [
           { title: "DAY 01 - 10", type: "grid", activeCount: 10 },
           { title: "90M PROTOCOL", type: "lines" },
           { title: "DAY 11 - 20", type: "grid", activeCount: 10 },
-          { title: "DAY 21 - 30", type: "grid", activeCount: 8 },
+          { title: "DAY 21 - 30", type: "grid", activeCount: 9 },
         ]
       : [
           { title: "01 // PROBLEM", type: "lines" },
-          { title: "90M SPRINT", type: "grid", activeCount: 15 },
+          { title: "90M SPRINT", type: "grid", activeCount: 16 },
           { title: "02 // OFFER", type: "lines" },
           { title: "03 // LAUNCH", type: "lines" },
         ];
@@ -1746,7 +1850,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       fanCardEls.push(card);
     });
 
-    // 4. Build Equalizer Bars
+    // Equalizer
     const eqContainer = document.getElementById("voice-eq");
     const eqBars = [];
     for (let i = 0; i < 28; i++) {
@@ -1763,17 +1867,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     const hudDot = document.getElementById("hud-dot");
     const hudStep = document.getElementById("hud-step");
     const hudClock = document.getElementById("hud-clock");
-    const topHeadlineWrap = document.getElementById("top-headline-wrap");
-    const topSubKicker = document.getElementById("top-sub-kicker");
-    const topHeadlineText = document.getElementById("top-headline-text");
-    const topHeadlineBg = document.getElementById("top-headline-bg");
-    const satLayerEl = document.getElementById("sat-layer");
-    const satRingEl = document.getElementById("sat-ring");
-    const blueprintShell = document.getElementById("blueprint-shell");
-    const lockinStage = document.getElementById("lockin-stage");
-    const lockinCard = document.getElementById("lockin-card");
-    const lockinMeterFill = document.getElementById("lockin-meter-fill");
-    const fanStage = document.getElementById("fan-stage");
     const captionLineEl = document.getElementById("caption-line");
     const footerEl = document.getElementById("reel-footer");
     const footerShimmer = document.getElementById("footer-shimmer");
@@ -1812,7 +1905,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
 
       const chunkEnter = easeOutBack((t - chosen.start + 0.03) / 0.14);
-      const scale = 0.92 + 0.08 * chunkEnter;
+      const scale = 0.93 + 0.07 * chunkEnter;
       captionLineEl.style.opacity = "1";
       captionLineEl.style.transform = `scale(${scale.toFixed(4)})`;
 
@@ -1829,12 +1922,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     window.seekToTime = function seekToTime(rawTime) {
       const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
 
-      // 1. Background drift
+      // Background drift
       orbBlue.style.transform = `translate3d(${(Math.sin(t * 0.75) * 44).toFixed(2)}px, ${(Math.cos(t * 0.6) * 38).toFixed(2)}px, 0)`;
       orbGold.style.transform = `translate3d(${(Math.cos(t * 0.7) * -42).toFixed(2)}px, ${(Math.sin(t * 0.55) * 36).toFixed(2)}px, 0)`;
       gridOverlay.style.transform = `translate3d(0, ${(-((t * 32) % 64)).toFixed(2)}px, 0)`;
 
-      // 2. Active beat resolution
+      // Active beat resolution
       let activeIdx = 0;
       for (let i = 0; i < TIMELINE.length; i++) {
         if (t >= TIMELINE[i].start) {
@@ -1843,9 +1936,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       }
       const activeSeg = TIMELINE[activeIdx];
       const beatId = activeSeg.id;
-      const isGold = beatId === "lockin" || beatId === "point3" || beatId === "footer";
+      const isGold = beatId === "lockin" || beatId === "point3" || beatId === "takeaway" || beatId === "footer";
 
-      // 3. Top HUD
+      // HUD
       hudBadge.textContent = activeSeg.badge;
       hudStep.textContent = `0${activeIdx + 1} / 0${TIMELINE.length}`;
       const mins = Math.floor(t / 60);
@@ -1862,186 +1955,112 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         fill.style.width = `${pct.toFixed(2)}%`;
       });
 
-      // 4. Top Dynamic Headline Banner (Reference 00:00-00:05, 00:22, 00:32)
-      let headlineTitle = PAYLOAD.product;
-      let headlineSub = IS_PROTOCOL ? "DAILY EXECUTION SYSTEM" : "90-MINUTE BUILD SYSTEM";
-      let bgGrad = "linear-gradient(90deg, #0066FF 0%, #0052CC 100%)";
+      // Zero-dim crisp beat transitions (instant Frame 0 contrast snap on Beat 0)
+      TIMELINE.forEach((seg, idx) => {
+        const el = document.getElementById(`scene-${seg.id}`);
+        if (!el) return;
 
-      if (beatId === "hook") {
-        headlineTitle = TIMELINE[0].text;
-        headlineSub = IS_PROTOCOL ? "90-MINUTE PROTOCOL" : "THE COMPRESSION SYSTEM";
-      } else if (beatId === "lockin") {
-        headlineTitle = "WHY THIS WORKS";
-        headlineSub = "LOCK-IN PRINCIPLE";
-        bgGrad = "linear-gradient(90deg, #F59E0B 0%, #D97706 100%)";
-      } else if (beatId === "point1" || beatId === "point2" || beatId === "point3") {
-        headlineTitle = PAYLOAD.product;
-        headlineSub = "STEP-BY-STEP ARCHITECTURE";
-      } else if (beatId === "proof") {
-        headlineTitle = "BUILT FOR REAL EXECUTION";
-        headlineSub = "ZERO GUESSWORK // FAST PROOF";
-      } else if (beatId === "footer") {
-        headlineTitle = TIMELINE[6].text;
-        headlineSub = "LINK IN BIO";
-        bgGrad = "linear-gradient(90deg, #0066FF 0%, #F59E0B 100%)";
-      }
+        let opacity = 0;
+        let translateY = 0;
+        let scale = 1;
 
-      topSubKicker.textContent = headlineSub;
-      topHeadlineText.textContent = headlineTitle;
-      topHeadlineBg.style.background = bgGrad;
-      const headWipe = easeOutCubic((t - activeSeg.start + (activeIdx === 0 ? 0.16 : 0.04)) / 0.28);
-      topHeadlineBg.style.transform = `scaleX(${Math.max(0.18, headWipe).toFixed(4)})`;
-      topHeadlineWrap.style.opacity = "1";
+        if (idx === activeIdx) {
+          if (idx === 0) {
+            const snapP = easeOutBack((t + 0.16) / 0.24);
+            opacity = 1;
+            scale = 0.98 + 0.02 * snapP;
+            translateY = (1 - snapP) * 14;
+          } else {
+            const enterP = easeOutBack((t - seg.start + 0.03) / 0.19);
+            opacity = clamp01(enterP * 1.9);
+            scale = 0.96 + 0.04 * enterP;
+            translateY = (1 - enterP) * 28;
+          }
 
-      // 5. Persistent Living Blueprint Window Choreography
-      let bpOpacity = 1;
-      let bpX = 0;
-      let bpY = 30;
-      let bpScale = 1;
-
-      if (beatId === "hook") {
-        const hp = easeOutBack((t + 0.14) / 0.30);
-        bpScale = 0.72 + 0.04 * hp;
-        bpY = 44 - (1 - hp) * 20;
-        bpOpacity = 0.96;
-      } else if (beatId === "lockin") {
-        bpOpacity = 0.12;
-        bpScale = 0.86;
-        bpY = 24;
-      } else if (beatId === "point1" || beatId === "point2" || beatId === "point3") {
-        bpOpacity = 1;
-        bpScale = 0.98;
-        bpY = 26;
-      } else if (beatId === "proof") {
-        const localP = clamp01((t - activeSeg.start) / Math.max(0.4, activeSeg.slotEnd - activeSeg.start));
-        bpOpacity = 1;
-        bpScale = 0.72;
-        bpY = 24;
-        if (localP < 0.48) {
-          const slideRight = easeOutBack(localP / 0.18);
-          bpX = slideRight * 205;
-        } else {
-          const slideLeft = easeOutCubic((localP - 0.48) / 0.18);
-          bpX = 205 - slideLeft * 410;
+          if (idx < TIMELINE.length - 1 && t > seg.slotEnd - 0.07) {
+            const exitP = clamp01((t - (seg.slotEnd - 0.07)) / 0.07);
+            opacity *= (1 - exitP * 0.7);
+            translateY -= exitP * 16;
+          }
         }
-      } else if (beatId === "footer") {
-        const fp = clamp01((t - activeSeg.start) / 0.22);
-        bpOpacity = 1 - fp;
-        bpScale = 0.72 - fp * 0.10;
-      }
 
-      blueprintShell.style.opacity = bpOpacity.toFixed(3);
-      blueprintShell.style.transform = `translate3d(${bpX.toFixed(2)}px, ${bpY.toFixed(2)}px, 0) scale(${bpScale.toFixed(4)})`;
-
-      // Illuminate rows cumulatively matching spoken timeline
-      const stepMap = { hook: 0, lockin: 1, point1: 2, point2: 3, point3: 4, footer: 5 };
-      const currentRowGate = stepMap[beatId] !== undefined ? stepMap[beatId] : 4;
-
-      bpRowEls.forEach((item, rIdx) => {
-        const segForRow = TIMELINE[rIdx === 5 ? 6 : rIdx];
-        const isReached = t >= segForRow.start;
-        const isCurrent = (beatId === item.spec.id);
-        const rowProg = isCurrent
-          ? clamp01((t - segForRow.start + 0.06) / Math.max(0.35, segForRow.end - segForRow.start))
-          : (isReached ? 1 : 0);
-
-        item.fill.style.width = `${(rowProg * 100).toFixed(1)}%`;
-        if (isCurrent) {
-          item.row.style.borderColor = item.spec.color;
-          item.row.style.background = "rgba(30, 32, 38, 0.96)";
-          item.row.style.transform = "scale(1.02)";
-          item.marker.style.background = item.spec.color;
-          item.label.style.color = "#FFFFFF";
-          item.b1.style.background = item.spec.color;
-          item.b2.style.background = "rgba(255,255,255,0.45)";
-        } else if (isReached && currentRowGate >= rIdx) {
-          item.row.style.borderColor = "rgba(255, 255, 255, 0.16)";
-          item.row.style.background = "rgba(22, 24, 28, 0.85)";
-          item.row.style.transform = "scale(1)";
-          item.marker.style.background = item.spec.color;
-          item.label.style.color = "rgba(248, 250, 252, 0.88)";
-          item.b1.style.background = item.spec.color;
-          item.b2.style.background = "rgba(255,255,255,0.28)";
-        } else {
-          item.row.style.borderColor = "rgba(255, 255, 255, 0.06)";
-          item.row.style.background = "rgba(18, 18, 18, 0.55)";
-          item.row.style.transform = "scale(1)";
-          item.marker.style.background = "rgba(255, 255, 255, 0.16)";
-          item.label.style.color = "rgba(248, 250, 252, 0.28)";
-          item.b1.style.background = "rgba(255,255,255,0.12)";
-          item.b2.style.background = "rgba(255,255,255,0.08)";
-        }
+        el.style.opacity = opacity.toFixed(3);
+        el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
       });
 
-      // 6. Hook Satellites (Beat 0)
-      if (beatId === "hook") {
-        const satP = easeOutBack((t + 0.10) / 0.42);
-        const exitFade = t > activeSeg.slotEnd - 0.12 ? (1 - clamp01((t - (activeSeg.slotEnd - 0.12)) / 0.12)) : 1;
-        satLayerEl.style.opacity = (satP * exitFade).toFixed(3);
-        satRingEl.setAttribute("transform", `rotate(${(t * 22).toFixed(2)} 430 430)`);
-        const angles = [-138, -42, 42, 138];
-        angles.forEach((deg, idx) => {
-          const rad = (deg + t * 8) * (Math.PI / 180);
-          const radius = 365 * satP;
-          const x = Math.cos(rad) * radius;
-          const y = Math.sin(rad) * radius + 35;
-          document.getElementById(`sat-${idx}`).style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(0.85 + 0.15 * satP).toFixed(3)})`;
-        });
-      } else {
-        satLayerEl.style.opacity = "0";
-      }
+      // Beat 0: Hook contrast snap bar
+      const hookSeg = TIMELINE[0];
+      const hookP = easeOutCubic((t + 0.12) / Math.max(0.45, hookSeg.end - hookSeg.start));
+      document.getElementById("hook-snap-bar").style.width = `${(200 + hookP * 440).toFixed(1)}px`;
 
-      // 7. Lock-In Pattern Interrupt Card (Beat 1)
+      // Beat 1: Before vs After emphasis
+      const lockSeg = TIMELINE[1];
       if (beatId === "lockin") {
-        const lP = easeOutBack((t - activeSeg.start + 0.04) / 0.24);
-        const exitP = t > activeSeg.slotEnd - 0.12 ? clamp01((t - (activeSeg.slotEnd - 0.12)) / 0.12) : 0;
-        const meterP = easeOutCubic((t - activeSeg.start) / Math.max(0.4, activeSeg.end - activeSeg.start));
-        lockinStage.style.opacity = (lP * (1 - exitP)).toFixed(3);
-        lockinCard.style.transform = `translate3d(0, ${((1 - lP) * 40).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * lP).toFixed(4)})`;
-        lockinMeterFill.style.width = `${(15 + meterP * 85).toFixed(1)}%`;
-      } else {
-        lockinStage.style.opacity = "0";
+        const lP = easeOutBack((t - lockSeg.start) / 0.35);
+        document.getElementById("split-card-before").style.transform = `translate3d(${((1 - lP) * -28).toFixed(1)}px, 0, 0)`;
+        document.getElementById("split-card-after").style.transform = `translate3d(${((1 - lP) * 28).toFixed(1)}px, 0, 0) scale(${(1 + 0.02 * lP).toFixed(4)})`;
       }
 
-      // 8. Split-Screen Proof Stacks (Beat 5)
-      if (beatId === "proof") {
-        const localP = clamp01((t - activeSeg.start) / Math.max(0.4, activeSeg.slotEnd - activeSeg.start));
-        const showLeft = localP < 0.50;
-        leftPillEls.forEach((el, idx) => {
-          if (showLeft) {
-            const p = easeOutBack((localP - idx * 0.07) / 0.16);
-            el.style.opacity = clamp01(p * 1.4).toFixed(3);
-            el.style.transform = `translate3d(${((1 - p) * -120).toFixed(1)}px, 0, 0)`;
+      // Beat 2: 90-Min Timeline Sprint Block
+      const p1Seg = TIMELINE[2];
+      const p1Local = clamp01((t - p1Seg.start) / Math.max(0.4, p1Seg.end - p1Seg.start));
+      const tlPct = easeOutCubic(p1Local * 1.15) * 100;
+      document.getElementById("tl-fill").style.width = `${tlPct.toFixed(1)}%`;
+      [0, 33, 66, 95].forEach((thresh, nIdx) => {
+        const dot = document.getElementById(`tl-node-${nIdx}`);
+        const active = tlPct >= thresh;
+        dot.style.borderColor = active ? (nIdx === 3 ? "#F59E0B" : "#0066FF") : "rgba(255,255,255,0.22)";
+        dot.style.background = active ? (nIdx === 3 ? "#F59E0B" : "#0066FF") : "#1E1E1E";
+      });
+
+      // Beat 3: System Flow SVG
+      const p2Seg = TIMELINE[3];
+      const p2Local = clamp01((t - p2Seg.start) / Math.max(0.4, p2Seg.end - p2Seg.start));
+      document.getElementById("flow-line-anim").setAttribute("stroke-dashoffset", (-t * 130).toFixed(2));
+      const packetX = 120 + ((p2Local * 1.35) % 1) * 540;
+      document.getElementById("flow-packet").setAttribute("cx", packetX.toFixed(2));
+
+      // Beat 4: 30-Day Tracker OR Launch Checklist
+      const p3Seg = TIMELINE[4];
+      const p3Local = clamp01((t - p3Seg.start) / Math.max(0.4, p3Seg.end - p3Seg.start));
+      if (IS_PROTOCOL) {
+        const litCount = Math.round(easeOutCubic(p3Local * 1.15) * 30);
+        dayCells.forEach((cell, dIdx) => {
+          if (dIdx < litCount) {
+            const isGoldCell = dIdx >= 20 || (dIdx + 1) % 7 === 0;
+            cell.style.background = isGoldCell ? "#F59E0B" : "#0066FF";
+            cell.style.borderColor = isGoldCell ? "#F59E0B" : "#38BDF8";
+            cell.style.color = "#121212";
           } else {
-            const fade = 1 - clamp01((localP - 0.46) / 0.08);
-            el.style.opacity = fade.toFixed(3);
-            el.style.transform = "translate3d(-30px, 0, 0)";
-          }
-        });
-        rightPillEls.forEach((el, idx) => {
-          if (!showLeft) {
-            const p = easeOutBack(((localP - 0.48) - idx * 0.06) / 0.16);
-            el.style.opacity = clamp01(p * 1.4).toFixed(3);
-            el.style.transform = `translate3d(${((1 - p) * 120).toFixed(1)}px, 0, 0)`;
-          } else {
-            el.style.opacity = "0";
+            cell.style.background = "rgba(255,255,255,0.07)";
+            cell.style.borderColor = "rgba(255,255,255,0.08)";
+            cell.style.color = "rgba(255,255,255,0.35)";
           }
         });
       } else {
-        leftPillEls.forEach((el) => { el.style.opacity = "0"; });
-        rightPillEls.forEach((el) => { el.style.opacity = "0"; });
+        checkRows.forEach((cr, cIdx) => {
+          const done = p3Local >= (cIdx * 0.28 + 0.12);
+          cr.box.style.background = done ? "#F59E0B" : "transparent";
+          cr.box.style.borderColor = done ? "#F59E0B" : "rgba(255,255,255,0.25)";
+          cr.box.textContent = done ? "✓" : "";
+          cr.row.style.borderColor = done ? "rgba(245, 158, 11, 0.55)" : "rgba(255,255,255,0.09)";
+          cr.label.style.color = done ? "#FFFFFF" : "#94A3B8";
+        });
       }
 
-      // 9. Tangible Deliverable Fan-Out CTA (Beat 6)
+      // Beat 5: Save / Share Takeaway Bar
+      const tkSeg = TIMELINE[5];
+      const tkLocal = clamp01((t - tkSeg.start) / Math.max(0.4, tkSeg.end - tkSeg.start));
+      document.getElementById("takeaway-bar").style.width = `${(easeOutCubic(tkLocal * 1.4) * 100).toFixed(1)}%`;
+
+      // Beat 6: Deliverable Fan-Out CTA
       if (beatId === "footer") {
         const fElapsed = Math.max(0, t - activeSeg.start);
-        const fP = easeOutBack((fElapsed + 0.04) / 0.28);
-        fanStage.style.opacity = clamp01(fP * 1.5).toFixed(3);
         const fanTargets = [
-          { x: -245, y: 24, rot: -13 },
+          { x: -245, y: 20, rot: -13 },
           { x: -82, y: -12, rot: -4 },
           { x: 82, y: -12, rot: 4 },
-          { x: 245, y: 24, rot: 13 },
+          { x: 245, y: 20, rot: 13 },
         ];
         fanCardEls.forEach((el, idx) => {
           const trg = fanTargets[idx];
@@ -2054,14 +2073,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         const chevBob2 = Math.sin(fElapsed * 8.5 - 0.85) * 6;
         document.getElementById("chev-1").setAttribute("transform", `translate(0 ${chevBob1.toFixed(2)})`);
         document.getElementById("chev-2").setAttribute("transform", `translate(0 ${chevBob2.toFixed(2)})`);
-      } else {
-        fanStage.style.opacity = "0";
       }
 
-      // 10. Rapid 1-3 Word Synchronized Captions
+      // Captions & Equalizer
       renderCaptionChunk(activeSeg, t);
 
-      // 11. Equalizer
       const isSpeaking = t >= activeSeg.start && t <= activeSeg.end;
       eqBars.forEach((bar, idx) => {
         const wave = Math.abs(Math.sin(t * 11.5 + idx * 0.55) * Math.cos(t * 5.2 - idx * 0.3));
@@ -2070,7 +2086,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         bar.style.opacity = isSpeaking ? "0.90" : "0.35";
       });
 
-      // 12. Deterministic Footer CTA Motion
+      // Animated Footer CTA Bar
       const isFooterBeat = beatId === "footer";
       if (isFooterBeat) {
         const fElapsed = Math.max(0, t - activeSeg.start);
@@ -2125,15 +2141,15 @@ def render_modular_reel(content: dict):
         shutil.rmtree(frames_dir)
     frames_dir.mkdir(exist_ok=True)
 
-    audio_path, timeline, total_seconds = generate_voiceover_and_timeline(normalized, output_dir)
+    audio_path, timeline, total_seconds, used_voice = generate_voiceover_and_timeline(normalized, output_dir)
 
     render_payload = {
         "product": normalized["product"],
         "theme": normalized["theme"],
         "totalDuration": round(total_seconds, 4),
         "footerLabel": normalized["footerLabel"],
-        "leftPills": normalized["leftPills"],
-        "rightPills": normalized["rightPills"],
+        "beforeLabel": normalized["beforeLabel"],
+        "afterLabel": normalized["afterLabel"],
         "timeline": timeline,
     }
     safe_payload_json = json.dumps(render_payload).replace("</", "<\\/")
@@ -2193,7 +2209,37 @@ def render_modular_reel(content: dict):
         if video_only_output.exists():
             video_only_output.unlink()
 
-        print(f"Motion-graphics Reel successfully created: {final_output}")
+    # Write structured telemetry metadata for publish_reel.py and Insights tracking
+    telemetry_metadata = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "product": normalized["product"],
+        "theme": normalized["theme"],
+        "angle_id": normalized["angle_id"],
+        "hook_style": normalized["hook_style"],
+        "visual_metaphor_set": VISUAL_METAPHOR_SET,
+        "voice": used_voice,
+        "duration_sec": round(total_seconds, 2),
+        "fps": FPS,
+        "script": {
+            "hookText": normalized["hookText"],
+            "lockInText": normalized["lockInText"],
+            "point1": normalized["point1"],
+            "point2": normalized["point2"],
+            "point3": normalized["point3"],
+            "takeawayText": normalized["takeawayText"],
+            "footerLabel": normalized["footerLabel"],
+        },
+    }
+    metadata_path = output_dir / "reel_metadata.json"
+    metadata_path.write_text(json.dumps(telemetry_metadata, indent=2), encoding="utf-8")
+
+    print(
+        f"[TELEMETRY] product='{telemetry_metadata['product']}' "
+        f"angle_id='{telemetry_metadata['angle_id']}' "
+        f"hook_style='{telemetry_metadata['hook_style']}' "
+        f"voice='{used_voice}' duration={telemetry_metadata['duration_sec']}s"
+    )
+    print(f"Motion-graphics Reel successfully created: {final_output}")
 
 
 if __name__ == "__main__":
