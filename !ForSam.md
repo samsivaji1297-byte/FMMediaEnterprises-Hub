@@ -10,19 +10,23 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 # FMMediaEnterprises-Hub — Repository Documentation
 
-## Python Engines
-### IG Reel Pipeline / Workflow
-Files used are: .github/workflows/publishreelengine.yml and python ContentFactory/reels/publish_reel.py and ContentFactory/reels/generate_reel.py
+## Pipelines Overview / Breakdown
 
-Pipeline File Inventory (For Your Tracking)
-File	Role in IG Reel Pipeline	Status
-.github/workflows/publishreelengine.yml	GitHub Actions runner (cron: 30 */2 * * * + workflow_dispatch)	Updated (git add includes reel_metadata.json)
-config.py	Shared Groq/Gemini fallback cascade across all engines	Unchanged
-ContentFactory/reels/generate_reel.py	Script generation, AU neural TTS + mastering, HTML/SVG render, MP4 mux, metadata export	Upgraded
-ContentFactory/reels/publish_reel.py	GitHub CDN verification, Meta Reels ingestion, product-matched captions, telemetry summary	Upgraded
-ContentFactory/reels/template.html	Auto-generated HTML/CSS/SVG motion canvas written by generate_reel.py	Generated at runtime
-ContentFactory/reels/output/output-reel.mp4	Final 1080×1920 @ 30fps H.264 + AAC Reel committed for Meta CDN	Generated at runtime
-ContentFactory/reels/output/reel_metadata.json	Telemetry tag file (product, angle_id, hook_style, voice, ig_post_id)	Generated at runtime
+### IG Reel Pipeline / Workflow
+* **Workflow:** `.github/workflows/publishreelengine.yml`
+* **Python Engines:** `ContentFactory/reels/generate_reel.py` and `ContentFactory/reels/publish_reel.py`
+
+#### Pipeline File Inventory (For Your Tracking)
+
+| File | Role in IG Reel Pipeline | Status |
+| :--- | :--- | :--- |
+| `.github/workflows/publishreelengine.yml` | GitHub Actions runner (`cron: 30 */2 * * *` + `workflow_dispatch`) | Updated (`git add` includes `reel_metadata.json`) |
+| `config.py` | Shared Groq/Gemini fallback cascade across all engines | Unchanged |
+| `ContentFactory/reels/generate_reel.py` | Script generation, AU neural TTS + mastering, HTML/SVG render, MP4 mux, metadata export | Upgraded |
+| `ContentFactory/reels/publish_reel.py` | GitHub CDN verification, Meta Reels ingestion, product-matched captions, telemetry summary | Upgraded |
+| `ContentFactory/reels/template.html` | Auto-generated HTML/CSS/SVG motion canvas written by `generate_reel.py` | Generated at runtime |
+| `ContentFactory/reels/output/output-reel.mp4` | Final 1080×1920 @ 30fps H.264 + AAC Reel committed for Meta CDN | Generated at runtime |
+| `ContentFactory/reels/output/reel_metadata.json` | Telemetry tag file (`product`, `angle_id`, `hook_style`, `voice`, `ig_post_id`) | Generated at runtime |
 
 
 ## Python Engines
