@@ -159,6 +159,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 ### `index.html` (this sits at base of the repo)
 * **Origin:** [Gemini Chat - Digital Assets, SEO, GH Funnel, Google Search Console](https://gemini.google.com/app/a5c0bd228d029ede)
+* **Latest Upgrades:** [AI Studio — index.html and relevant files upgrade](https://aistudio.google.com/prompts/1w87qAvmLzRO2P10sjhGBBbt-heHgRL6G)
 
 ### `robots.txt` (this sits at base of the repo)
 * **Origin:** [Gemini Chat - Digital Assets, SEO, GH Funnel, Google Search Console](https://gemini.google.com/app/a5c0bd228d029ede)
