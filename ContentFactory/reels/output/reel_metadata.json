@@ -1,20 +1,21 @@
 {
-  "generated_at_utc": "2026-12-07T00:01:48.891379+00:00",
-  "product": "The Compression System",
-  "theme": "compression",
-  "angle_id": "comp_tweak_trap",
-  "hook_style": "cost_of_inaction",
-  "visual_metaphor_set": "split_timeline_flow_tracker_v4",
+  "generated_at_utc": "2026-12-07T00:40:19.038206+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "theme": "protocol",
+  "design_id": "terminal_monolith",
+  "cta_mode": "bio",
+  "angle_id": "proto_motivation_trap",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.78,
+  "duration_sec": 20.69,
   "fps": 30,
   "script": {
-    "hookText": "Tinkering with every detail is killing your launch speed.",
-    "lockInText": "If you keep polishing, the market will roll out before you.",
-    "point1": "Cut out fluff, keep only what moves the core.",
-    "point2": "Stick to a single offer blueprint from idea to asset.",
-    "point3": "Launch the offer now, before overthinking stalls progress.",
-    "takeawayText": "Save this: ship version one first, then iterate, not the other way.",
-    "footerLabel": "Grab The Compression System from the link below."
+    "hookText": "Stalling because you wait for motivation every time.",
+    "lockInText": "Motivation fades, but your 90-minute block stays firm and unstoppable.",
+    "point1": "Start each day with a locked 90-minute focus window.",
+    "point2": "Drop all distractions and work on one priority.",
+    "point3": "Record every completed block in the 30-day tracker.",
+    "takeawayText": "Remember: discipline is a 90-minute commitment stacked for 30 days.",
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
