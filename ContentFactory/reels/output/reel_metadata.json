@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-07T00:40:19.038206+00:00",
+  "generated_at_utc": "2026-12-07T01:36:20.936032+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
   "theme": "protocol",
-  "design_id": "terminal_monolith",
-  "cta_mode": "bio",
-  "angle_id": "proto_motivation_trap",
-  "hook_style": "bottleneck_callout",
+  "design_id": "studio_blueprint",
+  "cta_mode": "comment_fm",
+  "angle_id": "proto_busywork_math",
+  "hook_style": "contrarian_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.69,
+  "duration_sec": 17.49,
   "fps": 30,
   "script": {
-    "hookText": "Stalling because you wait for motivation every time.",
-    "lockInText": "Motivation fades, but your 90-minute block stays firm and unstoppable.",
-    "point1": "Start each day with a locked 90-minute focus window.",
-    "point2": "Drop all distractions and work on one priority.",
-    "point3": "Record every completed block in the 30-day tracker.",
-    "takeawayText": "Remember: discipline is a 90-minute commitment stacked for 30 days.",
-    "footerLabel": "Link in bio for The 90-Minute Protocol."
+    "hookText": "Staring at your to\u2011do list for ten hours feels endless.",
+    "lockInText": "But a single 90\u2011minute block can move you ahead.",
+    "point1": "Reserve a quiet 90\u2011minute slot every morning.",
+    "point2": "Work on one core goal until the timer hits zero.",
+    "point3": "Log each block in the 30\u2011day tracker.",
+    "takeawayText": "If you can own your first 90 minutes, the rest follows.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
