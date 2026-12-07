@@ -164,7 +164,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ## General Files
 
 ### `index.html` (this sits at base of the repo)
-* **Origin:** [Gemini Chat](https://gemini.google.com/app/a5c0bd228d029ede)
+* **Origin:** [Gemini Chat - Digital Assets, SEO, GH Funnel, Google Search Console](https://gemini.google.com/app/a5c0bd228d029ede)
 
 ### `robots.txt` (this sits at base of the repo)
 * **Origin:** [Gemini Chat](https://gemini.google.com/app/a5c0bd228d029ede)
