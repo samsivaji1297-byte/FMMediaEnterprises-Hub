@@ -29,26 +29,42 @@ def load_reel_metadata(output_dir: Path) -> dict:
 def build_product_caption_and_comment(metadata: dict) -> tuple[str, str]:
     product = metadata.get("product", "The Compression System")
     theme = metadata.get("theme", "compression")
+    cta_mode = metadata.get("cta_mode", "bio")
     script = metadata.get("script", {})
     takeaway = script.get("takeawayText", "").strip()
-    footer = script.get("footerLabel", "").strip()
 
     if theme == "protocol" or "protocol" in product.lower() or "tracker" in product.lower():
         lead = takeaway or "90 focused minutes stacked daily beats 10 hours of scattered busywork."
-        cta = footer or "Start The 90-Minute Protocol: 30-Day Identity Tracker at the link in my bio."
+        cta = (
+            "Comment FM below and I'll send you The 90-Minute Protocol: 30-Day Identity Tracker link."
+            if cta_mode == "comment_fm"
+            else "Grab The 90-Minute Protocol: 30-Day Identity Tracker at the link in my bio."
+        )
         hashtags = (
             "#The90MinuteProtocol #30DayIdentityTracker #DeepWork "
             "#DailyExecution #IdentityHabits #FocusRoutine"
         )
-        comment_msg = "Link in bio for The 90-Minute Protocol: 30-Day Identity Tracker — save this for tomorrow morning."
+        comment_msg = (
+            "Comment FM below and I'll send you The 90-Minute Protocol: 30-Day Identity Tracker."
+            if cta_mode == "comment_fm"
+            else "Link in my bio for The 90-Minute Protocol: 30-Day Identity Tracker."
+        )
     else:
         lead = takeaway or "A shipped 90-minute offer beats a polished draft sitting in your folders."
-        cta = footer or "Grab The Compression System at the link in my bio."
+        cta = (
+            "Comment FM below and I'll send you The Compression System link."
+            if cta_mode == "comment_fm"
+            else "Grab The Compression System at the link in my bio."
+        )
         hashtags = (
             "#TheCompressionSystem #DigitalProducts #90MinuteSprint "
             "#SoloBuilder #CreatorSystems #ShipFast"
         )
-        comment_msg = "Link in bio to grab The Compression System and ship your next offer in 90 minutes."
+        comment_msg = (
+            "Comment FM below to get The Compression System link."
+            if cta_mode == "comment_fm"
+            else "Link in my bio to grab The Compression System."
+        )
 
     caption = f"{lead}\n\n{cta}\n\n{hashtags}"
     return caption, comment_msg
@@ -65,17 +81,18 @@ def write_telemetry_summary(metadata: dict, metadata_path: Path, creation_id: st
         pass
 
     product = metadata.get("product", "unknown")
+    design_id = metadata.get("design_id", "unknown")
+    cta_mode = metadata.get("cta_mode", "unknown")
     angle_id = metadata.get("angle_id", "unknown")
     hook_style = metadata.get("hook_style", "unknown")
-    visual_set = metadata.get("visual_metaphor_set", "unknown")
     voice = metadata.get("voice", "unknown")
     duration = metadata.get("duration_sec", "unknown")
     hook_text = metadata.get("script", {}).get("hookText", "")
 
     print(
-        f"[PUBLISHED TELEMETRY] ig_post_id={media_id} product='{product}' "
-        f"angle_id='{angle_id}' hook_style='{hook_style}' "
-        f"visual_set='{visual_set}' voice='{voice}' duration={duration}s"
+        f"[PUBLISHED TELEMETRY] ig_post_id={media_id} design='{design_id}' "
+        f"product='{product}' angle_id='{angle_id}' cta_mode='{cta_mode}' "
+        f"voice='{voice}' duration={duration}s"
     )
 
     summary_file = os.getenv("GITHUB_STEP_SUMMARY")
@@ -86,9 +103,10 @@ def write_telemetry_summary(metadata: dict, metadata_path: Path, creation_id: st
             "|---|---|",
             f"| **IG Post ID** | `{media_id}` |",
             f"| **Product Focus** | {product} |",
+            f"| **Design Engine** | `{design_id}` |",
             f"| **Angle ID** | `{angle_id}` |",
             f"| **Hook Style** | `{hook_style}` |",
-            f"| **Visual Metaphor Set** | `{visual_set}` |",
+            f"| **CTA Mode** | `{cta_mode}` |",
             f"| **Voice** | `{voice}` |",
             f"| **Duration** | {duration}s |",
             f"| **Hook Line** | {hook_text} |",
@@ -188,7 +206,6 @@ def publish_reel_to_ig():
 
     write_telemetry_summary(metadata, output_dir / "reel_metadata.json", creation_id, published_media_id)
 
-    # Optional engagement comment (non-fatal if IG_ACCESS_TOKEN lacks instagram_manage_comments)
     comment_url = f"https://graph.facebook.com/v19.0/{published_media_id}/comments"
     comment_payload = {
         "message": comment_msg,
