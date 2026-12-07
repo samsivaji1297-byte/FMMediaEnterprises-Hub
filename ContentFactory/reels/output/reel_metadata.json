@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-07T03:49:13.510240+00:00",
+  "generated_at_utc": "2026-12-07T07:42:05.904313+00:00",
   "product": "The Compression System",
   "theme": "compression",
-  "design_id": "terminal_monolith",
-  "cta_mode": "bio",
+  "design_id": "obsidian_kinetic",
+  "cta_mode": "comment_fm",
   "angle_id": "comp_overresearch_sprint",
   "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.01,
+  "duration_sec": 19.3,
   "fps": 30,
   "script": {
-    "hookText": "Three weeks wasted on research? Let\u2019s fix that.",
-    "lockInText": "You\u2019ll ship a product in just ninety minutes and win customers.",
-    "point1": "Pick a single problem and start a 90-minute sprint.",
-    "point2": "Draft three core fixes, ignore extra polish.",
-    "point3": "Launch a simple live checkout tonight and test.",
-    "takeawayText": "Speed outshines perfection; a launched 90-minute offer sells more today.",
-    "footerLabel": "Link in bio for The Compression System."
+    "hookText": "Three weeks of research stopping your launch?",
+    "lockInText": "Every day you wait, you lose customers and time.",
+    "point1": "Choose a single pain point and lock a 90-minute sprint.",
+    "point2": "Draft the solution in three core steps, no fluff.",
+    "point3": "Package, price, and launch a checkout link today.",
+    "takeawayText": "Speed trumps perfection; a shipped 90-minute offer outsells a perfect draft.",
+    "footerLabel": "Comment FM for The Compression System."
   }
 }
