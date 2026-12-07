@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-07T07:42:05.904313+00:00",
+  "generated_at_utc": "2026-12-07T22:43:20.278446+00:00",
   "product": "The Compression System",
   "theme": "compression",
-  "design_id": "obsidian_kinetic",
-  "cta_mode": "comment_fm",
-  "angle_id": "comp_overresearch_sprint",
-  "hook_style": "bottleneck_callout",
+  "design_id": "studio_blueprint",
+  "cta_mode": "bio",
+  "angle_id": "comp_course_myth",
+  "hook_style": "contrarian_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.3,
+  "duration_sec": 19.18,
   "fps": 30,
   "script": {
-    "hookText": "Three weeks of research stopping your launch?",
-    "lockInText": "Every day you wait, you lose customers and time.",
-    "point1": "Choose a single pain point and lock a 90-minute sprint.",
-    "point2": "Draft the solution in three core steps, no fluff.",
-    "point3": "Package, price, and launch a checkout link today.",
-    "takeawayText": "Speed trumps perfection; a shipped 90-minute offer outsells a perfect draft.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Sick of endless course modules that never sell?",
+    "lockInText": "You'll only get paid if you give them what matters.",
+    "point1": "Cut your lesson list to a single core skill.",
+    "point2": "Wrap that skill into a 90-minute crash course.",
+    "point3": "Publish instantly, collect feedback, tweak, and repeat quickly.",
+    "takeawayText": "Quick, focused offers fly faster than bloated courses that drag on.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
