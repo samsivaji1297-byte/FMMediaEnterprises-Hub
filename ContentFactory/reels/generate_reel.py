@@ -31,12 +31,11 @@ FALLBACK_TTS_VOICES = [
     "en-AU-NatashaNeural",
     "en-AU-WilliamNeural",
 ]
+AVAILABLE_DESIGNS = ["obsidian_kinetic", "studio_blueprint", "terminal_monolith"]
 SEGMENT_GAP_SEC = 0.14
 OUTRO_PAD_SEC = 0.20
 FPS = 30
-VISUAL_METAPHOR_SET = "split_timeline_flow_tracker_v4"
 
-# Per-beat prosody keeps the Australian neural delivery dynamic instead of flat
 BEAT_PROSODY = {
     "hook": {"rate": "+10%", "pitch": "+2Hz"},
     "lockin": {"rate": "+6%", "pitch": "-1Hz"},
@@ -57,6 +56,34 @@ def ensure_dependencies():
             pass
 
 
+def _choose_design_id() -> str:
+    requested = os.getenv("REEL_DESIGN", "auto").strip().lower()
+    if requested in AVAILABLE_DESIGNS:
+        return requested
+    return random.choice(AVAILABLE_DESIGNS)
+
+
+def _enforce_ig_cta(raw_footer: str, product: str, theme: str, cta_mode: str) -> str:
+    """Guarantee Instagram-valid CTAs ('link in bio' or 'Comment FM') and prevent footer truncation."""
+    short_product = "The 90-Minute Protocol" if theme == "protocol" else "The Compression System"
+    if cta_mode == "comment_fm":
+        safe_default = f"Comment FM for {short_product}."
+    else:
+        safe_default = f"Link in bio for {short_product}."
+
+    txt = re.sub(r"\s+", " ", str(raw_footer or "")).strip()
+    if not txt:
+        return safe_default
+
+    txt = re.sub(r"\b(from\s+the\s+|at\s+the\s+)?link\s+below\b", "link in bio", txt, flags=re.IGNORECASE)
+    txt = re.sub(r"\bbelow\b", "in bio", txt, flags=re.IGNORECASE)
+
+    has_valid_ig_cta = ("bio" in txt.lower()) or ("comment fm" in txt.lower())
+    if not has_valid_ig_cta or len(txt) > 42:
+        return safe_default
+    return txt
+
+
 def generate_modular_reel_content() -> dict:
     angles = [
         {
@@ -71,7 +98,6 @@ def generate_modular_reel_content() -> dict:
             "point2": "Map the fix into three clear steps instead of endless tweaking.",
             "point3": "Package it simply and publish a live checkout link tonight.",
             "takeaway": "Speed beats perfection. A shipped 90-minute offer beats a flawless draft nobody buys.",
-            "footer": "Grab The Compression System at the link in my bio.",
             "beforeLabel": "3 weeks stuck in drafts",
             "afterLabel": "90-min sprint to live offer",
         },
@@ -87,7 +113,6 @@ def generate_modular_reel_content() -> dict:
             "point2": "Follow one simple offer structure from rough idea to asset.",
             "point3": "Put a real offer in front of buyers before overthinking hits.",
             "takeaway": "Save this: clarity comes from shipping version one, not staring at a blank doc.",
-            "footer": "Get The Compression System via the link in my bio.",
             "beforeLabel": "Tweaking tech & colours",
             "afterLabel": "Clean offer shipped fast",
         },
@@ -103,7 +128,6 @@ def generate_modular_reel_content() -> dict:
             "point2": "Turn the solution into a clear, step-by-step digital guide.",
             "point3": "Launch it today and refine it with real buyer feedback.",
             "takeaway": "Small, concrete offers sell faster than bloated courses you never finish.",
-            "footer": "Link in bio for The Compression System.",
             "beforeLabel": "Bloated 20-hour course",
             "afterLabel": "Focused 90-min product",
         },
@@ -119,7 +143,6 @@ def generate_modular_reel_content() -> dict:
             "point2": "Close every tab and execute just one needle-moving priority.",
             "point3": "Log every completed day inside a 30-day identity tracker.",
             "takeaway": "Save this: discipline isn't a mood. It's 90 protected minutes stacked for 30 days.",
-            "footer": "Start The 90-Minute Protocol at the link in my bio.",
             "beforeLabel": "Waiting to feel ready",
             "afterLabel": "90m block logged daily",
         },
@@ -135,7 +158,6 @@ def generate_modular_reel_content() -> dict:
             "point2": "Skip scattered half-hours and finish deep work in one sitting.",
             "point3": "Check off all 30 days to rebuild how you see yourself.",
             "takeaway": "Send this to someone restarting Monday: 30 days of proof rewires your identity.",
-            "footer": "Get the 30-Day Identity Tracker in my bio.",
             "beforeLabel": "Busy all day, zero proof",
             "afterLabel": "30-day visible streak",
         },
@@ -151,16 +173,19 @@ def generate_modular_reel_content() -> dict:
             "point2": "Stay locked on one priority until the 90-minute timer ends.",
             "point3": "Track each completed block across 30 days for compounding output.",
             "takeaway": "Bookmark this rule: win the first 90 minutes, and you win the day.",
-            "footer": "Grab The 90-Minute Protocol via my bio link.",
             "beforeLabel": "10 hrs scattered busywork",
             "afterLabel": "90 mins deep execution",
         },
     ]
 
     selected = random.choice(angles)
+    design_id = _choose_design_id()
+    cta_mode = random.choice(["bio", "comment_fm"])
+    short_product = "The 90-Minute Protocol" if selected["theme"] == "protocol" else "The Compression System"
+    cta_example = f"Comment FM for {short_product}." if cta_mode == "comment_fm" else f"Link in bio for {short_product}."
 
     prompt = f"""
-    You are an elite short-form video scriptwriter using natural spoken Australian/everyday conversational English.
+    You are an elite Instagram Reels scriptwriter using natural spoken Australian/everyday conversational English.
     Write a tight, high-retention Instagram Reel script anchored around this exact product and angle:
     - Product: {selected['product']}
     - Angle: {selected['focus']}
@@ -173,7 +198,7 @@ def generate_modular_reel_content() -> dict:
        - lockInText: 1 punchy lock-in sentence raising stakes right after the hook (9-13 words).
        - point1, point2, point3: 3 crisp action steps (7-11 words each).
        - takeawayText: High-signal, quotable "save or send this" contrast insight (10-14 words).
-       - footerLabel: Frictionless bio/link CTA for {selected['product']} (6-10 words).
+       - footerLabel: MUST be under 42 characters and MUST say either "Link in bio for {short_product}." or "Comment FM for {short_product}." NEVER say "link below".
        - beforeLabel: 3-5 word "Before" bottleneck label.
        - afterLabel: 3-5 word "After" outcome label.
 
@@ -185,7 +210,7 @@ def generate_modular_reel_content() -> dict:
       "point2": "{selected['point2']}",
       "point3": "{selected['point3']}",
       "takeawayText": "{selected['takeaway']}",
-      "footerLabel": "{selected['footer']}",
+      "footerLabel": "{cta_example}",
       "beforeLabel": "{selected['beforeLabel']}",
       "afterLabel": "{selected['afterLabel']}"
     }}
@@ -215,16 +240,27 @@ def generate_modular_reel_content() -> dict:
         model_chain=DEFAULT_HYBRID_CASCADE
     )
 
+    fence = "`" * 3
     cleaned_text = raw_response.strip()
-    if cleaned_text.startswith("```json"):
-        cleaned_text = cleaned_text[7:]
-    elif cleaned_text.startswith("```"):
-        cleaned_text = cleaned_text[3:]
-    if cleaned_text.endswith("```"):
-        cleaned_text = cleaned_text[:-3]
+    if cleaned_text.startswith(f"{fence}json"):
+        cleaned_text = cleaned_text[len(fence) + 4:]
+    elif cleaned_text.startswith(fence):
+        cleaned_text = cleaned_text[len(fence):]
+    if cleaned_text.endswith(fence):
+        cleaned_text = cleaned_text[:-len(fence)]
 
     parsed = json.loads(cleaned_text.strip())
+    footer_clean = _enforce_ig_cta(
+        parsed.get("footerLabel") or cta_example,
+        selected["product"],
+        selected["theme"],
+        cta_mode,
+    )
+    resolved_cta_mode = "comment_fm" if "comment fm" in footer_clean.lower() else "bio"
+
     return {
+        "design_id": design_id,
+        "cta_mode": resolved_cta_mode,
         "angle_id": selected["angle_id"],
         "hook_style": selected["hook_style"],
         "product": selected["product"],
@@ -235,7 +271,7 @@ def generate_modular_reel_content() -> dict:
         "point2": str(parsed.get("point2") or selected["point2"]).strip(),
         "point3": str(parsed.get("point3") or selected["point3"]).strip(),
         "takeawayText": str(parsed.get("takeawayText") or selected["takeaway"]).strip(),
-        "footerLabel": str(parsed.get("footerLabel") or selected["footer"]).strip(),
+        "footerLabel": footer_clean,
         "beforeLabel": str(parsed.get("beforeLabel") or selected["beforeLabel"]).strip(),
         "afterLabel": str(parsed.get("afterLabel") or selected["afterLabel"]).strip(),
     }
@@ -251,8 +287,22 @@ def _normalize_content_payload(content: dict) -> dict:
         else "The Compression System"
     )
     default_theme = "protocol" if is_protocol else "compression"
+    design_id = str(content.get("design_id") or _choose_design_id()).strip()
+    if design_id not in AVAILABLE_DESIGNS:
+        design_id = _choose_design_id()
+
+    cta_mode = str(content.get("cta_mode") or "bio").strip()
+    footer_clean = _enforce_ig_cta(
+        str(content.get("footerLabel") or ""),
+        default_product,
+        default_theme,
+        cta_mode,
+    )
+    cta_mode = "comment_fm" if "comment fm" in footer_clean.lower() else "bio"
 
     return {
+        "design_id": design_id,
+        "cta_mode": cta_mode,
         "angle_id": str(content.get("angle_id") or f"custom_{default_theme}").strip(),
         "hook_style": str(content.get("hook_style") or "custom").strip(),
         "product": str(content.get("product") or default_product).strip(),
@@ -271,7 +321,7 @@ def _normalize_content_payload(content: dict) -> dict:
             if is_protocol
             else "Save this: a shipped 90-minute offer beats a polished draft nobody sees."
         )).strip(),
-        "footerLabel": str(content.get("footerLabel") or f"Get {default_product} at the link in my bio.").strip(),
+        "footerLabel": footer_clean,
         "beforeLabel": str(content.get("beforeLabel") or (
             "Scattered busywork" if is_protocol else "Weeks of overthinking"
         )).strip(),
@@ -282,12 +332,10 @@ def _normalize_content_payload(content: dict) -> dict:
 
 
 def _prepare_tts_text(text: str) -> str:
-    """Keep natural conversational casing/punctuation so neural TTS inflects naturally."""
     cleaned = re.sub(r"[#*_`~|]+", " ", str(text or ""))
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     if not cleaned:
         return "Next step."
-    # If caller passed ALL-CAPS legacy text, lowercase non-acronyms to restore natural cadence
     letters = [c for c in cleaned if c.isalpha()]
     if letters and sum(1 for c in letters if c.isupper()) / len(letters) > 0.85:
         cleaned = cleaned.lower().capitalize()
@@ -318,7 +366,6 @@ def _probe_audio_duration(audio_path: Path) -> float:
 
 
 def _trim_wav_silence(input_wav: Path, work_dir: Path, tag: str) -> tuple[Path, float]:
-    """Strip leading and trailing dead silence while preserving internal speech pacing."""
     raw_dur = _probe_audio_duration(input_wav)
     if raw_dur <= 0.4:
         return input_wav, 0.0
@@ -398,7 +445,6 @@ def _align_word_timings(
 
     duration_sec = max(duration_sec, 0.30)
 
-    # Shift WordBoundary offsets by trimmed lead time and merge split contraction suffixes
     shifted_events: list[dict] = []
     for ev in raw_word_events:
         w_txt = str(ev.get("word", "")).strip()
@@ -514,7 +560,6 @@ def _align_word_timings(
 
 
 def _build_caption_chunks(words: list[dict], seg_slot_end: float) -> list[dict]:
-    """Group spoken words into crisp 1-3 word caption chunks."""
     if not words:
         return []
 
@@ -615,6 +660,7 @@ def _generate_silent_fallback_audio(output_path: Path, duration_seconds: float):
 
 
 def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) -> tuple[Path, list[dict], float, str]:
+    cta_badge = "// COMMENT FM" if normalized_content["cta_mode"] == "comment_fm" else "// LINK IN BIO"
     segment_specs = [
         {"id": "hook", "badge": "// THE BOTTLENECK", "text": normalized_content["hookText"]},
         {"id": "lockin", "badge": "// BEFORE VS AFTER", "text": normalized_content["lockInText"]},
@@ -622,7 +668,7 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
         {"id": "point2", "badge": "02 // SYSTEM FLOW", "text": normalized_content["point2"]},
         {"id": "point3", "badge": "03 // PROOF STACK", "text": normalized_content["point3"]},
         {"id": "takeaway", "badge": "// SAVE OR SEND", "text": normalized_content["takeawayText"]},
-        {"id": "footer", "badge": "// LINK IN BIO", "text": normalized_content["footerLabel"]},
+        {"id": "footer", "badge": cta_badge, "text": normalized_content["footerLabel"]},
     ]
 
     temp_audio_dir = output_dir / "audio_segments"
@@ -633,7 +679,6 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
     master_audio_path = output_dir / "voiceover.mp3"
 
     if edge_tts is not None and shutil.which("ffmpeg") and shutil.which("ffprobe"):
-        # Deduplicate voice preference list preserving order
         voice_candidates = list(dict.fromkeys(FALLBACK_TTS_VOICES))
 
         for chosen_voice in voice_candidates:
@@ -689,7 +734,6 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
                     wav_paths.append(trimmed_wav)
                     segment_meta.append((seg_dur, word_events, lead_trimmed))
 
-                # Concatenate segments with tight pauses + apply studio vocal mastering chain
                 ffmpeg_cmd = ["ffmpeg", "-y"]
                 for wp in wav_paths:
                     ffmpeg_cmd.extend(["-i", str(wp)])
@@ -724,7 +768,6 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
                 try:
                     subprocess.run(mastered_cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
                 except subprocess.CalledProcessError:
-                    # Safe fallback to plain concat if any filter flag differs on runner FFmpeg
                     plain_fc = ";".join(filter_parts) + f";{''.join(concat_inputs)}concat=n={len(wav_paths)}:v=0:a=1[outa]"
                     subprocess.run(
                         ffmpeg_cmd + [
@@ -771,7 +814,6 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
             except Exception as exc:
                 print(f"[WARN] Voice '{chosen_voice}' synthesis failed ({exc}). Trying next fallback...")
 
-    # Safe fallback to FFmpeg anullsrc when offline / edge-tts unavailable
     timeline = []
     cursor = 0.0
     for idx, spec in enumerate(segment_specs):
@@ -806,746 +848,152 @@ def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) 
     return master_audio_path, timeline, total_duration, "anullsrc_fallback"
 
 
-HTML_TEMPLATE = """<!DOCTYPE html>
+STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Programmatic Motion Reel Studio</title>
+  <title>Studio Blueprint Motion Reel</title>
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 1080px;
-      height: 1920px;
-      background: #121212;
-      color: #F8FAFC;
+      width: 1080px; height: 1920px; background: #121212; color: #F8FAFC;
       font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
-      overflow: hidden;
-      position: relative;
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
+      overflow: hidden; position: relative;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
     }
-
-    .canvas-root {
-      position: relative;
-      width: 1080px;
-      height: 1920px;
-      background: #121212;
-      overflow: hidden;
-    }
-
-    .bg-orb {
-      position: absolute;
-      border-radius: 999px;
-      pointer-events: none;
-      filter: blur(95px);
-      will-change: transform;
-    }
-    .orb-blue {
-      width: 780px;
-      height: 780px;
-      top: -150px;
-      left: -170px;
-      background: radial-gradient(circle, rgba(0, 102, 255, 0.34) 0%, rgba(0, 102, 255, 0) 70%);
-    }
-    .orb-gold {
-      width: 720px;
-      height: 720px;
-      bottom: 60px;
-      right: -180px;
-      background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0) 70%);
-    }
-
+    .canvas-root { position: relative; width: 1080px; height: 1920px; background: #121212; overflow: hidden; }
+    .bg-orb { position: absolute; border-radius: 999px; pointer-events: none; filter: blur(95px); will-change: transform; }
+    .orb-blue { width: 780px; height: 780px; top: -150px; left: -170px; background: radial-gradient(circle, rgba(0, 102, 255, 0.34) 0%, rgba(0, 102, 255, 0) 70%); }
+    .orb-gold { width: 720px; height: 720px; bottom: 60px; right: -180px; background: radial-gradient(circle, rgba(245, 158, 11, 0.24) 0%, rgba(245, 158, 11, 0) 70%); }
     .grid-overlay {
-      position: absolute;
-      inset: -120px;
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+      position: absolute; inset: -120px;
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
       background-size: 64px 64px;
       mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.96) 22%, rgba(0, 0, 0, 0.14) 86%);
       -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.96) 22%, rgba(0, 0, 0, 0.14) 86%);
-      pointer-events: none;
-      z-index: 1;
+      pointer-events: none; z-index: 1;
     }
-
-    /* Top HUD */
-    .top-hud {
-      position: absolute;
-      top: 96px;
-      left: 68px;
-      right: 68px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .hud-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
+    .top-hud { position: absolute; top: 96px; left: 68px; right: 68px; z-index: 20; display: flex; flex-direction: column; gap: 18px; }
+    .hud-meta-row { display: flex; align-items: center; justify-content: space-between; }
     .hud-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 22px;
-      background: rgba(30, 30, 30, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 999px;
+      display: inline-flex; align-items: center; gap: 12px; padding: 10px 22px;
+      background: rgba(30, 30, 30, 0.92); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 999px;
     }
+    .hud-dot { width: 11px; height: 11px; border-radius: 999px; background: #0066FF; box-shadow: 0 0 14px #0066FF; }
+    .hud-badge-text { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.14em; color: #E2E8F0; text-transform: uppercase; }
+    .hud-timer { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #94A3B8; display: flex; align-items: center; gap: 16px; }
+    .hud-step-count { color: #F59E0B; }
+    .progress-rail { display: flex; align-items: center; gap: 8px; width: 100%; height: 7px; }
+    .progress-seg { position: relative; height: 100%; background: #1E1E1E; border-radius: 999px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .progress-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%); border-radius: 999px; }
 
-    .hud-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
-      background: #0066FF;
-      box-shadow: 0 0 14px #0066FF;
-    }
+    .stage { position: absolute; top: 230px; left: 68px; right: 68px; bottom: 415px; z-index: 10; display: flex; align-items: center; justify-content: center; }
+    .beat-scene { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: stretch; opacity: 0; pointer-events: none; will-change: transform, opacity; }
 
-    .hud-badge-text {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      color: #E2E8F0;
-      text-transform: uppercase;
+    .hook-container { display: flex; flex-direction: column; gap: 36px; align-items: center; text-align: center; }
+    .hook-diag-pill {
+      display: inline-flex; align-items: center; gap: 14px; padding: 14px 28px; border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0, 102, 255, 0.24) 0%, rgba(245, 158, 11, 0.22) 100%);
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; letter-spacing: 0.14em; color: #F59E0B; text-transform: uppercase;
     }
+    .hook-hero-title { font-size: 74px; font-weight: 900; line-height: 1.08; letter-spacing: -0.035em; text-transform: uppercase; color: #FFFFFF; }
+    .hook-snap-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%); box-shadow: 0 0 28px rgba(0, 102, 255, 0.55); width: 420px; }
 
-    .hud-timer {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      color: #94A3B8;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .hud-step-count {
-      color: #F59E0B;
-    }
-
-    .progress-rail {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      width: 100%;
-      height: 7px;
-    }
-
-    .progress-seg {
-      position: relative;
-      height: 100%;
-      background: #1E1E1E;
-      border-radius: 999px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
-
-    .progress-fill {
-      position: absolute;
-      inset: 0 auto 0 0;
-      width: 0%;
-      background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%);
-      border-radius: 999px;
-    }
-
-    /* Stage */
-    .stage {
-      position: absolute;
-      top: 230px;
-      left: 68px;
-      right: 68px;
-      bottom: 415px;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .beat-scene {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: stretch;
-      opacity: 0;
-      pointer-events: none;
-      will-change: transform, opacity;
-    }
-
-    /* BEAT 0: Hook Instant Contrast Snap */
-    .hook-container {
-      display: flex;
-      flex-direction: column;
-      gap: 36px;
-      align-items: center;
-      text-align: center;
-    }
-
-    .hook-contrast-strip {
-      display: flex;
-      width: 100%;
-      gap: 16px;
-    }
-
-    .contrast-box {
-      flex: 1;
-      padding: 22px 24px;
-      border-radius: 22px;
-      background: #1E1E1E;
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      text-align: left;
-    }
-
-    .contrast-box.bad {
-      border-color: rgba(239, 68, 68, 0.50);
-      background: linear-gradient(155deg, rgba(239, 68, 68, 0.14) 0%, #1E1E1E 75%);
-    }
-
-    .contrast-box.good {
-      border-color: rgba(0, 102, 255, 0.65);
-      background: linear-gradient(155deg, rgba(0, 102, 255, 0.22) 0%, #1E1E1E 75%);
-      box-shadow: 0 18px 46px rgba(0, 102, 255, 0.20);
-    }
-
-    .contrast-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-    .contrast-box.bad .contrast-tag { color: #F87171; }
-    .contrast-box.good .contrast-tag { color: #F59E0B; }
-
-    .contrast-val {
-      font-size: 27px;
-      font-weight: 800;
-      color: #FFFFFF;
-      text-transform: uppercase;
-      line-height: 1.18;
-    }
-
-    .hook-hero-title {
-      font-size: 72px;
-      font-weight: 900;
-      line-height: 1.08;
-      letter-spacing: -0.035em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-    }
-
-    .hook-snap-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%);
-      box-shadow: 0 0 28px rgba(0, 102, 255, 0.55);
-      width: 420px;
-    }
-
-    /* BEAT 1: Before vs After Split Metaphor */
-    .split-metaphor-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
-    }
-
-    .split-cards-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 22px;
-    }
-
-    .split-state-card {
-      padding: 32px 28px;
-      border-radius: 28px;
-      background: #1E1E1E;
-      border: 2px solid rgba(255, 255, 255, 0.12);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .split-state-card.before {
-      border-color: rgba(239, 68, 68, 0.42);
-      opacity: 0.85;
-    }
-
-    .split-state-card.after {
-      border-color: #F59E0B;
-      background: linear-gradient(160deg, rgba(0, 102, 255, 0.22) 0%, #1E1E1E 65%);
-      box-shadow: 0 24px 60px rgba(0, 102, 255, 0.22);
-    }
-
-    .split-state-label {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-    }
+    .split-metaphor-wrap { display: flex; flex-direction: column; gap: 28px; }
+    .split-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .split-state-card { padding: 30px 26px; border-radius: 28px; background: #1E1E1E; border: 2px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 12px; }
+    .split-state-card.before { border-color: rgba(239, 68, 68, 0.45); opacity: 0.88; }
+    .split-state-card.after { border-color: #F59E0B; background: linear-gradient(160deg, rgba(0, 102, 255, 0.22) 0%, #1E1E1E 65%); box-shadow: 0 24px 60px rgba(0, 102, 255, 0.22); }
+    .split-state-label { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
     .split-state-card.before .split-state-label { color: #F87171; }
     .split-state-card.after .split-state-label { color: #F59E0B; }
+    .split-state-title { font-size: 30px; font-weight: 900; line-height: 1.15; color: #FFFFFF; text-transform: uppercase; }
+    .lockin-callout { padding: 44px; border-radius: 32px; background: #1E1E1E; border: 1.5px solid rgba(255, 255, 255, 0.12); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.60); }
+    .lockin-callout-text { font-size: 48px; font-weight: 900; line-height: 1.14; letter-spacing: -0.025em; text-transform: uppercase; color: #F8FAFC; }
 
-    .split-state-title {
-      font-size: 32px;
-      font-weight: 900;
-      line-height: 1.15;
-      color: #FFFFFF;
-      text-transform: uppercase;
-    }
-
-    .lockin-callout {
-      padding: 44px 44px;
-      border-radius: 32px;
-      background: #1E1E1E;
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.60);
-    }
-
-    .lockin-callout-text {
-      font-size: 48px;
-      font-weight: 900;
-      line-height: 1.14;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      color: #F8FAFC;
-    }
-
-    /* BEAT 2-4: Distinct Motion Cards */
     .surface-card {
-      position: relative;
-      background: linear-gradient(165deg, #1E1E1E 0%, #16171B 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      border-radius: 34px;
-      padding: 54px 48px;
+      position: relative; background: linear-gradient(165deg, #1E1E1E 0%, #16171B 100%);
+      border: 1.5px solid rgba(255, 255, 255, 0.12); border-radius: 34px; padding: 54px 48px;
       box-shadow: 0 32px 84px rgba(0, 0, 0, 0.64), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      display: flex;
-      flex-direction: column;
-      gap: 32px;
-      overflow: hidden;
+      display: flex; flex-direction: column; gap: 32px; overflow: hidden;
     }
-
-    .card-kicker {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 22px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-      color: #0066FF;
-      text-transform: uppercase;
-    }
+    .card-kicker { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.18em; color: #0066FF; text-transform: uppercase; }
     .card-kicker.gold { color: #F59E0B; }
+    .card-headline { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; }
+    .card-visual-panel { background: rgba(18, 18, 18, 0.78); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 24px; padding: 28px 30px; }
 
-    .card-headline {
-      font-size: 56px;
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-    }
+    .tl-track-wrap { position: relative; height: 16px; background: rgba(255, 255, 255, 0.09); border-radius: 999px; margin: 26px 14px 36px; }
+    .tl-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%); box-shadow: 0 0 22px rgba(0, 102, 255, 0.55); }
+    .tl-nodes-row { display: flex; justify-content: space-between; align-items: center; margin-top: -48px; position: relative; z-index: 2; }
+    .tl-node { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .tl-dot { width: 28px; height: 28px; border-radius: 999px; background: #1E1E1E; border: 4px solid rgba(255, 255, 255, 0.22); }
+    .tl-time { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #94A3B8; }
+    .tl-sub-labels { display: flex; justify-content: space-between; margin-top: 12px; }
+    .tl-sub { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #64748B; text-transform: uppercase; }
 
-    .card-visual-panel {
-      background: rgba(18, 18, 18, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 24px;
-      padding: 28px 30px;
-    }
+    .day-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
+    .day-cell { aspect-ratio: 1; border-radius: 10px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: rgba(255, 255, 255, 0.35); }
+    .check-rows { display: flex; flex-direction: column; gap: 14px; }
+    .check-row { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 16px; background: rgba(30, 30, 30, 0.72); border: 1.5px solid rgba(255, 255, 255, 0.09); }
+    .check-box { width: 28px; height: 28px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.25); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #121212; }
+    .check-txt { font-size: 24px; font-weight: 800; color: #E2E8F0; text-transform: uppercase; }
 
-    /* Timeline Sprint Metaphor (Beat 2) */
-    .tl-track-wrap {
-      position: relative;
-      height: 16px;
-      background: rgba(255, 255, 255, 0.09);
-      border-radius: 999px;
-      margin: 26px 14px 36px;
-    }
-    .tl-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%);
-      box-shadow: 0 0 22px rgba(0, 102, 255, 0.55);
-    }
-    .tl-nodes-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: -48px;
-      position: relative;
-      z-index: 2;
-    }
-    .tl-node {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .tl-dot {
-      width: 28px;
-      height: 28px;
-      border-radius: 999px;
-      background: #1E1E1E;
-      border: 4px solid rgba(255, 255, 255, 0.22);
-    }
-    .tl-time {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: #94A3B8;
-    }
-    .tl-sub-labels {
-      display: flex;
-      justify-content: space-between;
-      margin-top: 12px;
-    }
-    .tl-sub {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      color: #64748B;
-      text-transform: uppercase;
-    }
-
-    /* 30-Day Tracker Grid / Checklist (Beat 4) */
-    .day-grid {
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      gap: 10px;
-    }
-    .day-cell {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 16px;
-      font-weight: 700;
-      color: rgba(255, 255, 255, 0.35);
-    }
-
-    .check-rows {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
-      border-radius: 16px;
-      background: rgba(30, 30, 30, 0.72);
-      border: 1.5px solid rgba(255, 255, 255, 0.09);
-    }
-    .check-box {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 18px;
-      color: #121212;
-    }
-    .check-txt {
-      font-size: 24px;
-      font-weight: 800;
-      color: #E2E8F0;
-      text-transform: uppercase;
-    }
-
-    /* BEAT 5: Save / Share Takeaway Card */
     .takeaway-card {
       background: linear-gradient(155deg, rgba(245, 158, 11, 0.16) 0%, #1E1E1E 50%, rgba(0, 102, 255, 0.16) 100%);
-      border: 2px solid rgba(245, 158, 11, 0.58);
-      border-radius: 36px;
-      padding: 64px 52px;
+      border: 2px solid rgba(245, 158, 11, 0.58); border-radius: 36px; padding: 64px 52px;
       box-shadow: 0 36px 96px rgba(0, 0, 0, 0.70), 0 0 70px rgba(245, 158, 11, 0.14);
-      display: flex;
-      flex-direction: column;
-      gap: 34px;
-      align-items: flex-start;
+      display: flex; flex-direction: column; gap: 34px; align-items: flex-start;
     }
-
     .takeaway-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: rgba(245, 158, 11, 0.20);
-      border: 1px solid rgba(245, 158, 11, 0.55);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 20px;
-      font-weight: 700;
-      color: #F59E0B;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+      background: rgba(245, 158, 11, 0.20); border: 1px solid rgba(245, 158, 11, 0.55);
+      font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #F59E0B; letter-spacing: 0.14em; text-transform: uppercase;
     }
+    .takeaway-quote { font-size: 56px; font-weight: 900; line-height: 1.14; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; }
+    .takeaway-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #F59E0B 0%, #0066FF 100%); width: 100%; }
 
-    .takeaway-quote {
-      font-size: 56px;
-      font-weight: 900;
-      line-height: 1.14;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      color: #FFFFFF;
-    }
-
-    .takeaway-bar {
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #F59E0B 0%, #0066FF 100%);
-      width: 100%;
-    }
-
-    /* BEAT 6: Tangible Asset Fan-Out CTA */
-    .fan-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 28px;
-    }
-
-    .fan-headline {
-      font-size: 54px;
-      font-weight: 900;
-      line-height: 1.12;
-      letter-spacing: -0.03em;
-      text-transform: uppercase;
-      text-align: center;
-      color: #FFFFFF;
-      max-width: 880px;
-    }
-
-    .fan-cards-wrap {
-      position: relative;
-      width: 880px;
-      height: 460px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
+    .fan-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
+    .fan-headline { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; color: #FFFFFF; max-width: 880px; }
+    .fan-cards-wrap { position: relative; width: 880px; height: 460px; display: flex; align-items: center; justify-content: center; }
     .fan-card {
-      position: absolute;
-      width: 255px;
-      height: 345px;
-      background: linear-gradient(170deg, #24262D 0%, #17181C 100%);
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
-      border-radius: 22px;
-      padding: 22px 20px;
-      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72);
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      will-change: transform, opacity;
+      position: absolute; width: 255px; height: 345px;
+      background: linear-gradient(170deg, #24262D 0%, #17181C 100%); border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 22px; padding: 22px 20px; box-shadow: 0 28px 65px rgba(0, 0, 0, 0.72);
+      display: flex; flex-direction: column; gap: 14px; will-change: transform, opacity;
     }
-
-    .fan-card-bar {
-      height: 8px;
-      width: 68%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%);
-    }
-
-    .fan-card-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      color: #F8FAFC;
-      text-transform: uppercase;
-    }
-
-    .fan-card-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 7px;
-      margin-top: 6px;
-    }
-    .fan-cell {
-      aspect-ratio: 1;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-    }
+    .fan-card-bar { height: 8px; width: 68%; border-radius: 999px; background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%); }
+    .fan-card-title { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #F8FAFC; text-transform: uppercase; }
+    .fan-card-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 6px; }
+    .fan-cell { aspect-ratio: 1; border-radius: 6px; background: rgba(255, 255, 255, 0.08); }
     .fan-cell.on-blue { background: #0066FF; }
     .fan-cell.on-gold { background: #F59E0B; }
-
-    .fan-lines {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 6px;
-    }
-    .fan-line {
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-    }
+    .fan-lines { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .fan-line { height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); }
     .fan-line.hi { background: rgba(245, 158, 11, 0.48); }
 
-    /* Rapid 1-3 Word Synchronized Captions */
-    .caption-box {
-      position: absolute;
-      bottom: 292px;
-      left: 68px;
-      right: 68px;
-      height: 106px;
-      z-index: 18;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .caption-line {
-      display: inline-flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 12px 26px;
-      border-radius: 20px;
-      background: rgba(18, 18, 18, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58);
-      will-change: transform, opacity;
-    }
-
-    .cap-word {
-      font-size: 44px;
-      font-weight: 900;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      color: rgba(248, 250, 252, 0.62);
-      padding: 2px 8px;
-      border-radius: 10px;
-    }
+    .caption-box { position: absolute; bottom: 292px; left: 68px; right: 68px; height: 106px; z-index: 18; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .caption-line { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px 26px; border-radius: 20px; background: rgba(18, 18, 18, 0.78); border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58); will-change: transform, opacity; }
+    .cap-word { font-size: 44px; font-weight: 900; letter-spacing: -0.025em; text-transform: uppercase; color: rgba(248, 250, 252, 0.62); padding: 2px 8px; border-radius: 10px; }
     .cap-word.spoken { color: #FFFFFF; }
-    .cap-word.active {
-      color: #FFFFFF;
-      background: rgba(0, 102, 255, 0.42);
-      box-shadow: inset 0 -4px 0 #F59E0B;
-    }
+    .cap-word.active { color: #FFFFFF; background: rgba(0, 102, 255, 0.42); box-shadow: inset 0 -4px 0 #F59E0B; }
 
-    /* Equalizer */
-    .voice-eq {
-      position: absolute;
-      bottom: 236px;
-      left: 68px;
-      right: 68px;
-      height: 40px;
-      z-index: 16;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-    }
-    .eq-bar {
-      width: 8px;
-      height: 8px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #F59E0B 0%, #0066FF 100%);
-      opacity: 0.75;
-    }
+    .voice-eq { position: absolute; bottom: 236px; left: 68px; right: 68px; height: 40px; z-index: 16; display: flex; align-items: center; justify-content: center; gap: 9px; }
+    .eq-bar { width: 8px; height: 8px; border-radius: 999px; background: linear-gradient(180deg, #F59E0B 0%, #0066FF 100%); opacity: 0.75; }
 
-    /* Semantic Footer CTA Bar */
     footer#reel-footer {
-      position: absolute;
-      bottom: 106px;
-      left: 68px;
-      right: 68px;
-      height: 108px;
-      z-index: 22;
-      background: #1E1E1E;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      border-radius: 26px;
-      padding: 0 32px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-      will-change: transform, border-color, box-shadow;
+      position: absolute; bottom: 106px; left: 68px; right: 68px; height: 108px; z-index: 22;
+      background: #1E1E1E; border: 1.5px solid rgba(255, 255, 255, 0.16); border-radius: 26px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); overflow: hidden; will-change: transform, border-color, box-shadow;
     }
-
-    .footer-shimmer {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 260px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%);
-      transform: translateX(-340px) skewX(-20deg);
-      pointer-events: none;
-    }
-
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .footer-tag {
-      flex-shrink: 0;
-      padding: 10px 16px;
-      border-radius: 12px;
-      background: rgba(245, 158, 11, 0.16);
-      border: 1px solid rgba(245, 158, 11, 0.45);
-      color: #F59E0B;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-
-    .footer-label-text {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #F8FAFC;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .footer-arrow-pill {
-      flex-shrink: 0;
-      margin-left: 16px;
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: #0066FF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 8px 24px rgba(0, 102, 255, 0.45);
-      will-change: transform, background-color;
-    }
+    .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 260px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%); transform: translateX(-340px) skewX(-20deg); pointer-events: none; }
+    .footer-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .footer-tag { flex-shrink: 0; padding: 9px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #F59E0B; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; }
+    .footer-label-text { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; color: #F8FAFC; text-transform: uppercase; white-space: nowrap; }
+    .footer-arrow-pill { flex-shrink: 0; margin-left: 14px; width: 52px; height: 52px; border-radius: 15px; background: #0066FF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 102, 255, 0.45); will-change: transform, background-color; }
   </style>
 </head>
 <body>
@@ -1569,25 +1017,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
     </header>
 
     <main class="stage">
-      <!-- BEAT 0: Hook Instant Contrast Snap -->
       <section class="beat-scene" id="scene-hook">
         <div class="hook-container">
-          <div class="hook-contrast-strip">
-            <div class="contrast-box bad">
-              <div class="contrast-tag">✕ BOTTLENECK</div>
-              <div class="contrast-val" id="hook-before-text"></div>
-            </div>
-            <div class="contrast-box good">
-              <div class="contrast-tag">✓ 90-MIN FIX</div>
-              <div class="contrast-val" id="hook-after-text"></div>
-            </div>
-          </div>
+          <div class="hook-diag-pill" id="hook-pill-label">SYSTEM DIAGNOSTIC // 90-MIN EXECUTION</div>
           <div class="hook-hero-title" id="hook-headline"></div>
           <div class="hook-snap-bar" id="hook-snap-bar"></div>
         </div>
       </section>
 
-      <!-- BEAT 1: Before vs After Split Metaphor -->
       <section class="beat-scene" id="scene-lockin">
         <div class="split-metaphor-wrap">
           <div class="split-cards-grid">
@@ -1606,15 +1043,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- BEAT 2: 90-Minute Timeline Sprint Block -->
       <section class="beat-scene" id="scene-point1">
         <div class="surface-card">
           <div class="card-kicker">01 // 90-MINUTE TIMELINE BLOCK</div>
           <div class="card-headline" id="p1-text"></div>
           <div class="card-visual-panel">
-            <div class="tl-track-wrap">
-              <div class="tl-fill" id="tl-fill"></div>
-            </div>
+            <div class="tl-track-wrap"><div class="tl-fill" id="tl-fill"></div></div>
             <div class="tl-nodes-row">
               <div class="tl-node"><div class="tl-dot" id="tl-node-0"></div><div class="tl-time">00M</div></div>
               <div class="tl-node"><div class="tl-dot" id="tl-node-1"></div><div class="tl-time">30M</div></div>
@@ -1630,7 +1064,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- BEAT 3: Step-by-Step System Flow (SVG) -->
       <section class="beat-scene" id="scene-point2">
         <div class="surface-card">
           <div class="card-kicker">02 // SYSTEM EXECUTION FLOW</div>
@@ -1639,9 +1072,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             <svg width="100%" height="146" viewBox="0 0 780 146">
               <line x1="120" y1="64" x2="660" y2="64" stroke="rgba(255,255,255,0.12)" stroke-width="5" stroke-linecap="round" />
               <line id="flow-line-anim" x1="120" y1="64" x2="660" y2="64" stroke="#0066FF" stroke-width="5" stroke-dasharray="14 14" stroke-linecap="round" />
-              <circle id="flow-n0" cx="120" cy="64" r="26" fill="#1E1E1E" stroke="#0066FF" stroke-width="4" />
-              <circle id="flow-n1" cx="390" cy="64" r="26" fill="#1E1E1E" stroke="#38BDF8" stroke-width="4" />
-              <circle id="flow-n2" cx="660" cy="64" r="26" fill="#1E1E1E" stroke="#F59E0B" stroke-width="4" />
+              <circle cx="120" cy="64" r="26" fill="#1E1E1E" stroke="#0066FF" stroke-width="4" />
+              <circle cx="390" cy="64" r="26" fill="#1E1E1E" stroke="#38BDF8" stroke-width="4" />
+              <circle cx="660" cy="64" r="26" fill="#1E1E1E" stroke="#F59E0B" stroke-width="4" />
               <circle id="flow-packet" cx="120" cy="64" r="10" fill="#F59E0B" />
               <text id="flow-t0" x="120" y="122" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">INPUT</text>
               <text id="flow-t1" x="390" y="122" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="18" font-weight="700">STRUCTURE</text>
@@ -1651,21 +1084,15 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- BEAT 4: Product-Adaptive Proof Stack (30-Day Tracker OR Launch Checklist) -->
       <section class="beat-scene" id="scene-point3">
         <div class="surface-card">
           <div class="card-kicker gold" id="p3-kicker">03 // COMPOUNDING PROOF</div>
           <div class="card-headline" id="p3-text"></div>
-          <div class="card-visual-panel" id="p3-tracker-wrap" style="display:none;">
-            <div class="day-grid" id="p3-day-grid"></div>
-          </div>
-          <div class="card-visual-panel" id="p3-checklist-wrap" style="display:none;">
-            <div class="check-rows" id="p3-check-rows"></div>
-          </div>
+          <div class="card-visual-panel" id="p3-tracker-wrap" style="display:none;"><div class="day-grid" id="p3-day-grid"></div></div>
+          <div class="card-visual-panel" id="p3-checklist-wrap" style="display:none;"><div class="check-rows" id="p3-check-rows"></div></div>
         </div>
       </section>
 
-      <!-- BEAT 5: High-Signal Save / Share Takeaway -->
       <section class="beat-scene" id="scene-takeaway">
         <div class="takeaway-card">
           <div class="takeaway-pill">★ SAVE / SEND THIS</div>
@@ -1674,7 +1101,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         </div>
       </section>
 
-      <!-- BEAT 6: Tangible Deliverable Fan-Out CTA -->
       <section class="beat-scene" id="scene-footer">
         <div class="fan-stage">
           <div class="fan-headline" id="footer-hero-text"></div>
@@ -1687,10 +1113,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       </section>
     </main>
 
-    <div class="caption-box" id="caption-box">
-      <div class="caption-line" id="caption-line"></div>
-    </div>
-
+    <div class="caption-box" id="caption-box"><div class="caption-line" id="caption-line"></div></div>
     <div class="voice-eq" id="voice-eq"></div>
 
     <footer id="reel-footer">
@@ -1700,7 +1123,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         <span class="footer-label-text" id="footer-static-label"></span>
       </div>
       <div class="footer-arrow-pill" id="footer-arrow-pill">
-        <svg id="footer-arrow-svg" width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <svg id="footer-arrow-svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
           <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
       </div>
@@ -1715,14 +1138,8 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
-    const easeOutBack = (x) => {
-      const t = clamp01(x) - 1;
-      const c1 = 1.70158;
-      const c3 = c1 + 1;
-      return 1 + c3 * t * t * t + c1 * t * t;
-    };
+    const easeOutBack = (x) => { const t = clamp01(x) - 1; const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * t * t * t + c1 * t * t; };
 
-    // Progress rail
     const progressRailEl = document.getElementById("progress-rail");
     const segFillEls = [];
     TIMELINE.forEach((seg) => {
@@ -1736,21 +1153,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       segFillEls.push({ seg, fill });
     });
 
-    // Populate beat texts
-    document.getElementById("hook-before-text").textContent = PAYLOAD.beforeLabel;
-    document.getElementById("hook-after-text").textContent = PAYLOAD.afterLabel;
+    document.getElementById("hook-pill-label").textContent = IS_PROTOCOL ? "90-MINUTE PROTOCOL // 30-DAY TRACKER" : "THE COMPRESSION SYSTEM // 90-MIN SPRINT";
     document.getElementById("hook-headline").textContent = TIMELINE[0].text;
-
     document.getElementById("lockin-before-txt").textContent = PAYLOAD.beforeLabel;
     document.getElementById("lockin-after-txt").textContent = PAYLOAD.afterLabel;
     document.getElementById("lockin-text").textContent = TIMELINE[1].text;
-
     document.getElementById("p1-text").textContent = TIMELINE[2].text;
     document.getElementById("p2-text").textContent = TIMELINE[3].text;
     document.getElementById("p3-text").textContent = TIMELINE[4].text;
     document.getElementById("takeaway-text").textContent = TIMELINE[5].text;
     document.getElementById("footer-hero-text").textContent = TIMELINE[6].text;
     document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel;
+    document.getElementById("footer-tag").textContent = PAYLOAD.ctaTag || "BIO LINK";
 
     if (IS_PROTOCOL) {
       document.getElementById("tl-lbl-0").textContent = "LOCK BLOCK";
@@ -1769,7 +1183,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       document.getElementById("p3-checklist-wrap").style.display = "block";
     }
 
-    // Build 30-Day Tracker cells
     const dayCells = [];
     const dayGridEl = document.getElementById("p3-day-grid");
     for (let d = 1; d <= 30; d++) {
@@ -1780,7 +1193,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       dayCells.push(cell);
     }
 
-    // Build 3 Launch Checklist rows (for Compression System)
     const checkRows = [];
     const checkSpecs = ["ONE CORE PROBLEM DEFINED", "CLEAN 3-STEP SOLUTION BUILT", "CHECKOUT LINK PUBLISHED"];
     const checkRowsEl = document.getElementById("p3-check-rows");
@@ -1798,22 +1210,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       checkRows.push({ row: r, box, label });
     });
 
-    // Build 4 Deliverable Fan-Out Cards
     const fanWrapEl = document.getElementById("fan-cards-wrap");
     const fanCardSpecs = IS_PROTOCOL
-      ? [
-          { title: "DAY 01 - 10", type: "grid", activeCount: 10 },
-          { title: "90M PROTOCOL", type: "lines" },
-          { title: "DAY 11 - 20", type: "grid", activeCount: 10 },
-          { title: "DAY 21 - 30", type: "grid", activeCount: 9 },
-        ]
-      : [
-          { title: "01 // PROBLEM", type: "lines" },
-          { title: "90M SPRINT", type: "grid", activeCount: 16 },
-          { title: "02 // OFFER", type: "lines" },
-          { title: "03 // LAUNCH", type: "lines" },
-        ];
-
+      ? [{ title: "DAY 01 - 10", type: "grid", activeCount: 10 }, { title: "90M PROTOCOL", type: "lines" }, { title: "DAY 11 - 20", type: "grid", activeCount: 10 }, { title: "DAY 21 - 30", type: "grid", activeCount: 9 }]
+      : [{ title: "01 // PROBLEM", type: "lines" }, { title: "90M SPRINT", type: "grid", activeCount: 16 }, { title: "02 // OFFER", type: "lines" }, { title: "03 // LAUNCH", type: "lines" }];
     const fanCardEls = [];
     fanCardSpecs.forEach((fc) => {
       const card = document.createElement("div");
@@ -1825,7 +1225,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       title.textContent = fc.title;
       card.appendChild(bar);
       card.appendChild(title);
-
       if (fc.type === "grid") {
         const g = document.createElement("div");
         g.className = "fan-card-grid";
@@ -1850,7 +1249,6 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       fanCardEls.push(card);
     });
 
-    // Equalizer
     const eqContainer = document.getElementById("voice-eq");
     const eqBars = [];
     for (let i = 0; i < 28; i++) {
@@ -1881,15 +1279,9 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const chunks = activeSeg.chunks || [];
       let chosen = chunks[0] || null;
       for (let i = 0; i < chunks.length; i++) {
-        if (t >= chunks[i].start) {
-          chosen = chunks[i];
-        }
+        if (t >= chunks[i].start) chosen = chunks[i];
       }
-      if (!chosen) {
-        captionLineEl.style.opacity = "0";
-        return;
-      }
-
+      if (!chosen) { captionLineEl.style.opacity = "0"; return; }
       const chunkKey = `${activeSeg.id}:${chosen.start}`;
       if (chunkKey !== lastChunkKey) {
         lastChunkKey = chunkKey;
@@ -1903,42 +1295,30 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           captionWordSpans.push({ el: sp, data: w });
         });
       }
-
       const chunkEnter = easeOutBack((t - chosen.start + 0.03) / 0.14);
-      const scale = 0.93 + 0.07 * chunkEnter;
       captionLineEl.style.opacity = "1";
-      captionLineEl.style.transform = `scale(${scale.toFixed(4)})`;
-
+      captionLineEl.style.transform = `scale(${(0.93 + 0.07 * chunkEnter).toFixed(4)})`;
       captionWordSpans.forEach(({ el, data }) => {
         el.classList.remove("active", "spoken");
-        if (t >= data.start && t < data.end) {
-          el.classList.add("active");
-        } else if (t >= data.end) {
-          el.classList.add("spoken");
-        }
+        if (t >= data.start && t < data.end) el.classList.add("active");
+        else if (t >= data.end) el.classList.add("spoken");
       });
     }
 
     window.seekToTime = function seekToTime(rawTime) {
       const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
-
-      // Background drift
       orbBlue.style.transform = `translate3d(${(Math.sin(t * 0.75) * 44).toFixed(2)}px, ${(Math.cos(t * 0.6) * 38).toFixed(2)}px, 0)`;
       orbGold.style.transform = `translate3d(${(Math.cos(t * 0.7) * -42).toFixed(2)}px, ${(Math.sin(t * 0.55) * 36).toFixed(2)}px, 0)`;
       gridOverlay.style.transform = `translate3d(0, ${(-((t * 32) % 64)).toFixed(2)}px, 0)`;
 
-      // Active beat resolution
       let activeIdx = 0;
       for (let i = 0; i < TIMELINE.length; i++) {
-        if (t >= TIMELINE[i].start) {
-          activeIdx = i;
-        }
+        if (t >= TIMELINE[i].start) activeIdx = i;
       }
       const activeSeg = TIMELINE[activeIdx];
       const beatId = activeSeg.id;
       const isGold = beatId === "lockin" || beatId === "point3" || beatId === "takeaway" || beatId === "footer";
 
-      // HUD
       hudBadge.textContent = activeSeg.badge;
       hudStep.textContent = `0${activeIdx + 1} / 0${TIMELINE.length}`;
       const mins = Math.floor(t / 60);
@@ -1955,55 +1335,31 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         fill.style.width = `${pct.toFixed(2)}%`;
       });
 
-      // Zero-dim crisp beat transitions (instant Frame 0 contrast snap on Beat 0)
       TIMELINE.forEach((seg, idx) => {
         const el = document.getElementById(`scene-${seg.id}`);
         if (!el) return;
-
-        let opacity = 0;
-        let translateY = 0;
-        let scale = 1;
-
         if (idx === activeIdx) {
-          if (idx === 0) {
-            const snapP = easeOutBack((t + 0.16) / 0.24);
-            opacity = 1;
-            scale = 0.98 + 0.02 * snapP;
-            translateY = (1 - snapP) * 14;
-          } else {
-            const enterP = easeOutBack((t - seg.start + 0.03) / 0.19);
-            opacity = clamp01(enterP * 1.9);
-            scale = 0.96 + 0.04 * enterP;
-            translateY = (1 - enterP) * 28;
-          }
-
-          if (idx < TIMELINE.length - 1 && t > seg.slotEnd - 0.07) {
-            const exitP = clamp01((t - (seg.slotEnd - 0.07)) / 0.07);
-            opacity *= (1 - exitP * 0.7);
-            translateY -= exitP * 16;
-          }
+          const enterP = idx === 0 ? easeOutBack((t + 0.18) / 0.24) : easeOutBack((t - seg.start + 0.04) / 0.17);
+          const scale = idx === 0 ? (0.985 + 0.015 * enterP) : (0.965 + 0.035 * enterP);
+          const ty = (1 - enterP) * (idx === 0 ? 12 : 24);
+          el.style.opacity = "1";
+          el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+        } else {
+          el.style.opacity = "0";
         }
-
-        el.style.opacity = opacity.toFixed(3);
-        el.style.transform = `translate3d(0, ${translateY.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
       });
 
-      // Beat 0: Hook contrast snap bar
       const hookSeg = TIMELINE[0];
       const hookP = easeOutCubic((t + 0.12) / Math.max(0.45, hookSeg.end - hookSeg.start));
-      document.getElementById("hook-snap-bar").style.width = `${(200 + hookP * 440).toFixed(1)}px`;
+      document.getElementById("hook-snap-bar").style.width = `${(220 + hookP * 420).toFixed(1)}px`;
 
-      // Beat 1: Before vs After emphasis
-      const lockSeg = TIMELINE[1];
       if (beatId === "lockin") {
-        const lP = easeOutBack((t - lockSeg.start) / 0.35);
+        const lP = easeOutBack((t - TIMELINE[1].start) / 0.32);
         document.getElementById("split-card-before").style.transform = `translate3d(${((1 - lP) * -28).toFixed(1)}px, 0, 0)`;
         document.getElementById("split-card-after").style.transform = `translate3d(${((1 - lP) * 28).toFixed(1)}px, 0, 0) scale(${(1 + 0.02 * lP).toFixed(4)})`;
       }
 
-      // Beat 2: 90-Min Timeline Sprint Block
-      const p1Seg = TIMELINE[2];
-      const p1Local = clamp01((t - p1Seg.start) / Math.max(0.4, p1Seg.end - p1Seg.start));
+      const p1Local = clamp01((t - TIMELINE[2].start) / Math.max(0.4, TIMELINE[2].end - TIMELINE[2].start));
       const tlPct = easeOutCubic(p1Local * 1.15) * 100;
       document.getElementById("tl-fill").style.width = `${tlPct.toFixed(1)}%`;
       [0, 33, 66, 95].forEach((thresh, nIdx) => {
@@ -2013,16 +1369,11 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         dot.style.background = active ? (nIdx === 3 ? "#F59E0B" : "#0066FF") : "#1E1E1E";
       });
 
-      // Beat 3: System Flow SVG
-      const p2Seg = TIMELINE[3];
-      const p2Local = clamp01((t - p2Seg.start) / Math.max(0.4, p2Seg.end - p2Seg.start));
+      const p2Local = clamp01((t - TIMELINE[3].start) / Math.max(0.4, TIMELINE[3].end - TIMELINE[3].start));
       document.getElementById("flow-line-anim").setAttribute("stroke-dashoffset", (-t * 130).toFixed(2));
-      const packetX = 120 + ((p2Local * 1.35) % 1) * 540;
-      document.getElementById("flow-packet").setAttribute("cx", packetX.toFixed(2));
+      document.getElementById("flow-packet").setAttribute("cx", (120 + ((p2Local * 1.35) % 1) * 540).toFixed(2));
 
-      // Beat 4: 30-Day Tracker OR Launch Checklist
-      const p3Seg = TIMELINE[4];
-      const p3Local = clamp01((t - p3Seg.start) / Math.max(0.4, p3Seg.end - p3Seg.start));
+      const p3Local = clamp01((t - TIMELINE[4].start) / Math.max(0.4, TIMELINE[4].end - TIMELINE[4].start));
       if (IS_PROTOCOL) {
         const litCount = Math.round(easeOutCubic(p3Local * 1.15) * 30);
         dayCells.forEach((cell, dIdx) => {
@@ -2048,20 +1399,12 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         });
       }
 
-      // Beat 5: Save / Share Takeaway Bar
-      const tkSeg = TIMELINE[5];
-      const tkLocal = clamp01((t - tkSeg.start) / Math.max(0.4, tkSeg.end - tkSeg.start));
+      const tkLocal = clamp01((t - TIMELINE[5].start) / Math.max(0.4, TIMELINE[5].end - TIMELINE[5].start));
       document.getElementById("takeaway-bar").style.width = `${(easeOutCubic(tkLocal * 1.4) * 100).toFixed(1)}%`;
 
-      // Beat 6: Deliverable Fan-Out CTA
       if (beatId === "footer") {
         const fElapsed = Math.max(0, t - activeSeg.start);
-        const fanTargets = [
-          { x: -245, y: 20, rot: -13 },
-          { x: -82, y: -12, rot: -4 },
-          { x: 82, y: -12, rot: 4 },
-          { x: 245, y: 20, rot: 13 },
-        ];
+        const fanTargets = [{ x: -245, y: 20, rot: -13 }, { x: -82, y: -12, rot: -4 }, { x: 82, y: -12, rot: 4 }, { x: 245, y: 20, rot: 13 }];
         fanCardEls.forEach((el, idx) => {
           const trg = fanTargets[idx];
           const cp = easeOutBack((fElapsed - idx * 0.04) / 0.28);
@@ -2069,13 +1412,10 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           el.style.opacity = clamp01(cp * 1.4).toFixed(3);
           el.style.transform = `translate3d(${(trg.x * cp).toFixed(1)}px, ${(trg.y * cp + bob).toFixed(1)}px, 0) rotate(${(trg.rot * cp).toFixed(2)}deg) scale(${(0.84 + 0.16 * cp).toFixed(3)})`;
         });
-        const chevBob1 = Math.sin(fElapsed * 8.5) * 6;
-        const chevBob2 = Math.sin(fElapsed * 8.5 - 0.85) * 6;
-        document.getElementById("chev-1").setAttribute("transform", `translate(0 ${chevBob1.toFixed(2)})`);
-        document.getElementById("chev-2").setAttribute("transform", `translate(0 ${chevBob2.toFixed(2)})`);
+        document.getElementById("chev-1").setAttribute("transform", `translate(0 ${(Math.sin(fElapsed * 8.5) * 6).toFixed(2)})`);
+        document.getElementById("chev-2").setAttribute("transform", `translate(0 ${(Math.sin(fElapsed * 8.5 - 0.85) * 6).toFixed(2)})`);
       }
 
-      // Captions & Equalizer
       renderCaptionChunk(activeSeg, t);
 
       const isSpeaking = t >= activeSeg.start && t <= activeSeg.end;
@@ -2086,40 +1426,25 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         bar.style.opacity = isSpeaking ? "0.90" : "0.35";
       });
 
-      // Animated Footer CTA Bar
-      const isFooterBeat = beatId === "footer";
-      if (isFooterBeat) {
+      if (beatId === "footer") {
         const fElapsed = Math.max(0, t - activeSeg.start);
-        const pulse = 1.022 + 0.015 * Math.sin(fElapsed * 7.8);
-        const borderGlow = 0.72 + 0.25 * Math.sin(fElapsed * 6.5);
-        const shimmerCycle = (fElapsed * 1.45) % 1;
-        const shimmerX = -340 + shimmerCycle * 1560;
-        const arrowSlide = Math.sin(fElapsed * 8.8) * 5;
-
-        footerEl.style.borderColor = `rgba(245, 158, 11, ${borderGlow.toFixed(3)})`;
+        footerEl.style.borderColor = `rgba(245, 158, 11, ${(0.72 + 0.25 * Math.sin(fElapsed * 6.5)).toFixed(3)})`;
         footerEl.style.boxShadow = "0 20px 60px rgba(0, 102, 255, 0.40), 0 0 42px rgba(245, 158, 11, 0.30)";
-        footerEl.style.transform = `scale(${pulse.toFixed(4)})`;
-        footerShimmer.style.transform = `translateX(${shimmerX.toFixed(1)}px) skewX(-20deg)`;
+        footerEl.style.transform = `scale(${(1.022 + 0.015 * Math.sin(fElapsed * 7.8)).toFixed(4)})`;
+        footerShimmer.style.transform = `translateX(${(-340 + ((fElapsed * 1.45) % 1) * 1560).toFixed(1)}px) skewX(-20deg)`;
         footerTag.style.background = "rgba(245, 158, 11, 0.28)";
-        footerTag.style.boxShadow = "0 0 22px rgba(245, 158, 11, 0.40)";
         footerArrowPill.style.background = "linear-gradient(135deg, #0066FF 0%, #F59E0B 100%)";
-        footerArrowPill.style.transform = `scale(${(1.05 + 0.05 * Math.sin(fElapsed * 8.8)).toFixed(4)})`;
-        footerArrowSvg.style.transform = `translateX(${arrowSlide.toFixed(2)}px)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(fElapsed * 8.8) * 5).toFixed(2)}px)`;
       } else {
         const idleCycle = (t % 3.2) / 3.2;
         const idleShimmer = idleCycle < 0.35 ? (-340 + (idleCycle / 0.35) * 1560) : -340;
-        const idlePulse = 1 + 0.004 * Math.sin(t * 3.2);
-        const idleArrowX = Math.sin(t * 4.2) * 2.2;
-
         footerEl.style.borderColor = "rgba(255, 255, 255, 0.16)";
         footerEl.style.boxShadow = "0 20px 50px rgba(0, 0, 0, 0.52)";
-        footerEl.style.transform = `scale(${idlePulse.toFixed(4)})`;
+        footerEl.style.transform = `scale(${(1 + 0.004 * Math.sin(t * 3.2)).toFixed(4)})`;
         footerShimmer.style.transform = `translateX(${idleShimmer.toFixed(1)}px) skewX(-20deg)`;
         footerTag.style.background = "rgba(245, 158, 11, 0.16)";
-        footerTag.style.boxShadow = "none";
         footerArrowPill.style.background = "#0066FF";
-        footerArrowPill.style.transform = "scale(1)";
-        footerArrowSvg.style.transform = `translateX(${idleArrowX.toFixed(2)}px)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(t * 4.2) * 2.2).toFixed(2)}px)`;
       }
     };
 
@@ -2130,9 +1455,490 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 """
 
 
+OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Obsidian Kinetic Minimalist Reel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; background: #000000; color: #FFFFFF;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden; position: relative;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    .canvas-root {
+      position: relative; width: 1080px; height: 1920px;
+      background: radial-gradient(circle at 50% 42%, #0D0E12 0%, #000000 72%);
+      overflow: hidden;
+    }
+    .hairline-top {
+      position: absolute; top: 108px; left: 84px; right: 84px; z-index: 10;
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .hairline-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
+      letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.55); text-transform: uppercase;
+    }
+    .hairline-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; }
+    .hairline-fill { width: 0%; height: 100%; background: #FFFFFF; }
+
+    .obsidian-stage {
+      position: absolute; top: 260px; left: 84px; right: 84px; bottom: 280px;
+      display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 38px;
+    }
+    .ghost-num {
+      position: absolute; right: 0; top: 40px;
+      font-size: 260px; font-weight: 900; line-height: 1; letter-spacing: -0.06em;
+      color: rgba(255, 255, 255, 0.05); pointer-events: none;
+    }
+    .obsidian-kicker {
+      font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700;
+      letter-spacing: 0.22em; color: rgba(255, 255, 255, 0.65); text-transform: uppercase;
+    }
+    .obsidian-split-meta {
+      display: none; gap: 20px; width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
+    }
+    .meta-col { flex: 1; padding-top: 14px; border-top: 1.5px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.50); text-transform: uppercase; }
+    .meta-col.hi { border-top-color: #FFFFFF; color: #FFFFFF; }
+
+    .obsidian-word-stage {
+      font-size: 74px; font-weight: 900; line-height: 1.12; letter-spacing: -0.035em;
+      text-transform: uppercase; width: 100%;
+    }
+    .ob-word {
+      display: inline-block; margin-right: 0.22em;
+      color: rgba(255, 255, 255, 0.28); border-bottom: 4px solid transparent;
+      padding-bottom: 4px; will-change: transform, color;
+    }
+    .ob-word.spoken { color: rgba(255, 255, 255, 0.92); }
+    .ob-word.active { color: #FFFFFF; border-bottom-color: #FFFFFF; }
+
+    .obsidian-rule { height: 2px; background: rgba(255, 255, 255, 0.85); width: 180px; }
+
+    .obsidian-dots-wrap { display: none; width: 100%; padding-top: 10px; }
+    .obsidian-dots-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; max-width: 680px; }
+    .ob-dot { width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.20); }
+    .ob-dot.lit { background: #FFFFFF; border-color: #FFFFFF; box-shadow: 0 0 18px rgba(255, 255, 255, 0.45); }
+
+    footer#reel-footer {
+      position: absolute; bottom: 112px; left: 84px; right: 84px; height: 96px; z-index: 20;
+      border: 1.5px solid rgba(255, 255, 255, 0.24); border-radius: 999px; padding: 0 32px;
+      background: rgba(255, 255, 255, 0.04); display: flex; align-items: center; justify-content: space-between;
+      overflow: hidden; will-change: transform, border-color, background-color;
+    }
+    .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 240px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%); transform: translateX(-320px) skewX(-20deg); pointer-events: none; }
+    .footer-left { display: flex; align-items: center; gap: 18px; min-width: 0; flex: 1; }
+    .footer-tag { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; letter-spacing: 0.14em; color: #000000; background: #FFFFFF; padding: 8px 14px; border-radius: 999px; text-transform: uppercase; }
+    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="canvas-root">
+    <header class="hairline-top">
+      <div class="hairline-meta">
+        <span id="hud-kicker">// BOTTLENECK</span>
+        <span><span id="hud-step">01 / 07</span> &nbsp; <span id="hud-clock">00:00.0</span></span>
+      </div>
+      <div class="hairline-track"><div class="hairline-fill" id="progress-fill"></div></div>
+    </header>
+
+    <main class="obsidian-stage">
+      <div class="ghost-num" id="obsidian-ghost-num">01</div>
+      <div class="obsidian-kicker" id="obsidian-kicker">THE COMPRESSION SYSTEM</div>
+      <div class="obsidian-split-meta" id="obsidian-split-meta">
+        <div class="meta-col" id="obsidian-mini-before"></div>
+        <div class="meta-col hi" id="obsidian-mini-after"></div>
+      </div>
+      <div class="obsidian-word-stage" id="obsidian-word-stage"></div>
+      <div class="obsidian-rule" id="obsidian-rule"></div>
+      <div class="obsidian-dots-wrap" id="obsidian-dots-wrap">
+        <div class="obsidian-dots-grid" id="obsidian-dots-grid"></div>
+      </div>
+    </main>
+
+    <footer id="reel-footer">
+      <div class="footer-shimmer" id="footer-shimmer"></div>
+      <div class="footer-left">
+        <span class="footer-tag" id="footer-tag">BIO LINK</span>
+        <span class="footer-label-text" id="footer-static-label"></span>
+      </div>
+      <svg id="footer-arrow-svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </footer>
+  </div>
+
+  <script>
+    const PAYLOAD = __PAYLOAD_JSON__;
+    const TIMELINE = PAYLOAD.timeline;
+    const TOTAL_DURATION = Math.max(PAYLOAD.totalDuration, 0.5);
+    const IS_PROTOCOL = PAYLOAD.theme === "protocol";
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+
+    document.getElementById("obsidian-mini-before").textContent = "✕ " + PAYLOAD.beforeLabel;
+    document.getElementById("obsidian-mini-after").textContent = "✓ " + PAYLOAD.afterLabel;
+    document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel;
+    document.getElementById("footer-tag").textContent = PAYLOAD.ctaTag || "BIO LINK";
+
+    const dotsGrid = document.getElementById("obsidian-dots-grid");
+    const obDots = [];
+    for (let i = 0; i < 30; i++) {
+      const d = document.createElement("div");
+      d.className = "ob-dot";
+      dotsGrid.appendChild(d);
+      obDots.push(d);
+    }
+
+    const wordStageEl = document.getElementById("obsidian-word-stage");
+    const splitMetaEl = document.getElementById("obsidian-split-meta");
+    const dotsWrapEl = document.getElementById("obsidian-dots-wrap");
+    const ghostNumEl = document.getElementById("obsidian-ghost-num");
+    const kickerEl = document.getElementById("obsidian-kicker");
+    const hudKickerEl = document.getElementById("hud-kicker");
+    const hudStepEl = document.getElementById("hud-step");
+    const hudClockEl = document.getElementById("hud-clock");
+    const progressFillEl = document.getElementById("progress-fill");
+    const ruleEl = document.getElementById("obsidian-rule");
+    const footerEl = document.getElementById("reel-footer");
+    const footerShimmer = document.getElementById("footer-shimmer");
+    const footerArrowSvg = document.getElementById("footer-arrow-svg");
+
+    let renderedSegId = "";
+    let wordSpans = [];
+
+    window.seekToTime = function seekToTime(rawTime) {
+      const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
+
+      let activeIdx = 0;
+      for (let i = 0; i < TIMELINE.length; i++) {
+        if (t >= TIMELINE[i].start) activeIdx = i;
+      }
+      const seg = TIMELINE[activeIdx];
+      const beatId = seg.id;
+
+      progressFillEl.style.width = `${(clamp01(t / TOTAL_DURATION) * 100).toFixed(2)}%`;
+      hudKickerEl.textContent = seg.badge;
+      hudStepEl.textContent = `0${activeIdx + 1} / 0${TIMELINE.length}`;
+      const secs = (t % 60).toFixed(1).padStart(4, "0");
+      hudClockEl.textContent = `00:${secs}`;
+
+      const ghostMap = { hook: "00", lockin: "VS", point1: "01", point2: "02", point3: "03", takeaway: "★", footer: "→" };
+      ghostNumEl.textContent = ghostMap[beatId] || "01";
+      kickerEl.textContent = beatId === "takeaway" ? "SAVE / SEND THIS" : PAYLOAD.product;
+      splitMetaEl.style.display = beatId === "lockin" ? "flex" : "none";
+      dotsWrapEl.style.display = (beatId === "point3" && IS_PROTOCOL) ? "block" : "none";
+
+      if (beatId === "point3" && IS_PROTOCOL) {
+        const p3P = clamp01((t - seg.start) / Math.max(0.4, seg.end - seg.start));
+        const lit = Math.round(easeOutCubic(p3P * 1.15) * 30);
+        obDots.forEach((d, idx) => { d.classList.toggle("lit", idx < lit); });
+      }
+
+      if (renderedSegId !== seg.id) {
+        renderedSegId = seg.id;
+        wordStageEl.innerHTML = "";
+        wordSpans = [];
+        (seg.words || []).forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "ob-word";
+          sp.textContent = w.word;
+          wordStageEl.appendChild(sp);
+          wordSpans.push({ el: sp, data: w });
+        });
+      }
+
+      wordSpans.forEach(({ el, data }) => {
+        el.classList.remove("active", "spoken");
+        if (t >= data.start && t < data.end) {
+          el.classList.add("active");
+          el.style.transform = "translate3d(0, -4px, 0)";
+        } else if (t >= data.end) {
+          el.classList.add("spoken");
+          el.style.transform = "translate3d(0, 0, 0)";
+        } else {
+          el.style.transform = "translate3d(0, 0, 0)";
+        }
+      });
+
+      const localP = clamp01((t - seg.start + (activeIdx === 0 ? 0.14 : 0.02)) / Math.max(0.35, seg.end - seg.start));
+      ruleEl.style.width = `${(120 + easeOutCubic(localP) * 780).toFixed(1)}px`;
+
+      if (beatId === "footer") {
+        const fElapsed = Math.max(0, t - seg.start);
+        footerEl.style.borderColor = "#FFFFFF";
+        footerEl.style.background = "rgba(255, 255, 255, 0.12)";
+        footerEl.style.transform = `scale(${(1.02 + 0.015 * Math.sin(fElapsed * 7.5)).toFixed(4)})`;
+        footerShimmer.style.transform = `translateX(${(-320 + ((fElapsed * 1.4) % 1) * 1500).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(fElapsed * 8.5) * 5).toFixed(2)}px)`;
+      } else {
+        const idleCycle = (t % 3.4) / 3.4;
+        footerEl.style.borderColor = "rgba(255, 255, 255, 0.24)";
+        footerEl.style.background = "rgba(255, 255, 255, 0.04)";
+        footerEl.style.transform = "scale(1)";
+        footerShimmer.style.transform = `translateX(${(idleCycle < 0.35 ? (-320 + (idleCycle / 0.35) * 1500) : -320).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(t * 4.0) * 2).toFixed(2)}px)`;
+      }
+    };
+
+    window.seekToTime(0);
+  </script>
+</body>
+</html>
+"""
+
+
+TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Terminal Monolith Motion Reel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; background: #0B0D11; color: #F8FAFC;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden; position: relative;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    .canvas-root {
+      position: relative; width: 1080px; height: 1920px;
+      background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.10) 0%, #0B0D11 55%);
+      overflow: hidden;
+    }
+    .top-hud {
+      position: absolute; top: 100px; left: 72px; right: 72px;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hud-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #94A3B8;
+    }
+    .hud-tag { color: #38BDF8; letter-spacing: 0.12em; text-transform: uppercase; }
+    .progress-rail { display: flex; gap: 8px; height: 6px; width: 100%; }
+    .progress-seg { position: relative; height: 100%; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden; }
+    .progress-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: linear-gradient(90deg, #38BDF8 0%, #F59E0B 100%); }
+
+    .mono-stage {
+      position: absolute; top: 250px; left: 72px; right: 72px; bottom: 390px;
+      display: flex; flex-direction: column; justify-content: center; gap: 40px;
+      padding-left: 38px; border-left: 3px solid rgba(56, 189, 248, 0.30);
+    }
+    .term-spine-fill {
+      position: absolute; left: -3px; top: 0; width: 4px; height: 0%;
+      background: linear-gradient(180deg, #38BDF8 0%, #F59E0B 100%);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
+    }
+    .term-kicker { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; color: #F59E0B; text-transform: uppercase; }
+    .term-headline { font-size: 62px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; }
+
+    .term-stack { display: flex; flex-direction: column; gap: 16px; }
+    .term-item {
+      padding: 18px 22px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08); font-family: 'JetBrains Mono', monospace;
+      font-size: 21px; font-weight: 700; color: rgba(248, 250, 252, 0.40);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .term-item.active { border-color: #38BDF8; background: rgba(56, 189, 248, 0.12); color: #FFFFFF; }
+    .term-item.done { border-color: rgba(245, 158, 11, 0.45); color: #F8FAFC; }
+
+    .term-bar-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
+    .term-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38BDF8 0%, #F59E0B 100%); }
+
+    .caption-box { position: absolute; bottom: 268px; left: 72px; right: 72px; height: 98px; display: flex; align-items: center; justify-content: center; }
+    .caption-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px 24px; border-radius: 16px; background: rgba(15, 18, 24, 0.88); border: 1px solid rgba(255,255,255,0.10); }
+    .cap-word { font-size: 42px; font-weight: 900; text-transform: uppercase; color: rgba(248,250,252,0.55); padding: 2px 7px; border-radius: 8px; }
+    .cap-word.spoken { color: #FFFFFF; }
+    .cap-word.active { color: #0B0D11; background: #F59E0B; }
+
+    footer#reel-footer {
+      position: absolute; bottom: 106px; left: 72px; right: 72px; height: 104px;
+      background: #141820; border: 1.5px solid rgba(56, 189, 248, 0.35); border-radius: 20px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; overflow: hidden;
+    }
+    .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 240px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%); transform: translateX(-320px) skewX(-20deg); pointer-events: none; }
+    .footer-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .footer-tag { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; padding: 8px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.16); color: #38BDF8; text-transform: uppercase; }
+    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <div class="canvas-root">
+    <header class="top-hud">
+      <div class="hud-row">
+        <span class="hud-tag" id="hud-badge">// SYSTEM LOG</span>
+        <span id="hud-clock">00:00.0</span>
+      </div>
+      <div class="progress-rail" id="progress-rail"></div>
+    </header>
+
+    <main class="mono-stage">
+      <div class="term-spine-fill" id="term-spine"></div>
+      <div class="term-kicker" id="term-kicker"></div>
+      <div class="term-headline" id="term-headline"></div>
+      <div class="term-stack">
+        <div class="term-item" id="term-step-0"><span>01 // SPRINT SCOPE</span><span id="term-st-0">WAIT</span></div>
+        <div class="term-item" id="term-step-1"><span>02 // EXECUTION FLOW</span><span id="term-st-1">WAIT</span></div>
+        <div class="term-item" id="term-step-2"><span>03 // LIVE PROOF</span><span id="term-st-2">WAIT</span></div>
+      </div>
+      <div class="term-bar-track"><div class="term-bar-fill" id="term-bar-fill"></div></div>
+    </main>
+
+    <div class="caption-box"><div class="caption-line" id="caption-line"></div></div>
+
+    <footer id="reel-footer">
+      <div class="footer-shimmer" id="footer-shimmer"></div>
+      <div class="footer-left">
+        <span class="footer-tag" id="footer-tag">BIO LINK</span>
+        <span class="footer-label-text" id="footer-static-label"></span>
+      </div>
+      <svg id="footer-arrow-svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#F59E0B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </footer>
+  </div>
+
+  <script>
+    const PAYLOAD = __PAYLOAD_JSON__;
+    const TIMELINE = PAYLOAD.timeline;
+    const TOTAL_DURATION = Math.max(PAYLOAD.totalDuration, 0.5);
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - clamp01(x), 3);
+    const easeOutBack = (x) => { const t = clamp01(x) - 1; const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * t * t * t + c1 * t * t; };
+
+    const progressRailEl = document.getElementById("progress-rail");
+    const segFillEls = [];
+    TIMELINE.forEach((seg) => {
+      const wrap = document.createElement("div");
+      wrap.className = "progress-seg";
+      wrap.style.flex = String(Math.max(0.2, seg.slotEnd - seg.start));
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      wrap.appendChild(fill);
+      progressRailEl.appendChild(wrap);
+      segFillEls.push({ seg, fill });
+    });
+
+    document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel;
+    document.getElementById("footer-tag").textContent = PAYLOAD.ctaTag || "BIO LINK";
+
+    const hudBadgeEl = document.getElementById("hud-badge");
+    const hudClockEl = document.getElementById("hud-clock");
+    const spineEl = document.getElementById("term-spine");
+    const kickerEl = document.getElementById("term-kicker");
+    const headlineEl = document.getElementById("term-headline");
+    const barFillEl = document.getElementById("term-bar-fill");
+    const captionLineEl = document.getElementById("caption-line");
+    const footerEl = document.getElementById("reel-footer");
+    const footerShimmer = document.getElementById("footer-shimmer");
+    const footerArrowSvg = document.getElementById("footer-arrow-svg");
+
+    let lastChunkKey = "";
+    let captionWordSpans = [];
+
+    function renderCaptionChunk(activeSeg, t) {
+      const chunks = activeSeg.chunks || [];
+      let chosen = chunks[0] || null;
+      for (let i = 0; i < chunks.length; i++) {
+        if (t >= chunks[i].start) chosen = chunks[i];
+      }
+      if (!chosen) return;
+      const chunkKey = `${activeSeg.id}:${chosen.start}`;
+      if (chunkKey !== lastChunkKey) {
+        lastChunkKey = chunkKey;
+        captionLineEl.innerHTML = "";
+        captionWordSpans = [];
+        chosen.words.forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "cap-word";
+          sp.textContent = w.word;
+          captionLineEl.appendChild(sp);
+          captionWordSpans.push({ el: sp, data: w });
+        });
+      }
+      const chunkEnter = easeOutBack((t - chosen.start + 0.03) / 0.14);
+      captionLineEl.style.transform = `scale(${(0.93 + 0.07 * chunkEnter).toFixed(4)})`;
+      captionWordSpans.forEach(({ el, data }) => {
+        el.classList.remove("active", "spoken");
+        if (t >= data.start && t < data.end) el.classList.add("active");
+        else if (t >= data.end) el.classList.add("spoken");
+      });
+    }
+
+    window.seekToTime = function seekToTime(rawTime) {
+      const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
+      let activeIdx = 0;
+      for (let i = 0; i < TIMELINE.length; i++) {
+        if (t >= TIMELINE[i].start) activeIdx = i;
+      }
+      const seg = TIMELINE[activeIdx];
+      const beatId = seg.id;
+
+      hudBadgeEl.textContent = `${PAYLOAD.product} ${seg.badge}`;
+      hudClockEl.textContent = `00:${(t % 60).toFixed(1).padStart(4, "0")}`;
+      segFillEls.forEach(({ seg: s, fill }) => {
+        fill.style.width = `${(clamp01((t - s.start) / Math.max(0.05, s.slotEnd - s.start)) * 100).toFixed(2)}%`;
+      });
+
+      spineEl.style.height = `${(clamp01(t / TOTAL_DURATION) * 100).toFixed(1)}%`;
+      kickerEl.textContent = seg.badge;
+      headlineEl.textContent = seg.text;
+      const enterP = activeIdx === 0 ? easeOutBack((t + 0.16) / 0.24) : easeOutBack((t - seg.start + 0.03) / 0.18);
+      headlineEl.style.transform = `translate3d(${((1 - enterP) * 26).toFixed(1)}px, 0, 0)`;
+
+      const beatLocal = clamp01((t - seg.start + (activeIdx === 0 ? 0.12 : 0)) / Math.max(0.35, seg.end - seg.start));
+      barFillEl.style.width = `${(easeOutCubic(beatLocal) * 100).toFixed(1)}%`;
+
+      [2, 3, 4].forEach((stepIdx, rowIdx) => {
+        const row = document.getElementById(`term-step-${rowIdx}`);
+        const st = document.getElementById(`term-st-${rowIdx}`);
+        row.classList.remove("active", "done");
+        if (activeIdx === stepIdx) { row.classList.add("active"); st.textContent = "ACTIVE"; }
+        else if (activeIdx > stepIdx) { row.classList.add("done"); st.textContent = "DONE"; }
+        else { st.textContent = "WAIT"; }
+      });
+
+      renderCaptionChunk(seg, t);
+
+      if (beatId === "footer") {
+        const fElapsed = Math.max(0, t - seg.start);
+        footerEl.style.borderColor = "#F59E0B";
+        footerEl.style.transform = `scale(${(1.02 + 0.015 * Math.sin(fElapsed * 7.5)).toFixed(4)})`;
+        footerShimmer.style.transform = `translateX(${(-320 + ((fElapsed * 1.45) % 1) * 1500).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(fElapsed * 8.5) * 5).toFixed(2)}px)`;
+      } else {
+        const idleCycle = (t % 3.2) / 3.2;
+        footerEl.style.borderColor = "rgba(56, 189, 248, 0.35)";
+        footerEl.style.transform = "scale(1)";
+        footerShimmer.style.transform = `translateX(${(idleCycle < 0.35 ? (-320 + (idleCycle / 0.35) * 1500) : -320).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(t * 4.2) * 2).toFixed(2)}px)`;
+      }
+    };
+
+    window.seekToTime(0);
+  </script>
+</body>
+</html>
+"""
+
+DESIGN_TEMPLATES = {
+    "studio_blueprint": STUDIO_BLUEPRINT_HTML,
+    "obsidian_kinetic": OBSIDIAN_KINETIC_HTML,
+    "terminal_monolith": TERMINAL_MONOLITH_HTML,
+}
+
+
 def render_modular_reel(content: dict):
     ensure_dependencies()
     normalized = _normalize_content_payload(content)
+    design_id = normalized["design_id"]
+    template_html = DESIGN_TEMPLATES.get(design_id, STUDIO_BLUEPRINT_HTML)
 
     output_dir = Path(__file__).parent / "output"
     output_dir.mkdir(exist_ok=True)
@@ -2144,8 +1950,11 @@ def render_modular_reel(content: dict):
     audio_path, timeline, total_seconds, used_voice = generate_voiceover_and_timeline(normalized, output_dir)
 
     render_payload = {
+        "designId": design_id,
         "product": normalized["product"],
         "theme": normalized["theme"],
+        "ctaMode": normalized["cta_mode"],
+        "ctaTag": "COMMENT FM" if normalized["cta_mode"] == "comment_fm" else "BIO LINK",
         "totalDuration": round(total_seconds, 4),
         "footerLabel": normalized["footerLabel"],
         "beforeLabel": normalized["beforeLabel"],
@@ -2155,7 +1964,7 @@ def render_modular_reel(content: dict):
     safe_payload_json = json.dumps(render_payload).replace("</", "<\\/")
 
     template_path = Path(__file__).parent / "template.html"
-    rendered_html = HTML_TEMPLATE.replace("__PAYLOAD_JSON__", safe_payload_json)
+    rendered_html = template_html.replace("__PAYLOAD_JSON__", safe_payload_json)
     template_path.write_text(rendered_html, encoding="utf-8")
 
     total_frames = max(1, math.ceil(total_seconds * FPS))
@@ -2169,7 +1978,7 @@ def render_modular_reel(content: dict):
         page.goto(file_url, wait_until="networkidle")
         page.evaluate("document.fonts.ready")
 
-        print(f"Capturing {total_frames} deterministic motion-graphics frames ({total_seconds:.2f}s @ {FPS}fps)...")
+        print(f"Capturing {total_frames} deterministic frames [{design_id}] ({total_seconds:.2f}s @ {FPS}fps)...")
         for frame_idx in range(total_frames):
             t = frame_idx / FPS
             page.evaluate(f"window.seekToTime({t:.6f})")
@@ -2209,14 +2018,14 @@ def render_modular_reel(content: dict):
         if video_only_output.exists():
             video_only_output.unlink()
 
-    # Write structured telemetry metadata for publish_reel.py and Insights tracking
     telemetry_metadata = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "product": normalized["product"],
         "theme": normalized["theme"],
+        "design_id": design_id,
+        "cta_mode": normalized["cta_mode"],
         "angle_id": normalized["angle_id"],
         "hook_style": normalized["hook_style"],
-        "visual_metaphor_set": VISUAL_METAPHOR_SET,
         "voice": used_voice,
         "duration_sec": round(total_seconds, 2),
         "fps": FPS,
@@ -2234,9 +2043,8 @@ def render_modular_reel(content: dict):
     metadata_path.write_text(json.dumps(telemetry_metadata, indent=2), encoding="utf-8")
 
     print(
-        f"[TELEMETRY] product='{telemetry_metadata['product']}' "
-        f"angle_id='{telemetry_metadata['angle_id']}' "
-        f"hook_style='{telemetry_metadata['hook_style']}' "
+        f"[TELEMETRY] design='{design_id}' product='{telemetry_metadata['product']}' "
+        f"angle_id='{telemetry_metadata['angle_id']}' cta_mode='{normalized['cta_mode']}' "
         f"voice='{used_voice}' duration={telemetry_metadata['duration_sec']}s"
     )
     print(f"Motion-graphics Reel successfully created: {final_output}")
