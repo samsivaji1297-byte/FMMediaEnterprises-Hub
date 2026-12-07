@@ -4,173 +4,1070 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="google-site-verification" content="FPbFEpxBUFTx7MtdU9jqCpp978MG5gAeVutf3fjDdGM" />
-  <title>90-Minute Execution Diagnostic | FM Media Enterprises</title>
-  <meta name="description" content="Find out whether your bottleneck is shipping a digital product in 90 minutes or executing daily 90-minute focus blocks, then get the matching system." />
+  <title>90-Minute Execution Bottleneck Diagnostic | FM Media Enterprises</title>
+  <meta name="description" content="Identify whether your output stalls at digital asset creation or daily execution consistency, explore the 90-minute utility hub, and deploy the exact protocol in 90 minutes." />
   <link rel="canonical" href="https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#website",
+        "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/",
+        "name": "FM Media Enterprises Hub",
+        "description": "Execution diagnostics, 90-minute sprint utilities, and digital product compression frameworks by FM Media Enterprises.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "FM Media Enterprises",
+          "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#diagnostic-app",
+        "name": "90-Minute Execution Bottleneck Diagnostic",
+        "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "description": "Interactive 4-question bottleneck diagnostic that identifies whether creator output stalls at digital asset packaging or daily execution consistency and prescribes the matching 90-minute system.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "FM Media Enterprises"
+        }
+      },
+      {
+        "@type": "DefinedTermSet",
+        "@id": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#terms",
+        "name": "FM Media Enterprises Execution & Compression Lexicon",
+        "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#reference-index",
+        "hasDefinedTerm": [
+          {
+            "@type": "DefinedTerm",
+            "name": "The Compression System",
+            "description": "The Compression System is a rapid digital product-packaging methodology that eliminates perfectionism bloat and endless pre-launch polishing. By enforcing strict scope constraints, pre-built structural templates, and direct checkout sequencing, it compresses ideation, asset assembly, sales copywriting, and live store deployment into a single bounded 90-minute sprint.",
+            "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#compression-system"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "The 90-Minute Protocol",
+            "description": "The 90-Minute Protocol is a daily behavioral operating system built around one non-negotiable 90-minute morning execution block, environmental friction locks, and binary completion tracking. Instead of relying on fluctuating willpower or motivation, it enforces strict focus containment and verifiable output evidence so operators eliminate execution drift across consecutive thirty-day cycles.",
+            "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#ninety-minute-protocol"
+          },
+          {
+            "@type": "DefinedTerm",
+            "name": "Annealed Identity Bedrock",
+            "description": "Annealed Identity Bedrock is the psychological baseline formed when repeated daily 90-minute sprints harden self-trust under real operational stress. Just as controlled heat-treating strengthens forged steel, uninterrupted execution cycles burn away internal negotiation habits and avoidance loops, replacing fragile, motivation-dependent bursts with automatic, zero-negotiation execution across high-leverage projects.",
+            "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/#annealed-identity-bedrock"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
   <style>
     :root {
-      --bg: #0f1115;
-      --card: #171a21;
-      --text: #f3f5f8;
-      --muted: #a4acb9;
-      --accent: #4f8cff;
-      --border: #282e3a;
+      --bg: #0a0a0c;
+      --surface: #141418;
+      --surface-elevated: #1b1b21;
+      --border: #27272f;
+      --border-strong: #3a3a46;
+      --text: #f4f4f6;
+      --text-secondary: #b4b4c0;
+      --text-muted: #7c7c8a;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.12);
+      --accent-border: rgba(56, 189, 248, 0.45);
+      --emerald: #34d399;
+      --emerald-dim: rgba(52, 211, 153, 0.12);
+      --amber: #fbbf24;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
     }
-    * { box-sizing: border-box; }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
+      font-family: var(--font-sans);
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .wrap {
-      max-width: 780px;
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 10, 12, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
       margin: 0 auto;
-      padding: 40px 20px 64px;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .card {
-      background: var(--card);
+
+    .brand-tag {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a[aria-current="page"] {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links a.mono-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .section-block {
+      margin-bottom: 56px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 10px;
+      display: inline-block;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.85rem, 4vw, 2.65rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+
+    .hero-subtitle {
+      margin: 0 0 28px;
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 72ch;
+    }
+
+    .panel {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 24px;
-      margin-bottom: 24px;
     }
-    h1 { margin: 0 0 10px; font-size: 1.9rem; line-height: 1.25; }
-    h2 { margin: 0 0 12px; font-size: 1.25rem; }
-    p { margin: 0 0 14px; color: var(--muted); }
-    .question { margin-bottom: 18px; }
-    .question label {
-      display: block;
-      color: var(--text);
-      font-weight: 600;
-      margin-bottom: 6px;
+
+    .diag-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
     }
-    select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 8px;
+
+    .diag-title-mono {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .diag-status {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--amber);
+    }
+
+    .diag-status.complete {
+      border-color: var(--accent-border);
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .question-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    fieldset.q-card {
+      margin: 0;
+      padding: 18px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       background: var(--bg);
-      color: var(--text);
-      font-size: 1rem;
+      min-width: 0;
     }
-    button.primary {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px 20px;
-      border-radius: 8px;
-      font-size: 1rem;
+
+    fieldset.q-card legend {
+      padding: 0 6px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .q-prompt {
+      margin: 4px 0 14px;
       font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .opt-label:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .opt-label input[type="radio"] {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
       cursor: pointer;
     }
-    .result-box {
-      display: none;
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
+
+    .opt-label:has(input[type="radio"]:checked) {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: var(--text);
+      font-weight: 500;
     }
-    a.cta {
-      display: inline-block;
-      margin-top: 10px;
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 12px 18px;
+
+    .diag-actions {
+      margin-top: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .diag-hint {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .btn-reset {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      padding: 9px 16px;
       border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-reset:hover {
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .result-card {
+      display: none;
+      margin-top: 24px;
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--accent-border);
+      background: linear-gradient(180deg, rgba(56, 189, 248, 0.08) 0%, rgba(20, 20, 24, 0.95) 100%);
+    }
+
+    .result-card.visible {
+      display: block;
+    }
+
+    .result-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: var(--emerald-dim);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      margin-bottom: 10px;
+    }
+
+    .result-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.45rem;
+      color: var(--text);
+    }
+
+    .result-metrics {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .result-breakdown {
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .result-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: #05070a;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 0.96rem;
+      text-decoration: none;
+      transition: filter 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-primary-cta:hover {
+      filter: brightness(1.1);
+      text-decoration: none;
+    }
+
+    .section-heading {
+      margin: 0 0 8px;
+      font-size: 1.55rem;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .section-lead {
+      margin: 0 0 22px;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .hub-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .hub-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+      text-decoration: none;
+    }
+
+    .hub-card:hover {
+      border-color: var(--accent-border);
+      transform: translateY(-2px);
+      text-decoration: none;
+    }
+
+    .hub-card-tag {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .hub-card h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .hub-card p {
+      margin: 0 0 16px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .hub-card-link {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--emerald);
+    }
+
+    .hub-note {
+      margin: 16px 0 0;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .wiki-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .wiki-entry {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px 24px;
+    }
+
+    .wiki-entry h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .wiki-entry p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .matrix-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .matrix-header {
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .matrix-header h3 {
+      margin: 0;
+      font-size: 1.12rem;
+      color: var(--text);
+    }
+
+    .matrix-header span {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.diag-matrix {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      text-align: left;
+    }
+
+    table.diag-matrix caption {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    table.diag-matrix th {
+      padding: 13px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+
+    table.diag-matrix td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    table.diag-matrix tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.diag-matrix td.mode-cell {
+      color: var(--text);
       font-weight: 600;
     }
-    .seo-copy p, .seo-copy li { color: var(--muted); }
+
+    .protocol-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .protocol-pill.compression {
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .protocol-pill.protocol {
+      border-color: rgba(52, 211, 153, 0.45);
+      color: var(--emerald);
+    }
+
+    .table-cta {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 20px;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .question-grid {
+        grid-template-columns: 1fr;
+      }
+      .hub-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .container {
+        padding: 24px 16px 56px;
+      }
+      .panel,
+      .wiki-entry {
+        padding: 18px;
+      }
+      .footer-inner {
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
-  <nav aria-label="Primary Hub Navigation" style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;max-width:1100px;margin:0 auto 20px;padding:12px 24px;border-bottom:1px solid #21262d;">
-    <a href="./" style="color:#38bdf8;text-decoration:none;font-weight:600;">Hub Home</a>
-    <a href="./wiki/" style="color:#38bdf8;text-decoration:none;font-weight:600;">Canonical Wiki</a>
-    <a href="./partners/" style="color:#38bdf8;text-decoration:none;font-weight:600;">Partner Syndicate</a>
-    <a href="./llms.txt" style="color:#9da7b3;text-decoration:none;font-size:13px;">llms.txt</a>
-  </nav>
-  <main class="wrap">
-    <section class="card">
-      <h1>90-Minute Execution Bottleneck Diagnostic</h1>
-      <p>Answer three quick questions to see whether you lose momentum while <strong>building and listing a digital product</strong> or while <strong>showing up for daily focus blocks</strong>.</p>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <span class="brand-tag">
+        <span class="brand-dot" aria-hidden="true"></span>
+        FM MEDIA ENTERPRISES // HUB
+      </span>
+      <nav aria-label="Primary Hub Navigation" class="nav-links">
+        <a href="./" aria-current="page">Hub Home</a>
+        <a href="./wiki/">Canonical Wiki</a>
+        <a href="./partners/">Partner Syndicate</a>
+        <a href="./llms.txt" class="mono-link">llms.txt</a>
+      </nav>
+    </div>
+  </header>
 
-      <form id="diagForm">
-        <div class="question">
-          <label for="q1">1. Where do you stall most often?</label>
-          <select id="q1">
-            <option value="build">Choosing a topic, outlining, formatting, or writing a listing</option>
-            <option value="focus">Starting a daily focus block or staying off distractions for 90 minutes</option>
-          </select>
+  <main class="container">
+    <!-- SECTION 1: HERO & INTERACTIVE DIAGNOSTIC -->
+    <section class="section-block" aria-labelledby="hero-heading">
+      <span class="eyebrow">// EXECUTION DIAGNOSTIC v2.0</span>
+      <h1 id="hero-heading">90-Minute Execution Bottleneck Diagnostic</h1>
+      <p class="hero-subtitle">Identify whether your output is stalling at asset creation or daily execution consistency—and deploy the exact fix in 90 minutes.</p>
+
+      <div class="panel">
+        <div class="diag-header">
+          <span class="diag-title-mono">ROOT_CAUSE_CLASSIFIER :: 4-NODE INPUT</span>
+          <span id="diagStatus" class="diag-status" aria-live="polite">0 / 4 ANSWERED</span>
         </div>
 
-        <div class="question">
-          <label for="q2">2. What happens to your ideas right now?</label>
-          <select id="q2">
-            <option value="build">They sit half-finished because each small step eats the weekend</option>
-            <option value="focus">I save guides and plan, then lose momentum when motivation drops</option>
-          </select>
+        <form id="diagForm" novalidate>
+          <div class="question-grid">
+            <fieldset class="q-card" id="q1-fieldset">
+              <legend>Q1 // MOMENTUM BREAK</legend>
+              <p class="q-prompt">Where does your momentum break most often?</p>
+              <div class="opt-list">
+                <label class="opt-label">
+                  <input type="radio" name="q1" value="asset" />
+                  <span>Stuck planning/polishing without shipping</span>
+                </label>
+                <label class="opt-label">
+                  <input type="radio" name="q1" value="consistency" />
+                  <span>Starting strong for 3 days then drifting off</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-card" id="q2-fieldset">
+              <legend>Q2 // PRIMARY BOTTLENECK</legend>
+              <p class="q-prompt">What is your primary bottleneck right now?</p>
+              <div class="opt-list">
+                <label class="opt-label">
+                  <input type="radio" name="q2" value="asset" />
+                  <span>Turning knowledge into a sellable digital asset</span>
+                </label>
+                <label class="opt-label">
+                  <input type="radio" name="q2" value="consistency" />
+                  <span>Protecting uninterrupted daily deep-work blocks</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-card" id="q3-fieldset">
+              <legend>Q3 // DAILY CAPACITY</legend>
+              <p class="q-prompt">How much focused time can you lock in daily?</p>
+              <div class="opt-list">
+                <label class="opt-label">
+                  <input type="radio" name="q3" value="asset" />
+                  <span>One strict 90-minute sprint</span>
+                </label>
+                <label class="opt-label">
+                  <input type="radio" name="q3" value="consistency" />
+                  <span>Scattered 15-minute windows</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="q-card" id="q4-fieldset">
+              <legend>Q4 // FRICTION RESPONSE</legend>
+              <p class="q-prompt">What happens when friction hits mid-session?</p>
+              <div class="opt-list">
+                <label class="opt-label">
+                  <input type="radio" name="q4" value="asset" />
+                  <span>I over-engineer or switch tools</span>
+                </label>
+                <label class="opt-label">
+                  <input type="radio" name="q4" value="consistency" />
+                  <span>I lose focus and check feeds/messages</span>
+                </label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="diag-actions">
+            <span class="diag-hint">Select all 4 responses to compute your execution prescription immediately.</span>
+            <button type="button" id="resetDiagBtn" class="btn-reset">Reset Diagnostic</button>
+          </div>
+        </form>
+
+        <!--
+          GUMROAD SLUG VERIFICATION NOTE:
+          Primary CTA URLs below default to:
+            - https://fmframeworks.gumroad.com/l/compression?wanted=true
+            - https://fmframeworks.gumroad.com/l/90minuteprotocol?wanted=true
+          Verify these exact Gumroad slugs (or update if using CompressionSystem / 90Minute-ProtocolTracker or /go/ redirects).
+        -->
+        <div id="resultCard" class="result-card" aria-live="polite">
+          <span id="resultBadge" class="result-badge">PRESCRIBED SYSTEM</span>
+          <h2 id="resultTitle"></h2>
+          <div id="resultMetrics" class="result-metrics"></div>
+          <p id="resultBreakdown" class="result-breakdown"></p>
+          <div class="result-cta-row">
+            <a id="resultCta" class="btn-primary-cta" href="#" target="_blank" rel="noopener noreferrer">Deploy Prescribed System &rarr;</a>
+          </div>
         </div>
-
-        <div class="question">
-          <label for="q3">3. What do you need most in the next 24 hours?</label>
-          <select id="q3">
-            <option value="build">A fast workflow to turn a concept and prompts into a live listing</option>
-            <option value="focus">A strict daily 90-minute block timer and 30-day proof log</option>
-          </select>
-        </div>
-
-        <button type="submit" class="primary">Run Diagnostic</button>
-      </form>
-
-      <div id="resultBox" class="result-box" aria-live="polite">
-        <h2 id="resultTitle"></h2>
-        <p id="resultSummary"></p>
-        <a id="resultLink" class="cta" href="#" rel="noopener">Open System on Gumroad</a>
       </div>
     </section>
 
-    <section class="card seo-copy">
-      <h2>How the 90-Minute Build &amp; Execution Framework Works</h2>
-      <p>Solo builders and operators usually hit one of two walls: overthinking product assembly and sales copy, or relying on temporary motivation instead of a repeatable daily block. This diagnostic matches your primary friction point to a structured system.</p>
-      <ul>
-        <li><strong>Product Creation Bottleneck:</strong> Uses step-by-step prompts, templates, and post drafts to move from four decisions to a live listing in a focused 90-minute sprint.</li>
-        <li><strong>Daily Execution Bottleneck:</strong> Uses a 90-minute Lock, Work, and Evidence block structure across 30 days to record concrete daily output without negotiating standards.</li>
-      </ul>
+    <!-- SECTION 2: HUB DIRECTORY GRID (INTERNAL LINKING CLUSTER) -->
+    <section class="section-block" aria-labelledby="hub-directory-heading">
+      <span class="eyebrow">// INTERNAL CLUSTER</span>
+      <h2 id="hub-directory-heading" class="section-heading">Execution &amp; Leverage Utility Hub</h2>
+      <p class="section-lead">Focused single-purpose browser tools engineered to quantify sprint output, eliminate drift, and compress digital product launches.</p>
+
+      <div class="hub-grid">
+        <a class="hub-card" href="./tools/90-minute-block-yield-scorecard/">
+          <div>
+            <span class="hub-card-tag">UTILITY 01 // AUDIT</span>
+            <h3>90-Minute Block Yield Scorecard</h3>
+            <p>Quantify your deep-work block efficiency and output density.</p>
+          </div>
+          <span class="hub-card-link">Open Scorecard &rarr;</span>
+        </a>
+
+        <a class="hub-card" href="./tools/90-minute-timer/">
+          <div>
+            <span class="hub-card-tag">UTILITY 02 // TIMER</span>
+            <h3>90-Minute Execution Sprint Timer</h3>
+            <p>Zero-distraction countdown protocol for single-block shipping.</p>
+          </div>
+          <span class="hub-card-link">Launch Timer &rarr;</span>
+        </a>
+
+        <a class="hub-card" href="./tools/product-compression-calculator/">
+          <div>
+            <span class="hub-card-tag">UTILITY 03 // MODEL</span>
+            <h3>Digital Product Compression Calculator</h3>
+            <p>Estimate time-to-market and revenue yield for a 90-minute asset sprint.</p>
+          </div>
+          <span class="hub-card-link">Run Calculator &rarr;</span>
+        </a>
+      </div>
+
+      <p class="hub-note">Additional diagnostic utilities, framework definitions, and machine-readable hub indexes are maintained in the Canonical Wiki and hub directory.</p>
+    </section>
+
+    <!-- SECTION 3: STATIC REFERENCE INDEX ("THE FAN WIKI LAYER" IN RAW HTML) -->
+    <section id="reference-index" class="section-block" aria-labelledby="reference-heading">
+      <span class="eyebrow">// CANONICAL REFERENCE INDEX</span>
+      <h2 id="reference-heading" class="section-heading">Execution Architecture &amp; Core Definitions</h2>
+      <p class="section-lead">Static problem-state definitions and bottleneck routing rules governing the FM Media Enterprises 90-minute execution stack.</p>
+
+      <div class="wiki-stack">
+        <article id="compression-system" class="wiki-entry">
+          <h2>Why do creators stall at 80% completion before launching a digital product?</h2>
+          <p><strong>The Compression System</strong> is a rapid digital product-packaging methodology that eliminates perfectionism bloat and endless pre-launch polishing. By enforcing strict scope constraints, pre-built structural templates, and direct checkout sequencing, it compresses ideation, asset assembly, sales copywriting, and live store deployment into a single bounded 90-minute sprint.</p>
+        </article>
+
+        <article id="ninety-minute-protocol" class="wiki-entry">
+          <h2>How do you eliminate daily execution drift without relying on willpower?</h2>
+          <p><strong>The 90-Minute Protocol</strong> is a daily behavioral operating system built around one non-negotiable 90-minute morning execution block, environmental friction locks, and binary completion tracking. Instead of relying on fluctuating willpower or motivation, it enforces strict focus containment and verifiable output evidence so operators eliminate execution drift across consecutive thirty-day cycles.</p>
+        </article>
+
+        <article id="annealed-identity-bedrock" class="wiki-entry">
+          <h2>What is Annealed Identity Bedrock in high-agency execution?</h2>
+          <p><strong>Annealed Identity Bedrock</strong> is the psychological baseline formed when repeated daily 90-minute sprints harden self-trust under real operational stress. Just as controlled heat-treating strengthens forged steel, uninterrupted execution cycles burn away internal negotiation habits and avoidance loops, replacing fragile, motivation-dependent bursts with automatic, zero-negotiation execution across high-leverage projects.</p>
+        </article>
+      </div>
+
+      <div class="matrix-wrap">
+        <div class="matrix-header">
+          <h3>Execution Bottleneck Diagnostic Matrix</h3>
+          <span>STATIC ROUTING SPECIFICATION</span>
+        </div>
+        <div class="table-scroll">
+          <table class="diag-matrix">
+            <caption>Execution Bottleneck Diagnostic Matrix comparing failure modes, root causes, assigned protocols, and immediate actions.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Failure Mode</th>
+                <th scope="col">Root Cause</th>
+                <th scope="col">Assigned Protocol</th>
+                <th scope="col">Immediate Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mode-cell">Chronic Over-Engineering</td>
+                <td>Perfectionism bloat, unguided tool-switching, and open-ended editing cycles before market validation.</td>
+                <td><span class="protocol-pill compression">The Compression System</span></td>
+                <td>
+                  <!-- Verify Gumroad slug: compression vs CompressionSystem -->
+                  <a class="table-cta" href="https://fmframeworks.gumroad.com/l/compression?wanted=true" target="_blank" rel="noopener noreferrer">Deploy Compression System &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mode-cell">Shiny Object Drift</td>
+                <td>Lack of environmental friction locks and absence of a single non-negotiable morning execution block.</td>
+                <td><span class="protocol-pill protocol">The 90-Minute Protocol</span></td>
+                <td>
+                  <!-- Verify Gumroad slug: 90minuteprotocol vs 90Minute-ProtocolTracker -->
+                  <a class="table-cta" href="https://fmframeworks.gumroad.com/l/90minuteprotocol?wanted=true" target="_blank" rel="noopener noreferrer">Deploy 90-Minute Protocol &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mode-cell">Unpackaged Knowledge</td>
+                <td>Raw notes and domain expertise lack a bounded packaging template and direct checkout architecture.</td>
+                <td><span class="protocol-pill compression">The Compression System</span></td>
+                <td>
+                  <!-- Verify Gumroad slug: compression vs CompressionSystem -->
+                  <a class="table-cta" href="https://fmframeworks.gumroad.com/l/compression?wanted=true" target="_blank" rel="noopener noreferrer">Package Asset in 90 Mins &rarr;</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="mode-cell">Afternoon Energy Collapse</td>
+                <td>Deferring high-leverage work to fragmented 15-minute windows after decision fatigue sets in.</td>
+                <td><span class="protocol-pill protocol">The 90-Minute Protocol</span></td>
+                <td>
+                  <!-- Verify Gumroad slug: 90minuteprotocol vs 90Minute-ProtocolTracker -->
+                  <a class="table-cta" href="https://fmframeworks.gumroad.com/l/90minuteprotocol?wanted=true" target="_blank" rel="noopener noreferrer">Lock Morning 90-Min Block &rarr;</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </section>
   </main>
 
-  <script>
-    document.getElementById("diagForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const vals = [
-        document.getElementById("q1").value,
-        document.getElementById("q2").value,
-        document.getElementById("q3").value
-      ];
-      const buildScore = vals.filter(v => v === "build").length;
-      const box = document.getElementById("resultBox");
-      const title = document.getElementById("resultTitle");
-      const summary = document.getElementById("resultSummary");
-      const link = document.getElementById("resultLink");
-
-      if (buildScore >= 2) {
-        title.textContent = "Primary Match: The Compression System";
-        summary.textContent = "Your bottleneck is turning decisions and drafts into a formatted product and listing without losing a whole weekend. Built for shipping a digital product in 90 minutes.";
-        link.href = "https://fmframeworks.gumroad.com/l/CompressionSystem?wanted=true";
-        link.textContent = "Get The Compression System on Gumroad";
-      } else {
-        title.textContent = "Primary Match: The 90-Minute Protocol Tracker";
-        summary.textContent = "Your bottleneck is consistent daily execution once initial motivation fades. Built around one distraction-free 90-minute block per day with a 30-day log.";
-        link.href = "https://fmframeworks.gumroad.com/l/90Minute-ProtocolTracker?wanted=true";
-        link.textContent = "Get The 90-Minute Protocol Tracker on Gumroad";
-      }
-      box.style.display = "block";
-    });
-  </script>
-  <footer style="text-align:center; padding: 24px 16px; border-top: 1px solid #27272a; margin-top: 32px; font-family: system-ui, sans-serif; font-size: 13px;">
-    <a href="/FMMediaEnterprises-Hub/partners/" style="color: #a1a1aa; text-decoration: none;">⚡ Partner Syndicate (Earn Commissions)</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FM Media Enterprises &mdash; Static Execution Utility Hub</span>
+      <a href="/FMMediaEnterprises-Hub/partners/">&#9889; Partner Syndicate (Earn Commissions)</a>
+    </div>
   </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /*
+       * GUMROAD SLUG VERIFICATION CONFIG:
+       * Verify these checkout URLs against live Gumroad product slugs before deployment:
+       *   - Compression: https://fmframeworks.gumroad.com/l/compression?wanted=true
+       *   - 90-Minute Protocol: https://fmframeworks.gumroad.com/l/90minuteprotocol?wanted=true
+       */
+      var PROTOCOLS = {
+        compression: {
+          badge: "BOTTLENECK MATCH // ASSET PACKAGING",
+          title: "Recommended System: The Compression System",
+          breakdown: "Your answers indicate your primary friction is packaging raw knowledge into a live, sellable digital product without over-engineering. The Compression System enforces strict 90-minute sprint boundaries, pre-built structural templates, and direct checkout assembly so you ship instead of endlessly polishing.",
+          ctaText: "Get The Compression System on Gumroad \u2192",
+          ctaUrl: "https://fmframeworks.gumroad.com/l/compression?wanted=true"
+        },
+        protocol: {
+          badge: "BOTTLENECK MATCH // DAILY CONSISTENCY",
+          title: "Recommended System: The 90-Minute Protocol",
+          breakdown: "Your answers indicate your primary friction is protecting uninterrupted daily deep work once initial motivation fades. The 90-Minute Protocol locks in one non-negotiable daily 90-minute execution block with environmental friction locks and binary completion tracking to eliminate execution drift.",
+          ctaText: "Get The 90-Minute Protocol on Gumroad \u2192",
+          ctaUrl: "https://fmframeworks.gumroad.com/l/90minuteprotocol?wanted=true"
+        }
+      };
+
+      var QUESTION_NAMES = ["q1", "q2", "q3", "q4"];
+
+      var form = document.getElementById("diagForm");
+      var statusEl = document.getElementById("diagStatus");
+      var resultCard = document.getElementById("resultCard");
+      var resultBadge = document.getElementById("resultBadge");
+      var resultTitle = document.getElementById("resultTitle");
+      var resultMetrics = document.getElementById("resultMetrics");
+      var resultBreakdown = document.getElementById("resultBreakdown");
+      var resultCta = document.getElementById("resultCta");
+      var resetBtn = document.getElementById("resetDiagBtn");
+
+      if (!form || !statusEl || !resultCard || !resultBadge || !resultTitle || !resultMetrics || !resultBreakdown || !resultCta || !resetBtn) {
+        console.error("[Diagnostic] Required DOM elements missing; interactive diagnostic could not initialize.");
+        return;
+      }
+
+      function readSelections() {
+        var answers = {};
+        var answeredCount = 0;
+
+        for (var i = 0; i < QUESTION_NAMES.length; i++) {
+          var qName = QUESTION_NAMES[i];
+          var checked = form.querySelector('input[name="' + qName + '"]:checked');
+          if (checked && (checked.value === "asset" || checked.value === "consistency")) {
+            answers[qName] = checked.value;
+            answeredCount += 1;
+          }
+        }
+
+        return {
+          answers: answers,
+          answeredCount: answeredCount
+        };
+      }
+
+      function evaluateAndRender() {
+        try {
+          var state = readSelections();
+          statusEl.textContent = state.answeredCount + " / 4 ANSWERED";
+
+          if (state.answeredCount < 4) {
+            statusEl.classList.remove("complete");
+            resultCard.classList.remove("visible");
+            return;
+          }
+
+          statusEl.textContent = "4 / 4 COMPLETE // DIAGNOSTIC READY";
+          statusEl.classList.add("complete");
+
+          var assetScore = 0;
+          var consistencyScore = 0;
+
+          for (var i = 0; i < QUESTION_NAMES.length; i++) {
+            var val = state.answers[QUESTION_NAMES[i]];
+            if (val === "asset") {
+              assetScore += 1;
+            } else {
+              consistencyScore += 1;
+            }
+          }
+
+          var selectedKey;
+          var tieNote = "";
+
+          if (assetScore > consistencyScore) {
+            selectedKey = "compression";
+          } else if (consistencyScore > assetScore) {
+            selectedKey = "protocol";
+          } else {
+            selectedKey = state.answers.q2 === "asset" ? "compression" : "protocol";
+            tieNote = " | 2-2 Split resolved via Q2 Primary Bottleneck";
+          }
+
+          var profile = PROTOCOLS[selectedKey];
+          resultBadge.textContent = profile.badge;
+          resultTitle.textContent = profile.title;
+          resultMetrics.textContent = "SCORE VECTOR :: Asset Packaging Friction: " + assetScore + "/4  |  Execution Consistency Friction: " + consistencyScore + "/4" + tieNote;
+          resultBreakdown.textContent = profile.breakdown;
+          resultCta.textContent = profile.ctaText;
+          resultCta.href = profile.ctaUrl;
+
+          resultCard.classList.add("visible");
+        } catch (err) {
+          console.error("[Diagnostic] Evaluation failed:", err);
+          statusEl.textContent = "ERROR // RETRY DIAGNOSTIC";
+        }
+      }
+
+      function resetDiagnostic() {
+        try {
+          form.reset();
+          statusEl.textContent = "0 / 4 ANSWERED";
+          statusEl.classList.remove("complete");
+          resultCard.classList.remove("visible");
+          var firstInput = form.querySelector('input[name="q1"]');
+          if (firstInput) {
+            firstInput.focus();
+          }
+        } catch (err) {
+          console.error("[Diagnostic] Reset failed:", err);
+        }
+      }
+
+      form.addEventListener("change", evaluateAndRender);
+      resetBtn.addEventListener("click", resetDiagnostic);
+    })();
+  </script>
 </body>
 </html>
