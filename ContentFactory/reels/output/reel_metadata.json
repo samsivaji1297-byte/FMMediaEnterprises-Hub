@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-07T22:43:20.278446+00:00",
+  "generated_at_utc": "2026-12-07T23:51:04.130507+00:00",
   "product": "The Compression System",
   "theme": "compression",
-  "design_id": "studio_blueprint",
+  "design_id": "terminal_monolith",
   "cta_mode": "bio",
-  "angle_id": "comp_course_myth",
-  "hook_style": "contrarian_truth",
+  "angle_id": "comp_overresearch_sprint",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.18,
+  "duration_sec": 20.25,
   "fps": 30,
   "script": {
-    "hookText": "Sick of endless course modules that never sell?",
-    "lockInText": "You'll only get paid if you give them what matters.",
-    "point1": "Cut your lesson list to a single core skill.",
-    "point2": "Wrap that skill into a 90-minute crash course.",
-    "point3": "Publish instantly, collect feedback, tweak, and repeat quickly.",
-    "takeawayText": "Quick, focused offers fly faster than bloated courses that drag on.",
+    "hookText": "Three weeks of research still leaving you stuck?",
+    "lockInText": "Every minute you chase details slows the launch and your customers.",
+    "point1": "Choose one core problem and lock a 90-minute sprint.",
+    "point2": "Draft a single solution, then trim, trim, trim.",
+    "point3": "Launch a live link tonight, no polish needed.",
+    "takeawayText": "Fast wins more revenue than endless tweaking; customers buy, not wait.",
     "footerLabel": "Link in bio for The Compression System."
   }
 }
