@@ -28,6 +28,97 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 | `ContentFactory/reels/output/output-reel.mp4` | Final 1080×1920 @ 30fps H.264 + AAC Reel committed for Meta CDN | Generated at runtime |
 | `ContentFactory/reels/output/reel_metadata.json` | Telemetry tag file (`product`, `angle_id`, `hook_style`, `voice`, `ig_post_id`) | Generated at runtime |
 
+---
+
+# Operator Map: Autonomous IG Reel Engine
+
+## 1. System Snapshot
+- **Workflow Name:** Autonomous Video Reel Engine (Every 2 Hours)
+- **Workflow File:** `.github/workflows/publishreelengine.yml`
+- **Schedule:** Runs 12x/day (`30 */2 * * *` UTC)
+  - **Local Time (AEDT / UTC+11):** `1:30, 3:30, 5:30, 7:30, 9:30, 11:30` (AM & PM)
+  - **Manual Trigger:** GitHub → **Actions** → *Autonomous Video Reel Engine (Every 2 Hours)* → **Run workflow** (also uploads a 3-day downloadable `rendered-reel-preview` video artifact)
+- **Products Promoted (Rotating 50/50):**
+  1. **The Compression System** *(90-minute sprint to build and ship a digital product)*
+  2. **The 90-Minute Protocol: 30-Day Identity Tracker** *(daily 90-min focus block + 30-day execution proof)*
+- **Primary CTA:** Bio / link in bio
+
+---
+
+## 2. How It Runs (End-to-End Flow)
+1. **Script & Angle Selection:** Picks 1 of 6 product angles and generates a 7-beat conversational script (`Hook → Lock-In → 3 Steps → Save/Send Takeaway → Bio CTA`) using Groq first, falling back to Gemini if needed.
+2. **Voice & Motion Render:** Speaks the script in an Australian neural voice (`en-AU-WilliamMultilingualNeural`), masters the audio via FFmpeg, renders a `1080×1920` @ 30fps dark-mode motion-graphics video in headless Chromium, and tags the run in `reel_metadata.json`.
+3. **Free CDN Commit:** Commits `output-reel.mp4` and `reel_metadata.json` back to `main` (`[skip ci]`) so Instagram can ingest the video from GitHub's raw file URL.
+4. **Publish & Log:** Uploads the Reel to Instagram with frame `0` as the cover, writes a product-matched caption + hashtags, attempts an optional engagement comment, and prints a **Telemetry Summary Table** on the GitHub Actions run page.
+
+---
+
+## 3. Component & Blast-Radius Map
+
+| Component | Role | Shared? | Change Risk |
+|---|---|---|---|
+| `.github/workflows/publishreelengine.yml` | Schedule, runner setup, CDN commit, triggers scripts | Reel-only | Low |
+| `config.py` | LLM routing (`openai/gpt-oss-20b/120b` → `gemini-3.8/3.6-flash`) | **YES (All engines)** | **High** — edits affect Carousels & other engines |
+| `ContentFactory/reels/generate_reel.py` | Angles, script prompt, AU voice, visuals, MP4 export, metadata | Reel-only | Medium |
+| `ContentFactory/reels/publish_reel.py` | CDN check, Meta Graph API v19.0 upload, IG captions, telemetry | Reel-only | Medium |
+| `ContentFactory/reels/output/output-reel.mp4` | Rendered video asset (overwritten every run) | Overwritten | Safe to ignore |
+| `ContentFactory/reels/output/reel_metadata.json` | Run metadata (`product`, `angle_id`, `hook_style`, `ig_post_id`) | Overwritten | Safe to ignore |
+
+*(Sibling system tracked separately: `ContentFactory/carousel/` has its own generator, publisher, and workflow YAML.)*
+
+---
+
+## 4. Secrets & External Dependencies
+- **GitHub Repository Secrets Required:**
+  - `GROQ_API_KEY` *(Primary LLM script generation)*
+  - `GEMINI_API_KEY` *(Fallback LLM script generation)*
+  - `IG_ACCESS_TOKEN` *(Meta Graph API v19.0 publishing)*
+  - `IG_USER_ID` *(Target Instagram Business/Creator account)*
+- **Zero-Cost External Services:**
+  - Microsoft Edge TTS (`edge-tts` — no API key; falls back to silent `anullsrc` if unreachable)
+  - GitHub Raw CDN (`raw.githubusercontent.com`)
+  - Meta Graph API (`v19.0`)
+
+---
+
+## 5. Operator Levers (What You Can Direct Without Coding)
+- **Posting Cadence:** Adjust how many times a day it posts (currently every 2 hours) or add quiet hours during Australian night-time.
+- **Product Split:** Skew rotation toward *The Compression System* vs. *The 90-Minute Protocol*, or add another product.
+- **Voice & Pacing:** Swap voice via `REEL_TTS_VOICE` env var (default `en-AU-WilliamMultilingualNeural`), adjust speed via `REEL_TTS_RATE`, or layer background audio/SFX.
+- **Visual Templates:** Add new visual themes/layouts while keeping audio, timing, and publishing unchanged.
+- **Conversion Funnel:** Switch `footerLabel` + IG captions between *Link in Bio* and *DM Automation Keyword* (e.g., `"Comment FM"`).
+
+---
+
+## 6. Telemetry & Weekly Review Loop
+
+### Active Angles Currently Rotating
+- **The Compression System:**
+  - `comp_overresearch_sprint` *(Hook style: `bottleneck_callout`)*
+  - `comp_tweak_trap` *(Hook style: `cost_of_inaction`)*
+  - `comp_course_myth` *(Hook style: `contrarian_truth`)*
+- **The 90-Minute Protocol: 30-Day Identity Tracker:**
+  - `proto_motivation_trap` *(Hook style: `bottleneck_callout`)*
+  - `proto_streak_break` *(Hook style: `diagnostic_pain`)*
+  - `proto_busywork_math` *(Hook style: `contrarian_truth`)*
+
+### How to Iterate Using IG Insights
+1. Open the **GitHub Actions** run → scroll to the **Summary** table (`IG Post ID`, `Product Focus`, `Angle ID`, `Hook Style`, `Hook Line`).
+2. Match top-performing Reels in **Instagram Insights** (retention, saves, shares, bio clicks) back to their `angle_id` and `hook_style`.
+3. Drop a one-line directive into a chat like:
+   > *"In `generate_reel.py`, drop `comp_tweak_trap`, make 70% of hooks `bottleneck_callout` style, and add 3 new angles around `proto_streak_break`."*
+
+---
+
+## 7. Watchouts & Maintenance Notes
+- **Repo Size Over Time:** Because `output-reel.mp4` is committed to git 12 times a day to serve as a free CDN, the repo's git history will steadily grow over months (can be reset/squashed periodically without affecting the code).
+- **Meta Token Expiry / Permissions:**
+  - If Reels stop publishing, check `IG_ACCESS_TOKEN` expiration/permissions first.
+  - The optional post-publish auto-comment requires `instagram_manage_comments` permission; if missing, Meta skips the comment (`(#10)`) while the Reel still publishes normally.
+- **No Push Trigger:** Editing `generate_reel.py` does not auto-run the workflow—trigger **Run workflow** manually in Actions if you want an immediate test after a change.
+
+
+---
 
 ## Python Engines
 
