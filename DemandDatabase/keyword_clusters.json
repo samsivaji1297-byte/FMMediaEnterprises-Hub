@@ -13,7 +13,7 @@
             "how to automate business page messenger response"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-06T12:53:27.412425"
+        "last_scraped": "2026-12-07T14:41:06.744878"
     },
     "ai agents for *": {
         "extracted_intents": [
@@ -29,7 +29,7 @@
             "ai agents for healthcare"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-06T12:53:27.450609"
+        "last_scraped": "2026-12-07T14:41:06.808427"
     },
     "how to know if ready to *": {
         "extracted_intents": [
@@ -45,7 +45,7 @@
             "how to know if you are about to have a fever"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-06T12:53:27.500581"
+        "last_scraped": "2026-12-07T14:41:06.881832"
     },
     "stop procrastinating on *": {
         "extracted_intents": [
@@ -61,7 +61,7 @@
             "how to stop.procrastinating on phone"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-06T12:53:27.542010"
+        "last_scraped": "2026-12-07T14:41:06.948408"
     },
     "overcoming fear of starting *": {
         "extracted_intents": [
@@ -77,12 +77,12 @@
             "how to overcome fear of everything"
         ],
         "intent_count": 10,
-        "last_scraped": "2026-12-06T12:53:27.589656"
+        "last_scraped": "2026-12-07T14:41:07.020323"
     },
     "time management system for entrepreneurs": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-12-06T12:53:27.628827"
+        "last_scraped": "2026-12-07T14:41:07.083910"
     },
     "when to quit day job for *": {
         "extracted_intents": [
@@ -90,11 +90,11 @@
             "how to quit job after first day"
         ],
         "intent_count": 2,
-        "last_scraped": "2026-12-06T12:53:27.694925"
+        "last_scraped": "2026-12-07T14:41:07.167917"
     },
     "overcoming hesitation to start building": {
         "extracted_intents": [],
         "intent_count": 0,
-        "last_scraped": "2026-12-06T12:53:27.731836"
+        "last_scraped": "2026-12-07T14:41:07.233588"
     }
 }
