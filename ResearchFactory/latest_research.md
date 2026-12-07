@@ -1,96 +1,58 @@
-# SEO Research Signal: income control vs effort disconnect
-**Generated:** 2026-12-06 17:37:58 UTC
+# SEO Research Signal: feeling stuck in career low agency
+**Generated:** 2026-12-07 22:25:39 UTC
 **Engine:** DuckDuckGo Dual-Layer Scraper (Web + Forum Hybrid)
 ---
 
 ## 1. Web SERP Articles & Insights
 
-### 1. The disconnect between effort and value | Seth's Blog
-- **URL:** https://seths.blog/2026/08/the-disconnect-between-effort-and-value/
-- **Snippet:** Aug 5, 2026 · When developing our skills, effort is essential. But when engaging in the marketplace, I’m not sure it matters. We should be consistent about which we’re seeking to reward.
+### 1. 3 Reasons You're Stuck in a Low Agency Mindset - Nick Wignall
+- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgJy0xhCPc27_YJe6SNuLBDfaIlDzPd9SYEwnVXpkM1W4iTgAsX0mlqn7JNfnX2TX6PZ4hKn-rwehxepwmgshGh_zZ9tLtF0dOaBCMemDszcruHUtKOBRbLUFRaPL9G_VwF1bKxEJijYPypUpB37PuRxrqI4IvoMcm-Ggs694Vw4
+- **Snippet:** December 12, 2025 - Stuck in their career or job—usually a combination of unfulfilled and overwhelmed.
 
-### 2. Outcome Control vs. Effort Control ~ Future of CIO
-- **URL:** https://futureofcio.blogspot.com/2024/10/outcome-control-vs-effort-control.html
-- **Snippet:** Oct 8, 2024 · Outcome control is centered around achieving specific results with greater autonomy for agents, while effort control focuses on monitoring the actions taken to achieve those results with closer oversight.
+### 2. Stuck in Your Career? Here’s How to Build High Agency and Take Control | by Nara's Journal by Kavindu Narathota | Medium
+- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgYzFqai4uMCSoooxzmH73e-zx0Tcnrs2k6UNaRBh-YJc634IvDrks1a1Kb5dqQ2fuZ2zr6vxVrithafVw6vavvVBh9vkQgAlRmnqEcGtr0SGcXL8ZXUQQbH9IHzKM-CvXUma5pvw8eW-JIrl548qlLYROBC07lPge7-4sN5mO--Z9O__KftX2hokccOyNxTYkjAVRDl5e1-pQkcxh9cLeqEHgpfOcYXeALYq9V5tudBsW4BT3soYN7scbPGq8PU8Cw
+- **Snippet:** February 18, 2025 - If you feel stuck in a low-agency role, the good news is that agency isn’t a fixed trait; it’s a skill you can develop.
 
-### 3. Does effort increase or decrease reward valuation ...
-- **URL:** https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536
-- **Snippet:** Feb 7, 2024 · This test was conducted in an attempt to integrate two research literatures with opposite findings: Effort justification occurs when high effort leads to high reward valuation, whereas effort discounting occurs when high effort leads to low reward valuation.
+### 3. What to Do When You Feel Stuck in Your Career
+- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAg05V8Mp66AOQC_WJds8_hyrLJESi1r5e_-X1Hg_cIpcTltCxAUDZe7dJnficyV0hZFiMPcl9fwZz3eUBKL9yy3qlnSc5VEb6uQK3Varqw3XzA3jSut4w1VugaIEH0-iGntWyAm9Bl9Ku-f6OL2u7Imn8cE2yNRihniVDW5FJUq2WPyErEl2vPya9Pt8bNqLiaahbpjyjeuoKVNKYMk4GjQ8TAg
+- **Snippet:** April 22, 2026 - Fear of losing agency, which rules out good opportunities because they involve short-term constraints.
 
-### 4. Value vs. Effort Matrix: The 2x2 Prioritization Guide (2026)
-- **URL:** https://www.koji.so/docs/value-vs-effort-prioritization-matrix
-- **Snippet:** Use the value vs. effort matrix to prioritize your roadmap: the four quadrants, how to score each axis, pitfalls to avoid, and how to ground the value axis in real customer research.
+### 4. Feeling stuck in your career? Here is what to check
+- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhJmc7sWjuh7_7jYDfbquGPA-uaPdDdOHRFECiTQXnwSBuX0VEUKA3sGJy5NOdVlOiukQXXnvYOdFE46eBqNvam-xTgKwOP6dPydRzE6bxiEIwxi5rmA0LTNhzQwcmo7LOxiJNubhHG37UFmjZW-IuG9xqJ5SkKZlGEpUldVj9bk6M3ooSl7t41VZbUjn56gkyxxAP3xEjhXENZxfl2RE-dZmp16aCQ
+- **Snippet:** May 20, 2026 - Self-awareness regarding your internal drivers allows you to reclaim agency over your professional life.
 
-### 5. A comparison between the effort-reward imbalance and demand ...
-- **URL:** https://pmc.ncbi.nlm.nih.gov/articles/PMC151684/
-- **Snippet:** Because the demand/control model contains no information on the personal characteristics of the worker, using a partial effort/reward imbalance model, i.e., with the psychological measure (intrinsic demand) removed, allows for a comparison of the "objective" elements of both models.
+### 5. Why You Feel Stuck in Your Career (And What It Really Means)
+- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhTHQRD42utOQqM7SLUZwFCq6VPercwnIAcJViujFFQtQALO4ex7HyVcQLiCsGXObWOFkjq4aKQksgkeZIPT4K-Rdmrd39ApQ1oKomJPWeojszWQicJCcQHSqFn3EkolaTtoc8lIC2JtzCXgOeGvXYKUMwl05uZLHdTgscOerruJsH79FMJE09f2vYVVpIUuO4oexVxx5dxVOBdZyNXq1chio1l2sQG_sdsEN
+- **Snippet:** June 2, 2026 - You notice a subtle erosion of agency: decisions that once felt within your control now feel imposed or automatic.
 
 ---
 ## 2. Reddit Community Friction Signals
 
-### 1. Detachment vs effort : r/Stoicism - Reddit
-- **URL:** https://www.reddit.com/r/Stoicism/comments/1891fjh/detachment_vs_effort/
-- **Snippet:** I'm making my way though Marcus Aurelius and Epictetus and reading a lot about the detachment from things we can't control. To me it sounds really similar to themes in Christianity and Buddhism and I really appreciate it and think this is a great way to live through adversity.
-
-### 2. Deconstructing Work - The disconnect between work and income ...
-- **URL:** https://www.reddit.com/r/economy/comments/6bo448/deconstructing_work_the_disconnect_between_work/
-- **Snippet:** Deconstructing Work - The disconnect between work and income, societal value, and self-fulfillment
-
-### 3. Cost vs Effort : r/cissp - Reddit
-- **URL:** https://www.reddit.com/r/cissp/comments/13u184d/cost_vs_effort/
-- **Snippet:** If you spend a lot of effort securing the workstations that can access the unsupported equipment, the risk is greatly lowered. I’d say that is the part of the typical scenario not seen in the question.
-
-### 4. Out of My Control vs In My Control : r/selfreliance - Reddit
-- **URL:** https://www.reddit.com/r/selfreliance/comments/yag4nk/out_of_my_control_vs_in_my_control/
-- **Snippet:** This is to say you must control things over time by repeated mindfulness in moderation and effort. Very few things in life are like a light switch with on and off positions.
-
-### 5. Stuck financially, How do I disconnect my income from my time
-- **URL:** https://www.reddit.com/r/personalfinance/comments/f64jv5/stuck_financially_how_do_i_disconnect_my_income/
-- **Snippet:** I don't want to have to work 80+ hours a week for a decent income, and I want to disconnect my earnings from my time. Buying more properties seems like the right answer, but bought using a VA loan in Utah, and cannot do the same where I live now (Los Angeles area).
+> No Reddit community results captured.
 
 ---
 ## Raw Intelligence Context
 ```text
 === GENERAL WEB CONTEXT ===
-Title: The disconnect between effort and value | Seth's Blog
-URL: https://seths.blog/2026/08/the-disconnect-between-effort-and-value/
-Body: Aug 5, 2026 · When developing our skills, effort is essential. But when engaging in the marketplace, I’m not sure it matters. We should be consistent about which we’re seeking to reward.
+Title: 3 Reasons You're Stuck in a Low Agency Mindset - Nick Wignall
+URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgJy0xhCPc27_YJe6SNuLBDfaIlDzPd9SYEwnVXpkM1W4iTgAsX0mlqn7JNfnX2TX6PZ4hKn-rwehxepwmgshGh_zZ9tLtF0dOaBCMemDszcruHUtKOBRbLUFRaPL9G_VwF1bKxEJijYPypUpB37PuRxrqI4IvoMcm-Ggs694Vw4
+Body: December 12, 2025 - Stuck in their career or job—usually a combination of unfulfilled and overwhelmed.
 
-Title: Outcome Control vs. Effort Control ~ Future of CIO
-URL: https://futureofcio.blogspot.com/2024/10/outcome-control-vs-effort-control.html
-Body: Oct 8, 2024 · Outcome control is centered around achieving specific results with greater autonomy for agents, while effort control focuses on monitoring the actions taken to achieve those results with closer oversight.
+Title: Stuck in Your Career? Here’s How to Build High Agency and Take Control | by Nara's Journal by Kavindu Narathota | Medium
+URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgYzFqai4uMCSoooxzmH73e-zx0Tcnrs2k6UNaRBh-YJc634IvDrks1a1Kb5dqQ2fuZ2zr6vxVrithafVw6vavvVBh9vkQgAlRmnqEcGtr0SGcXL8ZXUQQbH9IHzKM-CvXUma5pvw8eW-JIrl548qlLYROBC07lPge7-4sN5mO--Z9O__KftX2hokccOyNxTYkjAVRDl5e1-pQkcxh9cLeqEHgpfOcYXeALYq9V5tudBsW4BT3soYN7scbPGq8PU8Cw
+Body: February 18, 2025 - If you feel stuck in a low-agency role, the good news is that agency isn’t a fixed trait; it’s a skill you can develop.
 
-Title: Does effort increase or decrease reward valuation ...
-URL: https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536
-Body: Feb 7, 2024 · This test was conducted in an attempt to integrate two research literatures with opposite findings: Effort justification occurs when high effort leads to high reward valuation, whereas effort discounting occurs when high effort leads to low reward valuation.
+Title: What to Do When You Feel Stuck in Your Career
+URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAg05V8Mp66AOQC_WJds8_hyrLJESi1r5e_-X1Hg_cIpcTltCxAUDZe7dJnficyV0hZFiMPcl9fwZz3eUBKL9yy3qlnSc5VEb6uQK3Varqw3XzA3jSut4w1VugaIEH0-iGntWyAm9Bl9Ku-f6OL2u7Imn8cE2yNRihniVDW5FJUq2WPyErEl2vPya9Pt8bNqLiaahbpjyjeuoKVNKYMk4GjQ8TAg
+Body: April 22, 2026 - Fear of losing agency, which rules out good opportunities because they involve short-term constraints.
 
-Title: Value vs. Effort Matrix: The 2x2 Prioritization Guide (2026)
-URL: https://www.koji.so/docs/value-vs-effort-prioritization-matrix
-Body: Use the value vs. effort matrix to prioritize your roadmap: the four quadrants, how to score each axis, pitfalls to avoid, and how to ground the value axis in real customer research.
+Title: Feeling stuck in your career? Here is what to check
+URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhJmc7sWjuh7_7jYDfbquGPA-uaPdDdOHRFECiTQXnwSBuX0VEUKA3sGJy5NOdVlOiukQXXnvYOdFE46eBqNvam-xTgKwOP6dPydRzE6bxiEIwxi5rmA0LTNhzQwcmo7LOxiJNubhHG37UFmjZW-IuG9xqJ5SkKZlGEpUldVj9bk6M3ooSl7t41VZbUjn56gkyxxAP3xEjhXENZxfl2RE-dZmp16aCQ
+Body: May 20, 2026 - Self-awareness regarding your internal drivers allows you to reclaim agency over your professional life.
 
-Title: A comparison between the effort-reward imbalance and demand ...
-URL: https://pmc.ncbi.nlm.nih.gov/articles/PMC151684/
-Body: Because the demand/control model contains no information on the personal characteristics of the worker, using a partial effort/reward imbalance model, i.e., with the psychological measure (intrinsic demand) removed, allows for a comparison of the "objective" elements of both models.
+Title: Why You Feel Stuck in Your Career (And What It Really Means)
+URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhTHQRD42utOQqM7SLUZwFCq6VPercwnIAcJViujFFQtQALO4ex7HyVcQLiCsGXObWOFkjq4aKQksgkeZIPT4K-Rdmrd39ApQ1oKomJPWeojszWQicJCcQHSqFn3EkolaTtoc8lIC2JtzCXgOeGvXYKUMwl05uZLHdTgscOerruJsH79FMJE09f2vYVVpIUuO4oexVxx5dxVOBdZyNXq1chio1l2sQG_sdsEN
+Body: June 2, 2026 - You notice a subtle erosion of agency: decisions that once felt within your control now feel imposed or automatic.
 
 === REDDIT FRICTION CONTEXT ===
-Title: Detachment vs effort : r/Stoicism - Reddit
-URL: https://www.reddit.com/r/Stoicism/comments/1891fjh/detachment_vs_effort/
-Body: I'm making my way though Marcus Aurelius and Epictetus and reading a lot about the detachment from things we can't control. To me it sounds really similar to themes in Christianity and Buddhism and I really appreciate it and think this is a great way to live through adversity.
-
-Title: Deconstructing Work - The disconnect between work and income ...
-URL: https://www.reddit.com/r/economy/comments/6bo448/deconstructing_work_the_disconnect_between_work/
-Body: Deconstructing Work - The disconnect between work and income, societal value, and self-fulfillment
-
-Title: Cost vs Effort : r/cissp - Reddit
-URL: https://www.reddit.com/r/cissp/comments/13u184d/cost_vs_effort/
-Body: If you spend a lot of effort securing the workstations that can access the unsupported equipment, the risk is greatly lowered. I’d say that is the part of the typical scenario not seen in the question.
-
-Title: Out of My Control vs In My Control : r/selfreliance - Reddit
-URL: https://www.reddit.com/r/selfreliance/comments/yag4nk/out_of_my_control_vs_in_my_control/
-Body: This is to say you must control things over time by repeated mindfulness in moderation and effort. Very few things in life are like a light switch with on and off positions.
-
-Title: Stuck financially, How do I disconnect my income from my time
-URL: https://www.reddit.com/r/personalfinance/comments/f64jv5/stuck_financially_how_do_i_disconnect_my_income/
-Body: I don't want to have to work 80+ hours a week for a decent income, and I want to disconnect my earnings from my time. Buying more properties seems like the right answer, but bought using a VA loan in Utah, and cannot do the same where I live now (Los Angeles area).
-
 ```
