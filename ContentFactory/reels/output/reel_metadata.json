@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-07T01:36:20.936032+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "theme": "protocol",
-  "design_id": "studio_blueprint",
+  "generated_at_utc": "2026-12-07T03:14:31.157958+00:00",
+  "product": "The Compression System",
+  "theme": "compression",
+  "design_id": "terminal_monolith",
   "cta_mode": "comment_fm",
-  "angle_id": "proto_busywork_math",
-  "hook_style": "contrarian_truth",
+  "angle_id": "comp_tweak_trap",
+  "hook_style": "cost_of_inaction",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 17.49,
+  "duration_sec": 21.79,
   "fps": 30,
   "script": {
-    "hookText": "Staring at your to\u2011do list for ten hours feels endless.",
-    "lockInText": "But a single 90\u2011minute block can move you ahead.",
-    "point1": "Reserve a quiet 90\u2011minute slot every morning.",
-    "point2": "Work on one core goal until the timer hits zero.",
-    "point3": "Log each block in the 30\u2011day tracker.",
-    "takeawayText": "If you can own your first 90 minutes, the rest follows.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "Endless tweaking is quietly killing your digital product.",
+    "lockInText": "Every week you polish colours and tech, someone else ships first.",
+    "point1": "Cut the bloat and build only what solves the core bottleneck.",
+    "point2": "Follow one simple offer structure from rough idea to asset.",
+    "point3": "Put a real offer in front of buyers before overthinking hits.",
+    "takeawayText": "Save this: clarity comes from shipping version one, not staring at a blank doc.",
+    "footerLabel": "Comment FM for The Compression System."
   }
 }
