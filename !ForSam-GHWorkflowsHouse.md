@@ -1,6 +1,3 @@
-matrix_compiler.py file created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac]
-What it does for me: [It builds your hub page (/tools/index.html), compiles each interactive utility (/tools/<slug>/index.html) in your dark charcoal & vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates sitemap.xml and robots.txt:], the latest upgrades come from AI Studio chat name: [Demand Harvestor and Matrix Compiler Work], link: [https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U]
-
 traffic_harvester.yml filed created in Gemini chat: [https://gemini.google.com/app/08d3d27b91c02dac]
 
 
@@ -129,7 +126,7 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 ### `matrix_compiler.py`
 * **Purpose:** Builds the hub page (`/tools/index.html`), compiles each interactive utility (`/tools/<slug>/index.html`) in a dark charcoal and vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates `sitemap.xml` and `robots.txt`.
-* **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Origin:** [Gemini Chat - Traffic Harvesting Loop (1) - Initial Setup](https://gemini.google.com/app/08d3d27b91c02dac)
 * **First Upgrade:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 * **Latest Upgrades:** [AI Studio — Latest Matrix Compiler update and New guardrails](https://aistudio.google.com/prompts/1l0Wi4OKx-v1O5zEYH-c75-0-51VHAYyE)
 
@@ -184,9 +181,9 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 ## Workflow & Base Repository UI
 
 ### `traffic_harvester.yml`
-* **Origin:** [Gemini Chat](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Origin:** [Gemini Chat - Traffic Harvesting Loop (1) - Initial Setup](https://gemini.google.com/app/08d3d27b91c02dac)
 * **Origin:** [AI Studio — Demand Harvestor and Matrix Compiler Work] (https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
-* **Latest Codebase:** [Gemini Chat](https://gemini.google.com/app/59da50cd0d185859)
+* **Latest Codebase:** [Gemini Chat - Growth Strategy for FMMediaEnterprises](https://gemini.google.com/app/59da50cd0d185859)
 
 ### `content_hub.html` (Repo Root)
 * **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
