@@ -1,9 +1,9 @@
-name: Autonomous Video Reel Engine (Every 2 Hours)
+name: Autonomous Video Reel Engine (Every Hour)
 
 on:
   workflow_dispatch:
   schedule:
-    - cron: '30 */2 * * *'
+    - cron: '0 * * * *'
 
 jobs:
   run-reel-pipeline:
