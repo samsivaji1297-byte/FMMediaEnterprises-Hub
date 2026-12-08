@@ -7,14 +7,18 @@ import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 
-# Focused domain seeds aligned with $27 Mental Sovereignty Framework & $197 The Compression System
+# Focused domain seeds aligned with mindset, focus, habits, solo execution, and solo-operator leverage
 SEED_TOPICS = [
     "self improvement",
     "masculinity discipline",
     "mindset shift",
     "self recognition",
     "mental sovereignty",
-    "personal finance",
+    "90 minute deep work",
+    "execution bottleneck",
+    "context switching focus",
+    "solo execution yield",
+    "personal finance runway",
     "financial runway",
     "wealth building",
     "dopamine detox",
@@ -39,7 +43,8 @@ INTENT_MODIFIERS = [
 
 ALPHABET_SWEEP = ["", " a", " c", " f", " m", " p", " s", " w"]
 
-# Hard blocklist for informational definitions, finance admin/tax/accounting, spreadsheets, coding tutorials, and clinical/B2B noise
+# Hard blocklist for informational definitions, corporate HR/enterprise management, medical/clinical therapy,
+# crypto/gambling, finance admin/tax/accounting, spreadsheets, coding tutorials, and unrelated consumer queries
 BLOCKED_PHRASES = [
     "what is ",
     "who is ",
@@ -48,6 +53,30 @@ BLOCKED_PHRASES = [
     "meaning of",
     "psychiatry",
     "psychiatric",
+    "therapy",
+    "therapeutic",
+    "counseling",
+    "counselling",
+    "counselor",
+    "counsellor",
+    "psychologist",
+    "psychology degree",
+    "clinical",
+    "adhd",
+    "autism",
+    "ptsd",
+    "bipolar",
+    "medication",
+    "antidepressant",
+    "mental illness",
+    "disorder",
+    "depression",
+    "anxiety treatment",
+    "doctor",
+    "hospital",
+    "patient",
+    "rehab",
+    "addiction treatment",
     "phone number",
     "caller id",
     "diagnosis",
@@ -64,6 +93,42 @@ BLOCKED_PHRASES = [
     "car tracker",
     "payroll",
     "hr software",
+    "hr policy",
+    "hr department",
+    "human resources",
+    "employee",
+    "employees",
+    "team management",
+    "team productivity",
+    "team building",
+    "remote team",
+    "agile team",
+    "sprint retrospective",
+    "scrum",
+    "enterprise",
+    "workforce",
+    "staffing",
+    "onboarding",
+    "recruiting",
+    "hiring",
+    "performance review",
+    "okr",
+    "kpi dashboard",
+    "timesheet",
+    "time sheet",
+    "project management software",
+    "management software",
+    "middle management",
+    "manager training",
+    "team manager",
+    "hr manager",
+    "project manager",
+    "account manager",
+    "sales manager",
+    "company culture",
+    "org chart",
+    "meeting agenda",
+    "corporate",
     "veterans",
     "amazon price",
     "price drop",
@@ -98,13 +163,71 @@ BLOCKED_PHRASES = [
     "dropshipping",
     "amazon fba",
     "credit score",
+    "credit card",
     "mortgage",
-    "student loan"
+    "student loan",
+    "car loan",
+    "auto loan",
+    "car insurance",
+    "real estate",
+    "401k",
+    "roth ira",
+    "retirement",
+    "crypto",
+    "cryptocurrency",
+    "bitcoin",
+    "ethereum",
+    "solana",
+    "blockchain",
+    "altcoin",
+    "memecoin",
+    "airdrop",
+    "staking",
+    "forex",
+    "day trading",
+    "swing trading",
+    "options trading",
+    "trading bot",
+    "sports betting",
+    "betting",
+    "gambling",
+    "casino",
+    "poker",
+    "roulette",
+    "blackjack",
+    "lottery",
+    "parlay",
+    "draftkings",
+    "fanduel",
+    "wedding",
+    "vacation",
+    "flight",
+    "hotel",
+    "grocery",
+    "recipe",
+    "cooking",
+    "calorie",
+    "weight loss",
+    "diet plan",
+    "workout",
+    "gym routine",
+    "dating",
+    "horoscope",
+    "astrology",
+    "video game",
+    "gaming",
+    "minecraft",
+    "fortnite",
+    "shopify store",
+    "etsy shop"
 ]
 
 WORD_BOUNDARY_BLOCKS = {
     "excel", "python", "espr", "apa", "gps", "for act", "act test", "sat test",
-    "irs", "llc", "tax", "statement", "filing", "invoice", "contract", "agreement"
+    "irs", "llc", "tax", "statement", "filing", "invoice", "contract", "agreement",
+    "hr", "b2b", "crm", "erp", "saas", "okr", "team", "teams", "scrum", "clinic",
+    "ocd", "btc", "eth", "nft", "defi", "web3", "bet", "odds", "slots",
+    "keto", "diet", "rent", "gym", "pet", "dog", "cat", "ira"
 }
 
 # Navigational, login/account, URL/domain lookup, brand/scam check, and unrelated third-party brand noise
@@ -175,10 +298,11 @@ ACTIONABLE_METRIC_TOKENS = {
     "fee", "fees", "runway", "burn", "pricing", "revenue", "income",
     "savings", "payoff", "budget", "detox", "overthinking", "procrastination",
     "composure", "execution", "bandwidth", "margin", "velocity", "sales",
-    "monetization", "conversion", "surplus", "buffer", "quit"
+    "monetization", "conversion", "surplus", "buffer", "quit", "yield",
+    "bottleneck", "sprint", "switching", "productivity"
 }
 
-# Unambiguous domain anchors aligned with the four core utility pillars
+# Unambiguous domain anchors strictly locked to mindset, focus, habits, solo execution, and solo-operator leverage
 REQUIRED_DOMAIN_ANCHORS = [
     "self improvement",
     "self-improvement",
@@ -192,28 +316,33 @@ REQUIRED_DOMAIN_ANCHORS = [
     "dopamine",
     "habit",
     "focus",
+    "lose focus",
     "deep work",
-    "personal finance",
-    "wealth",
-    "savings",
-    "net worth",
+    "90 minute",
+    "90-minute",
+    "mid-sprint",
+    "sprint planner",
+    "execution yield",
+    "execution bottleneck",
+    "context switching",
+    "productivity diagnostic",
+    "solo execution",
+    "personal finance runway",
+    "wealth building",
+    "savings runway",
     "financial runway",
-    "budget",
-    "debt payoff",
     "digital product",
     "gumroad",
     "solo business",
     "solo operator",
-    "creator",
+    "creator income",
     "side hustle",
     "monetization",
     "notion template pricing",
     "how many sales",
-    "creator income",
     "solo founder",
     "burn rate",
     "freelance runway",
-    "savings runway",
     "months of runway",
     "quit job savings",
     "procrastination",
@@ -320,7 +449,7 @@ ARCHETYPE_TEMPLATES = {
     },
     "sovereignty_diagnostic": {
         "formula_mode": "readiness_score",
-        "bridge_offer": "sovereignty",
+        "bridge_offer": "compression",
         "inputs": [
             {"id": "inp1", "label": "Self-Directed Standards vs External Validation (1-100)", "min": 1, "max": 100, "default": 58, "unit": "/100", "weight": 1.25},
             {"id": "inp2", "label": "Impulse & Dopamine Control Under Stress (1-100)", "min": 1, "max": 100, "default": 52, "unit": "/100", "weight": 1.15},
@@ -537,7 +666,7 @@ def is_niche_relevant(text):
 def fetch_json_with_status(url, headers=None, timeout=10):
     req = urllib.request.Request(
         url,
-        headers=headers or {"User-Agent": "Mozilla/5.0 (compatible; FMMediaIntentHarvester/2.3)"}
+        headers=headers or {"User-Agent": "Mozilla/5.0 (compatible; FMMediaIntentHarvester/2.4)"}
     )
     try:
         with urllib.request.urlopen(req, timeout=timeout) as resp:
@@ -606,6 +735,14 @@ AUTOCOMPLETE_ARCHETYPE_PROBES = {
         "freelance runway"
     ],
     "execution_audit": [
+        "90 minute deep work block",
+        "90 minute execution yield",
+        "execution bottleneck calculator",
+        "why do I lose focus mid-sprint",
+        "solo founder execution yield",
+        "deep work sprint planner",
+        "context switching focus cost",
+        "solo operator productivity diagnostic",
         "dopamine detox tracker",
         "deep work hours calculator",
         "focus score test",
@@ -811,22 +948,39 @@ def _parse_json_loose(raw_text):
 
 def _pick_archetype(text, idx):
     low = text.lower()
-    if any(k in low for k in ["gumroad", "digital product", "sell", "sales", "pricing", "revenue", "launch", "offer", "monetization", "side hustle", "solo business", "solo operator", "creator", "notion template"]):
+    if any(k in low for k in ["gumroad", "digital product", "sell", "sales", "pricing", "revenue", "launch", "offer", "monetization", "side hustle", "creator income", "notion template", "how many sales"]):
         return "revenue_calculator"
     if any(k in low for k in ["personal finance", "wealth", "savings", "net worth", "budget", "debt", "runway", "burn rate", "quit job", "freelance"]):
         return "financial_runway"
-    if any(k in low for k in ["focus", "dopamine", "habit", "deep work", "productivity", "workflow", "routine", "execution", "procrastination", "distraction"]):
+    if any(k in low for k in ["focus", "dopamine", "habit", "deep work", "90 minute", "90-minute", "sprint", "mid-sprint", "productivity", "workflow", "routine", "execution", "bottleneck", "context switching", "procrastination", "distraction"]):
         return "execution_audit"
     if any(k in low for k in ["mindset", "sovereignty", "recognition", "masculin", "discipline", "self improvement", "self-improvement", "emotional control", "overthinking", "self mastery", "self-mastery", "composure"]):
         return "sovereignty_diagnostic"
+    if any(k in low for k in ["solo business", "solo operator", "creator"]):
+        return "revenue_calculator"
     return ARCHETYPE_ORDER[idx % len(ARCHETYPE_ORDER)]
 
 
 def _sanitize_slug(raw_slug, fallback_text):
     candidate = raw_slug or fallback_text or "diagnostic-tool"
     slug = re.sub(r"[^a-z0-9]+", "-", str(candidate).lower()).strip("-")
-    slug = re.sub(r"^how-to-", "", slug).strip("-")
+    slug = re.sub(r"^(?:how-to|why-do|why-am|how-do|how-can)-", "", slug).strip("-")
     return slug[:60].strip("-") or "diagnostic-tool"
+
+
+def _is_execution_focus_mindset_utility(util, archetype):
+    if archetype in ("execution_audit", "sovereignty_diagnostic"):
+        return True
+    combined = f"{util.get('slug', '')} {util.get('title', '')} {util.get('target_query', '')}".lower()
+    return any(
+        kw in combined
+        for kw in (
+            "execution", "focus", "habit", "deep work", "sprint", "mindset",
+            "discipline", "sovereignty", "bottleneck", "context switching",
+            "productivity", "dopamine", "overthinking", "procrastination",
+            "composure", "self recognition", "self-recognition", "self mastery"
+        )
+    )
 
 
 def _enrich_utility(raw_util, idx):
@@ -838,11 +992,22 @@ def _enrich_utility(raw_util, idx):
     tpl = ARCHETYPE_TEMPLATES[archetype]
     util["archetype"] = archetype
     util["formula_mode"] = tpl["formula_mode"]
-    util["bridge_offer"] = tpl["bridge_offer"]
     util["slug"] = _sanitize_slug(util.get("slug", ""), util.get("title", "") or util.get("target_query", ""))
-    util["title"] = str(util.get("title") or "Interactive Utility").strip()[:110]
-    util["target_query"] = str(util.get("target_query") or util["title"]).strip()[:100]
-    util["meta_description"] = str(util.get("meta_description") or f"Interactive diagnostic and calibrated action protocol for {util['target_query']}.").strip()[:155]
+    util["title"] = re.sub(r"\s+", " ", str(util.get("title") or "Interactive Utility")).strip()[:110]
+    util["target_query"] = re.sub(r"\s+", " ", str(util.get("target_query") or util["title"])).strip()[:100]
+    util["meta_description"] = re.sub(
+        r"\s+",
+        " ",
+        str(util.get("meta_description") or f"Interactive diagnostic and calibrated action protocol for {util['target_query']}.")
+    ).strip()[:155]
+
+    raw_bridge = str(util.get("bridge_offer") or "").strip().lower()
+    if raw_bridge in ("compression", "sovereignty"):
+        util["bridge_offer"] = raw_bridge
+    elif _is_execution_focus_mindset_utility(util, archetype):
+        util["bridge_offer"] = "compression"
+    else:
+        util["bridge_offer"] = tpl["bridge_offer"]
 
     raw_inputs = util.get("inputs")
     if not isinstance(raw_inputs, list) or len(raw_inputs) < 3:
@@ -867,7 +1032,7 @@ def _enrich_utility(raw_util, idx):
     for tier in ("low", "mid", "high"):
         steps = raw_protocols.get(tier)
         if isinstance(steps, list) and len([s for s in steps if str(s).strip()]) >= 2:
-            normalized_protocols[tier] = [str(s).strip() for s in steps[:3]]
+            normalized_protocols[tier] = [re.sub(r"\s+", " ", str(s)).strip() for s in steps[:3]]
         else:
             normalized_protocols[tier] = list(tpl["protocols"][tier])
     util["protocols"] = normalized_protocols
@@ -878,7 +1043,7 @@ def _enrich_utility(raw_util, idx):
             f"spot your primary bottleneck, and generate a calibrated action protocol."
         )
     else:
-        util["direct_answer"] = str(util["direct_answer"]).strip()
+        util["direct_answer"] = re.sub(r"\s+", " ", str(util["direct_answer"])).strip()
 
     return util
 
@@ -888,7 +1053,7 @@ def _build_query_utility(query, idx, forced_archetype=None):
         return None
     cleaned = "".join(ch if ch.isalnum() or ch == " " else " " for ch in str(query).lower()).strip()
     words = [w for w in cleaned.split() if len(w) > 1]
-    if words[:2] == ["how", "to"]:
+    if words[:2] in (["how", "to"], ["why", "do"], ["why", "am"], ["how", "do"], ["how", "can"]):
         words = words[2:]
     if len(words) < 2:
         return None
@@ -920,7 +1085,8 @@ def _build_query_utility(query, idx, forced_archetype=None):
         "title": f"{base_title}: {suffix_label}",
         "target_query": str(query)[:85],
         "meta_description": f"Interactive {suffix_label.lower()} and dynamic action protocol for {str(query)[:85]}.",
-        "archetype": archetype
+        "archetype": archetype,
+        "bridge_offer": "compression" if archetype in ("execution_audit", "sovereignty_diagnostic", "revenue_calculator") else "sovereignty"
     }, idx)
 
 
@@ -1047,6 +1213,8 @@ def _is_candidate_low_intent_or_vague(util, slug):
         return "low-intent/navigational slug"
     if is_low_intent_or_navigational(util.get("target_query", "")) or is_low_intent_or_navigational(util.get("title", "")):
         return "low-intent/navigational query or title"
+    if not is_niche_relevant(f"{util.get('title', '')} {util.get('target_query', '')}"):
+        return "off-niche candidate outside mindset, focus, habits, solo execution, and solo-operator leverage"
     if is_vague_or_generic_slug(slug):
         return "vague/generic slug lacking diagnostic or calculator specificity"
     return None
@@ -1256,19 +1424,19 @@ def filter_with_groq(raw_candidates, existing_slugs=None):
         if existing_preview else ""
     )
 
-    prompt = f"""You are a programmatic SEO and buyer-intent architect for a self-improvement, masculinity, mindset, personal finance, and solo-operator brand pointing toward two flagship offers: $27 Mental Sovereignty Framework ("sovereignty") and $197 The Compression System ("compression").
+    prompt = f"""You are a programmatic SEO and buyer-intent architect strictly focused on mindset, focus, habits, solo execution, and solo-operator leverage, pointing toward two flagship offers: $197 The Compression System ("compression") and $27 Mental Sovereignty Framework ("sovereignty").
 Analyze these raw search & buyer-intent signals:
 {json.dumps(filtered_pool, indent=2)}
 
 RULES:
-1. DISCARD generic informational definitions ("what is...", "how to..."), login/account/profile/dashboard/URL/domain lookups (e.g., gumroad-com, sign-in), brand/scam checks, unrelated third-party brands (eBay, McDonald's, Amazon, etc.), accounting/tax/invoice/contract forms, Excel/spreadsheet/Python templates, vehicle GPS trackers, B2B payroll/HR software, and clinical/medical queries.
-2. KEEP ONLY high-intent user/buyer queries that justify a standalone interactive tool across 4 distinct archetypes:
-   - "sovereignty_diagnostic" (mindset, self-recognition, masculinity, discipline, emotional control -> bridge_offer: "sovereignty")
-   - "financial_runway" (personal finance, burn rate, savings buffer, wealth leverage -> bridge_offer: "sovereignty")
+1. DISCARD generic informational definitions ("what is...", "how to..."), login/account/profile/dashboard/URL/domain lookups (e.g., gumroad-com, sign-in), brand/scam checks, corporate HR/enterprise team management, medical/clinical therapy, crypto/gambling, unrelated consumer queries, unrelated third-party brands (eBay, McDonald's, Amazon, etc.), accounting/tax/invoice/contract forms, Excel/spreadsheet/Python templates, and vehicle GPS trackers.
+2. KEEP ONLY high-intent solo-operator & self-mastery queries that justify a standalone interactive tool across 4 distinct archetypes:
+   - "execution_audit" (90-minute deep work blocks, sprint focus, context switching, execution bottlenecks, habits -> bridge_offer: "compression")
+   - "sovereignty_diagnostic" (mindset, self-recognition, masculinity, discipline, emotional control -> bridge_offer: "compression")
    - "revenue_calculator" (digital products, pricing, Gumroad launches, solo monetization -> bridge_offer: "compression")
-   - "execution_audit" (time wasted, focus, dopamine control, workflow bottlenecks -> bridge_offer: "compression")
+   - "financial_runway" (solo founder burn rate, savings runway, independent leverage -> bridge_offer: "sovereignty")
 3. Distribute 12 to 16 tools EVENLY across all 4 archetypes (3 to 4 per archetype — do NOT let any single archetype dominate). Use specific, descriptive tool-style slugs ending in calculator, scorecard, audit, diagnostic, analyzer, or planner (never vague bare phrases like "wealth-financial" and never start a slug with "how-to-").
-4. For each tool, write a sharp 1-sentence "direct_answer" that immediately answers the user's underlying question, plus tailored "low", "mid", and "high" action protocols (3 steps each).{existing_block}
+4. For each tool, write a sharp 1-sentence "direct_answer" that immediately answers the user's underlying question, plus tailored "low", "mid", and "high" action protocols (3 steps each). Default "bridge_offer" to "compression" for execution, focus, mindset, and solo monetization utilities.{existing_block}
 
 Return ONLY valid JSON:
 {{
@@ -1278,9 +1446,9 @@ Return ONLY valid JSON:
       "title": "Distinct Tool Title",
       "target_query": "exact buyer or user query",
       "meta_description": "Under 155 chars description",
-      "archetype": "sovereignty_diagnostic",
+      "archetype": "execution_audit",
       "direct_answer": "Direct plain-English answer to the user's question.",
-      "bridge_offer": "sovereignty",
+      "bridge_offer": "compression",
       "protocols": {{
         "low": ["Low tier step 1", "Low tier step 2", "Low tier step 3"],
         "mid": ["Mid tier step 1", "Mid tier step 2", "Mid tier step 3"],
@@ -1294,7 +1462,7 @@ Return ONLY valid JSON:
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
-        "User-Agent": "Mozilla/5.0 (compatible; FMMediaIntentHarvester/2.3)"
+        "User-Agent": "Mozilla/5.0 (compatible; FMMediaIntentHarvester/2.4)"
     }
 
     models_to_try = _resolve_groq_models(headers)
