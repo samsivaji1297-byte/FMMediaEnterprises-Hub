@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-08T02:44:23.588465Z",
-  "count": 36,
+  "updated_at": "2026-12-08T12:59:28.682240Z",
+  "count": 39,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -2017,6 +2017,177 @@
         }
       ],
       "created_at": "2026-12-08T02:44:23.587697Z"
+    },
+    {
+      "slug": "self-improvement-seminars-diagnostic",
+      "title": "Self Improvement Seminars: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "self improvement seminars",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement seminars.",
+      "archetype": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in—channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement seminars', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-08T12:59:28.681240Z"
+    },
+    {
+      "slug": "gumroad-revenue-planner",
+      "title": "Gumroad Revenue Planner",
+      "target_query": "digital product price tag",
+      "meta_description": "Plan pricing, volume, and fees for a Gumroad launch to hit target revenue.",
+      "archetype": "revenue_calculator",
+      "direct_answer": "To net $5,000 on Gumroad after a 10% fee, you need $5,556 in gross sales (e.g., 278 units at $20 each).",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Choose a base price for your product.",
+          "Calculate Gumroad’s 10% fee plus transaction costs.",
+          "Determine the number of sales needed for your revenue goal."
+        ],
+        "mid": [
+          "Test three price points (low, medium, high) with a 48‑hour flash sale.",
+          "Track conversion rates and adjust the price to the highest ROI.",
+          "Add a $5‑$10 upsell to increase average order value."
+        ],
+        "high": [
+          "Bundle multiple products into a tiered package.",
+          "Implement an affiliate program to expand reach.",
+          "Automate email follow‑ups that upsell to a premium membership."
+        ]
+      },
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-08T12:59:28.681240Z"
+    },
+    {
+      "slug": "leverage-leap-planner",
+      "title": "Leverage Leap Planner",
+      "target_query": "solo operator leverage",
+      "meta_description": "Map out high‑leverage activities that multiply your output without extra time.",
+      "archetype": "financial_runway",
+      "direct_answer": "Focusing on productized services and automated sales funnels can increase revenue 3‑5× while keeping work hours constant.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "List current activities and rank them by revenue impact.",
+          "Identify one low‑impact task to delegate or drop.",
+          "Allocate the freed time to a high‑impact activity."
+        ],
+        "mid": [
+          "Create a repeatable SOP for your highest‑impact service.",
+          "Package the SOP into a digital product or subscription.",
+          "Set up an automated email funnel to sell the package."
+        ],
+        "high": [
+          "Hire a virtual assistant to handle customer support.",
+          "Scale the product through affiliate partnerships.",
+          "Track ROI monthly and reinvest profits into further automation."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-08T12:59:28.681240Z"
     }
   ]
 }
