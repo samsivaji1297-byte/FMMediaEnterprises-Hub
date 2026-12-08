@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-08T07:46:03.701486+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "theme": "protocol",
-  "design_id": "studio_blueprint",
-  "cta_mode": "comment_fm",
-  "angle_id": "proto_streak_break",
-  "hook_style": "diagnostic_pain",
+  "generated_at_utc": "2026-12-08T08:08:45.269181+00:00",
+  "product": "The Compression System",
+  "theme": "compression",
+  "design_id": "terminal_monolith",
+  "cta_mode": "bio",
+  "angle_id": "comp_overresearch_sprint",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 18.32,
+  "duration_sec": 19.94,
   "fps": 30,
   "script": {
-    "hookText": "Why most people quit after four days of self-improvement.",
-    "lockInText": "Because you can't see the progress you made today.",
-    "point1": "Grab a simple 90-minute slot each day.",
-    "point2": "Write down exactly what you accomplish in that block.",
-    "point3": "Mark the day on a calendar and watch your streak grow.",
-    "takeawayText": "Save this: 30 days of proof turns your routine into identity.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "Stop wasting weeks on endless product research.",
+    "lockInText": "All that time wasted means you\u2019re still stuck with no launch.",
+    "point1": "Choose one core problem and sprint to a prototype.",
+    "point2": "Map fixes into three clear, executable steps.",
+    "point3": "Build, package, and launch a single checkout link.",
+    "takeawayText": "Speed outpaces perfection-ship a 90-minute offer before perfection drags you down.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
