@@ -123,8 +123,9 @@ content_hub.html that sits at the base repo, latest code base came from this Gem
 
 ### `matrix_compiler.py`
 * **Purpose:** Builds the hub page (`/tools/index.html`), compiles each interactive utility (`/tools/<slug>/index.html`) in a dark charcoal and vibrant blue aesthetic with JSON-LD schema and internal cross-links, and regenerates `sitemap.xml` and `robots.txt`.
-* **Origin:** [Gemini Chat - Traffic Harvesting Loop (1) - Initial Setup](https://gemini.google.com/app/08d3d27b91c02dac)
-* **First Upgrade:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
+* **Origin:** [Gemini Chat - Distribution Monopolisation](https://gemini.google.com/app/39dfa3bbb41e8786)
+* **First Upgrade:** [Gemini Chat - Traffic Harvesting Loop (1) - Initial Setup](https://gemini.google.com/app/08d3d27b91c02dac)
+* **Second Upgrade:** [AI Studio — Demand Harvestor and Matrix Compiler Work](https://aistudio.google.com/prompts/1acUOwJVY4aF245sKmerA4pmrQDd_Xg8U)
 * **Latest Upgrades:** [AI Studio — Latest Matrix Compiler update and New guardrails](https://aistudio.google.com/prompts/1l0Wi4OKx-v1O5zEYH-c75-0-51VHAYyE)
 
 
