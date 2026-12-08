@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-08T08:08:45.269181+00:00",
-  "product": "The Compression System",
-  "theme": "compression",
-  "design_id": "terminal_monolith",
-  "cta_mode": "bio",
-  "angle_id": "comp_overresearch_sprint",
+  "generated_at_utc": "2026-12-08T21:19:49.142083+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "theme": "protocol",
+  "design_id": "obsidian_kinetic",
+  "cta_mode": "comment_fm",
+  "angle_id": "proto_motivation_trap",
   "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.94,
+  "duration_sec": 19.61,
   "fps": 30,
   "script": {
-    "hookText": "Stop wasting weeks on endless product research.",
-    "lockInText": "All that time wasted means you\u2019re still stuck with no launch.",
-    "point1": "Choose one core problem and sprint to a prototype.",
-    "point2": "Map fixes into three clear, executable steps.",
-    "point3": "Build, package, and launch a single checkout link.",
-    "takeawayText": "Speed outpaces perfection-ship a 90-minute offer before perfection drags you down.",
-    "footerLabel": "Link in bio for The Compression System."
+    "hookText": "Feeling stuck because motivation never sticks for months.",
+    "lockInText": "You\u2019ll lose progress if you keep waiting for a spark.",
+    "point1": "Book a 90-minute slot on your calendar now.",
+    "point2": "Close all distracting tabs and focus on one priority.",
+    "point3": "Mark the day completed in your 30-day tracker.",
+    "takeawayText": "Save this: motivation is fleeting; discipline is the 90-minute grind daily.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
