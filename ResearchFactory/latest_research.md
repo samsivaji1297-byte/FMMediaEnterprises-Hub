@@ -1,28 +1,28 @@
 # SEO Research Signal: feeling stuck in career low agency
-**Generated:** 2026-12-07 22:25:39 UTC
+**Generated:** 2026-12-08 21:07:32 UTC
 **Engine:** DuckDuckGo Dual-Layer Scraper (Web + Forum Hybrid)
 ---
 
 ## 1. Web SERP Articles & Insights
 
 ### 1. 3 Reasons You're Stuck in a Low Agency Mindset - Nick Wignall
-- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgJy0xhCPc27_YJe6SNuLBDfaIlDzPd9SYEwnVXpkM1W4iTgAsX0mlqn7JNfnX2TX6PZ4hKn-rwehxepwmgshGh_zZ9tLtF0dOaBCMemDszcruHUtKOBRbLUFRaPL9G_VwF1bKxEJijYPypUpB37PuRxrqI4IvoMcm-Ggs694Vw4
+- **URL:** /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDngJYvSp6qNLT8B-2_1hwlqssI95vylvoPEHGaEj_9yO9NuEBXbfwFfojCqCfX4U71o7P6-hLnxz2Vrs94CwMF_o0AeikvISsU6wGBqAj2v33haKWAutA5k4q2xIlrQLq5V0nLxYJm8HgXsY73Kj_8HJphspcCpuBgRauz5_c9ZAw
 - **Snippet:** December 12, 2025 - Stuck in their career or job—usually a combination of unfulfilled and overwhelmed.
 
 ### 2. Stuck in Your Career? Here’s How to Build High Agency and Take Control | by Nara's Journal by Kavindu Narathota | Medium
-- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgYzFqai4uMCSoooxzmH73e-zx0Tcnrs2k6UNaRBh-YJc634IvDrks1a1Kb5dqQ2fuZ2zr6vxVrithafVw6vavvVBh9vkQgAlRmnqEcGtr0SGcXL8ZXUQQbH9IHzKM-CvXUma5pvw8eW-JIrl548qlLYROBC07lPge7-4sN5mO--Z9O__KftX2hokccOyNxTYkjAVRDl5e1-pQkcxh9cLeqEHgpfOcYXeALYq9V5tudBsW4BT3soYN7scbPGq8PU8Cw
+- **URL:** /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDngYg_-NTm2eRcNs5hSE8UvwJESJDw2gfHsiItB_BGACKXkX211m_k-d9kUXLRuLtxiZ57DENZhUiz5KYOg4MOMxmRwsXFY1_DLW_MUE-tbFHhSE7H40yvtT5xR0E1pu-Nog-gI8KRS4eK-ZG4lpWRPV7PHXoo6o0vWOZ7zKZUuJrk90du5n5dv7t6kJ9GK1MQAEedlhcJSJzrd_DK45xP6ykOnf03mjqaIQGeDwMBRXpzjh9H_B9Qv1kZVsM6-YvFBw
 - **Snippet:** February 18, 2025 - If you feel stuck in a low-agency role, the good news is that agency isn’t a fixed trait; it’s a skill you can develop.
 
 ### 3. What to Do When You Feel Stuck in Your Career
-- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAg05V8Mp66AOQC_WJds8_hyrLJESi1r5e_-X1Hg_cIpcTltCxAUDZe7dJnficyV0hZFiMPcl9fwZz3eUBKL9yy3qlnSc5VEb6uQK3Varqw3XzA3jSut4w1VugaIEH0-iGntWyAm9Bl9Ku-f6OL2u7Imn8cE2yNRihniVDW5FJUq2WPyErEl2vPya9Pt8bNqLiaahbpjyjeuoKVNKYMk4GjQ8TAg
+- **URL:** /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDng8YuZUrfd-_qJNDz64mzWkZ5BaoI3-fRpFTQcq585P-pp3tt4RGvq1CFDr0XgtmAYzzMHBiBTikLop801FtfGRfBbxvroye27lFLFIQZdMoQDIL8HD_AV6STaZFs6m39Ft4ukAp-LUv4oP9deY8uZzSRDjEIITZ7uwgo2uqgX5ATqmsPcpgXoHuMnY6IP2nJqvgItasOSRlTZ8Vrt9VauVyACA
 - **Snippet:** April 22, 2026 - Fear of losing agency, which rules out good opportunities because they involve short-term constraints.
 
 ### 4. Feeling stuck in your career? Here is what to check
-- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhJmc7sWjuh7_7jYDfbquGPA-uaPdDdOHRFECiTQXnwSBuX0VEUKA3sGJy5NOdVlOiukQXXnvYOdFE46eBqNvam-xTgKwOP6dPydRzE6bxiEIwxi5rmA0LTNhzQwcmo7LOxiJNubhHG37UFmjZW-IuG9xqJ5SkKZlGEpUldVj9bk6M3ooSl7t41VZbUjn56gkyxxAP3xEjhXENZxfl2RE-dZmp16aCQ
+- **URL:** /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDnhEEiWpCF78WQWM32-F7FvnivDr4glvtU1n-kA9dLUcbmmJfbkAWeIixyTjA1_CfiPbxt62xwUHV6ZPF9QFWseIqxpzQrbXAmau1EQxZzakM9eQa_HJwchSFYvslTFm_zGvi4KKwsNe0uiS8K0li9XWfY4sbmOios5XvtT94xzQhf6FuoxCl1jV6DFo2RPBGxilLoF0-zKuqriikvmJgD6BtwRAZZDg
 - **Snippet:** May 20, 2026 - Self-awareness regarding your internal drivers allows you to reclaim agency over your professional life.
 
 ### 5. Why You Feel Stuck in Your Career (And What It Really Means)
-- **URL:** /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhTHQRD42utOQqM7SLUZwFCq6VPercwnIAcJViujFFQtQALO4ex7HyVcQLiCsGXObWOFkjq4aKQksgkeZIPT4K-Rdmrd39ApQ1oKomJPWeojszWQicJCcQHSqFn3EkolaTtoc8lIC2JtzCXgOeGvXYKUMwl05uZLHdTgscOerruJsH79FMJE09f2vYVVpIUuO4oexVxx5dxVOBdZyNXq1chio1l2sQG_sdsEN
+- **URL:** /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDnhuLFyFQE-VKlOmlf0nQowVRWk5DxcDnjTVZ0dUPyp2Jr9OhcWPZZul5dRrAZ2Q76q2A5toeAtwYBzBx4SfDRH2bjvTcXcQBW59DktPAgUr6J4WZFTCmC8cDT7z8DC-yg_atACHwqNzTNc_kW3rOawzTvRju3t38Y_fkLSO9glMrwgc5N8VLvcM10vZy4XEYfOf7LR1C_CfhjTnwtuFHQvOzy2hfuH_23CD8J
 - **Snippet:** June 2, 2026 - You notice a subtle erosion of agency: decisions that once felt within your control now feel imposed or automatic.
 
 ---
@@ -35,23 +35,23 @@
 ```text
 === GENERAL WEB CONTEXT ===
 Title: 3 Reasons You're Stuck in a Low Agency Mindset - Nick Wignall
-URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgJy0xhCPc27_YJe6SNuLBDfaIlDzPd9SYEwnVXpkM1W4iTgAsX0mlqn7JNfnX2TX6PZ4hKn-rwehxepwmgshGh_zZ9tLtF0dOaBCMemDszcruHUtKOBRbLUFRaPL9G_VwF1bKxEJijYPypUpB37PuRxrqI4IvoMcm-Ggs694Vw4
+URL: /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDngJYvSp6qNLT8B-2_1hwlqssI95vylvoPEHGaEj_9yO9NuEBXbfwFfojCqCfX4U71o7P6-hLnxz2Vrs94CwMF_o0AeikvISsU6wGBqAj2v33haKWAutA5k4q2xIlrQLq5V0nLxYJm8HgXsY73Kj_8HJphspcCpuBgRauz5_c9ZAw
 Body: December 12, 2025 - Stuck in their career or job—usually a combination of unfulfilled and overwhelmed.
 
 Title: Stuck in Your Career? Here’s How to Build High Agency and Take Control | by Nara's Journal by Kavindu Narathota | Medium
-URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAgYzFqai4uMCSoooxzmH73e-zx0Tcnrs2k6UNaRBh-YJc634IvDrks1a1Kb5dqQ2fuZ2zr6vxVrithafVw6vavvVBh9vkQgAlRmnqEcGtr0SGcXL8ZXUQQbH9IHzKM-CvXUma5pvw8eW-JIrl548qlLYROBC07lPge7-4sN5mO--Z9O__KftX2hokccOyNxTYkjAVRDl5e1-pQkcxh9cLeqEHgpfOcYXeALYq9V5tudBsW4BT3soYN7scbPGq8PU8Cw
+URL: /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDngYg_-NTm2eRcNs5hSE8UvwJESJDw2gfHsiItB_BGACKXkX211m_k-d9kUXLRuLtxiZ57DENZhUiz5KYOg4MOMxmRwsXFY1_DLW_MUE-tbFHhSE7H40yvtT5xR0E1pu-Nog-gI8KRS4eK-ZG4lpWRPV7PHXoo6o0vWOZ7zKZUuJrk90du5n5dv7t6kJ9GK1MQAEedlhcJSJzrd_DK45xP6ykOnf03mjqaIQGeDwMBRXpzjh9H_B9Qv1kZVsM6-YvFBw
 Body: February 18, 2025 - If you feel stuck in a low-agency role, the good news is that agency isn’t a fixed trait; it’s a skill you can develop.
 
 Title: What to Do When You Feel Stuck in Your Career
-URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAg05V8Mp66AOQC_WJds8_hyrLJESi1r5e_-X1Hg_cIpcTltCxAUDZe7dJnficyV0hZFiMPcl9fwZz3eUBKL9yy3qlnSc5VEb6uQK3Varqw3XzA3jSut4w1VugaIEH0-iGntWyAm9Bl9Ku-f6OL2u7Imn8cE2yNRihniVDW5FJUq2WPyErEl2vPya9Pt8bNqLiaahbpjyjeuoKVNKYMk4GjQ8TAg
+URL: /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDng8YuZUrfd-_qJNDz64mzWkZ5BaoI3-fRpFTQcq585P-pp3tt4RGvq1CFDr0XgtmAYzzMHBiBTikLop801FtfGRfBbxvroye27lFLFIQZdMoQDIL8HD_AV6STaZFs6m39Ft4ukAp-LUv4oP9deY8uZzSRDjEIITZ7uwgo2uqgX5ATqmsPcpgXoHuMnY6IP2nJqvgItasOSRlTZ8Vrt9VauVyACA
 Body: April 22, 2026 - Fear of losing agency, which rules out good opportunities because they involve short-term constraints.
 
 Title: Feeling stuck in your career? Here is what to check
-URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhJmc7sWjuh7_7jYDfbquGPA-uaPdDdOHRFECiTQXnwSBuX0VEUKA3sGJy5NOdVlOiukQXXnvYOdFE46eBqNvam-xTgKwOP6dPydRzE6bxiEIwxi5rmA0LTNhzQwcmo7LOxiJNubhHG37UFmjZW-IuG9xqJ5SkKZlGEpUldVj9bk6M3ooSl7t41VZbUjn56gkyxxAP3xEjhXENZxfl2RE-dZmp16aCQ
+URL: /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDnhEEiWpCF78WQWM32-F7FvnivDr4glvtU1n-kA9dLUcbmmJfbkAWeIixyTjA1_CfiPbxt62xwUHV6ZPF9QFWseIqxpzQrbXAmau1EQxZzakM9eQa_HJwchSFYvslTFm_zGvi4KKwsNe0uiS8K0li9XWfY4sbmOios5XvtT94xzQhf6FuoxCl1jV6DFo2RPBGxilLoF0-zKuqriikvmJgD6BtwRAZZDg
 Body: May 20, 2026 - Self-awareness regarding your internal drivers allows you to reclaim agency over your professional life.
 
 Title: Why You Feel Stuck in Your Career (And What It Really Means)
-URL: /go/v1/Ab93ItZzV6sGaxcyPAGe88YHbv5h1RAQHVVa29iAhTHQRD42utOQqM7SLUZwFCq6VPercwnIAcJViujFFQtQALO4ex7HyVcQLiCsGXObWOFkjq4aKQksgkeZIPT4K-Rdmrd39ApQ1oKomJPWeojszWQicJCcQHSqFn3EkolaTtoc8lIC2JtzCXgOeGvXYKUMwl05uZLHdTgscOerruJsH79FMJE09f2vYVVpIUuO4oexVxx5dxVOBdZyNXq1chio1l2sQG_sdsEN
+URL: /go/v1/AcGp-7BKtOqDaxhxdAELTI6YYgQejQ8Imf9unbDnhuLFyFQE-VKlOmlf0nQowVRWk5DxcDnjTVZ0dUPyp2Jr9OhcWPZZul5dRrAZ2Q76q2A5toeAtwYBzBx4SfDRH2bjvTcXcQBW59DktPAgUr6J4WZFTCmC8cDT7z8DC-yg_atACHwqNzTNc_kW3rOawzTvRju3t38Y_fkLSO9glMrwgc5N8VLvcM10vZy4XEYfOf7LR1C_CfhjTnwtuFHQvOzy2hfuH_23CD8J
 Body: June 2, 2026 - You notice a subtle erosion of agency: decisions that once felt within your control now feel imposed or automatic.
 
 === REDDIT FRICTION CONTEXT ===
