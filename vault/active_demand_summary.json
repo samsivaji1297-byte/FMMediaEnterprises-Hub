@@ -1,81 +1,81 @@
 {
-    "last_synthesized": "2026-12-08T15:10:56.681438",
+    "last_synthesized": "2026-12-09T17:38:02.651410",
     "total_active_intents": 50,
     "top_demand_angles": [
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business with ai",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business processes with ai",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business whatsapp",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "automate business with claude",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business tasks",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business development",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "how to automate * business",
             "intent_phrase": "how to automate business page messenger response",
-            "harvested_at": "2026-12-08T15:10:56.259275"
+            "harvested_at": "2026-12-09T17:38:02.177110"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents for beginners",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents for coding",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents for beginners microsoft",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents for real estate",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents for marketing",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents for trading",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         },
         {
             "source_seed": "ai agents for *",
             "intent_phrase": "ai agents forum",
-            "harvested_at": "2026-12-08T15:10:56.329666"
+            "harvested_at": "2026-12-09T17:38:02.224366"
         }
     ],
     "primary_focus_niche": "Automation, Sovereignty & Execution Readiness"
