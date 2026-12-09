@@ -1,0 +1,70 @@
+name: Repo File Inventory
+
+on:
+  workflow_dispatch:
+  schedule:
+    # 08:00 AM AEDT (UTC+11) = 21:00 UTC previous day
+    - cron: "0 21 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Generate file inventory
+        run: |
+          python3 - <<'EOF'
+          import os
+          import json
+          from collections import Counter
+
+          ignore_dirs = {".git", ".github"}
+          records = []
+          ext_counts = Counter()
+
+          for root, dirs, files in os.walk("."):
+              dirs[:] = [d for d in dirs if d not in ignore_dirs]
+              for fname in sorted(files):
+                  full_path = os.path.join(root, fname)
+                  rel_path = os.path.relpath(full_path, ".").replace("\\", "/")
+                  _, ext = os.path.splitext(fname)
+                  ext_clean = ext.lower() if ext else "(no extension)"
+                  size_bytes = os.path.getsize(full_path)
+
+                  ext_counts[ext_clean] += 1
+                  records.append({
+                      "path": rel_path,
+                      "name": fname,
+                      "type": ext_clean,
+                      "size_bytes": size_bytes,
+                  })
+
+          print(f"TOTAL FILES: {len(records)}")
+          print("\n--- BREAKDOWN BY FILE TYPE ---")
+          for ext_name, count in ext_counts.most_common():
+              print(f"{ext_name}: {count}")
+
+          print("\n--- ALL FILES (PATH | NAME | TYPE | BYTES) ---")
+          for r in records:
+              print(f"{r['path']} | {r['name']} | {r['type']} | {r['size_bytes']}")
+
+          with open("repo_inventory.json", "w", encoding="utf-8") as f:
+              json.dump({
+                  "total_files": len(records),
+                  "by_type": dict(ext_counts),
+                  "files": records,
+              }, f, indent=2)
+          EOF
+
+      - name: Upload inventory JSON artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: repo-file-inventory
+          path: repo_inventory.json
+          if-no-files-found: ignore
