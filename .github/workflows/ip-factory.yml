@@ -1,14 +1,17 @@
 name: IP Factory
 
 on:
-  workflow_dispatch:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "23 1,7,13,19 * * *"
+      timezone: "Australia/Sydney"
+  workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   generate-ip:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
@@ -34,6 +37,7 @@ jobs:
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add .
             git commit -m "IP Factory: automated generation batch"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit or push."
