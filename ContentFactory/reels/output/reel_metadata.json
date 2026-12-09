@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-09T15:47:20.318671+00:00",
-  "product": "The Compression System",
-  "theme": "compression",
-  "design_id": "studio_blueprint",
+  "generated_at_utc": "2026-12-09T22:59:05.086694+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "theme": "protocol",
+  "design_id": "terminal_monolith",
   "cta_mode": "comment_fm",
-  "angle_id": "comp_overresearch_sprint",
+  "angle_id": "proto_motivation_trap",
   "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 18.18,
+  "duration_sec": 21.56,
   "fps": 30,
   "script": {
-    "hookText": "Three weeks of research stuck you in a draft maze.",
-    "lockInText": "Spend a single sprint and get a live offer.",
-    "point1": "Pick the one core problem that keeps customers waiting.",
-    "point2": "Outline three steps: solve, test, and launch.",
-    "point3": "Drop it live with a single checkout link tonight.",
-    "takeawayText": "A 90-minute offer outpaces a perfect draft that never sells.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Stuck waiting for motivation to fire up your day.",
+    "lockInText": "Without a fixed block, momentum evaporates before you start.",
+    "point1": "Set a 90-minute window in your calendar, no excuses.",
+    "point2": "Kick every distraction off; close tabs, silence notifications.",
+    "point3": "Track the block in a 30-day identity diary.",
+    "takeawayText": "Save this: discipline isn't a mood, it's a daily 90-minute commitment.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
