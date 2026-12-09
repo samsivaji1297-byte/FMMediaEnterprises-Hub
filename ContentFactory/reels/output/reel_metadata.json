@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-09T03:43:26.237632+00:00",
+  "generated_at_utc": "2026-12-09T15:47:20.318671+00:00",
   "product": "The Compression System",
   "theme": "compression",
   "design_id": "studio_blueprint",
   "cta_mode": "comment_fm",
-  "angle_id": "comp_course_myth",
-  "hook_style": "contrarian_truth",
+  "angle_id": "comp_overresearch_sprint",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.13,
+  "duration_sec": 18.18,
   "fps": 30,
   "script": {
-    "hookText": "You're stuck writing endless modules that never launch.",
-    "lockInText": "People pay for quick fixes, not 20 hours of fluff.",
-    "point1": "Cut your knowledge into a 90-minute power session.",
-    "point2": "Structure the session into bite-size, clear steps.",
-    "point3": "Launch it fast, tweak with real buyers.",
-    "takeawayText": "Short, sharp offers win faster than bloated courses you never finish.",
+    "hookText": "Three weeks of research stuck you in a draft maze.",
+    "lockInText": "Spend a single sprint and get a live offer.",
+    "point1": "Pick the one core problem that keeps customers waiting.",
+    "point2": "Outline three steps: solve, test, and launch.",
+    "point3": "Drop it live with a single checkout link tonight.",
+    "takeawayText": "A 90-minute offer outpaces a perfect draft that never sells.",
     "footerLabel": "Comment FM for The Compression System."
   }
 }
