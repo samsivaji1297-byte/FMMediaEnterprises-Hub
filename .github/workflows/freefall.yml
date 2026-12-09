@@ -2,8 +2,12 @@ name: Free-Fall Writing Engine
 
 on:
   schedule:
-    - cron: "0 */8 * * *"
+    - cron: "17 0,8,16 * * *"
+      timezone: "Australia/Sydney"
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   freefall-writing:
@@ -31,6 +35,7 @@ jobs:
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add .
             git commit -m "Free-Fall Writing Engine: new autonomous writing batch"
+            git pull --rebase origin main
             git push
           else
             echo "No changes to commit."
