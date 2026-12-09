@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-08T21:19:49.142083+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "theme": "protocol",
-  "design_id": "obsidian_kinetic",
-  "cta_mode": "comment_fm",
-  "angle_id": "proto_motivation_trap",
-  "hook_style": "bottleneck_callout",
+  "generated_at_utc": "2026-12-09T01:20:25.890908+00:00",
+  "product": "The Compression System",
+  "theme": "compression",
+  "design_id": "terminal_monolith",
+  "cta_mode": "bio",
+  "angle_id": "comp_course_myth",
+  "hook_style": "contrarian_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.61,
+  "duration_sec": 20.9,
   "fps": 30,
   "script": {
-    "hookText": "Feeling stuck because motivation never sticks for months.",
-    "lockInText": "You\u2019ll lose progress if you keep waiting for a spark.",
-    "point1": "Book a 90-minute slot on your calendar now.",
-    "point2": "Close all distracting tabs and focus on one priority.",
-    "point3": "Mark the day completed in your 30-day tracker.",
-    "takeawayText": "Save this: motivation is fleeting; discipline is the 90-minute grind daily.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "You don't need a massive course for your first sale.",
+    "lockInText": "Buyers pay for fast relief, not for twenty hours of fluff.",
+    "point1": "Compress your best skill into one focused 90-minute build.",
+    "point2": "Turn the solution into a clear, step-by-step digital guide.",
+    "point3": "Launch it today and refine it with real buyer feedback.",
+    "takeawayText": "Small, concrete offers sell faster than bloated courses you never finish.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
