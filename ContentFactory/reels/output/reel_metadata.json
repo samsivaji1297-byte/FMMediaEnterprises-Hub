@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-09T01:20:25.890908+00:00",
+  "generated_at_utc": "2026-12-09T03:43:26.237632+00:00",
   "product": "The Compression System",
   "theme": "compression",
-  "design_id": "terminal_monolith",
-  "cta_mode": "bio",
+  "design_id": "studio_blueprint",
+  "cta_mode": "comment_fm",
   "angle_id": "comp_course_myth",
   "hook_style": "contrarian_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.9,
+  "duration_sec": 19.13,
   "fps": 30,
   "script": {
-    "hookText": "You don't need a massive course for your first sale.",
-    "lockInText": "Buyers pay for fast relief, not for twenty hours of fluff.",
-    "point1": "Compress your best skill into one focused 90-minute build.",
-    "point2": "Turn the solution into a clear, step-by-step digital guide.",
-    "point3": "Launch it today and refine it with real buyer feedback.",
-    "takeawayText": "Small, concrete offers sell faster than bloated courses you never finish.",
-    "footerLabel": "Link in bio for The Compression System."
+    "hookText": "You're stuck writing endless modules that never launch.",
+    "lockInText": "People pay for quick fixes, not 20 hours of fluff.",
+    "point1": "Cut your knowledge into a 90-minute power session.",
+    "point2": "Structure the session into bite-size, clear steps.",
+    "point3": "Launch it fast, tweak with real buyers.",
+    "takeawayText": "Short, sharp offers win faster than bloated courses you never finish.",
+    "footerLabel": "Comment FM for The Compression System."
   }
 }
