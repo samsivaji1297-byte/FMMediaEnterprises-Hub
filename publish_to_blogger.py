@@ -19,7 +19,7 @@ from googleapiclient.discovery import build
 
 # --- Resolve Project Root & Path Configuration ---
 SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name != "scripts" else SCRIPT_DIR
+PROJECT_ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.append(str(PROJECT_ROOT))
@@ -35,6 +35,7 @@ CLIENT_SECRET = os.environ.get("BLOGGER_CLIENT_SECRET")
 REFRESH_TOKEN = os.environ.get("BLOGGER_REFRESH_TOKEN")
 
 LLMS_TXT_URL = "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/llms.txt"
+ARCHIVE_LOG_FILE = PROJECT_ROOT / "DistributionPlatforms" / "Blogger" / "published_articles.jsonl"
 
 client = get_client()
 
@@ -299,8 +300,39 @@ Markdown Body:
 
 
 # ==============================================================================
-# 4. Blogger API Distribution
+# 4. Blogger API Distribution & JSONL Archival
 # ==============================================================================
+def load_published_titles() -> set[str]:
+    """Loads previously logged titles from the append-only JSONL archive for idempotency."""
+    if not ARCHIVE_LOG_FILE.exists():
+        return set()
+    titles: set[str] = set()
+    for line_no, line in enumerate(ARCHIVE_LOG_FILE.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        record = json.loads(line)
+        if not isinstance(record, dict) or "title" not in record:
+            raise ValueError(f"Invalid schema in {ARCHIVE_LOG_FILE} at line {line_no}")
+        titles.add(record["title"].strip())
+    return titles
+
+
+def append_article_log(title: str, response: dict, tags: list, status: str, body_md: str) -> None:
+    """Appends published post metadata and markdown content to a single rolling JSONL archive."""
+    ARCHIVE_LOG_FILE.parent.mkdir(parents=True, exist_ok=True)
+    entry = {
+        "published_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "post_id": response.get("id"),
+        "url": response.get("url"),
+        "title": title,
+        "status": status,
+        "tags": tags if isinstance(tags, list) else [],
+        "content_md": body_md,
+    }
+    with ARCHIVE_LOG_FILE.open("a", encoding="utf-8") as f:
+        f.write(json.dumps(entry, ensure_ascii=False) + "\n")
+
+
 def publish_post(service, title: str, html_content: str, tags: list, status: str):
     """
     Posts the processed HTML to Google Blogger as a live post or a draft.
@@ -314,23 +346,17 @@ def publish_post(service, title: str, html_content: str, tags: list, status: str
         "labels": tags if isinstance(tags, list) else []
     }
 
-    try:
-        request = service.posts().insert(
-            blogId=BLOG_ID,
-            body=body,
-            isDraft=is_draft
-        )
-        response = request.execute()
-
-        post_url = response.get("url", "Draft saved (no public URL yet)")
-        status_label = "DRAFT" if is_draft else "PUBLISHED"
-        print(f"[+] [{status_label}] Successfully created post: '{title}'")
-        print(f"    URL: {post_url}\n")
-        return response
-
-    except Exception as e:
-        print(f"[!] Error publishing post '{title}': {e}")
-        return None
+    request = service.posts().insert(
+        blogId=BLOG_ID,
+        body=body,
+        isDraft=is_draft
+    )
+    response = request.execute()
+    post_url = response.get("url", "Draft saved (no public URL yet)")
+    status_label = "DRAFT" if is_draft else "PUBLISHED"
+    print(f"[+] [{status_label}] Successfully created post: '{title}'")
+    print(f"    URL: {post_url}\n")
+    return response
 
 
 # ==============================================================================
@@ -356,6 +382,7 @@ def main():
         return
 
     print(f"[*] Found {len(md_files)} file(s) to process.\n")
+    published_titles = load_published_titles()
     service = get_blogger_service()
 
     for filepath in md_files:
@@ -366,6 +393,10 @@ def main():
         tags = frontmatter.get("tags", ["Productivity", "Systems", "Sovereign Operator", "Execution"])
         status = frontmatter.get("status", "publish")
         description = extract_description_from_body(body, title)
+
+        if title.strip() in published_titles:
+            print(f"[=] Skipping already-published title: '{title}'")
+            continue
 
         print(f"Title: {title}")
         print(f"Status: {status}")
@@ -389,7 +420,9 @@ def main():
         html_content = inject_json_ld_schema(title, html_content, tags, description)
 
         print("[*] Publishing to Blogger...")
-        publish_post(service, title, html_content, tags, status)
+        response = publish_post(service, title, html_content, tags, status)
+        append_article_log(title, response, tags, status, body)
+        published_titles.add(title.strip())
         time.sleep(2)
 
 
