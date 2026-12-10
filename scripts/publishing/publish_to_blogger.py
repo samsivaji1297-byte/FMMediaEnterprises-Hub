@@ -17,14 +17,24 @@ from google.genai import types
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
+
+def resolve_project_root() -> Path:
+    current = Path(__file__).resolve()
+    for parent in current.parents:
+        if (parent / "scripts" / "config.py").exists() or (parent / ".github").exists():
+            return parent
+    return current.parents[2] if len(current.parents) >= 3 else current.parent
+
+
 # --- Resolve Project Root & Path Configuration ---
-SCRIPT_DIR = Path(__file__).resolve().parent
-PROJECT_ROOT = SCRIPT_DIR.parent if SCRIPT_DIR.name == "scripts" else SCRIPT_DIR
+PROJECT_ROOT = resolve_project_root()
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
 
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.append(str(PROJECT_ROOT))
+for p in (str(PROJECT_ROOT), str(SCRIPTS_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
-from config import get_client, call_with_fallback
+from config import get_client, get_groq_client, call_with_fallback
 
 # ==============================================================================
 # 1. Environment & Credentials Setup
@@ -35,9 +45,9 @@ CLIENT_SECRET = os.environ.get("BLOGGER_CLIENT_SECRET")
 REFRESH_TOKEN = os.environ.get("BLOGGER_REFRESH_TOKEN")
 
 LLMS_TXT_URL = "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/llms.txt"
-ARCHIVE_LOG_FILE = PROJECT_ROOT / "DistributionPlatforms" / "Blogger" / "published_articles.jsonl"
-
-client = get_client()
+BLOGGER_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Blogger"
+LATEST_BLOGGER_FILE = BLOGGER_DIR / "latest_blogger.md"
+ARCHIVE_LOG_FILE = BLOGGER_DIR / "published_articles.jsonl"
 
 
 def get_blogger_service():
@@ -45,7 +55,10 @@ def get_blogger_service():
     Builds and returns an authorized Blogger API v3 service instance using OAuth refresh tokens.
     """
     if not all([BLOG_ID, CLIENT_ID, CLIENT_SECRET, REFRESH_TOKEN]):
-        print("[!] Error: Missing required Blogger environment variables (BLOGGER_BLOG_ID, BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN).")
+        print(
+            "[!] Error: Missing required Blogger environment variables "
+            "(BLOGGER_BLOG_ID, BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN)."
+        )
         sys.exit(1)
 
     creds = Credentials(
@@ -54,7 +67,7 @@ def get_blogger_service():
         token_uri="https://oauth2.googleapis.com/token",
         client_id=CLIENT_ID,
         client_secret=CLIENT_SECRET,
-        scopes=["https://www.googleapis.com/auth/blogger"]
+        scopes=["https://www.googleapis.com/auth/blogger"],
     )
     if not creds.valid:
         creds.refresh(Request())
@@ -227,7 +240,7 @@ def inject_json_ld_schema(title: str, html_body: str, tags: list, description: s
 
 
 # ==============================================================================
-# 3. Gemini Content Transformation (Model Cascade Integration)
+# 3. Content Transformation (Model Cascade Integration)
 # ==============================================================================
 def transform_markdown_to_html(
     markdown_text: str,
@@ -236,7 +249,7 @@ def transform_markdown_to_html(
 ) -> str:
     """
     Converts raw Markdown into clean HTML using the config.py model cascade.
-    Includes a lightweight local fallback if all Gemini API endpoints fail.
+    Includes a lightweight local fallback if all API tiers fail.
     """
     clean_md = strip_existing_json_ld(markdown_text)
 
@@ -267,9 +280,10 @@ Markdown Body:
 {clean_md}
 """
 
-    def _api_call_builder(target_model: str):
+    def _gemini_func_builder(target_model: str):
         def _api_call():
-            print(f"[*] Transforming Markdown to HTML using model: {target_model}")
+            gemini_client = get_client()
+            print(f"[*] Transforming Markdown to HTML using Gemini model: {target_model}")
 
             gen_config = types.GenerateContentConfig(
                 automatic_function_calling=types.AutomaticFunctionCallingConfig(
@@ -277,7 +291,7 @@ Markdown Body:
                 )
             )
 
-            response = client.models.generate_content(
+            response = gemini_client.models.generate_content(
                 model=target_model,
                 contents=prompt,
                 config=gen_config,
@@ -285,8 +299,27 @@ Markdown Body:
             return response.text.strip()
         return _api_call
 
+    def _groq_func_builder(target_model: str):
+        def _api_call():
+            groq_client = get_groq_client()
+            print(f"[*] Transforming Markdown to HTML using Groq model: {target_model}")
+
+            completion = groq_client.chat.completions.create(
+                model=target_model,
+                messages=[
+                    {
+                        "role": "system",
+                        "content": "You are an expert digital content editor converting Markdown into clean HTML for Blogger.",
+                    },
+                    {"role": "user", "content": prompt},
+                ],
+                temperature=0.3,
+            )
+            return completion.choices[0].message.content.strip()
+        return _api_call
+
     try:
-        raw_response = call_with_fallback(_api_call_builder)
+        raw_response = call_with_fallback(_gemini_func_builder, _groq_func_builder)
         return clean_html_output(raw_response)
     except Exception as e:
         print(f"[!] Transformation cascade exhausted ({e}). Applying local markdown conversion fallback.")
@@ -343,13 +376,13 @@ def publish_post(service, title: str, html_content: str, tags: list, status: str
         "kind": "blogger#post",
         "title": title,
         "content": html_content,
-        "labels": tags if isinstance(tags, list) else []
+        "labels": tags if isinstance(tags, list) else [],
     }
 
     request = service.posts().insert(
         blogId=BLOG_ID,
         body=body,
-        isDraft=is_draft
+        isDraft=is_draft,
     )
     response = request.execute()
     post_url = response.get("url", "Draft saved (no public URL yet)")
@@ -363,8 +396,10 @@ def publish_post(service, title: str, html_content: str, tags: list, status: str
 # 5. Main Execution Flow
 # ==============================================================================
 def main():
-    default_target = PROJECT_ROOT / "DistributionPlatforms" / "Blogger" / "latest_blogger.md"
-    target_input = Path(sys.argv[1]) if len(sys.argv) > 1 else default_target
+    target_input = Path(sys.argv[1]) if len(sys.argv) > 1 else LATEST_BLOGGER_FILE
+
+    if not target_input.is_absolute():
+        target_input = PROJECT_ROOT / target_input
 
     if target_input.is_file():
         md_files = [target_input]
@@ -386,7 +421,10 @@ def main():
     service = get_blogger_service()
 
     for filepath in md_files:
-        print(f"--- Processing: {filepath.relative_to(PROJECT_ROOT) if filepath.is_relative_to(PROJECT_ROOT) else filepath} ---")
+        print(
+            f"--- Processing: "
+            f"{filepath.relative_to(PROJECT_ROOT) if filepath.is_relative_to(PROJECT_ROOT) else filepath} ---"
+        )
         frontmatter, body = parse_markdown_file(filepath)
 
         title = frontmatter.get("title", "Sovereign Operator Briefing: Execution & Leverage Architecture")
