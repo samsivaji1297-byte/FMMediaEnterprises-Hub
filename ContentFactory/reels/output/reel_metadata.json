@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-10T10:19:01.717976+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "theme": "protocol",
-  "design_id": "terminal_monolith",
+  "generated_at_utc": "2026-12-10T22:12:50.100928+00:00",
+  "product": "The Compression System",
+  "theme": "compression",
+  "design_id": "studio_blueprint",
   "cta_mode": "bio",
-  "angle_id": "proto_streak_break",
-  "hook_style": "diagnostic_pain",
+  "angle_id": "comp_overresearch_sprint",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.85,
+  "duration_sec": 22.39,
   "fps": 30,
   "script": {
-    "hookText": "Your routine collapses on day four, but you don't know why.",
-    "lockInText": "When progress isn't visible, you lose momentum fast every day.",
-    "point1": "Mark one clear 90-minute slot each day.",
-    "point2": "Track what you finish in that slot, no excuses.",
-    "point3": "Mark the day off on your tracker and see proof.",
-    "takeawayText": "Save this: 30 days of proof changes your identity for good.",
-    "footerLabel": "Link in bio for The 90-Minute Protocol."
+    "hookText": "Stop spending three weeks researching one digital product.",
+    "lockInText": "Over-researching feels productive, yet it keeps your offer stuck in drafts.",
+    "point1": "Pick one concrete problem and lock a 90-minute build sprint.",
+    "point2": "Map the fix into three clear steps instead of endless tweaking.",
+    "point3": "Package it simply and publish a live checkout link tonight.",
+    "takeawayText": "Speed beats perfection. A shipped 90-minute offer beats a flawless draft nobody buys.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
