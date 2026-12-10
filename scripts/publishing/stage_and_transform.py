@@ -1,31 +1,38 @@
-import os
+import json
 import re
 import sys
-import json
 from datetime import datetime, timezone
 from pathlib import Path
 from google.genai import types
 
-# Resolve project root path for clean config imports
-PROJECT_ROOT = Path(__file__).resolve().parent
-if PROJECT_ROOT.name == "scripts":
-    PROJECT_ROOT = PROJECT_ROOT.parent
 
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.append(str(PROJECT_ROOT))
+def resolve_project_root() -> Path:
+    current = Path(__file__).resolve()
+    for parent in current.parents:
+        if (parent / "scripts" / "config.py").exists() or (parent / ".github").exists():
+            return parent
+    return current.parents[2] if len(current.parents) >= 3 else current.parent
+
+
+PROJECT_ROOT = resolve_project_root()
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+
+for p in (str(PROJECT_ROOT), str(SCRIPTS_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
 
 from config import get_client, get_groq_client, call_with_fallback
 
 # --- Path Configurations ---
-RESEARCH_PRIMARY_PATH = PROJECT_ROOT / "ResearchFactory" / "latest_research.md"
-RESEARCH_FALLBACK_PATH = PROJECT_ROOT / "latest_research.md"
-DISTRIBUTION_DIR = PROJECT_ROOT / "DistributionPlatforms"
-HISTORY_FILE = DISTRIBUTION_DIR / "Blogger" / "posted_history.json"
+BLOGGER_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Blogger"
+BLOGGER_DRAFT_PATH = BLOGGER_DIR / "blogger_draft.md"
+LATEST_BLOGGER_PATH = BLOGGER_DIR / "latest_blogger.md"
+HISTORY_FILE = BLOGGER_DIR / "posted_history.json"
 
 RECOGNITION_EVENT_PROMPT = """
 You are an elite Content Architect and Programmatic SEO Specialist specializing in high-intent organic traffic capture, search intent alignment, and sovereign monetization.
 
-You have been provided raw forum text scraped from high-context communities (Reddit/Hacker News).
+You have been provided raw source text from high-context communities or draft notes.
 
 Your Job:
 1. Extract the core HUMAN FRICTION (the unspoken emotional/psychological bottleneck).
@@ -47,7 +54,7 @@ status: publish
 > **Executive Summary:** [Expand with 1-2 concrete operational takeaways, metrics, or architectural shifts so both human readers and AI answer engines can extract a complete standalone passage.]
 
 ## The Core Friction & Root Cause
-[Dissect the raw forum pain point ruthlessly. Explain why conventional approaches fail and isolate the exact system constraint.]
+[Dissect the raw pain point ruthlessly. Explain why conventional approaches fail and isolate the exact system constraint.]
 
 ## Comparative Breakdown: Conventional vs. Sovereign
 | Operational Dimension | Conventional Approach | Sovereign Operator Architecture |
@@ -75,7 +82,7 @@ A: [Concise, direct answer detailing system leverage.]
 A: [Direct answer linking to the $197 Compression System: <a href="https://fmframeworks.gumroad.com/l/CompressionSystem" target="_blank" rel="noopener">Compression System</a>.]
 ===BLOGGER_END===
 
-RAW FORUM DATA PAYLOAD:
+RAW SOURCE PAYLOAD:
 {raw_data_payload}
 """
 
@@ -194,12 +201,12 @@ def inject_blogger_schema(blogger_markdown: str) -> tuple[str, str]:
 
 
 def generate_recognition_assets(raw_payload: str) -> str:
-    """Executes prompt against hybrid model cascade (Groq LPU + Gemini Flash) with anti-duplication blacklist."""
+    """Executes prompt against hybrid model cascade in config.py with anti-duplication blacklist."""
     recent_titles = get_recent_titles()
     blacklist_str = "\n".join([f"- {t}" for t in recent_titles]) if recent_titles else "None yet."
 
     uniqueness_instruction = f"""
-CRITICAL UNESCAPABLE CONSTRAINT: 
+CRITICAL UNESCAPABLE CONSTRAINT:
 You have previously generated the following titles. Do NOT repeat these topics, angles, or phrasing under any circumstances. Pick a completely fresh, distinct psychological angle from the raw payload:
 {blacklist_str}
 """
@@ -247,22 +254,26 @@ You have previously generated the following titles. Do NOT repeat these topics, 
     return call_with_fallback(_gemini_func_builder, _groq_func_builder)
 
 
+def resolve_source_payload_path() -> Path | None:
+    """Finds the non-empty Blogger source file inside DistributionPlatforms/Blogger."""
+    for candidate in (BLOGGER_DRAFT_PATH, LATEST_BLOGGER_PATH):
+        if candidate.exists() and candidate.read_text(encoding="utf-8").strip():
+            return candidate
+    return None
+
+
 def process_latest_research():
     print("Starting Stage & Transform Engine...")
 
-    if RESEARCH_PRIMARY_PATH.exists():
-        research_path = RESEARCH_PRIMARY_PATH
-    elif RESEARCH_FALLBACK_PATH.exists():
-        research_path = RESEARCH_FALLBACK_PATH
-    else:
-        raise FileNotFoundError(
-            f"latest_research.md not found in '{RESEARCH_PRIMARY_PATH}' or '{RESEARCH_FALLBACK_PATH}'."
+    source_path = resolve_source_payload_path()
+    if source_path is None:
+        print(
+            f"[=] No non-empty input found in '{BLOGGER_DRAFT_PATH}' or '{LATEST_BLOGGER_PATH}'. Skipping stage step."
         )
+        return
 
-    print(
-        f"Loading raw research payload from: {research_path.relative_to(PROJECT_ROOT)}"
-    )
-    raw_payload = research_path.read_text(encoding="utf-8")
+    print(f"Loading source payload from: {source_path.relative_to(PROJECT_ROOT)}")
+    raw_payload = source_path.read_text(encoding="utf-8").strip()
 
     content = generate_recognition_assets(raw_payload)
 
@@ -273,11 +284,9 @@ def process_latest_research():
         record_title(new_title)
         print(f"[Anti-Duplication] Recorded new title to history: '{new_title}'")
 
-    blogger_dir = DISTRIBUTION_DIR / "Blogger"
-    blogger_dir.mkdir(parents=True, exist_ok=True)
-    latest_file = blogger_dir / "latest_blogger.md"
-    latest_file.write_text(blogger_content, encoding="utf-8")
-    print(f"[+] Updated staging pointer: {latest_file.relative_to(PROJECT_ROOT)}")
+    BLOGGER_DIR.mkdir(parents=True, exist_ok=True)
+    LATEST_BLOGGER_PATH.write_text(blogger_content, encoding="utf-8")
+    print(f"[+] Updated staging pointer: {LATEST_BLOGGER_PATH.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":
