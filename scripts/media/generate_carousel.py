@@ -1,17 +1,31 @@
+import json
+import random
 import sys
+import time
 from pathlib import Path
 
-# Automatically inject the repository root into sys.path so config.py loads cleanly from the root directory
-repo_root = Path(__file__).resolve().parent.parent.parent
-if str(repo_root) not in sys.path:
-    sys.path.insert(0, str(repo_root))
-
-import json
-import os
-import random
-import time
 from playwright.sync_api import sync_playwright
+
+
+def resolve_project_root() -> Path:
+    current = Path(__file__).resolve()
+    for parent in current.parents:
+        if (parent / "scripts" / "config.py").exists() or (parent / ".github").exists():
+            return parent
+    return current.parents[2] if len(current.parents) >= 3 else current.parent
+
+
+PROJECT_ROOT = resolve_project_root()
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+
+for p in (str(PROJECT_ROOT), str(SCRIPTS_DIR)):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
 from config import get_client, get_groq_client, call_with_fallback, DEFAULT_HYBRID_CASCADE
+
+CAROUSEL_DIR = PROJECT_ROOT / "ContentFactory" / "carousel"
+TEMPLATE_PATH = CAROUSEL_DIR / "template.html"
 
 # --- High-Status Dark Aesthetic Background Pool ---
 BACKGROUND_POOL = [
@@ -19,8 +33,9 @@ BACKGROUND_POOL = [
     "https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=1080&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1080&auto=format&fit=crop",
     "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=1080&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1080&auto=format&fit=crop"
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1080&auto=format&fit=crop",
 ]
+
 
 def generate_carousel_deck() -> list:
     """Queries AI models to generate a multi-slide carousel deck focused on clarity, unlocked possibilities, and instructional authority."""
@@ -32,21 +47,21 @@ def generate_carousel_deck() -> list:
     'Operator Mindset Kit', and the '90-Minute Protocol'.
     
     CORE COPYWRITING MANDATE:
-    - NEVER attack, lecture, or point out user failures. Do not use fear-based or pain-agitation hooks.
-    - INSTEAD, focus on revelation, clarity, and structural leverage: Show what is now possible that wasn't possible before. Reveal hidden mechanics, operational blind spots, and how modern AI/automation pipelines compress weeks of work into minutes. People pay for absolute clarity and information architecture.
+- NEVER attack, lecture, or point out user failures. Do not use fear-based or pain-agitation hooks.
+- INSTEAD, focus on revelation, clarity, and structural leverage: Show what is now possible that wasn't possible before. Reveal hidden mechanics, operational blind spots, and how modern AI/automation pipelines compress weeks of work into minutes. People pay for absolute clarity and information architecture.
     
     THE 5 INSIGHTFUL & REVELATORY HOOK ARCHITECTURES:
-    1. “Here’s how…” (Practical Clarity - e.g., HERE'S HOW TO COMPRESS A WEEK OF PRODUCT BUILDING INTO 90 MINUTES)
-    2. “How to…” (New Capabilities - e.g., HOW TO DEPLOY AN AUTONOMOUS CONTENT PIPELINE WITHOUT CODE)
-    3. “Here’s why…” (Information Gap / Mechanics - e.g., HERE'S WHY MANUAL CONTENT CREATION IS OBSOLETE)
-    4. “The easiest way to…” (Frictionless Execution - e.g., THE EASIEST WAY TO TURN KNOWLEDGE INTO A SELLABLE ASSET)
-    5. “Use this…” (Immediate Leverage - e.g., USE THIS PROMPT MECHANISM TO STRUCTURE YOUR ENTIRE OFFER)
+1. "Here's how..." (Practical Clarity - e.g., HERE'S HOW TO COMPRESS A WEEK OF PRODUCT BUILDING INTO 90 MINUTES)
+2. "How to..." (New Capabilities - e.g., HOW TO DEPLOY AN AUTONOMOUS CONTENT PIPELINE WITHOUT CODE)
+3. "Here's why..." (Information Gap / Mechanics - e.g., HERE'S WHY MANUAL CONTENT CREATION IS OBSOLETE)
+4. "The easiest way to..." (Frictionless Execution - e.g., THE EASIEST WAY TO TURN KNOWLEDGE INTO A SELLABLE ASSET)
+5. "Use this..." (Immediate Leverage - e.g., USE THIS PROMPT MECHANISM TO STRUCTURE YOUR ENTIRE OFFER)
     
     SLIDE STRUCTURE (4 slides total, strictly ordered 1 to 4):
-    - Slide 1 (The Hook): Must use one of the 5 architectures above with tall uppercase stacking (<br>) focusing on unlocked potential or clarity.
-    - Slide 2 (The Breakdown): Unpack the hidden mechanism or paradigm shift that makes this possible now.
-    - Slide 3 (The Execution): Show the clean, actionable process or system architecture.
-    - Slide 4 (The Call to Action): Guide them to fmframeworks.gumroad.com for the complete operational protocol.
+- Slide 1 (The Hook): Must use one of the 5 architectures above with tall uppercase stacking (<br>) focusing on unlocked potential or clarity.
+- Slide 2 (The Breakdown): Unpack the hidden mechanism or paradigm shift that makes this possible now.
+- Slide 3 (The Execution): Show the clean, actionable process or system architecture.
+- Slide 4 (The Call to Action): Guide them to fmframeworks.gumroad.com for the complete operational protocol.
     
     Return ONLY a valid JSON object containing an array of 4 slides, where each slide explicitly includes its sequence number (1 to 4), with no extra markdown or fluff:
     {
@@ -91,7 +106,7 @@ def generate_carousel_deck() -> list:
             response = client.chat.completions.create(
                 model=model_name,
                 messages=[{"role": "user", "content": prompt}],
-                response_format={"type": "json_object"}
+                response_format={"type": "json_object"},
             )
             return response.choices[0].message.content
         return execute
@@ -99,7 +114,7 @@ def generate_carousel_deck() -> list:
     raw_response = call_with_fallback(
         gemini_api_func_builder=gemini_builder,
         groq_api_func_builder=groq_builder,
-        model_chain=DEFAULT_HYBRID_CASCADE
+        model_chain=DEFAULT_HYBRID_CASCADE,
     )
 
     cleaned_text = raw_response.strip()
@@ -107,30 +122,31 @@ def generate_carousel_deck() -> list:
         cleaned_text = cleaned_text[7:]
     if cleaned_text.endswith("```"):
         cleaned_text = cleaned_text[:-3]
-        
+
     data = json.loads(cleaned_text.strip())
     raw_slides = data.get("slides", [])
-    
+
     # Enforce strict ascending numerical order (1 -> 2 -> 3 -> 4) to prevent reverse sequencing bugs
     sorted_slides = sorted(raw_slides, key=lambda x: int(x.get("slideNumber", 1)))
     return sorted_slides
 
+
 def render_carousel(slides: list):
     """Renders each slide in the deck to a separate PNG using Playwright and fine-tuned editorial typography."""
-    template_path = Path(__file__).parent / 'template.html'
-    
+    CAROUSEL_DIR.mkdir(parents=True, exist_ok=True)
+
     print(f"Launching headless Playwright browser engine for {len(slides)} slides...")
     with sync_playwright() as p:
-        browser = p.chromium.launch(args=['--no-sandbox', '--disable-setuid-sandbox'])
-        page = browser.new_page(viewport={'width': 1080, 'height': 1350})
-        
+        browser = p.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox"])
+        page = browser.new_page(viewport={"width": 1080, "height": 1350})
+
         for index, slide in enumerate(slides, start=1):
             raw_bg_url = random.choice(BACKGROUND_POOL)
             cache_buster = int(time.time()) + index
             selected_bg_url = f"{raw_bg_url}&cb={cache_buster}"
-            
+
             print(f"Rendering Slide {index}/{len(slides)}...")
-            
+
             embedded_template = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -191,18 +207,19 @@ def render_carousel(slides: list):
   </div>
 </body>
 </html>"""
-            
-            template_path.write_text(embedded_template, encoding='utf-8')
-            file_url = f"file://{template_path.resolve()}"
-            page.goto(file_url, wait_until='networkidle')
+
+            TEMPLATE_PATH.write_text(embedded_template, encoding="utf-8")
+            file_url = f"file://{TEMPLATE_PATH.resolve()}"
+            page.goto(file_url, wait_until="networkidle")
             page.evaluate("document.fonts.ready")
-            
-            output_path = Path(__file__).parent / f'output-slide-{index}.png'
-            page.screenshot(path=str(output_path), type='png')
+
+            output_path = CAROUSEL_DIR / f"output-slide-{index}.png"
+            page.screenshot(path=str(output_path), type="png")
             print(f"Saved {output_path.name}")
-            
+
         browser.close()
     print("All carousel slides rendered successfully with locked sequence and fluid text scaling.")
+
 
 if __name__ == "__main__":
     print("Initializing Multi-Slide Autonomous Carousel Engine...")
