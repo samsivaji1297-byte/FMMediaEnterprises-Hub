@@ -29,16 +29,62 @@ BLOGGER_DRAFT_PATH = BLOGGER_DIR / "blogger_draft.md"
 LATEST_BLOGGER_PATH = BLOGGER_DIR / "latest_blogger.md"
 HISTORY_FILE = BLOGGER_DIR / "posted_history.json"
 
+FRAMING_ANGLES = [
+    {
+        "name": "Contrarian Bottleneck Diagnosis",
+        "directive": (
+            "Frame the piece around a contrarian bottleneck: expose why the standard self-improvement or "
+            "execution advice people follow actually stalls output, and show the structural shift required."
+        ),
+        "suffix": "Execution Bottleneck",
+    },
+    {
+        "name": "90-Minute Compression Fix",
+        "directive": (
+            "Frame the piece around rapid compression: show how to strip low-leverage friction and ship "
+            "a high-signal outcome inside a tight 90-minute window without over-engineering."
+        ),
+        "suffix": "90-Minute Protocol",
+    },
+    {
+        "name": "Leverage & Runway Trade-Off",
+        "directive": (
+            "Frame the piece around asymmetric leverage and time/resource trade-offs: contrast linear effort "
+            "against systemized assets that compound without constant manual babysitting."
+        ),
+        "suffix": "Leverage Architecture",
+    },
+    {
+        "name": "Silent Failure Trap",
+        "directive": (
+            "Frame the piece around a silent failure pattern: highlight the subtle habit or workflow leak "
+            "operators overlook until momentum drops, and give a concrete diagnostic fix."
+        ),
+        "suffix": "System Diagnostic",
+    },
+    {
+        "name": "High-Signal Execution Audit",
+        "directive": (
+            "Frame the piece as a practical operator audit: separate busywork and noise from high-intent "
+            "execution steps that move measurable results."
+        ),
+        "suffix": "Operator Audit",
+    },
+]
+
 RECOGNITION_EVENT_PROMPT = """
 You are an elite Content Architect and Programmatic SEO Specialist specializing in high-intent organic traffic capture, search intent alignment, and sovereign monetization.
 
 You have been provided raw source text from high-context communities or draft notes.
 
+Active Framing Angle for This Run: {angle_name}
+Angle Directive: {angle_directive}
+
 Your Job:
 1. Extract the core HUMAN FRICTION (the unspoken emotional/psychological bottleneck).
 2. Identify the UNDERLYING MECHANISM (why this friction exists, e.g., Decision Fatigue, Effort-Income Disconnect).
 3. Identify 2-3 high-intent commercial long-tail queries targeting striking-distance organic traffic (e.g., specific framework terms, execution bottlenecks).
-4. Transform this insight into a high-converting Blogger asset wrapped in exact delimitations:
+4. Transform this insight into a high-converting Blogger asset wrapped in exact delimitations, strictly following the Active Framing Angle above:
 
 ===BLOGGER_START===
 ---
@@ -87,6 +133,48 @@ RAW SOURCE PAYLOAD:
 """
 
 
+def normalize_title(title: str) -> str:
+    """Normalizes title text for reliable deduplication across runs."""
+    cleaned = re.sub(r"[^a-z0-9\s]+", " ", str(title or "").lower())
+    return " ".join(cleaned.split())
+
+
+def is_duplicate_title(title: str, history: list[str]) -> bool:
+    """Returns True if the normalized title already appears in recent history."""
+    norm_candidate = normalize_title(title)
+    if not norm_candidate:
+        return True
+    seen = {normalize_title(item) for item in history if isinstance(item, str)}
+    return norm_candidate in seen
+
+
+def select_framing_angle(history_count: int) -> dict:
+    """Rotates framing angles deterministically across runs and time slots."""
+    now = datetime.now(timezone.utc)
+    slot_index = (now.timetuple().tm_yday * 2) + (1 if now.hour >= 12 else 0) + history_count
+    return FRAMING_ANGLES[slot_index % len(FRAMING_ANGLES)]
+
+
+def sync_markdown_title(markdown_text: str, new_title: str) -> str:
+    """Updates YAML frontmatter title: and top H1 if present so title stays consistent."""
+    safe_title = new_title.replace('"', '\\"')
+    updated = re.sub(
+        r"^title:\s*.*$",
+        f'title: "{safe_title}"',
+        markdown_text,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    updated = re.sub(
+        r"^#\s+.+$",
+        f"# {new_title}",
+        updated,
+        count=1,
+        flags=re.MULTILINE,
+    )
+    return updated
+
+
 def get_recent_titles() -> list[str]:
     """Loads recent titles to prevent repetitive content generation."""
     if not HISTORY_FILE.exists():
@@ -100,7 +188,8 @@ def get_recent_titles() -> list[str]:
 def record_title(title: str):
     """Saves newly generated title to local history (keeping last 20)."""
     titles = get_recent_titles()
-    if title not in titles:
+    norm_new = normalize_title(title)
+    if norm_new and all(normalize_title(t) != norm_new for t in titles):
         titles.insert(0, title)
     HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
     HISTORY_FILE.write_text(json.dumps(titles[:20], indent=2), encoding="utf-8")
@@ -200,18 +289,29 @@ def inject_blogger_schema(blogger_markdown: str) -> tuple[str, str]:
     return blogger_markdown.rstrip() + schema_block, title
 
 
-def generate_recognition_assets(raw_payload: str) -> str:
-    """Executes prompt against hybrid model cascade in config.py with anti-duplication blacklist."""
-    recent_titles = get_recent_titles()
-    blacklist_str = "\n".join([f"- {t}" for t in recent_titles]) if recent_titles else "None yet."
+def generate_recognition_assets(
+    raw_payload: str,
+    angle: dict,
+    banned_titles: list[str],
+) -> str:
+    """Executes prompt against hybrid model cascade in config.py with angle rotation and title blacklist."""
+    blacklist_str = "\n".join([f"- {t}" for t in banned_titles]) if banned_titles else "None yet."
 
     uniqueness_instruction = f"""
 CRITICAL UNESCAPABLE CONSTRAINT:
-You have previously generated the following titles. Do NOT repeat these topics, angles, or phrasing under any circumstances. Pick a completely fresh, distinct psychological angle from the raw payload:
+Do NOT reuse or closely echo any of the following titles, angles, or phrasing:
 {blacklist_str}
 """
 
-    prompt = RECOGNITION_EVENT_PROMPT.format(raw_data_payload=raw_payload) + "\n\n" + uniqueness_instruction
+    prompt = (
+        RECOGNITION_EVENT_PROMPT.format(
+            angle_name=angle["name"],
+            angle_directive=angle["directive"],
+            raw_data_payload=raw_payload,
+        )
+        + "\n\n"
+        + uniqueness_instruction
+    )
 
     def _gemini_func_builder(target_model: str):
         def _api_call():
@@ -242,11 +342,11 @@ You have previously generated the following titles. Do NOT repeat these topics, 
                 messages=[
                     {
                         "role": "system",
-                        "content": "You are an elite Content Architect and Programmatic SEO Specialist."
+                        "content": "You are an elite Content Architect and Programmatic SEO Specialist.",
                     },
-                    {"role": "user", "content": prompt}
+                    {"role": "user", "content": prompt},
                 ],
-                temperature=0.7,
+                temperature=0.75,
             )
             return completion.choices[0].message.content.strip()
         return _api_call
@@ -262,6 +362,39 @@ def resolve_source_payload_path() -> Path | None:
     return None
 
 
+def ensure_unique_title(
+    raw_blogger_content: str,
+    recent_titles: list[str],
+    angle: dict,
+) -> tuple[str, str]:
+    """Returns (updated_markdown_with_schema, final_title) without blocking publication."""
+    candidate_md, candidate_title = inject_blogger_schema(raw_blogger_content)
+    base_title = candidate_title.strip() or "Sovereign Operator Briefing"
+
+    if not is_duplicate_title(base_title, recent_titles):
+        synced_md = sync_markdown_title(candidate_md, base_title)
+        return synced_md, base_title
+
+    # Try angle-suffixed title first
+    suffixed = f"{base_title}: {angle['suffix']}"
+    if not is_duplicate_title(suffixed, recent_titles):
+        synced_md = sync_markdown_title(
+            raw_blogger_content.replace(f'title: "{base_title}"', f'title: "{suffixed}"')
+            if f'title: "{base_title}"' in raw_blogger_content
+            else raw_blogger_content,
+            suffixed,
+        )
+        final_md, _ = inject_blogger_schema(synced_md)
+        return final_md, suffixed
+
+    # Final fallback: append short UTC run stamp so history/log stays distinct
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M")
+    stamped_title = f"{base_title} ({angle['suffix']} {stamp})"
+    synced_md = sync_markdown_title(raw_blogger_content, stamped_title)
+    final_md, _ = inject_blogger_schema(synced_md)
+    return final_md, stamped_title
+
+
 def process_latest_research():
     print("Starting Stage & Transform Engine...")
 
@@ -275,14 +408,46 @@ def process_latest_research():
     print(f"Loading source payload from: {source_path.relative_to(PROJECT_ROOT)}")
     raw_payload = source_path.read_text(encoding="utf-8").strip()
 
-    content = generate_recognition_assets(raw_payload)
+    recent_titles = get_recent_titles()
+    angle = select_framing_angle(len(recent_titles))
+    print(f"[Angle Rotation] Selected framing angle: '{angle['name']}'")
 
-    raw_blogger_content = extract_section(content, "BLOGGER")
-    blogger_content, new_title = inject_blogger_schema(raw_blogger_content)
+    banned_titles = list(recent_titles)
+    blogger_content = ""
+    new_title = ""
 
-    if new_title:
-        record_title(new_title)
-        print(f"[Anti-Duplication] Recorded new title to history: '{new_title}'")
+    for attempt in range(1, 3):
+        content = generate_recognition_assets(
+            raw_payload=raw_payload,
+            angle=angle,
+            banned_titles=banned_titles,
+        )
+        raw_blogger_content = extract_section(content, "BLOGGER")
+        _, candidate_title = inject_blogger_schema(raw_blogger_content)
+
+        if candidate_title and not is_duplicate_title(candidate_title, recent_titles):
+            blogger_content, new_title = inject_blogger_schema(
+                sync_markdown_title(raw_blogger_content, candidate_title.strip())
+            )
+            break
+
+        print(
+            f"[!] Attempt {attempt}: Title '{candidate_title}' matched recent history. Retrying..."
+        )
+        if candidate_title and candidate_title not in banned_titles:
+            banned_titles.insert(0, candidate_title)
+
+    if not blogger_content or not new_title:
+        raw_blogger_content = extract_section(content, "BLOGGER")
+        blogger_content, new_title = ensure_unique_title(
+            raw_blogger_content=raw_blogger_content,
+            recent_titles=recent_titles,
+            angle=angle,
+        )
+        print(f"[Angle Fallback] Assigned distinct title: '{new_title}'")
+
+    record_title(new_title)
+    print(f"[Anti-Duplication] Recorded title to history: '{new_title}'")
 
     BLOGGER_DIR.mkdir(parents=True, exist_ok=True)
     LATEST_BLOGGER_PATH.write_text(blogger_content, encoding="utf-8")
