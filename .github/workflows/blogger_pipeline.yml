@@ -34,7 +34,7 @@ jobs:
           pip install -r requirements.txt
           pip install groq
 
-      - name: Pick Random File & Stage to DistributionPlatforms/Blogger
+      - name: Transform Latest Research to Blogger Draft
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -51,8 +51,10 @@ jobs:
         run: |
           python publish_to_blogger.py "DistributionPlatforms/Blogger"
 
-      - name: Commit Staged Files Back to Repo
+      - name: Commit State & JSONL Archive Back to Repo
         run: |
-          git add DistributionPlatforms/Blogger/
-          git commit -m "Auto-staged new Blogger post [skip ci]" || echo "No changes to commit"
+          git add DistributionPlatforms/Blogger/latest_blogger.md \
+                  DistributionPlatforms/Blogger/posted_history.json \
+                  DistributionPlatforms/Blogger/published_articles.jsonl
+          git commit -m "Update Blogger pointer and JSONL archive [skip ci]" || echo "No changes to commit"
           git push
