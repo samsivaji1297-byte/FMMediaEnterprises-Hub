@@ -2,7 +2,6 @@ import os
 import re
 import sys
 import json
-import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
 from google.genai import types
@@ -32,15 +31,7 @@ Your Job:
 1. Extract the core HUMAN FRICTION (the unspoken emotional/psychological bottleneck).
 2. Identify the UNDERLYING MECHANISM (why this friction exists, e.g., Decision Fatigue, Effort-Income Disconnect).
 3. Identify 2-3 high-intent commercial long-tail queries targeting striking-distance organic traffic (e.g., specific framework terms, execution bottlenecks).
-4. Transform this insight into 3 distinct, high-converting assets separated by exact delimitations:
-
-===THREADS_START===
-[Insert 3-4 standalone punchy posts designed to be read sequentially on Threads/X. Include a 2-line Reel Hook & Caption at the top.]
-===THREADS_END===
-
-===SUBSTACK_START===
-[Insert Substack Long-Form Essay (400-600 words) dissecting the psychological mechanism. Keep the formatting basic, clean, and extremely easy to read on mobile. Use short, punchy paragraphs, simple markdown headers, and zero complex tables or bloated syntax so it is effortless to copy and paste directly into Substack.]
-===SUBSTACK_END===
+4. Transform this insight into a high-converting Blogger asset wrapped in exact delimitations:
 
 ===BLOGGER_START===
 ---
@@ -91,12 +82,12 @@ RAW FORUM DATA PAYLOAD:
 
 def get_recent_titles() -> list[str]:
     """Loads recent titles to prevent repetitive content generation."""
-    if HISTORY_FILE.exists():
-        try:
-            return json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            return []
-    return []
+    if not HISTORY_FILE.exists():
+        return []
+    data = json.loads(HISTORY_FILE.read_text(encoding="utf-8"))
+    if not isinstance(data, list):
+        raise ValueError(f"Invalid schema in {HISTORY_FILE}: expected list")
+    return data
 
 
 def record_title(title: str):
@@ -256,33 +247,6 @@ You have previously generated the following titles. Do NOT repeat these topics, 
     return call_with_fallback(_gemini_func_builder, _groq_func_builder)
 
 
-def git_commit_assets(saved_paths: list[Path]) -> None:
-    """Commits created distribution assets to local Git tracking."""
-    if not saved_paths:
-        return
-
-    try:
-        rel_paths = [
-            str(p.relative_to(PROJECT_ROOT)) for p in saved_paths
-        ]
-        if HISTORY_FILE.exists():
-            rel_paths.append(str(HISTORY_FILE.relative_to(PROJECT_ROOT)))
-
-        subprocess.run(["git", "add"] + list(set(rel_paths)), check=True)
-        subprocess.run(
-            [
-                "git",
-                "commit",
-                "-m",
-                f"Stage & transform research assets into {len(saved_paths)} distribution files [skip ci]",
-            ],
-            check=True,
-        )
-        print(f"[Git] Successfully committed asset file(s) and history log")
-    except Exception as e:
-        print(f"[Git Warning] Automated commit skipped: {e}")
-
-
 def process_latest_research():
     print("Starting Stage & Transform Engine...")
 
@@ -302,8 +266,6 @@ def process_latest_research():
 
     content = generate_recognition_assets(raw_payload)
 
-    threads_content = extract_section(content, "THREADS")
-    substack_content = extract_section(content, "SUBSTACK")
     raw_blogger_content = extract_section(content, "BLOGGER")
     blogger_content, new_title = inject_blogger_schema(raw_blogger_content)
 
@@ -311,45 +273,11 @@ def process_latest_research():
         record_title(new_title)
         print(f"[Anti-Duplication] Recorded new title to history: '{new_title}'")
 
-    timestamp = datetime.now(timezone.utc).strftime("%Y-%m-%d_%H%M%S")
-
-    targets = [
-        (
-            DISTRIBUTION_DIR / "Threads",
-            f"{timestamp}_threads_draft.md",
-            "latest_threads.md",
-            threads_content,
-        ),
-        (
-            DISTRIBUTION_DIR / "Substack",
-            f"{timestamp}_substack_draft.md",
-            "latest_substack.md",
-            substack_content,
-        ),
-        (
-            DISTRIBUTION_DIR / "Blogger",
-            f"{timestamp}_blogger_draft.md",
-            "latest_blogger.md",
-            blogger_content,
-        ),
-    ]
-
-    saved_paths: list[Path] = []
-
-    for folder_path, timestamped_filename, latest_filename, body in targets:
-        folder_path.mkdir(parents=True, exist_ok=True)
-
-        archive_file = folder_path / timestamped_filename
-        archive_file.write_text(body, encoding="utf-8")
-        saved_paths.append(archive_file)
-        print(f"[+] Archived asset: {archive_file.relative_to(PROJECT_ROOT)}")
-
-        latest_file = folder_path / latest_filename
-        latest_file.write_text(body, encoding="utf-8")
-        saved_paths.append(latest_file)
-        print(f"[+] Updated pointer: {latest_file.relative_to(PROJECT_ROOT)}")
-
-    git_commit_assets(saved_paths)
+    blogger_dir = DISTRIBUTION_DIR / "Blogger"
+    blogger_dir.mkdir(parents=True, exist_ok=True)
+    latest_file = blogger_dir / "latest_blogger.md"
+    latest_file.write_text(blogger_content, encoding="utf-8")
+    print(f"[+] Updated staging pointer: {latest_file.relative_to(PROJECT_ROOT)}")
 
 
 if __name__ == "__main__":
