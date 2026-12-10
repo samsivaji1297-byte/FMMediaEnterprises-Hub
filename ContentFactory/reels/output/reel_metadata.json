@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-09T22:59:05.086694+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "theme": "protocol",
+  "generated_at_utc": "2026-12-10T02:38:20.196387+00:00",
+  "product": "The Compression System",
+  "theme": "compression",
   "design_id": "terminal_monolith",
   "cta_mode": "comment_fm",
-  "angle_id": "proto_motivation_trap",
+  "angle_id": "comp_overresearch_sprint",
   "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 21.56,
+  "duration_sec": 20.42,
   "fps": 30,
   "script": {
-    "hookText": "Stuck waiting for motivation to fire up your day.",
-    "lockInText": "Without a fixed block, momentum evaporates before you start.",
-    "point1": "Set a 90-minute window in your calendar, no excuses.",
-    "point2": "Kick every distraction off; close tabs, silence notifications.",
-    "point3": "Track the block in a 30-day identity diary.",
-    "takeawayText": "Save this: discipline isn't a mood, it's a daily 90-minute commitment.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "Stop wasting weeks chasing endless research for a single product.",
+    "lockInText": "Because every day you wait, customers move on without you.",
+    "point1": "Identify one key pain point and lock a 90\u2011minute sprint.",
+    "point2": "Outline three simple steps and set a deadline.",
+    "point3": "Create a bare\u2011bones product, publish the checkout link.",
+    "takeawayText": "Speed delivers value; a polished draft stalls the sale for your audience.",
+    "footerLabel": "Comment FM for The Compression System."
   }
 }
