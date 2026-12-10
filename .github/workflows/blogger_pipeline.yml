@@ -7,7 +7,10 @@ concurrency:
 on:
   workflow_dispatch:
   schedule:
-    - cron: '0 12 * * *' # Automatically runs once a day at 12:00 UTC
+    # 09:15 AM AEDT (UTC+11) = 22:15 UTC (previous day)
+    - cron: '15 22 * * *'
+    # 09:15 PM AEDT (UTC+11) = 10:15 UTC
+    - cron: '15 10 * * *'
 
 jobs:
   pick_transform_and_publish:
@@ -39,7 +42,7 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
-          python stage_and_transform.py
+          python scripts/publishing/stage_and_transform.py
 
       - name: Publish Staged File to Blogger
         env:
@@ -49,7 +52,7 @@ jobs:
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          python publish_to_blogger.py "DistributionPlatforms/Blogger"
+          python scripts/publishing/publish_to_blogger.py "DistributionPlatforms/Blogger"
 
       - name: Commit State & JSONL Archive Back to Repo
         run: |
