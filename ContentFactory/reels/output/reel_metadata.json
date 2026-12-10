@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-10T02:38:20.196387+00:00",
+  "generated_at_utc": "2026-12-10T06:02:56.609598+00:00",
   "product": "The Compression System",
   "theme": "compression",
-  "design_id": "terminal_monolith",
-  "cta_mode": "comment_fm",
-  "angle_id": "comp_overresearch_sprint",
-  "hook_style": "bottleneck_callout",
+  "design_id": "obsidian_kinetic",
+  "cta_mode": "bio",
+  "angle_id": "comp_course_myth",
+  "hook_style": "contrarian_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.42,
+  "duration_sec": 21.09,
   "fps": 30,
   "script": {
-    "hookText": "Stop wasting weeks chasing endless research for a single product.",
-    "lockInText": "Because every day you wait, customers move on without you.",
-    "point1": "Identify one key pain point and lock a 90\u2011minute sprint.",
-    "point2": "Outline three simple steps and set a deadline.",
-    "point3": "Create a bare\u2011bones product, publish the checkout link.",
-    "takeawayText": "Speed delivers value; a polished draft stalls the sale for your audience.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Drowning in 20-hour courses? Let's cut the fat.",
+    "lockInText": "Your buyers want fast results, not endless lectures today.",
+    "point1": "Compress your top skill into a crisp 90-minute module.",
+    "point2": "Write a clear, step-by-step guide that sells instantly.",
+    "point3": "Launch, gather feedback, and refine in real time.",
+    "takeawayText": "Quick, focused offers close faster than bloated courses that linger.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
