@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-10T06:02:56.609598+00:00",
-  "product": "The Compression System",
-  "theme": "compression",
-  "design_id": "obsidian_kinetic",
+  "generated_at_utc": "2026-12-10T10:19:01.717976+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "theme": "protocol",
+  "design_id": "terminal_monolith",
   "cta_mode": "bio",
-  "angle_id": "comp_course_myth",
-  "hook_style": "contrarian_truth",
+  "angle_id": "proto_streak_break",
+  "hook_style": "diagnostic_pain",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 21.09,
+  "duration_sec": 19.85,
   "fps": 30,
   "script": {
-    "hookText": "Drowning in 20-hour courses? Let's cut the fat.",
-    "lockInText": "Your buyers want fast results, not endless lectures today.",
-    "point1": "Compress your top skill into a crisp 90-minute module.",
-    "point2": "Write a clear, step-by-step guide that sells instantly.",
-    "point3": "Launch, gather feedback, and refine in real time.",
-    "takeawayText": "Quick, focused offers close faster than bloated courses that linger.",
-    "footerLabel": "Link in bio for The Compression System."
+    "hookText": "Your routine collapses on day four, but you don't know why.",
+    "lockInText": "When progress isn't visible, you lose momentum fast every day.",
+    "point1": "Mark one clear 90-minute slot each day.",
+    "point2": "Track what you finish in that slot, no excuses.",
+    "point3": "Mark the day off on your tracker and see proof.",
+    "takeawayText": "Save this: 30 days of proof changes your identity for good.",
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
