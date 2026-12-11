@@ -191,7 +191,7 @@
 
 ### `content_hub.html` (Repo Root)
 * **Earlier Upgrades:** [Gemini Chat — Strategic Upgrades of Automation Engine](https://gemini.google.com/app/8e64b06e15613a2c)
-* **Latest Codebase:** [AI Studio — Further Upgrades for content_hub.html](https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy)
+* **Latest Codebase:** [AI Studio — content_hub.html - Upgrades](https://aistudio.google.com/prompts/1G0OUZpshif4U-8qysYrlEn7t845uZADy)
 
 ### `publishreelengine.yml`
 * **Latest Update:** [Gemini Chat](https://gemini.google.com/app/d4da606a0e1e9f3c)
