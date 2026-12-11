@@ -1,9 +1,20 @@
 import sys
 from pathlib import Path
 
-repo_root = Path(__file__).resolve().parent.parent.parent
-if str(repo_root) not in sys.path:
-    sys.path.insert(0, str(repo_root))
+
+def resolve_project_root() -> Path:
+    current = Path(__file__).resolve()
+    for parent in current.parents:
+        if (parent / "scripts" / "config.py").exists() or (parent / ".github").exists():
+            return parent
+    return current.parents[2] if len(current.parents) >= 3 else current.parent
+
+
+PROJECT_ROOT = resolve_project_root()
+SCRIPTS_DIR = PROJECT_ROOT / "scripts"
+for path_str in (str(SCRIPTS_DIR), str(PROJECT_ROOT)):
+    if path_str not in sys.path:
+        sys.path.insert(0, path_str)
 
 import asyncio
 import concurrent.futures
@@ -1940,12 +1951,12 @@ def render_modular_reel(content: dict):
     design_id = normalized["design_id"]
     template_html = DESIGN_TEMPLATES.get(design_id, STUDIO_BLUEPRINT_HTML)
 
-    output_dir = Path(__file__).parent / "output"
-    output_dir.mkdir(exist_ok=True)
+    output_dir = PROJECT_ROOT / "DistributionPlatforms" / "Instagram" / "Reels"
+    output_dir.mkdir(parents=True, exist_ok=True)
     frames_dir = output_dir / "frames"
     if frames_dir.exists():
         shutil.rmtree(frames_dir)
-    frames_dir.mkdir(exist_ok=True)
+    frames_dir.mkdir(parents=True, exist_ok=True)
 
     audio_path, timeline, total_seconds, used_voice = generate_voiceover_and_timeline(normalized, output_dir)
 
