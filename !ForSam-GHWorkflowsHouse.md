@@ -144,7 +144,7 @@
 * **Purpose:** Uses python code create pSEO content to push content out to the Google Blogger platform programmatically.
 * **Origin:** [Gemini Chat - Blogger Infrastructure Pipeline Project](https://gemini.google.com/app/b65c5780dad636ee)
 * **Mark 1 Code Base:** [Gemini Chat - Blogger Pipeline Upgrade](https://gemini.google.com/app/a67e705a5752e3ff)
-* **Latest Upgrades:** [AI Studio — publish to blogger py codebase upgrade](https://aistudio.google.com/prompts/18n4Lnm2e6B-MLj0T_GRHvVrZRdpwLVNu)
+* **Latest Upgrades:** [AI Studio — publish_to_blogger.py - Upgrades](https://aistudio.google.com/prompts/18n4Lnm2e6B-MLj0T_GRHvVrZRdpwLVNu)
 
 
 
