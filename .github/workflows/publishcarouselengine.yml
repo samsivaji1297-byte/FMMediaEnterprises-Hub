@@ -7,7 +7,7 @@ concurrency:
 on:
   workflow_dispatch:
   schedule:
-    # Every 4 hours at :23 (same minute in UTC and AEDT / UTC+11; shifted off :00)
+    # Every 2 hours at :23 (same minute in UTC and AEDT / UTC+11; shifted off :00)
     - cron: '23 */2 * * *'
 
 jobs:
@@ -42,7 +42,7 @@ jobs:
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
-          git add ContentFactory/carousel/output-slide-*.png
+          git add DistributionPlatforms/Instagram/Carousels/output-slide-*.png
           git commit -m "chore: auto-generate carousel slides for publishing [skip ci]" || echo "No changes to commit"
           git push
 
