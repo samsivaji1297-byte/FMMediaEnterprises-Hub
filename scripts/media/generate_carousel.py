@@ -24,7 +24,7 @@ for p in (str(PROJECT_ROOT), str(SCRIPTS_DIR)):
 
 from config import get_client, get_groq_client, call_with_fallback, DEFAULT_HYBRID_CASCADE
 
-CAROUSEL_DIR = PROJECT_ROOT / "ContentFactory" / "carousel"
+CAROUSEL_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Instagram" / "Carousels"
 TEMPLATE_PATH = CAROUSEL_DIR / "template.html"
 
 # --- High-Status Dark Aesthetic Background Pool ---
