@@ -2,8 +2,21 @@ from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
+import sys
 import time
 import requests
+
+
+def resolve_project_root() -> Path:
+    current = Path(__file__).resolve()
+    for parent in current.parents:
+        if (parent / "scripts" / "config.py").exists() or (parent / ".github").exists():
+            return parent
+    return current.parents[2] if len(current.parents) >= 3 else current.parent
+
+
+PROJECT_ROOT = resolve_project_root()
+OUTPUT_DIR = PROJECT_ROOT / "ContentFactory" / "reels" / "output"
 
 ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 IG_USER_ID = os.getenv("IG_USER_ID")
@@ -155,12 +168,11 @@ def publish_reel_to_ig():
     if not ACCESS_TOKEN or not IG_USER_ID:
         raise ValueError("IG_ACCESS_TOKEN or IG_USER_ID environment variables are missing.")
 
-    output_dir = Path(__file__).parent / "output"
-    video_path = output_dir / "output-reel.mp4"
+    video_path = OUTPUT_DIR / "output-reel.mp4"
     if not video_path.exists():
         raise FileNotFoundError(f"Reel video file not found at: {video_path}")
 
-    metadata = load_reel_metadata(output_dir)
+    metadata = load_reel_metadata(OUTPUT_DIR)
     caption, comment_msg = build_product_caption_and_comment(metadata)
 
     video_url = get_reel_public_url(video_path)
@@ -204,7 +216,7 @@ def publish_reel_to_ig():
     published_media_id = publish_response["id"]
     print(f"Successfully published Instagram Reel! Post ID: {published_media_id}")
 
-    write_telemetry_summary(metadata, output_dir / "reel_metadata.json", creation_id, published_media_id)
+    write_telemetry_summary(metadata, OUTPUT_DIR / "reel_metadata.json", creation_id, published_media_id)
 
     comment_url = f"https://graph.facebook.com/v19.0/{published_media_id}/comments"
     comment_payload = {
