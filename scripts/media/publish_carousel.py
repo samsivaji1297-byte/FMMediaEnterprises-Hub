@@ -15,7 +15,7 @@ def resolve_project_root() -> Path:
 
 
 PROJECT_ROOT = resolve_project_root()
-CAROUSEL_DIR = PROJECT_ROOT / "ContentFactory" / "carousel"
+CAROUSEL_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Instagram" / "Carousels"
 
 # Meta Graph API Credentials from GitHub Secrets
 ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
@@ -26,7 +26,7 @@ def upload_image_to_hosting(image_path: Path) -> str:
     """Uses the repository's raw GitHub CDN URL for Meta API container consumption."""
     repo_name = os.getenv("GITHUB_REPOSITORY", "samsivaji1297-byte/FMMediaEnterprises-Hub")
     branch = "main"
-    relative_path = f"ContentFactory/carousel/{image_path.name}"
+    relative_path = f"DistributionPlatforms/Instagram/Carousels/{image_path.name}"
     raw_url = f"https://raw.githubusercontent.com/{repo_name}/{branch}/{relative_path}"
     print(f"Using public asset URL for Meta API: {raw_url}")
     return raw_url
