@@ -1,21 +1,21 @@
 {
-  "generated_at_utc": "2026-12-11T10:39:30.952595+00:00",
-  "product": "The Compression System",
-  "theme": "compression",
+  "generated_at_utc": "2026-12-11T22:50:29.010950+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "theme": "protocol",
   "design_id": "terminal_monolith",
-  "cta_mode": "comment_fm",
-  "angle_id": "comp_course_myth",
-  "hook_style": "contrarian_truth",
+  "cta_mode": "bio",
+  "angle_id": "proto_streak_break",
+  "hook_style": "diagnostic_pain",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.11,
+  "duration_sec": 20.41,
   "fps": 30,
   "script": {
-    "hookText": "Tired of spending weeks creating endless courses?",
-    "lockInText": "Your buyers want a quick fix, not a marathon.",
-    "point1": "Pack your expertise into a focused 90\u2011minute module.",
-    "point2": "Turn that module into a step\u2011by\u2011step digital guide.",
-    "point3": "Launch, get real buyer feedback, and tweak fast.",
-    "takeawayText": "Quick, concise offers close sales faster than bloated courses you never finish.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Routines collapse by day four when progress goes unseen.",
+    "lockInText": "If you don't see proof, your motivation will vanish before week two.",
+    "point1": "Pick one 90\u2011minute slot each day to focus.",
+    "point2": "Record the outcome in a visual log after each session.",
+    "point3": "Celebrate each day; the streak rewires your habits.",
+    "takeawayText": "Save this: 30 days of proof keeps your routine alive.",
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
