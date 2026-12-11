@@ -29,19 +29,19 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GSC_CREDENTIALS_JSON: ${{ secrets.GSC_CREDENTIALS_JSON }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
-        run: python demand_harvester.py
+        run: python scripts/traffic/demand_harvester.py
 
       - name: Compile Micro-Utilities, Wiki & Sitemap
         env:
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
         run: |
-          python matrix_compiler.py
-          python wiki_compiler.py
+          python scripts/traffic/matrix_compiler.py
+          python scripts/traffic/wiki_compiler.py
 
       - name: Syndicate to Dev.to
         env:
           DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
-        run: python syndicator.py
+        run: python scripts/traffic/syndicator.py
 
       - name: Commit and push updated utilities
         run: |
