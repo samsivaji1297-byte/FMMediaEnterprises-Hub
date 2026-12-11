@@ -16,7 +16,7 @@ def resolve_project_root() -> Path:
 
 
 PROJECT_ROOT = resolve_project_root()
-OUTPUT_DIR = PROJECT_ROOT / "ContentFactory" / "reels" / "output"
+OUTPUT_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Instagram" / "Reels"
 
 ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 IG_USER_ID = os.getenv("IG_USER_ID")
@@ -25,7 +25,7 @@ IG_USER_ID = os.getenv("IG_USER_ID")
 def get_reel_public_url(video_path: Path) -> str:
     repo_name = os.getenv("GITHUB_REPOSITORY", "samsivaji1297-byte/FMMediaEnterprises-Hub")
     branch = "main"
-    relative_path = f"ContentFactory/reels/output/{video_path.name}"
+    relative_path = f"DistributionPlatforms/Instagram/Reels/{video_path.name}"
     return f"https://raw.githubusercontent.com/{repo_name}/{branch}/{relative_path}"
 
 
