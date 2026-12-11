@@ -1,0 +1,68 @@
+
+name: FM Media - OpenRouter API Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-openrouter:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install openai
+
+      - name: Test OpenRouter API
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python - <<'PY'
+          import os
+          from openai import OpenAI
+
+          print("\n[FM MEDIA] Initialising OpenRouter...")
+
+          key = os.getenv("OPENROUTER_API_KEY")
+
+          if not key:
+              raise RuntimeError("API key missing!")
+
+          client = OpenAI(
+              base_url="https://openrouter.ai/api/v1",
+              api_key=key
+          )
+
+          print("[FM MEDIA] Authentication configured.")
+          print("[FM MEDIA] Requesting free model...")
+
+          response = client.chat.completions.create(
+              model="openrouter/free",
+              messages=[
+                  {
+                      "role": "user",
+                      "content": (
+                          "You are being tested by FM Media Enterprises. "
+                          "Confirm your operational status in one sentence."
+                      )
+                  }
+              ],
+              max_tokens=150
+          )
+
+          print("\n[SUCCESS] API RESPONSE RECEIVED")
+          print("Model:", response.model)
+          print("Response:")
+          print(response.choices[0].message.content)
+
+          print("\n[FM MEDIA] OPENROUTER TEST PASSED.")
+
+          PY
