@@ -1,5 +1,9 @@
 name: Autonomous Video Reel Engine (Every Hour)
 
+concurrency:
+  group: reel-engine
+  cancel-in-progress: false
+
 on:
   workflow_dispatch:
   schedule:
@@ -8,6 +12,8 @@ on:
 jobs:
   run-reel-pipeline:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -23,6 +29,8 @@ jobs:
 
       - name: Install Python Dependencies
         run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
           pip install google-genai groq playwright requests edge-tts
           playwright install chromium
 
@@ -30,9 +38,8 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-        working-directory: ContentFactory/reels
         run: |
-          python generate_reel.py
+          python scripts/media/generate_reel.py
 
       - name: Upload Preview Artifact (Manual Runs)
         if: github.event_name == 'workflow_dispatch'
@@ -54,6 +61,5 @@ jobs:
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
-        working-directory: ContentFactory/reels
         run: |
-          python publish_reel.py
+          python scripts/media/publish_reel.py
