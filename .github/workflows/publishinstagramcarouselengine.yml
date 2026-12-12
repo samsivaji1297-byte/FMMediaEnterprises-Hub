@@ -1,4 +1,4 @@
-name: Autonomous Carousel Engine
+name: Instagram Carousel Engine
 
 concurrency:
   group: carousel-engine
