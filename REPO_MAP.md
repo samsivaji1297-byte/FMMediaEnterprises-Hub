@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 21:17 AEDT` | **9** Workflows | **14** Python Scripts (`8,200` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-12 21:30 AEDT` | **9** Workflows | **14** Python Scripts (`9,280` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -114,9 +114,9 @@ Sitemap: <dynamic>/sitemap.xml"])
 | `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 9 | Rename config.py to scripts/config.py |
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update generate_repo_map.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
-| `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-11 21:29 | 34 | Update generate_reel.py |
+| `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
-| `scripts/media/publish_reel.py` | 2026-11-09 | 2026-12-11 21:30 | 13 | Update publish_reel.py |
+| `scripts/media/publish_reel.py` | 2026-11-09 | 2026-12-12 21:30 | 14 | Update publish_reel.py |
 | `scripts/publishing/publish_to_blogger.py` | 2026-09-19 | 2026-12-11 10:23 | 13 | Update publish_to_blogger.py |
 | `scripts/publishing/stage_and_transform.py` | 2026-09-19 | 2026-12-11 10:48 | 39 | Update stage_and_transform.py |
 | `scripts/traffic/demand_harvester.py` | 2026-11-25 | 2026-12-12 10:07 | 15 | Rename demand_harvester.py to scripts/traffic/demand_ha… |
@@ -150,12 +150,12 @@ Sitemap: <dynamic>/sitemap.xml"])
 - **External APIs:** `fonts.googleapis.com, images.unsplash.com`
 - **Signatures:** `resolve_project_root(), generate_carousel_deck(), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), render_carousel(slides)`
 
-### `scripts/media/generate_reel.py` (2066 lines)
-- **Purpose (openrouter):** This script automates the generation of motion-graphics video reels using AI-driven content, text-to-speech, and Playwright rendering. It consumes LLM-generated content payloads and produces reel_metadata.json, template.html, and final video files.
+### `scripts/media/generate_reel.py` (3097 lines)
+- **Purpose (ast):** —
 - **Imports:** `asyncio, concurrent.futures, config, datetime, edge_tts, inspect, json, math, os, pathlib, playwright.sync_api, random, re, shutil, subprocess, sys`
 - **Outputs (Writes):** `reel_metadata.json, template.html`
 - **External APIs:** `fonts.googleapis.com`
-- **Env / Secrets:** `REEL_DESIGN, REEL_TTS_VOICE`
+- **Env / Secrets:** `REEL_DESIGN, REEL_HOOK_STYLE, REEL_TTS_VOICE`
 - **Signatures:** `resolve_project_root(), ensure_dependencies(), _choose_design_id(), _enforce_ig_cta(raw_footer, product, theme, cta_mode), generate_modular_reel_content(), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), _normalize_content_payload(content), _prepare_tts_text(text), _probe_audio_duration(audio_path)` ...
 
 ### `scripts/media/publish_carousel.py` (145 lines)
@@ -165,14 +165,14 @@ Sitemap: <dynamic>/sitemap.xml"])
 - **Env / Secrets:** `GITHUB_REPOSITORY, IG_ACCESS_TOKEN, IG_USER_ID`
 - **Signatures:** `resolve_project_root(), upload_image_to_hosting(image_path), wait_for_container_ready(creation_id, max_attempts, delay_seconds), publish_carousel_to_ig()`
 
-### `scripts/media/publish_reel.py` (237 lines)
+### `scripts/media/publish_reel.py` (286 lines)
 - **Purpose (ast):** —
-- **Imports:** `datetime, json, os, pathlib, requests, sys, time`
+- **Imports:** `datetime, json, os, pathlib, re, requests, sys, time`
 - **Inputs (Reads):** `reel_metadata.json`
 - **Outputs (Writes):** `reel_metadata.json`
 - **External APIs:** `graph.facebook.com, raw.githubusercontent.com`
 - **Env / Secrets:** `GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY, IG_ACCESS_TOKEN, IG_USER_ID`
-- **Signatures:** `resolve_project_root(), get_reel_public_url(video_path), load_reel_metadata(output_dir), build_product_caption_and_comment(metadata), write_telemetry_summary(metadata, metadata_path, creation_id, media_id), ensure_url_accessible(url, max_retries, delay), wait_for_reel_ready(creation_id, max_attempts, delay_seconds), publish_reel_to_ig()`
+- **Signatures:** `resolve_project_root(), get_reel_public_url(video_path), load_reel_metadata(output_dir), _clean_ig_caption_text(raw_text), _limit_hashtags(raw_hashtags, max_tags), _verify_original_non_watermarked_render(video_path, metadata), build_product_caption_and_comment(metadata), write_telemetry_summary(metadata, metadata_path, creation_id, media_id), ensure_url_accessible(url, max_retries, delay), wait_for_reel_ready(creation_id, max_attempts, delay_seconds), publish_reel_to_ig()`
 
 ### `scripts/publishing/publish_to_blogger.py` (468 lines)
 - **Purpose (ast):** —
