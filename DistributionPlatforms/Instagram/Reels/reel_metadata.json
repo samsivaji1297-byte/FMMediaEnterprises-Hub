@@ -1,21 +1,23 @@
 {
-  "generated_at_utc": "2026-12-11T22:50:29.010950+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "theme": "protocol",
-  "design_id": "terminal_monolith",
+  "generated_at_utc": "2026-12-12T10:37:13.075556+00:00",
+  "product": "The Compression System",
+  "product_focus": "Contrasting three weeks of planning against shipping a live product in 90 minutes.",
+  "theme": "compression",
+  "design_id": "split_verdict",
   "cta_mode": "bio",
-  "angle_id": "proto_streak_break",
-  "hook_style": "diagnostic_pain",
+  "angle_id": "comp_weeks_vs_ninety",
+  "hook_style": "time_cost_contrast",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.41,
+  "duration_sec": 17.09,
+  "duration": 17.09,
   "fps": 30,
   "script": {
-    "hookText": "Routines collapse by day four when progress goes unseen.",
-    "lockInText": "If you don't see proof, your motivation will vanish before week two.",
-    "point1": "Pick one 90\u2011minute slot each day to focus.",
-    "point2": "Record the outcome in a visual log after each session.",
-    "point3": "Celebrate each day; the streak rewires your habits.",
-    "takeawayText": "Save this: 30 days of proof keeps your routine alive.",
-    "footerLabel": "Link in bio for The 90-Minute Protocol."
+    "hookText": "Three weeks wasted vs shipping in 90 minutes.",
+    "lockInText": "Most creators lose weeks drafting before they finally ship.",
+    "point1": "Choose a problem customers already pay for.",
+    "point2": "Draft a three-step solution in a day.",
+    "point3": "Launch the offer before the midnight deadline.",
+    "takeawayText": "Tell a friend stuck in planning: ship now, polish later.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
