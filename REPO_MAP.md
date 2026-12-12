@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 11:34 AEDT` | **9** Workflows | **13** Python Scripts (`8,073` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-12 11:37 AEDT` | **9** Workflows | **13** Python Scripts (`8,073` lines) | Root HTML: `1,073` lines
 
 ## 1. Health & Broken-Reference Audit
 - [!] **Broken Root HTML Link:** `index.html` links to `/FMMediaEnterprises-Hub/partners/` (target not found)
@@ -16,7 +16,7 @@ flowchart LR
     N1 --> N3
     N4["download_reel.yml<br/>(manual)"]
     N5["openrouter-test.yml<br/>(manual)"]
-    N6["publishcarouselengine.yml<br/>(cron(23 */2 * * *), manual)"]
+    N6["publishinstagramcarouselengine.yml<br/>(cron(23 */2 * * *), manual)"]
     N7["scripts/media/generate_carousel.py"]
     N6 --> N7
     N8["scripts/media/publish_carousel.py"]
@@ -90,7 +90,7 @@ flowchart LR
 | `.github/workflows/blogger_pipeline.yml` | cron(15 22 * * *, 15 10 * * *), manual | `scripts/publishing/stage_and_transform.py`, `scripts/publishing/publish_to_blogger.py` | `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN`, `GEMINI_API_KEY`, `GROQ_API_KEY` |
 | `.github/workflows/download_reel.yml` | manual | — | — |
 | `.github/workflows/openrouter-test.yml` | manual | — | `OPENROUTER_API_KEY` |
-| `.github/workflows/publishcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
+| `.github/workflows/publishinstagramcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/publishreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `research_engine.py` | — |
 | `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
@@ -99,29 +99,29 @@ flowchart LR
 ## 4. File Provenance & Evolution Matrix (`git log`)
 | File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |
 | :--- | :---: | :---: | :---: | :--- |
-| `.github/workflows/arepo-inventory.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/blogger_pipeline.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/download_reel.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/openrouter-test.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/publishcarouselengine.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/publishreelengine.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/research_pipeline.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/traffic_harvester.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/config.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/media/generate_carousel.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/media/generate_reel.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/media/publish_carousel.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/media/publish_reel.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/publishing/publish_to_blogger.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/publishing/stage_and_transform.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/traffic/demand_harvester.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/traffic/guardrails.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/traffic/matrix_compiler.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/traffic/syndicator.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `scripts/traffic/wiki_compiler.py` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
-| `index.html` | 2026-12-12 | 2026-12-12 11:34 | 1 | Update generate_repo_map.py |
+| `.github/workflows/arepo-inventory.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/blogger_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/download_reel.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/openrouter-test.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/publishinstagramcarouselengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/publishreelengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/research_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/traffic_harvester.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/config.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/media/generate_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/media/generate_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/media/publish_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/media/publish_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/publishing/publish_to_blogger.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/publishing/stage_and_transform.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/traffic/demand_harvester.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/traffic/guardrails.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/traffic/matrix_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/traffic/syndicator.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `scripts/traffic/wiki_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `index.html` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
 
 ## 5. Python Engines & Modules (`scripts/`)
 ### `scripts/config.py` (103 lines)
