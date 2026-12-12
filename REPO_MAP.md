@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 11:37 AEDT` | **9** Workflows | **13** Python Scripts (`8,073` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-12 11:40 AEDT` | **9** Workflows | **13** Python Scripts (`8,073` lines) | Root HTML: `1,073` lines
 
 ## 1. Health & Broken-Reference Audit
 - [!] **Broken Root HTML Link:** `index.html` links to `/FMMediaEnterprises-Hub/partners/` (target not found)
@@ -99,29 +99,29 @@ flowchart LR
 ## 4. File Provenance & Evolution Matrix (`git log`)
 | File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |
 | :--- | :---: | :---: | :---: | :--- |
-| `.github/workflows/arepo-inventory.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/blogger_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/download_reel.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/openrouter-test.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/publishinstagramcarouselengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/publishinstagramreelengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/research_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/traffic_harvester.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/config.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/media/generate_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/media/generate_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/media/publish_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/media/publish_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/publishing/publish_to_blogger.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/publishing/stage_and_transform.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/traffic/demand_harvester.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/traffic/guardrails.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/traffic/matrix_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/traffic/syndicator.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `scripts/traffic/wiki_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
-| `index.html` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/arepo-inventory.yml` | 2026-12-09 | 2026-12-09 21:24 | 1 | Create arepo-inventory.yml |
+| `.github/workflows/blogger_pipeline.yml` | 2026-09-19 | 2026-12-11 10:24 | 7 | Update blogger_pipeline.yml |
+| `.github/workflows/download_reel.yml` | 2026-11-03 | 2026-11-03 13:02 | 6 | Update download_reel.yml |
+| `.github/workflows/openrouter-test.yml` | 2026-12-11 | 2026-12-11 22:38 | 1 | Create openrouter-test.yml |
+| `.github/workflows/publishinstagramcarouselengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/publishinstagramreelengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-09-26 12:51 | 6 | Update research_pipeline.yml |
+| `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
+| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:40 | 3 | Update update_repo_map.yml |
+| `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 1 | Rename config.py to scripts/config.py |
+| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 11:34 | 2 | Update generate_repo_map.py |
+| `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 2 | Update generate_carousel.py |
+| `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-11 21:29 | 2 | Update generate_reel.py |
+| `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 2 | Update publish_carousel.py |
+| `scripts/media/publish_reel.py` | 2026-11-09 | 2026-12-11 21:30 | 2 | Update publish_reel.py |
+| `scripts/publishing/publish_to_blogger.py` | 2026-09-19 | 2026-12-11 10:23 | 2 | Update publish_to_blogger.py |
+| `scripts/publishing/stage_and_transform.py` | 2026-09-19 | 2026-12-11 10:48 | 3 | Update stage_and_transform.py |
+| `scripts/traffic/demand_harvester.py` | 2026-11-25 | 2026-12-12 10:07 | 1 | Rename demand_harvester.py to scripts/traffic/demand_ha… |
+| `scripts/traffic/guardrails.py` | 2026-12-05 | 2026-12-12 10:08 | 1 | Rename guardrails.py to scripts/traffic/guardrails.py |
+| `scripts/traffic/matrix_compiler.py` | 2026-10-27 | 2026-12-12 10:10 | 1 | Rename matrix_compiler.py to scripts/traffic/matrix_com… |
+| `scripts/traffic/syndicator.py` | 2026-12-03 | 2026-12-12 10:11 | 1 | Rename syndicator.py to scripts/traffic/syndicator.py |
+| `scripts/traffic/wiki_compiler.py` | 2026-12-02 | 2026-12-12 10:10 | 1 | Rename wiki_compiler.py to scripts/traffic/wiki_compile… |
+| `index.html` | 2026-11-22 | 2026-12-08 10:58 | 9 | Update index.html |
 
 ## 5. Python Engines & Modules (`scripts/`)
 ### `scripts/config.py` (103 lines)
