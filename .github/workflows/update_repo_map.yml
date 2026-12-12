@@ -3,10 +3,9 @@ name: Update Repository Map
 on:
   push:
     branches: [main]
-    paths:
-      - "scripts/**/*.py"
-      - ".github/workflows/*.yml"
-      - "index.html"
+    paths-ignore:
+      - "REPO_MAP.md"
+      - ".repo_intel/**"
   workflow_dispatch:
 
 permissions:
@@ -16,7 +15,7 @@ jobs:
   build-map:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Checkout full Git history
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
@@ -24,15 +23,19 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
 
-      - name: Generate REPO_MAP.md
+      - name: Generate REPO_MAP.md & Update Hash-Cached Summaries
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: python scripts/core/generate_repo_map.py
 
-      - name: Commit updated REPO_MAP.md
+      - name: Commit updated map & intel cache
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add REPO_MAP.md
-          git diff --staged --quiet || git commit -m "chore: update REPO_MAP.md [skip ci]"
-          git push
+          git add REPO_MAP.md .repo_intel/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: auto-update REPO_MAP.md and engine intel cache [skip ci]"
+            git push
+          fi
