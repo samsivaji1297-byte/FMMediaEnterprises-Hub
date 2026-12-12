@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """
-Zero-Dependency Repository Process, Dependency & Health Mapper.
-Scans .github/workflows/*.yml, scripts/**/*.py, and root HTML files
+Zero-Dependency Repository Process, Dependency, Git Provenance & Health Mapper (v2).
+Scans .github/workflows/*.yml, scripts/**/*.py, requirements.txt, and root HTML
 to generate a concise, token-efficient REPO_MAP.md at the repository root.
 """
 
 import ast
-import os
 import re
+import subprocess
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 
-# Automatically resolve repo root even when nested inside scripts/<subfolder>/
+# Automatically resolve repo root when placed inside scripts/<subfolder>/
 REPO_ROOT = Path(__file__).resolve().parents[2]
 OUTPUT_FILE = REPO_ROOT / "REPO_MAP.md"
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -21,12 +21,56 @@ WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
 
 # Australian Eastern Daylight Time (UTC+11)
 AEDT = timezone(timedelta(hours=11))
-
 IGNORE_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".github"}
 
 
 # ---------------------------------------------------------------------------
-# 1. WORKFLOW (.YML) PARSER (Zero external YAML dependency)
+# 0. GIT PROVENANCE HELPER (Replaces manual chat archaeology)
+# ---------------------------------------------------------------------------
+def get_git_provenance(rel_path: str) -> dict:
+    """Extracts created date, last modified date, commit count, and latest commit note."""
+    try:
+        # Total commits touching this path
+        count_res = subprocess.run(
+            ["git", "rev-list", "--count", "HEAD", "--", rel_path],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5
+        )
+        commits = int(count_res.stdout.strip()) if count_res.returncode == 0 and count_res.stdout.strip() else 0
+
+        # Latest commit timestamp + subject
+        last_res = subprocess.run(
+            ["git", "log", "-1", "--format=%ct|%s", "--", rel_path],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5
+        )
+        last_str, last_msg = "—", "—"
+        if last_res.returncode == 0 and "|" in last_res.stdout:
+            ts_str, msg = last_res.stdout.strip().split("|", 1)
+            dt = datetime.fromtimestamp(int(ts_str), tz=AEDT)
+            last_str = dt.strftime("%Y-%m-%d %H:%M")
+            last_msg = msg[:55] + ("…" if len(msg) > 55 else "")
+
+        # Origin (first added) timestamp
+        first_res = subprocess.run(
+            ["git", "log", "--diff-filter=A", "--follow", "--format=%ct", "--", rel_path],
+            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5
+        )
+        origin_str = "—"
+        if first_res.returncode == 0 and first_res.stdout.strip():
+            first_ts = int(first_res.stdout.strip().splitlines()[-1])
+            origin_str = datetime.fromtimestamp(first_ts, tz=AEDT).strftime("%Y-%m-%d")
+
+        return {
+            "origin": origin_str,
+            "last_mod": last_str,
+            "commits": commits,
+            "last_msg": last_msg,
+        }
+    except Exception:
+        return {"origin": "—", "last_mod": "—", "commits": 0, "last_msg": "—"}
+
+
+# ---------------------------------------------------------------------------
+# 1. WORKFLOW (.YML) PARSER
 # ---------------------------------------------------------------------------
 def parse_workflows() -> list[dict]:
     workflows = []
@@ -49,9 +93,9 @@ def parse_workflows() -> list[dict]:
         if re.search(r"^\s*push:", text, re.MULTILINE):
             triggers.append("push")
 
-        # Extract executed python scripts
-        py_calls = re.findall(r"python3?\s+(?:-[a-zA-Z]\s+)?([^\s;&|\"']+\.py)", text)
-        # Extract secrets referenced
+        # Deduplicate executed python scripts while preserving order
+        raw_calls = re.findall(r"python3?\s+(?:-[a-zA-Z]\s+)?([^\s;&|\"']+\.py)", text)
+        py_calls = list(dict.fromkeys(raw_calls))
         secrets = sorted(set(re.findall(r"secrets\.([A-Z0-9_]+)", text)))
 
         workflows.append({
@@ -60,15 +104,18 @@ def parse_workflows() -> list[dict]:
             "triggers": ", ".join(triggers) if triggers else "other",
             "scripts": py_calls,
             "secrets": secrets,
+            "git": get_git_provenance(rel_path),
         })
     return workflows
 
 
 # ---------------------------------------------------------------------------
-# 2. PYTHON AST ANALYZER
+# 2. PYTHON AST ANALYZER (With Variable/Path Resolution)
 # ---------------------------------------------------------------------------
-def _extract_str_template(node: ast.AST) -> str | None:
-    """Reconstructs static strings or f-string path templates like 'wiki/{slug}/index.html'."""
+def _extract_str_template(node: ast.AST, var_paths: dict[str, str] | None = None) -> str | None:
+    """Reconstructs static strings, Path variables, or f-string path templates."""
+    if isinstance(node, ast.Name) and var_paths and node.id in var_paths:
+        return var_paths[node.id]
     if isinstance(node, ast.Constant) and isinstance(node.value, str):
         return node.value
     if isinstance(node, ast.JoinedStr):
@@ -80,10 +127,14 @@ def _extract_str_template(node: ast.AST) -> str | None:
                 parts.append("{var}")
         return "".join(parts)
     if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-        left = _extract_str_template(node.left)
-        right = _extract_str_template(node.right)
+        left = _extract_str_template(node.left, var_paths)
+        right = _extract_str_template(node.right, var_paths)
         if left and right:
             return f"{left.rstrip('/')}/{right.lstrip('/')}"
+    if isinstance(node, ast.Call):
+        # Handle Path("foo/bar")
+        if isinstance(node.func, ast.Name) and node.func.id == "Path" and node.args:
+            return _extract_str_template(node.args[0], var_paths)
     return None
 
 
@@ -99,6 +150,16 @@ class PyFileAnalyzer(ast.NodeVisitor):
         self.subprocess_calls: set[str] = set()
         self.external_apis: set[str] = set()
         self.string_paths: list[tuple[int, str]] = []
+        self.var_paths: dict[str, str] = {}
+
+    def visit_Assign(self, node: ast.Assign):
+        # Track constants like REGISTRY_FILE = Path("data/tools_registry.json")
+        val_str = _extract_str_template(node.value, self.var_paths)
+        if val_str and ("/" in val_str or "." in val_str):
+            for target in node.targets:
+                if isinstance(target, ast.Name):
+                    self.var_paths[target.id] = val_str
+        self.generic_visit(node)
 
     def visit_Import(self, node: ast.Import):
         for alias in node.names:
@@ -127,15 +188,15 @@ class PyFileAnalyzer(ast.NodeVisitor):
     def visit_Call(self, node: ast.Call):
         func_name = self._get_call_name(node.func)
 
-        # Detect environment variables
+        # Environment variables
         if func_name in {"os.getenv", "os.environ.get"} and node.args:
-            val = _extract_str_template(node.args[0])
+            val = _extract_str_template(node.args[0], self.var_paths)
             if val:
                 self.env_vars.add(val)
 
-        # Detect open() reads/writes
+        # open() reads & writes (resolving Path variables too)
         if func_name == "open" and node.args:
-            target = _extract_str_template(node.args[0])
+            target = _extract_str_template(node.args[0], self.var_paths)
             mode = "r"
             if len(node.args) > 1 and isinstance(node.args[1], ast.Constant):
                 mode = str(node.args[1].value)
@@ -143,42 +204,40 @@ class PyFileAnalyzer(ast.NodeVisitor):
                 if kw.arg == "mode" and isinstance(kw.value, ast.Constant):
                     mode = str(kw.value.value)
             if target:
+                clean_target = self._normalize_repo_rel(target)
                 if any(m in mode for m in ("w", "a", "x")):
-                    self.file_writes.add(target)
+                    self.file_writes.add(clean_target)
                 else:
-                    self.file_reads.add(target)
+                    self.file_reads.add(clean_target)
 
-        # Detect Path(...).write_text / write_bytes / read_text
+        # Path(...).write_text / write_bytes / read_text / read_bytes
         if isinstance(node.func, ast.Attribute):
             attr = node.func.attr
             if attr in {"write_text", "write_bytes"}:
-                target = _extract_str_template(node.func.value)
+                target = _extract_str_template(node.func.value, self.var_paths)
                 if target:
-                    self.file_writes.add(target)
+                    self.file_writes.add(self._normalize_repo_rel(target))
             elif attr in {"read_text", "read_bytes"}:
-                target = _extract_str_template(node.func.value)
+                target = _extract_str_template(node.func.value, self.var_paths)
                 if target:
-                    self.file_reads.add(target)
-            elif attr == "dump" and len(node.args) >= 2:
-                # json.dump(data, f) -> check if target path was captured
-                pass
+                    self.file_reads.add(self._normalize_repo_rel(target))
 
-        # Detect subprocess calls to other scripts
+        # Subprocess calls
         if func_name in {"subprocess.run", "subprocess.Popen", "subprocess.call", "os.system"}:
             for arg in node.args:
                 if isinstance(arg, (ast.List, ast.Tuple)):
                     for elt in arg.elts:
-                        val = _extract_str_template(elt)
+                        val = _extract_str_template(elt, self.var_paths)
                         if val and val.endswith(".py"):
                             self.subprocess_calls.add(val)
                 else:
-                    val = _extract_str_template(arg)
+                    val = _extract_str_template(arg, self.var_paths)
                     if val and ".py" in val:
                         self.subprocess_calls.add(val)
 
-        # Detect external API endpoints
+        # External API domains
         for arg in node.args:
-            val = _extract_str_template(arg)
+            val = _extract_str_template(arg, self.var_paths)
             if val and val.startswith(("http://", "https://")):
                 domain_match = re.match(r"https?://([^/]+)", val)
                 if domain_match:
@@ -187,23 +246,28 @@ class PyFileAnalyzer(ast.NodeVisitor):
         self.generic_visit(node)
 
     def visit_Subscript(self, node: ast.Subscript):
-        # Catch os.environ["KEY"]
         name = self._get_call_name(node.value)
         if name == "os.environ" and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
             self.env_vars.add(node.slice.value)
         self.generic_visit(node)
 
     def visit_Constant(self, node: ast.Constant):
-        # Record explicit relative file paths for broken-reference auditing
         if isinstance(node.value, str):
             val = node.value.strip()
+            # Skip URLs, MIME types, format strings, and wildcard globs (* or ?)
             if (
                 "/" in val
                 and not val.startswith(("http://", "https://", "//", "/", "application/", "text/", "image/", "video/"))
                 and re.search(r"\.(py|json|csv|html|xml|md|txt|mp4|png|jpg|yml|yaml)$", val)
                 and "{" not in val
+                and "*" not in val
+                and "?" not in val
             ):
                 self.string_paths.append((node.lineno, val))
+
+    def _normalize_repo_rel(self, path_str: str) -> str:
+        # Strip leading REPO_ROOT/ or root/ placeholders if reconstructed from Path expressions
+        return re.sub(r"^(?:REPO_ROOT|PROJECT_ROOT|ROOT|BASE_DIR)/", "", path_str).lstrip("./")
 
     def _get_call_name(self, node: ast.AST) -> str:
         if isinstance(node, ast.Name):
@@ -245,6 +309,7 @@ def parse_python_files() -> dict[str, dict]:
                 "subprocesses": sorted(analyzer.subprocess_calls),
                 "apis": sorted(analyzer.external_apis),
                 "string_paths": analyzer.string_paths,
+                "git": get_git_provenance(rel_path),
             }
         except SyntaxError as e:
             py_files[rel_path] = {
@@ -253,6 +318,7 @@ def parse_python_files() -> dict[str, dict]:
                 "imports": [], "classes": [], "functions": [],
                 "env_vars": [], "reads": [], "writes": [],
                 "subprocesses": [], "apis": [], "string_paths": [],
+                "git": get_git_provenance(rel_path),
             }
     return py_files
 
@@ -330,6 +396,7 @@ def parse_root_html() -> dict:
         "js_funcs": js_funcs,
         "js_fetches": js_fetches,
         "uses_storage": uses_storage,
+        "git": get_git_provenance("index.html"),
     }
 
 
@@ -340,53 +407,37 @@ def audit_repo(workflows: list[dict], py_files: dict[str, dict], html_info: dict
     issues = []
     triggered_scripts = set()
 
-    # Check workflow -> python script targets
     for wf in workflows:
         for script_ref in wf["scripts"]:
             triggered_scripts.add(script_ref)
             if not (REPO_ROOT / script_ref).exists():
                 issues.append(f"**Broken Workflow Target:** `{wf['file']}` calls `{script_ref}` (file not found)")
 
-    # Map module stem -> full repo paths to resolve internal imports
     stem_to_paths = defaultdict(list)
     for rel_path in py_files:
         stem_to_paths[Path(rel_path).stem].append(rel_path)
 
     imported_scripts = set()
-    data_producers = defaultdict(list)
-    data_consumers = defaultdict(list)
-
     for rel_path, info in py_files.items():
-        # Track internal Python imports
         for imp in info["imports"]:
-            top_or_leaf = imp.split(".")[-1]
-            if top_or_leaf in stem_to_paths:
-                for target in stem_to_paths[top_or_leaf]:
+            leaf = imp.split(".")[-1]
+            if leaf in stem_to_paths:
+                for target in stem_to_paths[leaf]:
                     if target != rel_path:
                         imported_scripts.add(target)
 
-        # Track subprocess invocations
         for sub in info["subprocesses"]:
             if not (REPO_ROOT / sub).exists():
                 issues.append(f"**Broken Subprocess Path:** `{rel_path}` invokes `{sub}` (file not found)")
             else:
                 imported_scripts.add(sub)
 
-        # Check explicit relative string paths
         for lineno, spath in info["string_paths"]:
-            # Skip known generated output paths
             if spath in info["writes"]:
                 continue
             if not (REPO_ROOT / spath).exists():
                 issues.append(f"**Missing Referenced Path:** `{rel_path}:{lineno}` references `{spath}`")
 
-        # Track data contract handoffs
-        for w in info["writes"]:
-            data_producers[w].append(rel_path)
-        for r in info["reads"]:
-            data_consumers[r].append(rel_path)
-
-    # Check root index.html internal routes
     linked_routes = set()
     if html_info:
         for route in html_info["internal_routes"]:
@@ -399,15 +450,13 @@ def audit_repo(workflows: list[dict], py_files: dict[str, dict], html_info: dict
             if not candidate_file.exists() and not candidate_dir_index.exists():
                 issues.append(f"**Broken Root HTML Link:** `index.html` links to `{route}` (target not found)")
 
-    # Detect orphaned scripts (neither triggered by a workflow nor imported by another script)
-    orphans = []
-    for rel_path in sorted(py_files):
-        if rel_path.endswith("__init__.py"):
-            continue
-        if rel_path not in triggered_scripts and rel_path not in imported_scripts:
-            orphans.append(rel_path)
+    orphans = [
+        rel_path for rel_path in sorted(py_files)
+        if not rel_path.endswith("__init__.py")
+        and rel_path not in triggered_scripts
+        and rel_path not in imported_scripts
+    ]
 
-    # Detect unlinked tools/wiki directories
     unlinked_pages = []
     for folder in ("tools", "wiki"):
         folder_path = REPO_ROOT / folder
@@ -422,8 +471,6 @@ def audit_repo(workflows: list[dict], py_files: dict[str, dict], html_info: dict
         "issues": issues,
         "orphans": orphans,
         "unlinked_pages": unlinked_pages,
-        "data_producers": data_producers,
-        "data_consumers": data_consumers,
         "stem_to_paths": stem_to_paths,
     }
 
@@ -436,7 +483,7 @@ def build_markdown(workflows: list[dict], py_files: dict[str, dict], html_info: 
     total_py_lines = sum(v["lines"] for v in py_files.values())
 
     lines = [
-        "# REPO_MAP.md — Automated System & Pipeline Architecture",
+        "# REPO_MAP.md — Automated System, Flow & Provenance Architecture",
         f"> Auto-generated on `{now_str}` | **{len(workflows)}** Workflows | **{len(py_files)}** Python Scripts (`{total_py_lines:,}` lines) | Root HTML: `{html_info.get('lines', 0):,}` lines",
         "",
         "## 1. Health & Broken-Reference Audit",
@@ -509,10 +556,27 @@ def build_markdown(workflows: list[dict], py_files: dict[str, dict], html_info: 
         sec_str = ", ".join(f"`{s}`" for s in wf["secrets"]) or "—"
         lines.append(f"| `{wf['file']}` | {wf['triggers']} | {exec_str} | {sec_str} |")
 
-    # Section 4: Python Modules Inventory
+    # Section 4: Git Provenance & Lineage Matrix (Replaces manual chat tracking)
     lines.extend([
         "",
-        "## 4. Python Engines & Modules (`scripts/`)",
+        "## 4. File Provenance & Evolution Matrix (`git log`)",
+        "| File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |",
+        "| :--- | :---: | :---: | :---: | :--- |",
+    ])
+    for wf in workflows:
+        g = wf["git"]
+        lines.append(f"| `{wf['file']}` | {g['origin']} | {g['last_mod']} | {g['commits']} | {g['last_msg']} |")
+    for rel_path, info in py_files.items():
+        g = info["git"]
+        lines.append(f"| `{rel_path}` | {g['origin']} | {g['last_mod']} | {g['commits']} | {g['last_msg']} |")
+    if html_info:
+        g = html_info["git"]
+        lines.append(f"| `index.html` | {g['origin']} | {g['last_mod']} | {g['commits']} | {g['last_msg']} |")
+
+    # Section 5: Python Modules Inventory
+    lines.extend([
+        "",
+        "## 5. Python Engines & Modules (`scripts/`)",
     ])
     for rel_path, info in py_files.items():
         lines.append(f"### `{rel_path}` ({info['lines']} lines)")
@@ -532,10 +596,10 @@ def build_markdown(workflows: list[dict], py_files: dict[str, dict], html_info: 
             lines.append(f"- **Signatures:** `{', '.join(sigs[:12])}`" + (" ..." if len(sigs) > 12 else ""))
         lines.append("")
 
-    # Section 5: Root HTML Hub Wiring
+    # Section 6: Root HTML Hub Wiring
     if html_info:
         lines.extend([
-            "## 5. Root HTML Hub (`index.html`)",
+            "## 6. Root HTML Hub (`index.html`)",
             f"- **Size:** {html_info['lines']} lines | **Client Storage/Query:** {'Yes' if html_info['uses_storage'] else 'No'}",
             f"- **Internal Routes ({len(html_info['internal_routes'])}):** " + (", ".join(f"`{r}`" for r in html_info["internal_routes"][:20]) or "None"),
             f"- **External Destinations ({len(html_info['external_links'])}):** " + (", ".join(f"`{e}`" for e in html_info["external_links"][:15]) or "None"),
