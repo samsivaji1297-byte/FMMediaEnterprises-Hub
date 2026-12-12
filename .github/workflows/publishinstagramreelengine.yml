@@ -1,4 +1,4 @@
-name: Autonomous Video Reel Engine
+name: Instagram Reel Engine
 
 concurrency:
   group: reel-engine
