@@ -42,19 +42,35 @@ FALLBACK_TTS_VOICES = [
     "en-AU-NatashaNeural",
     "en-AU-WilliamNeural",
 ]
-AVAILABLE_DESIGNS = ["obsidian_kinetic", "studio_blueprint", "terminal_monolith"]
-SEGMENT_GAP_SEC = 0.14
+AVAILABLE_DESIGNS = [
+    "obsidian_kinetic",
+    "studio_blueprint",
+    "terminal_monolith",
+    "split_verdict",
+    "sprint_receipt",
+]
+SEGMENT_GAP_SEC = 0.10
 OUTRO_PAD_SEC = 0.20
 FPS = 30
 
 BEAT_PROSODY = {
-    "hook": {"rate": "+10%", "pitch": "+2Hz"},
-    "lockin": {"rate": "+6%", "pitch": "-1Hz"},
-    "point1": {"rate": "+8%", "pitch": "+0Hz"},
+    "hook": {"rate": "+12%", "pitch": "+2Hz"},
+    "lockin": {"rate": "+7%", "pitch": "-1Hz"},
+    "point1": {"rate": "+9%", "pitch": "+0Hz"},
     "point2": {"rate": "+9%", "pitch": "+1Hz"},
     "point3": {"rate": "+8%", "pitch": "+0Hz"},
-    "takeaway": {"rate": "+5%", "pitch": "-1Hz"},
-    "footer": {"rate": "+9%", "pitch": "+1Hz"},
+    "takeaway": {"rate": "+6%", "pitch": "-1Hz"},
+    "footer": {"rate": "+10%", "pitch": "+1Hz"},
+}
+
+HOOK_STYLE_GUIDANCE = {
+    "time_cost_contrast": "Contrast weeks/months of wasted time against one 90-minute sprint or 30-day streak in Beat 0 (6-10 words).",
+    "uncomfortable_truth": "Call out self-sabotage or over-engineering directly so viewers immediately send it to a builder friend (6-10 words).",
+    "identity_shift": "Contrast passive waiting/planning against operating on a locked-in 30-day tracker or shipper identity (6-10 words).",
+    "bottleneck_callout": "Tension-first concrete opener calling out a specific bottleneck (6-10 words).",
+    "cost_of_inaction": "Expose the hidden cost of delaying or endless tweaking right in the first line (6-10 words).",
+    "contrarian_truth": "Flip a common assumption about courses, time, or productivity in Beat 0 (6-10 words).",
+    "diagnostic_pain": "Pinpoint the exact day/moment routines or launches stall out (6-10 words).",
 }
 
 
@@ -108,7 +124,7 @@ def generate_modular_reel_content() -> dict:
             "point1": "Pick one concrete problem and lock a 90-minute build sprint.",
             "point2": "Map the fix into three clear steps instead of endless tweaking.",
             "point3": "Package it simply and publish a live checkout link tonight.",
-            "takeaway": "Speed beats perfection. A shipped 90-minute offer beats a flawless draft nobody buys.",
+            "takeaway": "Send this to someone stuck in drafts: a shipped 90-minute offer beats perfection.",
             "beforeLabel": "3 weeks stuck in drafts",
             "afterLabel": "90-min sprint to live offer",
         },
@@ -123,7 +139,7 @@ def generate_modular_reel_content() -> dict:
             "point1": "Cut the bloat and build only what solves the core bottleneck.",
             "point2": "Follow one simple offer structure from rough idea to asset.",
             "point3": "Put a real offer in front of buyers before overthinking hits.",
-            "takeaway": "Save this: clarity comes from shipping version one, not staring at a blank doc.",
+            "takeaway": "Save this rule, and send it to a perfectionist: clarity comes from shipping.",
             "beforeLabel": "Tweaking tech & colours",
             "afterLabel": "Clean offer shipped fast",
         },
@@ -133,14 +149,59 @@ def generate_modular_reel_content() -> dict:
             "product": "The Compression System",
             "theme": "compression",
             "focus": "Replacing bloated courses with a sharp 90-minute solution.",
-            "hook": "You don't need a massive course to make your first online sales.",
+            "hook": "You don't need a massive course to make online sales.",
             "lockin": "Buyers pay for fast relief from one problem, not twenty hours of fluff.",
             "point1": "Compress your best skill into one focused 90-minute build.",
             "point2": "Turn the solution into a clear, step-by-step digital guide.",
             "point3": "Launch it today and refine it with real buyer feedback.",
-            "takeaway": "Small, concrete offers sell faster than bloated courses you never finish.",
+            "takeaway": "Send this to a builder overcomplicating launch: small concrete offers sell faster.",
             "beforeLabel": "Bloated 20-hour course",
             "afterLabel": "Focused 90-min product",
+        },
+        {
+            "angle_id": "comp_weeks_vs_ninety",
+            "hook_style": "time_cost_contrast",
+            "product": "The Compression System",
+            "theme": "compression",
+            "focus": "Contrasting three weeks of planning against shipping a live product in 90 minutes.",
+            "hook": "Three weeks of planning vs ninety minutes of shipping.",
+            "lockin": "Most builders burn a month tweaking ideas that should've shipped tonight.",
+            "point1": "Pick one painful problem people already pay to fix.",
+            "point2": "Compress the solution into a clean three-step digital guide.",
+            "point3": "Publish a live checkout link before midnight hits.",
+            "takeaway": "Send this to someone stuck planning: ship in 90 minutes, polish later.",
+            "beforeLabel": "3 weeks planning drafts",
+            "afterLabel": "Live offer in 90 mins",
+        },
+        {
+            "angle_id": "comp_self_sabotage_polish",
+            "hook_style": "uncomfortable_truth",
+            "product": "The Compression System",
+            "theme": "compression",
+            "focus": "Calling out hiding behind logos, fonts, and Notion docs instead of launching.",
+            "hook": "Polishing your Notion doc isn't building an income.",
+            "lockin": "You're hiding behind logos and tech because hitting publish feels risky.",
+            "point1": "Freeze your formatting and cut every non-essential section.",
+            "point2": "Build one sharp digital asset around a single win.",
+            "point3": "Put a real checkout link live and let buyers decide.",
+            "takeaway": "Send this to a friend over-engineering V1: live and rough beats hidden.",
+            "beforeLabel": "Polishing fonts & logos",
+            "afterLabel": "Version one live tonight",
+        },
+        {
+            "angle_id": "comp_planner_to_shipper",
+            "hook_style": "identity_shift",
+            "product": "The Compression System",
+            "theme": "compression",
+            "focus": "Shifting from passive planner collecting drafts to an execution-first shipper.",
+            "hook": "Stop acting like a planner. Ship like a builder.",
+            "lockin": "Planners collect folders of drafts while shippers collect real checkout alerts.",
+            "point1": "Run one locked 90-minute sprint with zero extra tabs.",
+            "point2": "Turn raw notes into a simple, repeatable paid guide.",
+            "point3": "Publish today so momentum compounds from real buyer proof.",
+            "takeaway": "Save the steps, and send this to someone still waiting to feel ready.",
+            "beforeLabel": "Folder full of drafts",
+            "afterLabel": "Shipper with live links",
         },
         {
             "angle_id": "proto_motivation_trap",
@@ -148,12 +209,12 @@ def generate_modular_reel_content() -> dict:
             "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
             "theme": "protocol",
             "focus": "Replacing unreliable motivation with one protected daily 90-minute block.",
-            "hook": "Waiting for motivation is why your goals keep stalling out.",
+            "hook": "Waiting for motivation is why your goals keep stalling.",
             "lockin": "Motivation disappears by Tuesday, so you need one non-negotiable daily block.",
             "point1": "Protect a single 90-minute focus block before distractions hit.",
             "point2": "Close every tab and execute just one needle-moving priority.",
             "point3": "Log every completed day inside a 30-day identity tracker.",
-            "takeaway": "Save this: discipline isn't a mood. It's 90 protected minutes stacked for 30 days.",
+            "takeaway": "Send this to someone waiting for motivation: stack 90 minutes for 30 days.",
             "beforeLabel": "Waiting to feel ready",
             "afterLabel": "90m block logged daily",
         },
@@ -163,7 +224,7 @@ def generate_modular_reel_content() -> dict:
             "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
             "theme": "protocol",
             "focus": "Tracking 30-day visual proof so routines don't collapse by day four.",
-            "hook": "Most routines fail on day four because nothing tracks the proof.",
+            "hook": "Most routines fail on day four without visible proof.",
             "lockin": "When effort stays invisible, your brain defaults straight back to busywork.",
             "point1": "Set one clear daily target for your 90-minute execution block.",
             "point2": "Skip scattered half-hours and finish deep work in one sitting.",
@@ -183,32 +244,82 @@ def generate_modular_reel_content() -> dict:
             "point1": "Block 90 uninterrupted minutes on your calendar every single morning.",
             "point2": "Stay locked on one priority until the 90-minute timer ends.",
             "point3": "Track each completed block across 30 days for compounding output.",
-            "takeaway": "Bookmark this rule: win the first 90 minutes, and you win the day.",
+            "takeaway": "Save the protocol, and send it to a friend: win the first 90 minutes.",
             "beforeLabel": "10 hrs scattered busywork",
             "afterLabel": "90 mins deep execution",
         },
+        {
+            "angle_id": "proto_fake_hustle_contrast",
+            "hook_style": "time_cost_contrast",
+            "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+            "theme": "protocol",
+            "focus": "Contrasting six months of fragmented fake hustle against 30 logged days.",
+            "hook": "Six months of fake hustle vs thirty real days.",
+            "lockin": "Ten scattered hours can't touch one protected 90-minute execution block.",
+            "point1": "Lock your first 90 minutes before checking a single message.",
+            "point2": "Finish one high-leverage deliverable before opening another app.",
+            "point3": "Stamp every completed sprint on a 30-day identity tracker.",
+            "takeaway": "Send this to someone always busy yet stuck: 90 real minutes beats ten fake hours.",
+            "beforeLabel": "6 months fake hustle",
+            "afterLabel": "30 days logged proof",
+        },
+        {
+            "angle_id": "proto_dodging_focus_truth",
+            "hook_style": "uncomfortable_truth",
+            "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+            "theme": "protocol",
+            "focus": "Exposing chronic distraction and inbox checking as focus avoidance.",
+            "hook": "You aren't short on time. You're dodging deep focus.",
+            "lockin": "Every scroll break and inbox check quietly resets your momentum back to zero.",
+            "point1": "Leave your phone in another room for 90 straight minutes.",
+            "point2": "Commit to one non-negotiable deliverable every morning.",
+            "point3": "Track 30 consecutive days so excuses have nowhere to hide.",
+            "takeaway": "Send this to an accountability partner: 30 logged days exposes every excuse.",
+            "beforeLabel": "Dodging work in inbox",
+            "afterLabel": "90m zero-excuse block",
+        },
+        {
+            "angle_id": "proto_tracker_identity_shift",
+            "hook_style": "identity_shift",
+            "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+            "theme": "protocol",
+            "focus": "Operating on a 30-day identity tracker instead of chasing temporary moods.",
+            "hook": "Stop chasing moods. Operate on a thirty-day tracker.",
+            "lockin": "Once your streak sits in front of you, skipping stops feeling normal.",
+            "point1": "Set one daily 90-minute rule you never negotiate.",
+            "point2": "Knock out your hardest work while focus is sharpest.",
+            "point3": "Cross off all 30 boxes until consistency becomes your identity.",
+            "takeaway": "Send this to someone starting fresh: 30 days of proof turns effort into identity.",
+            "beforeLabel": "Chasing daily motivation",
+            "afterLabel": "30-day identity locked",
+        },
     ]
 
-    selected = random.choice(angles)
+    requested_hook_style = os.getenv("REEL_HOOK_STYLE", "auto").strip().lower()
+    candidate_angles = [a for a in angles if a["hook_style"] == requested_hook_style]
+    selected = random.choice(candidate_angles or angles)
+
     design_id = _choose_design_id()
     cta_mode = random.choice(["bio", "comment_fm"])
     short_product = "The 90-Minute Protocol" if selected["theme"] == "protocol" else "The Compression System"
     cta_example = f"Comment FM for {short_product}." if cta_mode == "comment_fm" else f"Link in bio for {short_product}."
+    hook_rule = HOOK_STYLE_GUIDANCE.get(selected["hook_style"], HOOK_STYLE_GUIDANCE["bottleneck_callout"])
 
     prompt = f"""
     You are an elite Instagram Reels scriptwriter using natural spoken Australian/everyday conversational English.
-    Write a tight, high-retention Instagram Reel script anchored around this exact product and angle:
+    Write a tight, high-retention Instagram Reel script anchored around this exact product, hook archetype, and angle:
     - Product: {selected['product']}
+    - Hook Archetype ({selected['hook_style']}): {hook_rule}
     - Angle: {selected['focus']}
 
     Strict writing rules:
-    1. Write in NATURAL SENTENCE CASE with natural contractions (don't, you'll, it's, isn't) and punctuation so text-to-speech sounds conversational, NOT robotic or all-caps.
+    1. Write in NATURAL SENTENCE CASE with natural contractions (don't, you'll, it's, isn't, you're) and punctuation so text-to-speech sounds conversational, NOT robotic or all-caps.
     2. Zero jargon, zero hype, zero emojis, zero hashtags, zero markdown.
-    3. Keep lines punchy and short:
-       - hookText: Tension-first concrete opener calling out a specific bottleneck (7-11 words).
+    3. Keep lines crisp, punchy, and fast so Beat 0 finishes inside 2.5 seconds and viewers stay locked:
+       - hookText: High-tension scroll-stopping opener matching the '{selected['hook_style']}' archetype (6-10 words, zero filler).
        - lockInText: 1 punchy lock-in sentence raising stakes right after the hook (9-13 words).
-       - point1, point2, point3: 3 crisp action steps (7-11 words each).
-       - takeawayText: High-signal, quotable "save or send this" contrast insight (10-14 words).
+       - point1, point2, point3: 3 crisp, scannable action steps worth saving (6-10 words each).
+       - takeawayText: Quotable contrast or explicit "Send this to someone who..." DM-share trigger (10-15 words).
        - footerLabel: MUST be under 42 characters and MUST say either "Link in bio for {short_product}." or "Comment FM for {short_product}." NEVER say "link below".
        - beforeLabel: 3-5 word "Before" bottleneck label.
        - afterLabel: 3-5 word "After" outcome label.
@@ -275,6 +386,7 @@ def generate_modular_reel_content() -> dict:
         "angle_id": selected["angle_id"],
         "hook_style": selected["hook_style"],
         "product": selected["product"],
+        "product_focus": selected["focus"],
         "theme": selected["theme"],
         "hookText": str(parsed.get("hookText") or selected["hook"]).strip(),
         "lockInText": str(parsed.get("lockInText") or selected["lockin"]).strip(),
@@ -298,6 +410,11 @@ def _normalize_content_payload(content: dict) -> dict:
         else "The Compression System"
     )
     default_theme = "protocol" if is_protocol else "compression"
+    default_focus = (
+        "Locking one daily 90-minute deep execution block across a 30-day identity tracker."
+        if is_protocol
+        else "Compressing weeks of overthinking into one focused 90-minute product sprint."
+    )
     design_id = str(content.get("design_id") or _choose_design_id()).strip()
     if design_id not in AVAILABLE_DESIGNS:
         design_id = _choose_design_id()
@@ -317,6 +434,7 @@ def _normalize_content_payload(content: dict) -> dict:
         "angle_id": str(content.get("angle_id") or f"custom_{default_theme}").strip(),
         "hook_style": str(content.get("hook_style") or "custom").strip(),
         "product": str(content.get("product") or default_product).strip(),
+        "product_focus": str(content.get("product_focus") or content.get("focus") or default_focus).strip(),
         "theme": str(content.get("theme") or default_theme).strip(),
         "hookText": str(content.get("hookText") or "Stop wasting weeks on what takes 90 minutes.").strip(),
         "lockInText": str(content.get("lockInText") or (
@@ -328,9 +446,9 @@ def _normalize_content_payload(content: dict) -> dict:
         "point2": str(content.get("point2") or "Follow one repeatable structure without tinkering.").strip(),
         "point3": str(content.get("point3") or "Ship concrete proof you can measure today.").strip(),
         "takeawayText": str(content.get("takeawayText") or (
-            "Save this: 90 focused minutes stacked for 30 days beats scattered busywork."
+            "Send this to someone restarting Monday: 90 focused minutes stacked for 30 days wins."
             if is_protocol
-            else "Save this: a shipped 90-minute offer beats a polished draft nobody sees."
+            else "Send this to a builder stuck in drafts: a shipped 90-minute offer beats perfection."
         )).strip(),
         "footerLabel": footer_clean,
         "beforeLabel": str(content.get("beforeLabel") or (
@@ -670,15 +788,27 @@ def _generate_silent_fallback_audio(output_path: Path, duration_seconds: float):
     )
 
 
+def _hook_badge_for_style(hook_style: str) -> str:
+    return {
+        "time_cost_contrast": "// TIME COST",
+        "uncomfortable_truth": "// HARD TRUTH",
+        "identity_shift": "// IDENTITY SHIFT",
+        "cost_of_inaction": "// COST CHECK",
+        "contrarian_truth": "// REALITY CHECK",
+        "diagnostic_pain": "// STALL POINT",
+    }.get(hook_style, "// THE BOTTLENECK")
+
+
 def generate_voiceover_and_timeline(normalized_content: dict, output_dir: Path) -> tuple[Path, list[dict], float, str]:
     cta_badge = "// COMMENT FM" if normalized_content["cta_mode"] == "comment_fm" else "// LINK IN BIO"
+    hook_badge = _hook_badge_for_style(normalized_content.get("hook_style", ""))
     segment_specs = [
-        {"id": "hook", "badge": "// THE BOTTLENECK", "text": normalized_content["hookText"]},
+        {"id": "hook", "badge": hook_badge, "text": normalized_content["hookText"]},
         {"id": "lockin", "badge": "// BEFORE VS AFTER", "text": normalized_content["lockInText"]},
         {"id": "point1", "badge": "01 // SPRINT BLOCK", "text": normalized_content["point1"]},
         {"id": "point2", "badge": "02 // SYSTEM FLOW", "text": normalized_content["point2"]},
         {"id": "point3", "badge": "03 // PROOF STACK", "text": normalized_content["point3"]},
-        {"id": "takeaway", "badge": "// SAVE OR SEND", "text": normalized_content["takeawayText"]},
+        {"id": "takeaway", "badge": "// SAVE + SEND", "text": normalized_content["takeawayText"]},
         {"id": "footer", "badge": cta_badge, "text": normalized_content["footerLabel"]},
     ]
 
@@ -910,20 +1040,20 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
       border: 1.5px solid rgba(245, 158, 11, 0.55);
       font-family: 'JetBrains Mono', monospace; font-size: 21px; font-weight: 700; letter-spacing: 0.14em; color: #F59E0B; text-transform: uppercase;
     }
-    .hook-hero-title { font-size: 74px; font-weight: 900; line-height: 1.08; letter-spacing: -0.035em; text-transform: uppercase; color: #FFFFFF; }
+    .hook-hero-title { font-size: 72px; font-weight: 900; line-height: 1.08; letter-spacing: -0.035em; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
     .hook-snap-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #0066FF 0%, #F59E0B 100%); box-shadow: 0 0 28px rgba(0, 102, 255, 0.55); width: 420px; }
 
     .split-metaphor-wrap { display: flex; flex-direction: column; gap: 28px; }
     .split-cards-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
     .split-state-card { padding: 30px 26px; border-radius: 28px; background: #1E1E1E; border: 2px solid rgba(255, 255, 255, 0.12); display: flex; flex-direction: column; gap: 12px; }
-    .split-state-card.before { border-color: rgba(239, 68, 68, 0.45); opacity: 0.88; }
+    .split-state-card.before { border-color: rgba(239, 68, 68, 0.45); opacity: 0.92; }
     .split-state-card.after { border-color: #F59E0B; background: linear-gradient(160deg, rgba(0, 102, 255, 0.22) 0%, #1E1E1E 65%); box-shadow: 0 24px 60px rgba(0, 102, 255, 0.22); }
     .split-state-label { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
     .split-state-card.before .split-state-label { color: #F87171; }
     .split-state-card.after .split-state-label { color: #F59E0B; }
-    .split-state-title { font-size: 30px; font-weight: 900; line-height: 1.15; color: #FFFFFF; text-transform: uppercase; }
+    .split-state-title { font-size: 30px; font-weight: 900; line-height: 1.15; color: #FFFFFF; text-transform: uppercase; overflow-wrap: break-word; }
     .lockin-callout { padding: 44px; border-radius: 32px; background: #1E1E1E; border: 1.5px solid rgba(255, 255, 255, 0.12); box-shadow: 0 28px 70px rgba(0, 0, 0, 0.60); }
-    .lockin-callout-text { font-size: 48px; font-weight: 900; line-height: 1.14; letter-spacing: -0.025em; text-transform: uppercase; color: #F8FAFC; }
+    .lockin-callout-text { font-size: 46px; font-weight: 900; line-height: 1.14; letter-spacing: -0.025em; text-transform: uppercase; color: #F8FAFC; overflow-wrap: break-word; }
 
     .surface-card {
       position: relative; background: linear-gradient(165deg, #1E1E1E 0%, #16171B 100%);
@@ -933,7 +1063,7 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
     }
     .card-kicker { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.18em; color: #0066FF; text-transform: uppercase; }
     .card-kicker.gold { color: #F59E0B; }
-    .card-headline { font-size: 56px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; }
+    .card-headline { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
     .card-visual-panel { background: rgba(18, 18, 18, 0.78); border: 1px solid rgba(255, 255, 255, 0.09); border-radius: 24px; padding: 28px 30px; }
 
     .tl-track-wrap { position: relative; height: 16px; background: rgba(255, 255, 255, 0.09); border-radius: 999px; margin: 26px 14px 36px; }
@@ -946,7 +1076,7 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
     .tl-sub { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #64748B; text-transform: uppercase; }
 
     .day-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 10px; }
-    .day-cell { aspect-ratio: 1; border-radius: 10px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: rgba(255, 255, 255, 0.35); }
+    .day-cell { aspect-ratio: 1; border-radius: 10px; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.08); display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: rgba(255, 255, 255, 0.45); }
     .check-rows { display: flex; flex-direction: column; gap: 14px; }
     .check-row { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 16px; background: rgba(30, 30, 30, 0.72); border: 1.5px solid rgba(255, 255, 255, 0.09); }
     .check-box { width: 28px; height: 28px; border-radius: 8px; border: 2px solid rgba(255, 255, 255, 0.25); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; color: #121212; }
@@ -963,11 +1093,11 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
       background: rgba(245, 158, 11, 0.20); border: 1px solid rgba(245, 158, 11, 0.55);
       font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #F59E0B; letter-spacing: 0.14em; text-transform: uppercase;
     }
-    .takeaway-quote { font-size: 56px; font-weight: 900; line-height: 1.14; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; }
+    .takeaway-quote { font-size: 52px; font-weight: 900; line-height: 1.14; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
     .takeaway-bar { height: 8px; border-radius: 999px; background: linear-gradient(90deg, #F59E0B 0%, #0066FF 100%); width: 100%; }
 
     .fan-stage { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; }
-    .fan-headline { font-size: 54px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; color: #FFFFFF; max-width: 880px; }
+    .fan-headline { font-size: 52px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; text-align: center; color: #FFFFFF; max-width: 880px; overflow-wrap: break-word; }
     .fan-cards-wrap { position: relative; width: 880px; height: 460px; display: flex; align-items: center; justify-content: center; }
     .fan-card {
       position: absolute; width: 255px; height: 345px;
@@ -986,10 +1116,10 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
     .fan-line.hi { background: rgba(245, 158, 11, 0.48); }
 
     .caption-box { position: absolute; bottom: 292px; left: 68px; right: 68px; height: 106px; z-index: 18; display: flex; align-items: center; justify-content: center; pointer-events: none; }
-    .caption-line { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px 26px; border-radius: 20px; background: rgba(18, 18, 18, 0.78); border: 1px solid rgba(255, 255, 255, 0.10); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58); will-change: transform, opacity; }
-    .cap-word { font-size: 44px; font-weight: 900; letter-spacing: -0.025em; text-transform: uppercase; color: rgba(248, 250, 252, 0.62); padding: 2px 8px; border-radius: 10px; }
+    .caption-line { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px 26px; border-radius: 20px; background: rgba(18, 18, 18, 0.86); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 14px 36px rgba(0, 0, 0, 0.58); will-change: transform, opacity; }
+    .cap-word { font-size: 44px; font-weight: 900; letter-spacing: -0.025em; text-transform: uppercase; color: rgba(248, 250, 252, 0.78); padding: 2px 8px; border-radius: 10px; }
     .cap-word.spoken { color: #FFFFFF; }
-    .cap-word.active { color: #FFFFFF; background: rgba(0, 102, 255, 0.42); box-shadow: inset 0 -4px 0 #F59E0B; }
+    .cap-word.active { color: #FFFFFF; background: rgba(0, 102, 255, 0.48); box-shadow: inset 0 -4px 0 #F59E0B; }
 
     .voice-eq { position: absolute; bottom: 236px; left: 68px; right: 68px; height: 40px; z-index: 16; display: flex; align-items: center; justify-content: center; gap: 9px; }
     .eq-bar { width: 8px; height: 8px; border-radius: 999px; background: linear-gradient(180deg, #F59E0B 0%, #0066FF 100%); opacity: 0.75; }
@@ -1003,7 +1133,7 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
     .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 260px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%); transform: translateX(-340px) skewX(-20deg); pointer-events: none; }
     .footer-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
     .footer-tag { flex-shrink: 0; padding: 9px 14px; border-radius: 12px; background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.45); color: #F59E0B; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; }
-    .footer-label-text { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; color: #F8FAFC; text-transform: uppercase; white-space: nowrap; }
+    .footer-label-text { font-size: 21px; font-weight: 800; letter-spacing: 0.01em; color: #F8FAFC; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .footer-arrow-pill { flex-shrink: 0; margin-left: 14px; width: 52px; height: 52px; border-radius: 15px; background: #0066FF; display: flex; align-items: center; justify-content: center; box-shadow: 0 8px 24px rgba(0, 102, 255, 0.45); will-change: transform, background-color; }
   </style>
 </head>
@@ -1106,7 +1236,7 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
 
       <section class="beat-scene" id="scene-takeaway">
         <div class="takeaway-card">
-          <div class="takeaway-pill">★ SAVE / SEND THIS</div>
+          <div class="takeaway-pill">↗ SEND OR SAVE THIS</div>
           <div class="takeaway-quote" id="takeaway-text"></div>
           <div class="takeaway-bar" id="takeaway-bar"></div>
         </div>
@@ -1306,14 +1436,18 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
           captionWordSpans.push({ el: sp, data: w });
         });
       }
-      const chunkEnter = easeOutBack((t - chosen.start + 0.03) / 0.14);
+      const chunkEnter = easeOutBack((t - chosen.start + 0.08) / 0.14);
       captionLineEl.style.opacity = "1";
-      captionLineEl.style.transform = `scale(${(0.93 + 0.07 * chunkEnter).toFixed(4)})`;
+      captionLineEl.style.transform = `scale(${(0.95 + 0.05 * chunkEnter).toFixed(4)})`;
+      let anyActive = false;
       captionWordSpans.forEach(({ el, data }) => {
         el.classList.remove("active", "spoken");
-        if (t >= data.start && t < data.end) el.classList.add("active");
+        if (t >= data.start && t < data.end) { el.classList.add("active"); anyActive = true; }
         else if (t >= data.end) el.classList.add("spoken");
       });
+      if (!anyActive && captionWordSpans.length > 0 && t < captionWordSpans[0].data.start) {
+        captionWordSpans[0].el.classList.add("active");
+      }
     }
 
     window.seekToTime = function seekToTime(rawTime) {
@@ -1350,24 +1484,29 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
         const el = document.getElementById(`scene-${seg.id}`);
         if (!el) return;
         if (idx === activeIdx) {
-          const enterP = idx === 0 ? easeOutBack((t + 0.18) / 0.24) : easeOutBack((t - seg.start + 0.04) / 0.17);
-          const scale = idx === 0 ? (0.985 + 0.015 * enterP) : (0.965 + 0.035 * enterP);
-          const ty = (1 - enterP) * (idx === 0 ? 12 : 24);
-          el.style.opacity = "1";
-          el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          if (idx === 0 && t < 0.08) {
+            el.style.opacity = "1";
+            el.style.transform = "translate3d(0, 0, 0) scale(1)";
+          } else {
+            const enterP = idx === 0 ? 1 : easeOutBack((t - seg.start + 0.07) / 0.16);
+            const scale = idx === 0 ? 1 : (0.97 + 0.03 * enterP);
+            const ty = idx === 0 ? 0 : (1 - enterP) * 18;
+            el.style.opacity = "1";
+            el.style.transform = `translate3d(0, ${ty.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
+          }
         } else {
           el.style.opacity = "0";
         }
       });
 
       const hookSeg = TIMELINE[0];
-      const hookP = easeOutCubic((t + 0.12) / Math.max(0.45, hookSeg.end - hookSeg.start));
-      document.getElementById("hook-snap-bar").style.width = `${(220 + hookP * 420).toFixed(1)}px`;
+      const hookP = easeOutCubic((t + 0.16) / Math.max(0.45, hookSeg.end - hookSeg.start));
+      document.getElementById("hook-snap-bar").style.width = `${(300 + hookP * 380).toFixed(1)}px`;
 
       if (beatId === "lockin") {
-        const lP = easeOutBack((t - TIMELINE[1].start) / 0.32);
-        document.getElementById("split-card-before").style.transform = `translate3d(${((1 - lP) * -28).toFixed(1)}px, 0, 0)`;
-        document.getElementById("split-card-after").style.transform = `translate3d(${((1 - lP) * 28).toFixed(1)}px, 0, 0) scale(${(1 + 0.02 * lP).toFixed(4)})`;
+        const lP = easeOutBack((t - TIMELINE[1].start + 0.06) / 0.28);
+        document.getElementById("split-card-before").style.transform = `translate3d(${((1 - lP) * -22).toFixed(1)}px, 0, 0)`;
+        document.getElementById("split-card-after").style.transform = `translate3d(${((1 - lP) * 22).toFixed(1)}px, 0, 0) scale(${(1 + 0.02 * lP).toFixed(4)})`;
       }
 
       const p1Local = clamp01((t - TIMELINE[2].start) / Math.max(0.4, TIMELINE[2].end - TIMELINE[2].start));
@@ -1396,7 +1535,7 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
           } else {
             cell.style.background = "rgba(255,255,255,0.07)";
             cell.style.borderColor = "rgba(255,255,255,0.08)";
-            cell.style.color = "rgba(255,255,255,0.35)";
+            cell.style.color = "rgba(255,255,255,0.45)";
           }
         });
       } else {
@@ -1418,7 +1557,7 @@ STUDIO_BLUEPRINT_HTML = """<!DOCTYPE html>
         const fanTargets = [{ x: -245, y: 20, rot: -13 }, { x: -82, y: -12, rot: -4 }, { x: 82, y: -12, rot: 4 }, { x: 245, y: 20, rot: 13 }];
         fanCardEls.forEach((el, idx) => {
           const trg = fanTargets[idx];
-          const cp = easeOutBack((fElapsed - idx * 0.04) / 0.28);
+          const cp = easeOutBack((fElapsed + 0.08 - idx * 0.04) / 0.28);
           const bob = Math.sin(fElapsed * 3.5 + idx * 0.9) * 5;
           el.style.opacity = clamp01(cp * 1.4).toFixed(3);
           el.style.transform = `translate3d(${(trg.x * cp).toFixed(1)}px, ${(trg.y * cp + bob).toFixed(1)}px, 0) rotate(${(trg.rot * cp).toFixed(2)}deg) scale(${(0.84 + 0.16 * cp).toFixed(3)})`;
@@ -1492,9 +1631,9 @@ OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
     .hairline-meta {
       display: flex; justify-content: space-between; align-items: center;
       font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
-      letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.55); text-transform: uppercase;
+      letter-spacing: 0.18em; color: rgba(255, 255, 255, 0.68); text-transform: uppercase;
     }
-    .hairline-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.14); border-radius: 999px; overflow: hidden; }
+    .hairline-track { width: 100%; height: 3px; background: rgba(255, 255, 255, 0.16); border-radius: 999px; overflow: hidden; }
     .hairline-fill { width: 0%; height: 100%; background: #FFFFFF; }
 
     .obsidian-stage {
@@ -1504,47 +1643,47 @@ OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
     .ghost-num {
       position: absolute; right: 0; top: 40px;
       font-size: 260px; font-weight: 900; line-height: 1; letter-spacing: -0.06em;
-      color: rgba(255, 255, 255, 0.05); pointer-events: none;
+      color: rgba(255, 255, 255, 0.06); pointer-events: none;
     }
     .obsidian-kicker {
       font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700;
-      letter-spacing: 0.22em; color: rgba(255, 255, 255, 0.65); text-transform: uppercase;
+      letter-spacing: 0.22em; color: rgba(255, 255, 255, 0.78); text-transform: uppercase;
     }
     .obsidian-split-meta {
       display: none; gap: 20px; width: 100%; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
     }
-    .meta-col { flex: 1; padding-top: 14px; border-top: 1.5px solid rgba(255, 255, 255, 0.25); color: rgba(255, 255, 255, 0.50); text-transform: uppercase; }
+    .meta-col { flex: 1; padding-top: 14px; border-top: 1.5px solid rgba(255, 255, 255, 0.30); color: rgba(255, 255, 255, 0.62); text-transform: uppercase; }
     .meta-col.hi { border-top-color: #FFFFFF; color: #FFFFFF; }
 
     .obsidian-word-stage {
-      font-size: 74px; font-weight: 900; line-height: 1.12; letter-spacing: -0.035em;
-      text-transform: uppercase; width: 100%;
+      font-size: 72px; font-weight: 900; line-height: 1.12; letter-spacing: -0.035em;
+      text-transform: uppercase; width: 100%; overflow-wrap: break-word;
     }
     .ob-word {
       display: inline-block; margin-right: 0.22em;
-      color: rgba(255, 255, 255, 0.28); border-bottom: 4px solid transparent;
+      color: rgba(255, 255, 255, 0.62); border-bottom: 4px solid transparent;
       padding-bottom: 4px; will-change: transform, color;
     }
-    .ob-word.spoken { color: rgba(255, 255, 255, 0.92); }
+    .ob-word.spoken { color: rgba(255, 255, 255, 0.94); }
     .ob-word.active { color: #FFFFFF; border-bottom-color: #FFFFFF; }
 
-    .obsidian-rule { height: 2px; background: rgba(255, 255, 255, 0.85); width: 180px; }
+    .obsidian-rule { height: 2px; background: rgba(255, 255, 255, 0.90); width: 240px; }
 
     .obsidian-dots-wrap { display: none; width: 100%; padding-top: 10px; }
     .obsidian-dots-grid { display: grid; grid-template-columns: repeat(10, 1fr); gap: 14px; max-width: 680px; }
-    .ob-dot { width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); border: 1.5px solid rgba(255, 255, 255, 0.20); }
+    .ob-dot { width: 22px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); border: 1.5px solid rgba(255, 255, 255, 0.24); }
     .ob-dot.lit { background: #FFFFFF; border-color: #FFFFFF; box-shadow: 0 0 18px rgba(255, 255, 255, 0.45); }
 
     footer#reel-footer {
       position: absolute; bottom: 112px; left: 84px; right: 84px; height: 96px; z-index: 20;
-      border: 1.5px solid rgba(255, 255, 255, 0.24); border-radius: 999px; padding: 0 32px;
-      background: rgba(255, 255, 255, 0.04); display: flex; align-items: center; justify-content: space-between;
+      border: 1.5px solid rgba(255, 255, 255, 0.28); border-radius: 999px; padding: 0 32px;
+      background: rgba(255, 255, 255, 0.06); display: flex; align-items: center; justify-content: space-between;
       overflow: hidden; will-change: transform, border-color, background-color;
     }
     .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 240px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.22) 50%, transparent 100%); transform: translateX(-320px) skewX(-20deg); pointer-events: none; }
     .footer-left { display: flex; align-items: center; gap: 18px; min-width: 0; flex: 1; }
     .footer-tag { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; letter-spacing: 0.14em; color: #000000; background: #FFFFFF; padding: 8px 14px; border-radius: 999px; text-transform: uppercase; }
-    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; }
+    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   </style>
 </head>
 <body>
@@ -1639,9 +1778,9 @@ OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
       const secs = (t % 60).toFixed(1).padStart(4, "0");
       hudClockEl.textContent = `00:${secs}`;
 
-      const ghostMap = { hook: "00", lockin: "VS", point1: "01", point2: "02", point3: "03", takeaway: "★", footer: "→" };
+      const ghostMap = { hook: "00", lockin: "VS", point1: "01", point2: "02", point3: "03", takeaway: "↗", footer: "→" };
       ghostNumEl.textContent = ghostMap[beatId] || "01";
-      kickerEl.textContent = beatId === "takeaway" ? "SAVE / SEND THIS" : PAYLOAD.product;
+      kickerEl.textContent = beatId === "takeaway" ? "SEND OR SAVE THIS" : PAYLOAD.product;
       splitMetaEl.style.display = beatId === "lockin" ? "flex" : "none";
       dotsWrapEl.style.display = (beatId === "point3" && IS_PROTOCOL) ? "block" : "none";
 
@@ -1664,11 +1803,13 @@ OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
         });
       }
 
+      let anyActive = false;
       wordSpans.forEach(({ el, data }) => {
         el.classList.remove("active", "spoken");
         if (t >= data.start && t < data.end) {
           el.classList.add("active");
           el.style.transform = "translate3d(0, -4px, 0)";
+          anyActive = true;
         } else if (t >= data.end) {
           el.classList.add("spoken");
           el.style.transform = "translate3d(0, 0, 0)";
@@ -1676,9 +1817,13 @@ OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
           el.style.transform = "translate3d(0, 0, 0)";
         }
       });
+      if (!anyActive && wordSpans.length > 0 && t < wordSpans[0].data.start) {
+        wordSpans[0].el.classList.add("active");
+        wordSpans[0].el.style.transform = "translate3d(0, -4px, 0)";
+      }
 
-      const localP = clamp01((t - seg.start + (activeIdx === 0 ? 0.14 : 0.02)) / Math.max(0.35, seg.end - seg.start));
-      ruleEl.style.width = `${(120 + easeOutCubic(localP) * 780).toFixed(1)}px`;
+      const localP = clamp01((t - seg.start + (activeIdx === 0 ? 0.18 : 0.04)) / Math.max(0.35, seg.end - seg.start));
+      ruleEl.style.width = `${(200 + easeOutCubic(localP) * 700).toFixed(1)}px`;
 
       if (beatId === "footer") {
         const fElapsed = Math.max(0, t - seg.start);
@@ -1689,8 +1834,8 @@ OBSIDIAN_KINETIC_HTML = """<!DOCTYPE html>
         footerArrowSvg.style.transform = `translateX(${(Math.sin(fElapsed * 8.5) * 5).toFixed(2)}px)`;
       } else {
         const idleCycle = (t % 3.4) / 3.4;
-        footerEl.style.borderColor = "rgba(255, 255, 255, 0.24)";
-        footerEl.style.background = "rgba(255, 255, 255, 0.04)";
+        footerEl.style.borderColor = "rgba(255, 255, 255, 0.28)";
+        footerEl.style.background = "rgba(255, 255, 255, 0.06)";
         footerEl.style.transform = "scale(1)";
         footerShimmer.style.transform = `translateX(${(idleCycle < 0.35 ? (-320 + (idleCycle / 0.35) * 1500) : -320).toFixed(1)}px) skewX(-20deg)`;
         footerArrowSvg.style.transform = `translateX(${(Math.sin(t * 4.0) * 2).toFixed(2)}px)`;
@@ -1720,7 +1865,7 @@ TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
     }
     .canvas-root {
       position: relative; width: 1080px; height: 1920px;
-      background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.10) 0%, #0B0D11 55%);
+      background: radial-gradient(circle at 18% 20%, rgba(56, 189, 248, 0.12) 0%, #0B0D11 55%);
       overflow: hidden;
     }
     .top-hud {
@@ -1747,24 +1892,24 @@ TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
       box-shadow: 0 0 18px rgba(56, 189, 248, 0.65);
     }
     .term-kicker { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; letter-spacing: 0.16em; color: #F59E0B; text-transform: uppercase; }
-    .term-headline { font-size: 62px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; }
+    .term-headline { font-size: 60px; font-weight: 900; line-height: 1.12; letter-spacing: -0.03em; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
 
     .term-stack { display: flex; flex-direction: column; gap: 16px; }
     .term-item {
-      padding: 18px 22px; border-radius: 14px; background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.08); font-family: 'JetBrains Mono', monospace;
-      font-size: 21px; font-weight: 700; color: rgba(248, 250, 252, 0.40);
+      padding: 18px 22px; border-radius: 14px; background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.10); font-family: 'JetBrains Mono', monospace;
+      font-size: 21px; font-weight: 700; color: rgba(248, 250, 252, 0.56);
       display: flex; justify-content: space-between; align-items: center;
     }
-    .term-item.active { border-color: #38BDF8; background: rgba(56, 189, 248, 0.12); color: #FFFFFF; }
+    .term-item.active { border-color: #38BDF8; background: rgba(56, 189, 248, 0.14); color: #FFFFFF; }
     .term-item.done { border-color: rgba(245, 158, 11, 0.45); color: #F8FAFC; }
 
     .term-bar-track { width: 100%; height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
     .term-bar-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #38BDF8 0%, #F59E0B 100%); }
 
     .caption-box { position: absolute; bottom: 268px; left: 72px; right: 72px; height: 98px; display: flex; align-items: center; justify-content: center; }
-    .caption-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px 24px; border-radius: 16px; background: rgba(15, 18, 24, 0.88); border: 1px solid rgba(255,255,255,0.10); }
-    .cap-word { font-size: 42px; font-weight: 900; text-transform: uppercase; color: rgba(248,250,252,0.55); padding: 2px 7px; border-radius: 8px; }
+    .caption-line { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 10px 24px; border-radius: 16px; background: rgba(15, 18, 24, 0.90); border: 1px solid rgba(255,255,255,0.12); }
+    .cap-word { font-size: 42px; font-weight: 900; text-transform: uppercase; color: rgba(248,250,252,0.74); padding: 2px 7px; border-radius: 8px; }
     .cap-word.spoken { color: #FFFFFF; }
     .cap-word.active { color: #0B0D11; background: #F59E0B; }
 
@@ -1776,7 +1921,7 @@ TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
     .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 240px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.18) 50%, transparent 100%); transform: translateX(-320px) skewX(-20deg); pointer-events: none; }
     .footer-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
     .footer-tag { flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; padding: 8px 14px; border-radius: 10px; background: rgba(56, 189, 248, 0.16); color: #38BDF8; text-transform: uppercase; }
-    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; }
+    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   </style>
 </head>
 <body>
@@ -1873,13 +2018,17 @@ TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
           captionWordSpans.push({ el: sp, data: w });
         });
       }
-      const chunkEnter = easeOutBack((t - chosen.start + 0.03) / 0.14);
-      captionLineEl.style.transform = `scale(${(0.93 + 0.07 * chunkEnter).toFixed(4)})`;
+      const chunkEnter = easeOutBack((t - chosen.start + 0.08) / 0.14);
+      captionLineEl.style.transform = `scale(${(0.95 + 0.05 * chunkEnter).toFixed(4)})`;
+      let anyActive = false;
       captionWordSpans.forEach(({ el, data }) => {
         el.classList.remove("active", "spoken");
-        if (t >= data.start && t < data.end) el.classList.add("active");
+        if (t >= data.start && t < data.end) { el.classList.add("active"); anyActive = true; }
         else if (t >= data.end) el.classList.add("spoken");
       });
+      if (!anyActive && captionWordSpans.length > 0 && t < captionWordSpans[0].data.start) {
+        captionWordSpans[0].el.classList.add("active");
+      }
     }
 
     window.seekToTime = function seekToTime(rawTime) {
@@ -1900,10 +2049,14 @@ TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
       spineEl.style.height = `${(clamp01(t / TOTAL_DURATION) * 100).toFixed(1)}%`;
       kickerEl.textContent = seg.badge;
       headlineEl.textContent = seg.text;
-      const enterP = activeIdx === 0 ? easeOutBack((t + 0.16) / 0.24) : easeOutBack((t - seg.start + 0.03) / 0.18);
-      headlineEl.style.transform = `translate3d(${((1 - enterP) * 26).toFixed(1)}px, 0, 0)`;
+      if (activeIdx === 0 && t < 0.08) {
+        headlineEl.style.transform = "translate3d(0, 0, 0)";
+      } else {
+        const enterP = activeIdx === 0 ? 1 : easeOutBack((t - seg.start + 0.07) / 0.16);
+        headlineEl.style.transform = `translate3d(${((1 - enterP) * 18).toFixed(1)}px, 0, 0)`;
+      }
 
-      const beatLocal = clamp01((t - seg.start + (activeIdx === 0 ? 0.12 : 0)) / Math.max(0.35, seg.end - seg.start));
+      const beatLocal = clamp01((t - seg.start + (activeIdx === 0 ? 0.16 : 0.04)) / Math.max(0.35, seg.end - seg.start));
       barFillEl.style.width = `${(easeOutCubic(beatLocal) * 100).toFixed(1)}%`;
 
       [2, 3, 4].forEach((stepIdx, rowIdx) => {
@@ -1938,10 +2091,879 @@ TERMINAL_MONOLITH_HTML = """<!DOCTYPE html>
 </html>
 """
 
+
+SPLIT_VERDICT_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Split Verdict Motion Reel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; background: #0A0B0E; color: #F8FAFC;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden; position: relative;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    .canvas-root {
+      position: relative; width: 1080px; height: 1920px;
+      background: linear-gradient(180deg, #120D10 0%, #0A0B0E 48%, #0B1412 100%);
+      overflow: hidden;
+    }
+    .split-bg-rule {
+      position: absolute; top: 50%; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, rgba(255, 77, 79, 0.25) 0%, rgba(255, 255, 255, 0.16) 50%, rgba(16, 185, 129, 0.30) 100%);
+      pointer-events: none;
+    }
+    .top-hud {
+      position: absolute; top: 94px; left: 64px; right: 64px; z-index: 20;
+      display: flex; flex-direction: column; gap: 16px;
+    }
+    .hud-row { display: flex; justify-content: space-between; align-items: center; }
+    .hud-verdict-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 10px 20px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.08); border: 1.5px solid rgba(255, 255, 255, 0.18);
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.14em; color: #F8FAFC; text-transform: uppercase;
+    }
+    .hud-dot { width: 10px; height: 10px; border-radius: 999px; background: #FF4D4F; box-shadow: 0 0 12px #FF4D4F; }
+    .hud-clock { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: #CBD5E1; }
+    .progress-rail { display: flex; gap: 8px; height: 7px; width: 100%; }
+    .progress-seg { position: relative; height: 100%; background: rgba(255,255,255,0.10); border-radius: 4px; overflow: hidden; }
+    .progress-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: linear-gradient(90deg, #FF4D4F 0%, #F59E0B 50%, #10B981 100%); }
+
+    .stage {
+      position: absolute; top: 220px; left: 64px; right: 64px; bottom: 390px;
+      z-index: 10; display: flex; align-items: center; justify-content: center;
+    }
+    .beat-scene {
+      position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: 28px;
+      opacity: 0; pointer-events: none; will-change: transform, opacity;
+    }
+
+    .hook-verdict-card {
+      border-radius: 30px; padding: 48px 44px;
+      background: linear-gradient(160deg, rgba(255, 77, 79, 0.18) 0%, #14161D 45%, rgba(16, 185, 129, 0.16) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+      display: flex; flex-direction: column; gap: 30px;
+    }
+    .hook-style-tag {
+      align-self: flex-start; padding: 10px 18px; border-radius: 10px;
+      background: #F59E0B; color: #0A0B0E;
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .hook-headline {
+      font-size: 68px; font-weight: 900; line-height: 1.08; letter-spacing: -0.035em;
+      text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word;
+    }
+    .hook-mini-split { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .mini-pane {
+      padding: 20px 22px; border-radius: 18px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .mini-pane.trap { background: rgba(255, 77, 79, 0.14); border: 1.5px solid rgba(255, 77, 79, 0.55); }
+    .mini-pane.fix { background: rgba(16, 185, 129, 0.14); border: 1.5px solid rgba(16, 185, 129, 0.65); }
+    .mini-kicker { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+    .mini-pane.trap .mini-kicker { color: #FCA5A5; }
+    .mini-pane.fix .mini-kicker { color: #6EE7B7; }
+    .mini-val { font-size: 25px; font-weight: 900; line-height: 1.18; color: #FFFFFF; text-transform: uppercase; overflow-wrap: break-word; }
+
+    .dual-verdict-stack { display: flex; flex-direction: column; gap: 22px; }
+    .verdict-slab {
+      border-radius: 26px; padding: 34px 36px; display: flex; flex-direction: column; gap: 12px;
+      border: 2px solid transparent;
+    }
+    .verdict-slab.trap { background: #1A1114; border-color: rgba(255, 77, 79, 0.60); }
+    .verdict-slab.fix { background: #0E1B17; border-color: #10B981; box-shadow: 0 22px 54px rgba(16, 185, 129, 0.20); }
+    .slab-badge { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+    .verdict-slab.trap .slab-badge { color: #FF6B6B; }
+    .verdict-slab.fix .slab-badge { color: #34D399; }
+    .slab-title { font-size: 38px; font-weight: 900; line-height: 1.14; color: #FFFFFF; text-transform: uppercase; overflow-wrap: break-word; }
+    .verdict-divider {
+      align-self: center; padding: 8px 24px; border-radius: 999px; background: #F59E0B; color: #0A0B0E;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.16em;
+    }
+    .lockin-note {
+      padding: 32px 36px; border-radius: 24px; background: #141720; border: 1.5px solid rgba(255,255,255,0.16);
+      font-size: 40px; font-weight: 900; line-height: 1.16; color: #F8FAFC; text-transform: uppercase; overflow-wrap: break-word;
+    }
+
+    .ledger-panel {
+      border-radius: 30px; padding: 44px 40px; background: #13161E; border: 1.5px solid rgba(255,255,255,0.16);
+      display: flex; flex-direction: column; gap: 28px; box-shadow: 0 30px 72px rgba(0,0,0,0.65);
+    }
+    .ledger-kicker { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.16em; color: #10B981; text-transform: uppercase; }
+    .ledger-headline { font-size: 50px; font-weight: 900; line-height: 1.12; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
+    .verdict-steps { display: flex; flex-direction: column; gap: 14px; }
+    .v-step {
+      display: flex; align-items: center; gap: 18px; padding: 18px 22px; border-radius: 16px;
+      background: rgba(255,255,255,0.04); border: 1.5px solid rgba(255,255,255,0.10);
+    }
+    .v-step.active { background: rgba(16, 185, 129, 0.16); border-color: #10B981; }
+    .v-step.done { background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.60); }
+    .v-num {
+      flex-shrink: 0; width: 44px; height: 44px; border-radius: 12px; background: rgba(255,255,255,0.10);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #FFFFFF;
+    }
+    .v-step.active .v-num { background: #10B981; color: #0A0B0E; }
+    .v-step.done .v-num { background: #F59E0B; color: #0A0B0E; }
+    .v-txt { font-size: 24px; font-weight: 800; line-height: 1.2; color: #F1F5F9; text-transform: uppercase; overflow-wrap: break-word; }
+
+    .share-verdict-card {
+      border-radius: 32px; padding: 54px 46px;
+      background: linear-gradient(155deg, rgba(245, 158, 11, 0.20) 0%, #141720 55%, rgba(16, 185, 129, 0.16) 100%);
+      border: 2px solid #F59E0B; box-shadow: 0 32px 84px rgba(0,0,0,0.70);
+      display: flex; flex-direction: column; gap: 30px;
+    }
+    .share-pill {
+      align-self: flex-start; padding: 12px 22px; border-radius: 999px;
+      background: #F59E0B; color: #0A0B0E;
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .share-quote { font-size: 52px; font-weight: 900; line-height: 1.14; letter-spacing: -0.025em; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
+    .share-footer-strip {
+      display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 1.5px solid rgba(255,255,255,0.16);
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; color: #CBD5E1; text-transform: uppercase;
+    }
+
+    .cta-verdict-box {
+      border-radius: 32px; padding: 54px 46px; background: #12161E; border: 2px solid #10B981;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px;
+    }
+    .cta-verdict-title { font-size: 56px; font-weight: 900; line-height: 1.12; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
+    .cta-verdict-sub {
+      padding: 14px 28px; border-radius: 14px; background: rgba(16, 185, 129, 0.16); border: 1.5px solid #10B981;
+      font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #6EE7B7; text-transform: uppercase;
+    }
+
+    .caption-box { position: absolute; bottom: 248px; left: 64px; right: 64px; height: 112px; z-index: 18; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .caption-line { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 18px; background: rgba(12, 14, 18, 0.90); border: 1.5px solid rgba(255, 255, 255, 0.16); box-shadow: 0 14px 36px rgba(0,0,0,0.58); }
+    .cap-word { font-size: 42px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: rgba(248, 250, 252, 0.78); padding: 2px 8px; border-radius: 8px; }
+    .cap-word.spoken { color: #FFFFFF; }
+    .cap-word.active { color: #0A0B0E; background: #F59E0B; }
+
+    footer#reel-footer {
+      position: absolute; bottom: 104px; left: 64px; right: 64px; height: 106px; z-index: 22;
+      background: #141720; border: 2px solid rgba(16, 185, 129, 0.45); border-radius: 24px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; overflow: hidden;
+    }
+    .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 240px; background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.20) 50%, transparent 100%); transform: translateX(-340px) skewX(-20deg); pointer-events: none; }
+    .footer-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .footer-tag { flex-shrink: 0; padding: 9px 14px; border-radius: 10px; background: #10B981; color: #0A0B0E; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; }
+    .footer-label-text { font-size: 21px; font-weight: 800; color: #FFFFFF; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .footer-arrow-pill { flex-shrink: 0; margin-left: 14px; width: 52px; height: 52px; border-radius: 14px; background: #F59E0B; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="canvas-root">
+    <div class="split-bg-rule"></div>
+
+    <header class="top-hud">
+      <div class="hud-row">
+        <div class="hud-verdict-pill">
+          <div class="hud-dot" id="hud-dot"></div>
+          <span id="hud-badge">// VERDICT</span>
+        </div>
+        <span class="hud-clock" id="hud-clock">01 / 07 &nbsp; 00:00.0</span>
+      </div>
+      <div class="progress-rail" id="progress-rail"></div>
+    </header>
+
+    <main class="stage">
+      <section class="beat-scene" id="scene-hook">
+        <div class="hook-verdict-card">
+          <div class="hook-style-tag" id="sv-hook-tag">TIME COST VERDICT</div>
+          <div class="hook-headline" id="sv-hook-headline"></div>
+          <div class="hook-mini-split">
+            <div class="mini-pane trap">
+              <div class="mini-kicker">✕ THE TRAP</div>
+              <div class="mini-val" id="sv-hook-before"></div>
+            </div>
+            <div class="mini-pane fix">
+              <div class="mini-kicker">✓ THE FIX</div>
+              <div class="mini-val" id="sv-hook-after"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat-scene" id="scene-lockin">
+        <div class="dual-verdict-stack">
+          <div class="verdict-slab trap">
+            <div class="slab-badge">✕ STOP DOING THIS</div>
+            <div class="slab-title" id="sv-before-txt"></div>
+          </div>
+          <div class="verdict-divider">VS</div>
+          <div class="verdict-slab fix">
+            <div class="slab-badge">✓ DO THIS INSTEAD</div>
+            <div class="slab-title" id="sv-after-txt"></div>
+          </div>
+          <div class="lockin-note" id="sv-lockin-txt"></div>
+        </div>
+      </section>
+
+      <section class="beat-scene" id="scene-steps">
+        <div class="ledger-panel">
+          <div class="ledger-kicker" id="sv-step-kicker">01 // THE FIX PROTOCOL</div>
+          <div class="ledger-headline" id="sv-step-headline"></div>
+          <div class="verdict-steps">
+            <div class="v-step" id="sv-step-0"><div class="v-num">01</div><div class="v-txt" id="sv-p1-txt"></div></div>
+            <div class="v-step" id="sv-step-1"><div class="v-num">02</div><div class="v-txt" id="sv-p2-txt"></div></div>
+            <div class="v-step" id="sv-step-2"><div class="v-num">03</div><div class="v-txt" id="sv-p3-txt"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat-scene" id="scene-takeaway">
+        <div class="share-verdict-card">
+          <div class="share-pill">↗ SEND THIS TO A BUILDER</div>
+          <div class="share-quote" id="sv-takeaway-txt"></div>
+          <div class="share-footer-strip">
+            <span id="sv-share-left">SAVE THE STEPS</span>
+            <span id="sv-share-right">SHARE THE VERDICT ↗</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat-scene" id="scene-footer">
+        <div class="cta-verdict-box">
+          <div class="cta-verdict-sub" id="sv-cta-tag">READY TO SWITCH?</div>
+          <div class="cta-verdict-title" id="sv-footer-hero"></div>
+        </div>
+      </section>
+    </main>
+
+    <div class="caption-box"><div class="caption-line" id="caption-line"></div></div>
+
+    <footer id="reel-footer">
+      <div class="footer-shimmer" id="footer-shimmer"></div>
+      <div class="footer-left">
+        <span class="footer-tag" id="footer-tag">BIO LINK</span>
+        <span class="footer-label-text" id="footer-static-label"></span>
+      </div>
+      <div class="footer-arrow-pill">
+        <svg id="footer-arrow-svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#0A0B0E" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PAYLOAD = __PAYLOAD_JSON__;
+    const TIMELINE = PAYLOAD.timeline;
+    const TOTAL_DURATION = Math.max(PAYLOAD.totalDuration, 0.5);
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOutBack = (x) => { const t = clamp01(x) - 1; const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * t * t * t + c1 * t * t; };
+
+    const progressRailEl = document.getElementById("progress-rail");
+    const segFillEls = [];
+    TIMELINE.forEach((seg) => {
+      const wrap = document.createElement("div");
+      wrap.className = "progress-seg";
+      wrap.style.flex = String(Math.max(0.2, seg.slotEnd - seg.start));
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      wrap.appendChild(fill);
+      progressRailEl.appendChild(wrap);
+      segFillEls.push({ seg, fill });
+    });
+
+    const hookLabelMap = {
+      time_cost_contrast: "TIME COST CONTRAST",
+      uncomfortable_truth: "UNCOMFORTABLE TRUTH",
+      identity_shift: "IDENTITY SHIFT",
+      contrarian_truth: "CONTRARIAN VERDICT",
+      cost_of_inaction: "COST OF DELAY",
+      diagnostic_pain: "STALL DIAGNOSTIC",
+    };
+    document.getElementById("sv-hook-tag").textContent = hookLabelMap[PAYLOAD.hookStyle] || "TRAP VS FIX";
+    document.getElementById("sv-hook-headline").textContent = TIMELINE[0].text;
+    document.getElementById("sv-hook-before").textContent = PAYLOAD.beforeLabel;
+    document.getElementById("sv-hook-after").textContent = PAYLOAD.afterLabel;
+    document.getElementById("sv-before-txt").textContent = PAYLOAD.beforeLabel;
+    document.getElementById("sv-after-txt").textContent = PAYLOAD.afterLabel;
+    document.getElementById("sv-lockin-txt").textContent = TIMELINE[1].text;
+    document.getElementById("sv-p1-txt").textContent = PAYLOAD.point1 || TIMELINE[2].text;
+    document.getElementById("sv-p2-txt").textContent = PAYLOAD.point2 || TIMELINE[3].text;
+    document.getElementById("sv-p3-txt").textContent = PAYLOAD.point3 || TIMELINE[4].text;
+    document.getElementById("sv-takeaway-txt").textContent = TIMELINE[5].text;
+    document.getElementById("sv-footer-hero").textContent = TIMELINE[6].text;
+    document.getElementById("sv-cta-tag").textContent = PAYLOAD.product;
+    document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel;
+    document.getElementById("footer-tag").textContent = PAYLOAD.ctaTag || "BIO LINK";
+
+    const hudBadge = document.getElementById("hud-badge");
+    const hudDot = document.getElementById("hud-dot");
+    const hudClock = document.getElementById("hud-clock");
+    const captionLineEl = document.getElementById("caption-line");
+    const footerEl = document.getElementById("reel-footer");
+    const footerShimmer = document.getElementById("footer-shimmer");
+    const footerArrowSvg = document.getElementById("footer-arrow-svg");
+
+    let lastChunkKey = "";
+    let captionWordSpans = [];
+
+    function renderCaptionChunk(activeSeg, t) {
+      const chunks = activeSeg.chunks || [];
+      let chosen = chunks[0] || null;
+      for (let i = 0; i < chunks.length; i++) {
+        if (t >= chunks[i].start) chosen = chunks[i];
+      }
+      if (!chosen) { captionLineEl.style.opacity = "0"; return; }
+      const chunkKey = `${activeSeg.id}:${chosen.start}`;
+      if (chunkKey !== lastChunkKey) {
+        lastChunkKey = chunkKey;
+        captionLineEl.innerHTML = "";
+        captionWordSpans = [];
+        chosen.words.forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "cap-word";
+          sp.textContent = w.word;
+          captionLineEl.appendChild(sp);
+          captionWordSpans.push({ el: sp, data: w });
+        });
+      }
+      captionLineEl.style.opacity = "1";
+      let anyActive = false;
+      captionWordSpans.forEach(({ el, data }) => {
+        el.classList.remove("active", "spoken");
+        if (t >= data.start && t < data.end) { el.classList.add("active"); anyActive = true; }
+        else if (t >= data.end) el.classList.add("spoken");
+      });
+      if (!anyActive && captionWordSpans.length > 0 && t < captionWordSpans[0].data.start) {
+        captionWordSpans[0].el.classList.add("active");
+      }
+    }
+
+    window.seekToTime = function seekToTime(rawTime) {
+      const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
+      let activeIdx = 0;
+      for (let i = 0; i < TIMELINE.length; i++) {
+        if (t >= TIMELINE[i].start) activeIdx = i;
+      }
+      const seg = TIMELINE[activeIdx];
+      const beatId = seg.id;
+
+      hudBadge.textContent = seg.badge;
+      hudClock.textContent = `0${activeIdx + 1} / 0${TIMELINE.length}   00:${(t % 60).toFixed(1).padStart(4, "0")}`;
+      hudDot.style.background = (beatId === "hook" || beatId === "lockin") ? "#FF4D4F" : (beatId === "takeaway" ? "#F59E0B" : "#10B981");
+      hudDot.style.boxShadow = `0 0 12px ${hudDot.style.background}`;
+
+      segFillEls.forEach(({ seg: s, fill }) => {
+        fill.style.width = `${(clamp01((t - s.start) / Math.max(0.05, s.slotEnd - s.start)) * 100).toFixed(2)}%`;
+      });
+
+      const sceneMap = {
+        hook: "scene-hook",
+        lockin: "scene-lockin",
+        point1: "scene-steps",
+        point2: "scene-steps",
+        point3: "scene-steps",
+        takeaway: "scene-takeaway",
+        footer: "scene-footer",
+      };
+      const activeSceneId = sceneMap[beatId] || "scene-hook";
+      ["scene-hook", "scene-lockin", "scene-steps", "scene-takeaway", "scene-footer"].forEach((sid) => {
+        const el = document.getElementById(sid);
+        if (!el) return;
+        if (sid === activeSceneId) {
+          el.style.opacity = "1";
+          if (activeIdx === 0 && t < 0.08) {
+            el.style.transform = "translate3d(0, 0, 0) scale(1)";
+          } else {
+            const p = easeOutBack((t - seg.start + 0.08) / 0.16);
+            el.style.transform = `translate3d(0, ${((1 - p) * 14).toFixed(1)}px, 0) scale(${(0.975 + 0.025 * p).toFixed(4)})`;
+          }
+        } else {
+          el.style.opacity = "0";
+        }
+      });
+
+      if (activeSceneId === "scene-steps") {
+        document.getElementById("sv-step-kicker").textContent = seg.badge;
+        document.getElementById("sv-step-headline").textContent = seg.text;
+        [2, 3, 4].forEach((stepIdx, rowIdx) => {
+          const row = document.getElementById(`sv-step-${rowIdx}`);
+          row.classList.remove("active", "done");
+          if (activeIdx === stepIdx) row.classList.add("active");
+          else if (activeIdx > stepIdx) row.classList.add("done");
+        });
+      }
+
+      renderCaptionChunk(seg, t);
+
+      if (beatId === "footer") {
+        const fElapsed = Math.max(0, t - seg.start);
+        footerEl.style.borderColor = "#F59E0B";
+        footerEl.style.transform = `scale(${(1.02 + 0.015 * Math.sin(fElapsed * 7.5)).toFixed(4)})`;
+        footerShimmer.style.transform = `translateX(${(-340 + ((fElapsed * 1.45) % 1) * 1560).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(fElapsed * 8.5) * 5).toFixed(2)}px)`;
+      } else {
+        const idleCycle = (t % 3.2) / 3.2;
+        footerEl.style.borderColor = "rgba(16, 185, 129, 0.45)";
+        footerEl.style.transform = "scale(1)";
+        footerShimmer.style.transform = `translateX(${(idleCycle < 0.35 ? (-340 + (idleCycle / 0.35) * 1560) : -340).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(t * 4.2) * 2).toFixed(2)}px)`;
+      }
+    };
+
+    window.seekToTime(0);
+  </script>
+</body>
+</html>
+"""
+
+
+SPRINT_RECEIPT_HTML = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sprint Receipt Motion Reel</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px; height: 1920px; background: #101216; color: #111318;
+      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden; position: relative;
+      -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+    }
+    .canvas-root {
+      position: relative; width: 1080px; height: 1920px;
+      background: radial-gradient(circle at 50% 35%, #1D222B 0%, #0E1014 78%);
+      overflow: hidden;
+    }
+    .top-hud {
+      position: absolute; top: 90px; left: 68px; right: 68px; z-index: 20;
+      display: flex; flex-direction: column; gap: 14px; color: #E2E8F0;
+    }
+    .hud-row {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .hud-tag { color: #F59E0B; }
+    .progress-rail { display: flex; gap: 8px; height: 6px; width: 100%; }
+    .progress-seg { position: relative; height: 100%; background: rgba(255,255,255,0.12); border-radius: 4px; overflow: hidden; }
+    .progress-fill { position: absolute; inset: 0 auto 0 0; width: 0%; background: #F59E0B; }
+
+    .receipt-card {
+      position: absolute; top: 186px; left: 68px; right: 68px; bottom: 392px;
+      background: #F7F4EC; color: #111318; border-radius: 24px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.72);
+      border: 2px solid #E5DFD0;
+      padding: 40px 44px;
+      display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+    }
+    .receipt-header {
+      display: flex; flex-direction: column; gap: 14px;
+      padding-bottom: 22px; border-bottom: 2px dashed rgba(17, 19, 24, 0.24);
+    }
+    .receipt-top-line {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #475569; text-transform: uppercase;
+    }
+    .receipt-stamp {
+      padding: 7px 14px; border-radius: 8px; border: 2px solid #0052FF; color: #0052FF;
+      font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; letter-spacing: 0.12em;
+    }
+    .receipt-title-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .receipt-brand { font-size: 28px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: #111318; }
+    .receipt-timer { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: #D97706; }
+
+    .receipt-body {
+      position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 20px 0;
+    }
+    .r-scene {
+      position: absolute; inset: 16px 0; display: flex; flex-direction: column; justify-content: center; gap: 26px;
+      opacity: 0; pointer-events: none; will-change: transform, opacity;
+    }
+
+    .r-hook-badge {
+      align-self: flex-start; padding: 10px 18px; border-radius: 8px;
+      background: #111318; color: #F7F4EC;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .r-hook-headline {
+      font-size: 62px; font-weight: 900; line-height: 1.09; letter-spacing: -0.035em;
+      text-transform: uppercase; color: #111318; overflow-wrap: break-word;
+    }
+    .r-ledger-strip {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      padding-top: 20px; border-top: 2px solid #111318;
+    }
+    .r-strip-cell { display: flex; flex-direction: column; gap: 4px; }
+    .r-strip-k { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; color: #64748B; text-transform: uppercase; }
+    .r-strip-v { font-size: 24px; font-weight: 900; color: #111318; text-transform: uppercase; overflow-wrap: break-word; }
+    .r-strip-v.blue { color: #0052FF; }
+
+    .r-compare-box { display: flex; flex-direction: column; gap: 16px; }
+    .r-row-old {
+      padding: 22px 24px; border-radius: 14px; background: rgba(220, 38, 38, 0.08);
+      border: 1.5px solid rgba(220, 38, 38, 0.35); display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .r-row-old-txt { font-size: 28px; font-weight: 800; color: #991B1B; text-decoration: line-through; text-transform: uppercase; overflow-wrap: break-word; }
+    .r-row-new {
+      padding: 24px 24px; border-radius: 14px; background: #111318; color: #FFFFFF;
+      border: 2px solid #0052FF; display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .r-row-new-txt { font-size: 30px; font-weight: 900; color: #FFFFFF; text-transform: uppercase; overflow-wrap: break-word; }
+    .r-lockin-copy { font-size: 40px; font-weight: 900; line-height: 1.14; color: #111318; text-transform: uppercase; overflow-wrap: break-word; }
+
+    .r-items-list { display: flex; flex-direction: column; gap: 14px; }
+    .r-item {
+      padding: 20px 22px; border-radius: 14px; border: 1.5px solid rgba(17, 19, 24, 0.16);
+      background: #FFFFFF; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .r-item.active { border-color: #0052FF; border-width: 2.5px; background: rgba(0, 82, 255, 0.07); }
+    .r-item.done { border-color: #D97706; background: rgba(245, 158, 11, 0.10); }
+    .r-item-left { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1; }
+    .r-item-idx {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 10px; background: #E2E8F0; color: #111318;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700;
+    }
+    .r-item.active .r-item-idx { background: #0052FF; color: #FFFFFF; }
+    .r-item.done .r-item-idx { background: #D97706; color: #FFFFFF; }
+    .r-item-txt { font-size: 24px; font-weight: 800; line-height: 1.2; color: #111318; text-transform: uppercase; overflow-wrap: break-word; }
+    .r-item-status {
+      flex-shrink: 0; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700;
+      padding: 6px 12px; border-radius: 8px; background: #E2E8F0; color: #475569;
+    }
+    .r-item.active .r-item-status { background: #0052FF; color: #FFFFFF; }
+    .r-item.done .r-item-status { background: #D97706; color: #FFFFFF; }
+
+    .r-mini-progress {
+      padding: 18px 20px; border-radius: 14px; background: #EAE6DA;
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; color: #111318;
+    }
+
+    .r-tearoff {
+      border-radius: 20px; padding: 38px 34px; background: #111318; color: #F7F4EC;
+      border: 2px dashed #F59E0B; display: flex; flex-direction: column; gap: 24px;
+    }
+    .r-tear-tag {
+      align-self: flex-start; padding: 8px 16px; border-radius: 8px; background: #F59E0B; color: #111318;
+      font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    }
+    .r-tear-quote { font-size: 46px; font-weight: 900; line-height: 1.14; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
+
+    .r-cta-stub {
+      padding: 36px; border-radius: 20px; background: #0052FF; color: #FFFFFF;
+      display: flex; flex-direction: column; gap: 18px; align-items: flex-start;
+    }
+    .r-cta-kicker { font-family: 'JetBrains Mono', monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.14em; color: #FDE68A; text-transform: uppercase; }
+    .r-cta-headline { font-size: 52px; font-weight: 900; line-height: 1.12; text-transform: uppercase; color: #FFFFFF; overflow-wrap: break-word; }
+
+    .receipt-footer-line {
+      padding-top: 18px; border-top: 2px dashed rgba(17, 19, 24, 0.24);
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: 'JetBrains Mono', monospace; font-size: 17px; font-weight: 700; color: #475569; text-transform: uppercase;
+    }
+
+    .caption-box { position: absolute; bottom: 246px; left: 68px; right: 68px; height: 112px; z-index: 18; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+    .caption-line { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; padding: 12px 24px; border-radius: 18px; background: #111318; border: 1.5px solid rgba(245, 158, 11, 0.50); box-shadow: 0 16px 40px rgba(0,0,0,0.65); }
+    .cap-word { font-size: 42px; font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; color: rgba(248, 250, 252, 0.80); padding: 2px 8px; border-radius: 8px; }
+    .cap-word.spoken { color: #FFFFFF; }
+    .cap-word.active { color: #111318; background: #F59E0B; }
+
+    footer#reel-footer {
+      position: absolute; bottom: 104px; left: 68px; right: 68px; height: 106px; z-index: 22;
+      background: #F7F4EC; border: 2px solid #F59E0B; border-radius: 22px; padding: 0 28px;
+      display: flex; align-items: center; justify-content: space-between; overflow: hidden;
+    }
+    .footer-shimmer { position: absolute; top: 0; bottom: 0; width: 240px; background: linear-gradient(90deg, transparent 0%, rgba(0, 82, 255, 0.16) 50%, transparent 100%); transform: translateX(-340px) skewX(-20deg); pointer-events: none; }
+    .footer-left { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1; }
+    .footer-tag { flex-shrink: 0; padding: 9px 14px; border-radius: 10px; background: #111318; color: #F59E0B; font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.10em; text-transform: uppercase; }
+    .footer-label-text { font-size: 21px; font-weight: 900; color: #111318; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .footer-arrow-pill { flex-shrink: 0; margin-left: 14px; width: 52px; height: 52px; border-radius: 14px; background: #0052FF; display: flex; align-items: center; justify-content: center; }
+  </style>
+</head>
+<body>
+  <div class="canvas-root">
+    <header class="top-hud">
+      <div class="hud-row">
+        <span class="hud-tag" id="hud-badge">// SPRINT RECEIPT</span>
+        <span id="hud-clock">01 / 07 &nbsp; 00:00.0</span>
+      </div>
+      <div class="progress-rail" id="progress-rail"></div>
+    </header>
+
+    <main class="receipt-card">
+      <div class="receipt-header">
+        <div class="receipt-top-line">
+          <span id="sr-ledger-id">RECEIPT // #0090-FM</span>
+          <span class="receipt-stamp" id="sr-stamp">90M SPRINT</span>
+        </div>
+        <div class="receipt-title-row">
+          <div class="receipt-brand" id="sr-brand">THE COMPRESSION SYSTEM</div>
+          <div class="receipt-timer" id="sr-timer">00:00 / 90:00</div>
+        </div>
+      </div>
+
+      <div class="receipt-body">
+        <section class="r-scene" id="rscene-hook">
+          <div class="r-hook-badge" id="sr-hook-badge">EXECUTION AUDIT</div>
+          <div class="r-hook-headline" id="sr-hook-headline"></div>
+          <div class="r-ledger-strip">
+            <div class="r-strip-cell">
+              <div class="r-strip-k">OLD COST</div>
+              <div class="r-strip-v" id="sr-hook-before"></div>
+            </div>
+            <div class="r-strip-cell">
+              <div class="r-strip-k">TARGET OUTPUT</div>
+              <div class="r-strip-v blue" id="sr-hook-after"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="r-scene" id="rscene-lockin">
+          <div class="r-compare-box">
+            <div class="r-row-old">
+              <span class="r-row-old-txt" id="sr-old-txt"></span>
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#DC2626;">VOID</span>
+            </div>
+            <div class="r-row-new">
+              <span class="r-row-new-txt" id="sr-new-txt"></span>
+              <span style="font-family:'JetBrains Mono',monospace;font-weight:700;color:#F59E0B;">LOCKED</span>
+            </div>
+          </div>
+          <div class="r-lockin-copy" id="sr-lockin-copy"></div>
+        </section>
+
+        <section class="r-scene" id="rscene-steps">
+          <div class="r-items-list">
+            <div class="r-item" id="sr-item-0">
+              <div class="r-item-left"><div class="r-item-idx">01</div><div class="r-item-txt" id="sr-p1"></div></div>
+              <div class="r-item-status" id="sr-st-0">NEXT</div>
+            </div>
+            <div class="r-item" id="sr-item-1">
+              <div class="r-item-left"><div class="r-item-idx">02</div><div class="r-item-txt" id="sr-p2"></div></div>
+              <div class="r-item-status" id="sr-st-1">NEXT</div>
+            </div>
+            <div class="r-item" id="sr-item-2">
+              <div class="r-item-left"><div class="r-item-idx">03</div><div class="r-item-txt" id="sr-p3"></div></div>
+              <div class="r-item-status" id="sr-st-2">NEXT</div>
+            </div>
+          </div>
+          <div class="r-mini-progress">
+            <span id="sr-prog-left">SPRINT LEDGER</span>
+            <span id="sr-prog-right">00 / 90 MIN</span>
+          </div>
+        </section>
+
+        <section class="r-scene" id="rscene-takeaway">
+          <div class="r-tearoff">
+            <div class="r-tear-tag">↗ FORWARD THIS RECEIPT</div>
+            <div class="r-tear-quote" id="sr-takeaway-txt"></div>
+          </div>
+        </section>
+
+        <section class="r-scene" id="rscene-footer">
+          <div class="r-cta-stub">
+            <div class="r-cta-kicker" id="sr-cta-kicker">CLAIM SYSTEM</div>
+            <div class="r-cta-headline" id="sr-footer-hero"></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="receipt-footer-line">
+        <span id="sr-foot-left">SAVE RECEIPT FOR EXECUTION</span>
+        <span id="sr-foot-right">FM FRAMEWORKS</span>
+      </div>
+    </main>
+
+    <div class="caption-box"><div class="caption-line" id="caption-line"></div></div>
+
+    <footer id="reel-footer">
+      <div class="footer-shimmer" id="footer-shimmer"></div>
+      <div class="footer-left">
+        <span class="footer-tag" id="footer-tag">BIO LINK</span>
+        <span class="footer-label-text" id="footer-static-label"></span>
+      </div>
+      <div class="footer-arrow-pill">
+        <svg id="footer-arrow-svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const PAYLOAD = __PAYLOAD_JSON__;
+    const TIMELINE = PAYLOAD.timeline;
+    const TOTAL_DURATION = Math.max(PAYLOAD.totalDuration, 0.5);
+    const IS_PROTOCOL = PAYLOAD.theme === "protocol";
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const easeOutBack = (x) => { const t = clamp01(x) - 1; const c1 = 1.70158; const c3 = c1 + 1; return 1 + c3 * t * t * t + c1 * t * t; };
+
+    const progressRailEl = document.getElementById("progress-rail");
+    const segFillEls = [];
+    TIMELINE.forEach((seg) => {
+      const wrap = document.createElement("div");
+      wrap.className = "progress-seg";
+      wrap.style.flex = String(Math.max(0.2, seg.slotEnd - seg.start));
+      const fill = document.createElement("div");
+      fill.className = "progress-fill";
+      wrap.appendChild(fill);
+      progressRailEl.appendChild(wrap);
+      segFillEls.push({ seg, fill });
+    });
+
+    document.getElementById("sr-ledger-id").textContent = IS_PROTOCOL ? "LEDGER // 30-DAY TRACKER" : "RECEIPT // 90-MIN SPRINT";
+    document.getElementById("sr-stamp").textContent = IS_PROTOCOL ? "DAY 01-30" : "90M BUILD";
+    document.getElementById("sr-brand").textContent = IS_PROTOCOL ? "THE 90-MINUTE PROTOCOL" : "THE COMPRESSION SYSTEM";
+    document.getElementById("sr-hook-badge").textContent = TIMELINE[0].badge.replace("//", "").trim();
+    document.getElementById("sr-hook-headline").textContent = TIMELINE[0].text;
+    document.getElementById("sr-hook-before").textContent = PAYLOAD.beforeLabel;
+    document.getElementById("sr-hook-after").textContent = PAYLOAD.afterLabel;
+    document.getElementById("sr-old-txt").textContent = PAYLOAD.beforeLabel;
+    document.getElementById("sr-new-txt").textContent = PAYLOAD.afterLabel;
+    document.getElementById("sr-lockin-copy").textContent = TIMELINE[1].text;
+    document.getElementById("sr-p1").textContent = PAYLOAD.point1 || TIMELINE[2].text;
+    document.getElementById("sr-p2").textContent = PAYLOAD.point2 || TIMELINE[3].text;
+    document.getElementById("sr-p3").textContent = PAYLOAD.point3 || TIMELINE[4].text;
+    document.getElementById("sr-takeaway-txt").textContent = TIMELINE[5].text;
+    document.getElementById("sr-cta-kicker").textContent = PAYLOAD.product;
+    document.getElementById("sr-footer-hero").textContent = TIMELINE[6].text;
+    document.getElementById("footer-static-label").textContent = PAYLOAD.footerLabel;
+    document.getElementById("footer-tag").textContent = PAYLOAD.ctaTag || "BIO LINK";
+
+    const hudBadge = document.getElementById("hud-badge");
+    const hudClock = document.getElementById("hud-clock");
+    const srTimer = document.getElementById("sr-timer");
+    const srProgLeft = document.getElementById("sr-prog-left");
+    const srProgRight = document.getElementById("sr-prog-right");
+    const captionLineEl = document.getElementById("caption-line");
+    const footerEl = document.getElementById("reel-footer");
+    const footerShimmer = document.getElementById("footer-shimmer");
+    const footerArrowSvg = document.getElementById("footer-arrow-svg");
+
+    let lastChunkKey = "";
+    let captionWordSpans = [];
+
+    function renderCaptionChunk(activeSeg, t) {
+      const chunks = activeSeg.chunks || [];
+      let chosen = chunks[0] || null;
+      for (let i = 0; i < chunks.length; i++) {
+        if (t >= chunks[i].start) chosen = chunks[i];
+      }
+      if (!chosen) { captionLineEl.style.opacity = "0"; return; }
+      const chunkKey = `${activeSeg.id}:${chosen.start}`;
+      if (chunkKey !== lastChunkKey) {
+        lastChunkKey = chunkKey;
+        captionLineEl.innerHTML = "";
+        captionWordSpans = [];
+        chosen.words.forEach((w) => {
+          const sp = document.createElement("span");
+          sp.className = "cap-word";
+          sp.textContent = w.word;
+          captionLineEl.appendChild(sp);
+          captionWordSpans.push({ el: sp, data: w });
+        });
+      }
+      captionLineEl.style.opacity = "1";
+      let anyActive = false;
+      captionWordSpans.forEach(({ el, data }) => {
+        el.classList.remove("active", "spoken");
+        if (t >= data.start && t < data.end) { el.classList.add("active"); anyActive = true; }
+        else if (t >= data.end) el.classList.add("spoken");
+      });
+      if (!anyActive && captionWordSpans.length > 0 && t < captionWordSpans[0].data.start) {
+        captionWordSpans[0].el.classList.add("active");
+      }
+    }
+
+    window.seekToTime = function seekToTime(rawTime) {
+      const t = Math.max(0, Math.min(TOTAL_DURATION, Number(rawTime) || 0));
+      let activeIdx = 0;
+      for (let i = 0; i < TIMELINE.length; i++) {
+        if (t >= TIMELINE[i].start) activeIdx = i;
+      }
+      const seg = TIMELINE[activeIdx];
+      const beatId = seg.id;
+
+      hudBadge.textContent = seg.badge;
+      hudClock.textContent = `0${activeIdx + 1} / 0${TIMELINE.length}   00:${(t % 60).toFixed(1).padStart(4, "0")}`;
+      const sprintMin = Math.min(90, Math.round((t / TOTAL_DURATION) * 90));
+      srTimer.textContent = `${String(sprintMin).padStart(2, "0")}:00 / 90:00`;
+
+      segFillEls.forEach(({ seg: s, fill }) => {
+        fill.style.width = `${(clamp01((t - s.start) / Math.max(0.05, s.slotEnd - s.start)) * 100).toFixed(2)}%`;
+      });
+
+      const sceneMap = {
+        hook: "rscene-hook",
+        lockin: "rscene-lockin",
+        point1: "rscene-steps",
+        point2: "rscene-steps",
+        point3: "rscene-steps",
+        takeaway: "rscene-takeaway",
+        footer: "rscene-footer",
+      };
+      const activeSceneId = sceneMap[beatId] || "rscene-hook";
+      ["rscene-hook", "rscene-lockin", "rscene-steps", "rscene-takeaway", "rscene-footer"].forEach((sid) => {
+        const el = document.getElementById(sid);
+        if (!el) return;
+        if (sid === activeSceneId) {
+          el.style.opacity = "1";
+          if (activeIdx === 0 && t < 0.08) {
+            el.style.transform = "translate3d(0, 0, 0) scale(1)";
+          } else {
+            const p = easeOutBack((t - seg.start + 0.08) / 0.16);
+            el.style.transform = `translate3d(0, ${((1 - p) * 14).toFixed(1)}px, 0) scale(${(0.975 + 0.025 * p).toFixed(4)})`;
+          }
+        } else {
+          el.style.opacity = "0";
+        }
+      });
+
+      if (activeSceneId === "rscene-steps") {
+        [2, 3, 4].forEach((stepIdx, rowIdx) => {
+          const item = document.getElementById(`sr-item-${rowIdx}`);
+          const st = document.getElementById(`sr-st-${rowIdx}`);
+          item.classList.remove("active", "done");
+          if (activeIdx === stepIdx) { item.classList.add("active"); st.textContent = "ACTIVE"; }
+          else if (activeIdx > stepIdx) { item.classList.add("done"); st.textContent = "LOGGED"; }
+          else { st.textContent = "NEXT"; }
+        });
+        srProgLeft.textContent = IS_PROTOCOL ? "30-DAY TRACKER" : "90-MIN SPRINT";
+        srProgRight.textContent = activeIdx === 2 ? "00 -> 30 MIN" : (activeIdx === 3 ? "30 -> 60 MIN" : "60 -> 90 MIN");
+      }
+
+      renderCaptionChunk(seg, t);
+
+      if (beatId === "footer") {
+        const fElapsed = Math.max(0, t - seg.start);
+        footerEl.style.borderColor = "#0052FF";
+        footerEl.style.transform = `scale(${(1.02 + 0.015 * Math.sin(fElapsed * 7.5)).toFixed(4)})`;
+        footerShimmer.style.transform = `translateX(${(-340 + ((fElapsed * 1.45) % 1) * 1560).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(fElapsed * 8.5) * 5).toFixed(2)}px)`;
+      } else {
+        const idleCycle = (t % 3.2) / 3.2;
+        footerEl.style.borderColor = "#F59E0B";
+        footerEl.style.transform = "scale(1)";
+        footerShimmer.style.transform = `translateX(${(idleCycle < 0.35 ? (-340 + (idleCycle / 0.35) * 1560) : -340).toFixed(1)}px) skewX(-20deg)`;
+        footerArrowSvg.style.transform = `translateX(${(Math.sin(t * 4.2) * 2).toFixed(2)}px)`;
+      }
+    };
+
+    window.seekToTime(0);
+  </script>
+</body>
+</html>
+"""
+
+
 DESIGN_TEMPLATES = {
     "studio_blueprint": STUDIO_BLUEPRINT_HTML,
     "obsidian_kinetic": OBSIDIAN_KINETIC_HTML,
     "terminal_monolith": TERMINAL_MONOLITH_HTML,
+    "split_verdict": SPLIT_VERDICT_HTML,
+    "sprint_receipt": SPRINT_RECEIPT_HTML,
 }
 
 
@@ -1963,6 +2985,8 @@ def render_modular_reel(content: dict):
     render_payload = {
         "designId": design_id,
         "product": normalized["product"],
+        "productFocus": normalized["product_focus"],
+        "hookStyle": normalized["hook_style"],
         "theme": normalized["theme"],
         "ctaMode": normalized["cta_mode"],
         "ctaTag": "COMMENT FM" if normalized["cta_mode"] == "comment_fm" else "BIO LINK",
@@ -1970,6 +2994,9 @@ def render_modular_reel(content: dict):
         "footerLabel": normalized["footerLabel"],
         "beforeLabel": normalized["beforeLabel"],
         "afterLabel": normalized["afterLabel"],
+        "point1": normalized["point1"],
+        "point2": normalized["point2"],
+        "point3": normalized["point3"],
         "timeline": timeline,
     }
     safe_payload_json = json.dumps(render_payload).replace("</", "<\\/")
@@ -2029,16 +3056,19 @@ def render_modular_reel(content: dict):
         if video_only_output.exists():
             video_only_output.unlink()
 
+    duration_rounded = round(total_seconds, 2)
     telemetry_metadata = {
         "generated_at_utc": datetime.now(timezone.utc).isoformat(),
         "product": normalized["product"],
+        "product_focus": normalized["product_focus"],
         "theme": normalized["theme"],
         "design_id": design_id,
         "cta_mode": normalized["cta_mode"],
         "angle_id": normalized["angle_id"],
         "hook_style": normalized["hook_style"],
         "voice": used_voice,
-        "duration_sec": round(total_seconds, 2),
+        "duration_sec": duration_rounded,
+        "duration": duration_rounded,
         "fps": FPS,
         "script": {
             "hookText": normalized["hookText"],
@@ -2055,8 +3085,9 @@ def render_modular_reel(content: dict):
 
     print(
         f"[TELEMETRY] design='{design_id}' product='{telemetry_metadata['product']}' "
-        f"angle_id='{telemetry_metadata['angle_id']}' cta_mode='{normalized['cta_mode']}' "
-        f"voice='{used_voice}' duration={telemetry_metadata['duration_sec']}s"
+        f"product_focus='{telemetry_metadata['product_focus']}' "
+        f"angle_id='{telemetry_metadata['angle_id']}' hook_style='{telemetry_metadata['hook_style']}' "
+        f"cta_mode='{normalized['cta_mode']}' voice='{used_voice}' duration={duration_rounded}s"
     )
     print(f"Motion-graphics Reel successfully created: {final_output}")
 
