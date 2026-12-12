@@ -24,6 +24,10 @@ AEDT = datetime.timezone(datetime.timedelta(hours=11))
 
 ARTIFACT_EXTS = (".json", ".txt", ".xml", ".md", ".csv", ".html", ".mp4", ".png")
 IGNORED_DIRS = {".git", ".github", "__pycache__", "node_modules", ".venv", "venv"}
+OPENROUTER_MODELS = (
+    "openrouter/free",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+)
 
 
 def sha256_text(text: str) -> str:
@@ -103,8 +107,17 @@ class PyFileAnalyzer(ast.NodeVisitor):
         self.visit(tree)
 
     def _classify_artifact(self, candidate: str) -> str | None:
+        if (
+            not candidate
+            or re.search(r"[\r\n\s]", candidate)
+            or "\\n" in candidate
+            or "\\r" in candidate
+        ):
+            return None
         clean = candidate.strip().lstrip("./")
-        if not clean or clean.startswith(("http://", "https://", "<dynamic>")):
+        if not clean or len(clean) > 180 or clean.startswith(("http://", "https://", "<dynamic>")):
+            return None
+        if any(ch in clean for ch in ("*", ":")):
             return None
         base = clean.split("/")[-1]
         if any(base.endswith(ext) for ext in ARTIFACT_EXTS) or "registry" in base or "manifest" in base:
@@ -271,6 +284,51 @@ def parse_workflows() -> list[dict]:
     return workflows
 
 
+def load_cached_summaries(map_path: Path) -> tuple[dict[str, tuple[str, str]], dict[str, tuple[int, str]]]:
+    by_hash: dict[str, tuple[str, str]] = {}
+    by_lines: dict[str, tuple[int, str]] = {}
+    if not map_path.exists():
+        return by_hash, by_lines
+
+    heading_re = re.compile(r"^### `([^`]+)` \((\d+) lines\)\s*(?:<!--\s*sha256:([0-9a-fA-F]+)\s*-->)?\s*$")
+    purpose_re = re.compile(
+        r"^- \*\*Purpose \((?:openrouter|dedup-hash)\):\*\* (.+?)(?:\s*<!--\s*sha256:([0-9a-fA-F]+)\s*-->)?\s*$"
+    )
+
+    current_rel: str | None = None
+    current_lines: int | None = None
+    current_hash: str | None = None
+
+    for line in map_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        h_match = heading_re.match(line)
+        if h_match:
+            current_rel = h_match.group(1)
+            current_lines = int(h_match.group(2))
+            current_hash = h_match.group(3)
+            continue
+
+        if current_rel is not None:
+            if line.startswith("## "):
+                current_rel = None
+                current_lines = None
+                current_hash = None
+                continue
+            p_match = purpose_re.match(line)
+            if p_match:
+                summary = p_match.group(1).strip()
+                inline_hash = p_match.group(2) or current_hash
+                if summary and summary != "—":
+                    if inline_hash:
+                        by_hash[current_rel] = (inline_hash.lower(), summary)
+                    elif current_lines is not None:
+                        by_lines[current_rel] = (current_lines, summary)
+                current_rel = None
+                current_lines = None
+                current_hash = None
+
+    return by_hash, by_lines
+
+
 def summarize_with_openrouter(rel_path: str, analyzer: PyFileAnalyzer, source: str, api_key: str) -> str | None:
     lines = source.splitlines()
     head = "\n".join(lines[:90])
@@ -287,47 +345,68 @@ def summarize_with_openrouter(rel_path: str, analyzer: PyFileAnalyzer, source: s
         f"--- TAIL ---\n{tail}"
     )
 
-    payload = json.dumps({
-        "model": "openrouter/free",
-        "messages": [
-            {
-                "role": "system",
-                "content": (
-                    "You are a terse systems architect documenting a Python automation engine. "
-                    "Reply in at most 2 plain sentences (max 38 words total). "
-                    "Sentence 1: exact job this script performs. "
-                    "Sentence 2: upstream inputs required and downstream files/APIs mutated. "
-                    "No markdown, no bullet points, no filler."
-                ),
-            },
-            {"role": "user", "content": digest},
-        ],
-        "temperature": 0.1,
-        "max_tokens": 120,
-    }).encode("utf-8")
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "https://github.com/samsivaji1297-byte/FMMediaEnterprises-Hub",
+        "X-Title": "FMMediaEnterprises Repo Mapper",
+    }
 
-    req = urllib.request.Request(
-        "https://openrouter.ai/api/v1/chat/completions",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json",
-            "HTTP-Referer": "https://github.com/samsivaji1297-byte/FMMediaEnterprises-Hub",
-            "X-Title": "FMMediaEnterprises Repo Mapper",
-        },
-        method="POST",
-    )
+    backoff_seconds = 4.0
+    for attempt, model_id in enumerate(OPENROUTER_MODELS):
+        if attempt > 0:
+            time.sleep(backoff_seconds)
 
-    try:
-        with urllib.request.urlopen(req, timeout=25) as resp:
-            body = json.loads(resp.read().decode("utf-8"))
-            choices = body.get("choices") or []
-            if choices:
-                text = (choices[0].get("message", {}).get("content") or "").strip()
-                text = re.sub(r"\s+", " ", text)
-                return text or None
-    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
-        return None
+        payload = json.dumps({
+            "model": model_id,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": (
+                        "You are a terse systems architect documenting a Python automation engine. "
+                        "Reply in at most 2 plain sentences (max 38 words total). "
+                        "Sentence 1: exact job this script performs. "
+                        "Sentence 2: upstream inputs required and downstream files/APIs mutated. "
+                        "No markdown, no bullet points, no filler."
+                    ),
+                },
+                {"role": "user", "content": digest},
+            ],
+            "temperature": 0.1,
+            "max_tokens": 250,
+        }).encode("utf-8")
+
+        req = urllib.request.Request(
+            "https://openrouter.ai/api/v1/chat/completions",
+            data=payload,
+            headers=headers,
+            method="POST",
+        )
+
+        try:
+            with urllib.request.urlopen(req, timeout=30) as resp:
+                body = json.loads(resp.read().decode("utf-8"))
+                choices = body.get("choices") or []
+                if choices:
+                    raw = choices[0].get("message", {}).get("content") or ""
+                    text = re.sub(r"<think>.*?</think>", "", raw, flags=re.DOTALL)
+                    text = re.sub(r"\s+", " ", text).strip()
+                    if text:
+                        return text
+        except urllib.error.HTTPError as exc:
+            if exc.code in (401, 403):
+                return None
+            if exc.code == 429 and exc.headers:
+                retry_after = exc.headers.get("Retry-After")
+                if retry_after:
+                    try:
+                        backoff_seconds = min(max(float(retry_after), 2.0), 15.0)
+                    except ValueError:
+                        pass
+            continue
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError):
+            continue
+
     return None
 
 
@@ -374,6 +453,7 @@ def main() -> None:
     script_files, external_py = discover_python_files()
     all_py_files = script_files + external_py
 
+    cached_by_hash, cached_by_lines = load_cached_summaries(OUTPUT_MAP)
     seen_hashes: dict[str, str] = {}
     openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     api_calls_made = 0
@@ -398,6 +478,17 @@ def main() -> None:
         if content_hash in seen_hashes:
             purpose = seen_hashes[content_hash]
             summary_source = "dedup-hash"
+        elif rel in cached_by_hash and (
+            cached_by_hash[rel][0] == content_hash
+            or (len(cached_by_hash[rel][0]) >= 16 and content_hash.startswith(cached_by_hash[rel][0]))
+        ):
+            purpose = cached_by_hash[rel][1]
+            seen_hashes[content_hash] = purpose
+            summary_source = "openrouter"
+        elif rel in cached_by_lines and cached_by_lines[rel][0] == line_count:
+            purpose = cached_by_lines[rel][1]
+            seen_hashes[content_hash] = purpose
+            summary_source = "openrouter"
         elif openrouter_key and api_calls_made < max_api_calls_per_run:
             if api_calls_made > 0:
                 time.sleep(3.5)
@@ -418,6 +509,7 @@ def main() -> None:
         py_records.append({
             "rel": rel,
             "lines": line_count,
+            "hash": content_hash,
             "analyzer": analyzer,
             "purpose": purpose,
             "summary_source": summary_source,
@@ -489,7 +581,7 @@ def main() -> None:
         "",
         "## 0. Map Authority & Blind-Spot Boundaries",
         "- **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.",
-        "- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free`) and helper-wrapped file writes.",
+        "- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free` / fallback `:free`) and helper-wrapped file writes.",
         "- **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.",
         "",
         "## 1. Health & Broken-Reference Audit",
@@ -546,7 +638,8 @@ def main() -> None:
     for rec in py_records:
         az: PyFileAnalyzer = rec["analyzer"]
         out.append(f"### `{rec['rel']}` ({rec['lines']} lines)")
-        out.append(f"- **Purpose ({rec['summary_source']}):** {rec['purpose']}")
+        hash_comment = f" <!-- sha256:{rec['hash']} -->" if rec["summary_source"] in ("openrouter", "dedup-hash") else ""
+        out.append(f"- **Purpose ({rec['summary_source']}):** {rec['purpose']}{hash_comment}")
         if az.imports:
             out.append(f"- **Imports:** `{', '.join(sorted(az.imports))}`")
         if az.inputs:
