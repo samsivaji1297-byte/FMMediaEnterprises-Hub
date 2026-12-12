@@ -1,9 +1,9 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 21:30 AEDT` | **9** Workflows | **14** Python Scripts (`9,280` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-12 21:38 AEDT` | **9** Workflows | **14** Python Scripts (`9,373` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
-- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free`) and helper-wrapped file writes.
+- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free` / fallback `:free`) and helper-wrapped file writes.
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Health & Broken-Reference Audit
@@ -47,10 +47,11 @@ flowchart LR
     N20["scripts/core/generate_repo_map.py"]
     N19 --> N20
     N21["scripts/config.py"]
-    N22(["index.html"])
+    N22(["REPO_MAP.md"])
     N22 ==>|reads| N20
-    N23(["REPO_MAP.md"])
-    N20 ==>|writes| N23
+    N23(["index.html"])
+    N23 ==>|reads| N20
+    N20 ==>|writes| N22
     N7 -.->|imports| N21
     N24(["template.html"])
     N7 ==>|writes| N24
@@ -76,14 +77,9 @@ flowchart LR
     N31(["sitemap.xml"])
     N31 ==>|reads| N16
     N29 ==>|reads| N16
-    N32(["User-agent: *
-Allow: /
-
-Sitemap: <dynamic>/sitemap.xml"])
+    N32(["robots.txt"])
     N16 ==>|writes| N32
-    N33(["robots.txt"])
-    N16 ==>|writes| N33
-    N17 ==>|writes| N22
+    N17 ==>|writes| N23
 ```
 
 ## 3. GitHub Actions Workflows (`.github/workflows/`)
@@ -112,7 +108,7 @@ Sitemap: <dynamic>/sitemap.xml"])
 | `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
 | `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
 | `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 9 | Rename config.py to scripts/config.py |
-| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update generate_repo_map.py |
+| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:38 | 6 | Update generate_repo_map.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
@@ -134,10 +130,10 @@ Sitemap: <dynamic>/sitemap.xml"])
 - **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY`
 - **Signatures:** `get_client(), get_groq_client(), call_with_fallback(gemini_api_func_builder, groq_api_func_builder, model_chain, max_retries_per_model, initial_delay, backoff_factor)`
 
-### `scripts/core/generate_repo_map.py` (582 lines)
+### `scripts/core/generate_repo_map.py` (675 lines)
 - **Purpose (docstring):** Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3 - Single File).
 - **Imports:** `ast, datetime, hashlib, html.parser, json, os, pathlib, re, subprocess, time, urllib.error, urllib.request`
-- **Inputs (Reads):** `index.html`
+- **Inputs (Reads):** `REPO_MAP.md, index.html`
 - **Outputs (Writes):** `REPO_MAP.md`
 - **External APIs:** `github.com, openrouter.ai`
 - **Env / Secrets:** `OPENROUTER_API_KEY`
@@ -208,10 +204,7 @@ Sitemap: <dynamic>/sitemap.xml"])
 - **Purpose (ast):** —
 - **Imports:** `datetime, guardrails, html, json, os, shutil`
 - **Inputs (Reads):** `sitemap.xml, validated_demand.json`
-- **Outputs (Writes):** `User-agent: *
-Allow: /
-
-Sitemap: <dynamic>/sitemap.xml, robots.txt`
+- **Outputs (Writes):** `robots.txt`
 - **External APIs:** `creativecommons.org, fmframeworks.gumroad.com, samsivaji1297-byte.github.io`
 - **Env / Secrets:** `GSC_SITE_URL`
 - **Signatures:** `resolve_base_url(), utility_page_url(slug), hub_page_url(), build_triangulated_jsonld(title, slug, description, category, faq_items), compile_llms_txt(tools_manifest, wiki_manifest, output_path), _core_slug_tokens(slug), is_valid_new_slug(slug, active_slugs), load_persistent_registry(), _find_page_metrics(slug, gsc_page_metrics), merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics), save_persistent_registry(utilities), cleanup_stale_folders(active_slugs)` ...
