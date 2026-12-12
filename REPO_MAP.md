@@ -1,9 +1,9 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 21:15 AEDT` | **9** Workflows | **14** Python Scripts (`8,250` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-12 21:17 AEDT` | **9** Workflows | **14** Python Scripts (`8,200` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
-- **Inferred / Cached (Verify Before Major Refactors):** AI purpose summaries (`.repo_intel/engine_summaries.json`, SHA-256 invalidated on file edit) and helper-wrapped file writes.
+- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free`) and helper-wrapped file writes.
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Health & Broken-Reference Audit
@@ -47,46 +47,43 @@ flowchart LR
     N20["scripts/core/generate_repo_map.py"]
     N19 --> N20
     N21["scripts/config.py"]
-    N22(["engine_summaries.json"])
+    N22(["index.html"])
     N22 ==>|reads| N20
-    N23(["index.html"])
-    N23 ==>|reads| N20
-    N24(["REPO_MAP.md"])
-    N20 ==>|writes| N24
-    N20 ==>|writes| N22
+    N23(["REPO_MAP.md"])
+    N20 ==>|writes| N23
     N7 -.->|imports| N21
-    N25(["template.html"])
-    N7 ==>|writes| N25
+    N24(["template.html"])
+    N7 ==>|writes| N24
     N10 -.->|imports| N21
-    N26(["reel_metadata.json"])
-    N10 ==>|writes| N26
+    N25(["reel_metadata.json"])
     N10 ==>|writes| N25
-    N26 ==>|reads| N11
-    N11 ==>|writes| N26
+    N10 ==>|writes| N24
+    N25 ==>|reads| N11
+    N11 ==>|writes| N25
     N3 -.->|imports| N21
     N2 -.->|imports| N21
-    N27(["posted_history.json"])
-    N27 ==>|reads| N2
-    N28(["latest_blogger.md"])
-    N2 ==>|writes| N28
+    N26(["posted_history.json"])
+    N26 ==>|reads| N2
+    N27(["latest_blogger.md"])
     N2 ==>|writes| N27
-    N29(["tools/registry.json"])
-    N29 ==>|reads| N15
-    N30(["validated_demand.json"])
-    N15 ==>|writes| N30
-    N31["scripts/traffic/guardrails.py"]
-    N16 -.->|imports| N31
-    N32(["sitemap.xml"])
-    N32 ==>|reads| N16
-    N30 ==>|reads| N16
-    N33(["User-agent: *
+    N2 ==>|writes| N26
+    N28(["tools/registry.json"])
+    N28 ==>|reads| N15
+    N29(["validated_demand.json"])
+    N15 ==>|writes| N29
+    N30["scripts/traffic/guardrails.py"]
+    N16 -.->|imports| N30
+    N31(["sitemap.xml"])
+    N31 ==>|reads| N16
+    N29 ==>|reads| N16
+    N32(["User-agent: *
 Allow: /
 
 Sitemap: <dynamic>/sitemap.xml"])
+    N16 ==>|writes| N32
+    N33(["robots.txt"])
     N16 ==>|writes| N33
-    N34(["robots.txt"])
-    N16 ==>|writes| N34
-    N17 ==>|writes| N23
+    N17 ==>|writes| N22
 ```
 
 ## 3. GitHub Actions Workflows (`.github/workflows/`)
@@ -113,9 +110,9 @@ Sitemap: <dynamic>/sitemap.xml"])
 | `.github/workflows/publishinstagramreelengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 19 | Rename workflow to Instagram Reel Engine |
 | `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-09-26 12:51 | 6 | Update research_pipeline.yml |
 | `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
-| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:15 | 4 | Update update_repo_map.yml |
+| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
 | `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 9 | Rename config.py to scripts/config.py |
-| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:13 | 4 | Update generate_repo_map.py |
+| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update generate_repo_map.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-11 21:29 | 34 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
@@ -137,14 +134,14 @@ Sitemap: <dynamic>/sitemap.xml"])
 - **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY`
 - **Signatures:** `get_client(), get_groq_client(), call_with_fallback(gemini_api_func_builder, groq_api_func_builder, model_chain, max_retries_per_model, initial_delay, backoff_factor)`
 
-### `scripts/core/generate_repo_map.py` (632 lines)
-- **Purpose (docstring):** Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3).
-- **Imports:** `ast, collections, datetime, hashlib, html.parser, json, os, pathlib, re, subprocess, time, urllib.error, urllib.request`
-- **Inputs (Reads):** `engine_summaries.json, index.html`
-- **Outputs (Writes):** `REPO_MAP.md, engine_summaries.json`
+### `scripts/core/generate_repo_map.py` (582 lines)
+- **Purpose (docstring):** Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3 - Single File).
+- **Imports:** `ast, datetime, hashlib, html.parser, json, os, pathlib, re, subprocess, time, urllib.error, urllib.request`
+- **Inputs (Reads):** `index.html`
+- **Outputs (Writes):** `REPO_MAP.md`
 - **External APIs:** `github.com, openrouter.ai`
 - **Env / Secrets:** `OPENROUTER_API_KEY`
-- **Signatures:** `sha256_file(path), load_summary_cache(), save_summary_cache(cache), get_git_provenance(rel_path), _extract_str_literals(node), class PyFileAnalyzer, __init__(rel_path, source), analyze(), _classify_artifact(candidate), visit_Assign(node), visit_Import(node), visit_ImportFrom(node)` ...
+- **Signatures:** `sha256_text(text), get_git_provenance(rel_path), _extract_str_literals(node), class PyFileAnalyzer, __init__(rel_path, source), analyze(), _classify_artifact(candidate), visit_Assign(node), visit_Import(node), visit_ImportFrom(node), visit_ClassDef(node), visit_FunctionDef(node)` ...
 
 ### `scripts/media/generate_carousel.py` (228 lines)
 - **Purpose (ast):** —
@@ -154,7 +151,7 @@ Sitemap: <dynamic>/sitemap.xml"])
 - **Signatures:** `resolve_project_root(), generate_carousel_deck(), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), render_carousel(slides)`
 
 ### `scripts/media/generate_reel.py` (2066 lines)
-- **Purpose (ast):** —
+- **Purpose (openrouter):** This script automates the generation of motion-graphics video reels using AI-driven content, text-to-speech, and Playwright rendering. It consumes LLM-generated content payloads and produces reel_metadata.json, template.html, and final video files.
 - **Imports:** `asyncio, concurrent.futures, config, datetime, edge_tts, inspect, json, math, os, pathlib, playwright.sync_api, random, re, shutil, subprocess, sys`
 - **Outputs (Writes):** `reel_metadata.json, template.html`
 - **External APIs:** `fonts.googleapis.com`
