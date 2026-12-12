@@ -1,623 +1,631 @@
 #!/usr/bin/env python3
-"""
-Zero-Dependency Repository Process, Dependency, Git Provenance & Health Mapper (v2).
-Scans .github/workflows/*.yml, scripts/**/*.py, requirements.txt, and root HTML
-to generate a concise, token-efficient REPO_MAP.md at the repository root.
-"""
+"""Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3)."""
 
 import ast
+import datetime
+import hashlib
+import json
+import os
 import re
 import subprocess
+import time
+import urllib.error
+import urllib.request
 from collections import defaultdict
-from datetime import datetime, timezone, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 
-# Automatically resolve repo root when placed inside scripts/<subfolder>/
-REPO_ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_FILE = REPO_ROOT / "REPO_MAP.md"
-SCRIPTS_DIR = REPO_ROOT / "scripts"
-WORKFLOWS_DIR = REPO_ROOT / ".github" / "workflows"
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPTS_DIR = ROOT / "scripts"
+WORKFLOWS_DIR = ROOT / ".github" / "workflows"
+INDEX_HTML = ROOT / "index.html"
+OUTPUT_MAP = ROOT / "REPO_MAP.md"
+INTEL_DIR = ROOT / ".repo_intel"
+CACHE_FILE = INTEL_DIR / "engine_summaries.json"
 
-# Australian Eastern Daylight Time (UTC+11)
-AEDT = timezone(timedelta(hours=11))
-IGNORE_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules", ".github"}
+AEDT = datetime.timezone(datetime.timedelta(hours=11))
+
+ARTIFACT_EXTS = (".json", ".txt", ".xml", ".md", ".csv", ".html", ".mp4", ".png")
+IGNORED_DIRS = {".git", ".github", ".repo_intel", "__pycache__", "node_modules", ".venv", "venv"}
 
 
-# ---------------------------------------------------------------------------
-# 0. GIT PROVENANCE HELPER (Replaces manual chat archaeology)
-# ---------------------------------------------------------------------------
+def sha256_file(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def load_summary_cache() -> dict:
+    if CACHE_FILE.exists():
+        try:
+            return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def save_summary_cache(cache: dict) -> None:
+    INTEL_DIR.mkdir(parents=True, exist_ok=True)
+    CACHE_FILE.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def get_git_provenance(rel_path: str) -> dict:
-    """Extracts created date, last modified date, commit count, and latest commit note."""
     try:
-        # Total commits touching this path
-        count_res = subprocess.run(
-            ["git", "rev-list", "--count", "HEAD", "--", rel_path],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5
-        )
-        commits = int(count_res.stdout.strip()) if count_res.returncode == 0 and count_res.stdout.strip() else 0
+        log_out = subprocess.check_output(
+            ["git", "log", "--follow", "--format=%ad|%s", "--date=iso-strict", "--", rel_path],
+            cwd=ROOT,
+            stderr=subprocess.DEVNULL,
+            text=True,
+        ).strip()
+        if not log_out:
+            return {"origin": "untracked", "modified": "—", "commits": 0, "note": "Not yet committed"}
+        lines = log_out.splitlines()
+        commits = len(lines)
+        latest_raw, latest_msg = lines[0].split("|", 1)
+        oldest_raw, _ = lines[-1].split("|", 1)
 
-        # Latest commit timestamp + subject
-        last_res = subprocess.run(
-            ["git", "log", "-1", "--format=%ct|%s", "--", rel_path],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5
-        )
-        last_str, last_msg = "—", "—"
-        if last_res.returncode == 0 and "|" in last_res.stdout:
-            ts_str, msg = last_res.stdout.strip().split("|", 1)
-            dt = datetime.fromtimestamp(int(ts_str), tz=AEDT)
-            last_str = dt.strftime("%Y-%m-%d %H:%M")
-            last_msg = msg[:55] + ("…" if len(msg) > 55 else "")
-
-        # Origin (first added) timestamp
-        first_res = subprocess.run(
-            ["git", "log", "--diff-filter=A", "--follow", "--format=%ct", "--", rel_path],
-            cwd=REPO_ROOT, capture_output=True, text=True, timeout=5
-        )
-        origin_str = "—"
-        if first_res.returncode == 0 and first_res.stdout.strip():
-            first_ts = int(first_res.stdout.strip().splitlines()[-1])
-            origin_str = datetime.fromtimestamp(first_ts, tz=AEDT).strftime("%Y-%m-%d")
-
+        latest_dt = datetime.datetime.fromisoformat(latest_raw).astimezone(AEDT)
+        oldest_dt = datetime.datetime.fromisoformat(oldest_raw).astimezone(AEDT)
+        note = latest_msg.strip()
+        if len(note) > 58:
+            note = note[:55] + "…"
         return {
-            "origin": origin_str,
-            "last_mod": last_str,
+            "origin": oldest_dt.strftime("%Y-%m-%d"),
+            "modified": latest_dt.strftime("%Y-%m-%d %H:%M"),
             "commits": commits,
-            "last_msg": last_msg,
+            "note": note,
         }
     except Exception:
-        return {"origin": "—", "last_mod": "—", "commits": 0, "last_msg": "—"}
+        return {"origin": "—", "modified": "—", "commits": 0, "note": "Git unavailable"}
 
 
-# ---------------------------------------------------------------------------
-# 1. WORKFLOW (.YML) PARSER
-# ---------------------------------------------------------------------------
+def _extract_str_literals(node: ast.AST) -> list[str]:
+    vals = []
+    if isinstance(node, ast.Constant) and isinstance(node.value, str):
+        vals.append(node.value)
+    elif isinstance(node, ast.JoinedStr):
+        parts = []
+        for v in node.values:
+            if isinstance(v, ast.Constant) and isinstance(v.value, str):
+                parts.append(v.value)
+            else:
+                parts.append("<dynamic>")
+        vals.append("".join(parts))
+    elif isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        left = _extract_str_literals(node.left)
+        right = _extract_str_literals(node.right)
+        for l_str in left or [""]:
+            for r_str in right or [""]:
+                combined = f"{l_str.rstrip('/')}/{r_str.lstrip('/')}" if l_str else r_str
+                vals.append(combined)
+    return vals
+
+
+class PyFileAnalyzer(ast.NodeVisitor):
+    def __init__(self, rel_path: str, source: str):
+        self.rel_path = rel_path
+        self.source = source
+        self.docstring = ""
+        self.imports = set()
+        self.local_imports = set()
+        self.env_vars = set()
+        self.apis = set()
+        self.inputs = set()
+        self.outputs = set()
+        self.signatures = []
+        self.var_paths: dict[str, str] = {}
+
+    def analyze(self) -> None:
+        tree = ast.parse(self.source, filename=self.rel_path)
+        raw_doc = ast.get_docstring(tree)
+        if raw_doc:
+            self.docstring = " ".join(raw_doc.strip().splitlines()[0].split())
+        self.visit(tree)
+
+    def _classify_artifact(self, candidate: str) -> str | None:
+        clean = candidate.strip().lstrip("./")
+        if not clean or clean.startswith(("http://", "https://", "<dynamic>")):
+            return None
+        base = clean.split("/")[-1]
+        if any(base.endswith(ext) for ext in ARTIFACT_EXTS) or "registry" in base or "manifest" in base:
+            return clean
+        return None
+
+    def visit_Assign(self, node: ast.Assign) -> None:
+        strs = _extract_str_literals(node.value)
+        if strs:
+            for t in node.targets:
+                if isinstance(t, ast.Name):
+                    self.var_paths[t.id] = strs[0]
+        self.generic_visit(node)
+
+    def visit_Import(self, node: ast.Import) -> None:
+        for alias in node.names:
+            self.imports.add(alias.name)
+
+    def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
+        if node.module:
+            self.imports.add(node.module)
+            if node.level > 0:
+                self.local_imports.add(node.module)
+
+    def visit_ClassDef(self, node: ast.ClassDef) -> None:
+        self.signatures.append(f"class {node.name}")
+        self.generic_visit(node)
+
+    def visit_FunctionDef(self, node: ast.FunctionDef) -> None:
+        args = [a.arg for a in node.args.args if a.arg != "self"]
+        self.signatures.append(f"{node.name}({', '.join(args)})")
+        self.generic_visit(node)
+
+    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef) -> None:
+        args = [a.arg for a in node.args.args if a.arg != "self"]
+        self.signatures.append(f"async {node.name}({', '.join(args)})")
+        self.generic_visit(node)
+
+    def visit_Call(self, node: ast.Call) -> None:
+        func_name = ""
+        if isinstance(node.func, ast.Name):
+            func_name = node.func.id
+        elif isinstance(node.func, ast.Attribute):
+            func_name = node.func.attr
+
+        # Env vars: os.getenv("X") / os.environ.get("X")
+        if func_name in ("getenv", "get") and node.args:
+            for s in _extract_str_literals(node.args[0]):
+                if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", s):
+                    self.env_vars.add(s)
+
+        # Direct open(path, mode)
+        if func_name == "open" and node.args:
+            mode = "r"
+            if len(node.args) > 1:
+                m_vals = _extract_str_literals(node.args[1])
+                if m_vals:
+                    mode = m_vals[0]
+            for kw in node.keywords:
+                if kw.arg == "mode":
+                    m_vals = _extract_str_literals(kw.value)
+                    if m_vals:
+                        mode = m_vals[0]
+            targets = self._resolve_arg_paths(node.args[0])
+            for t in targets:
+                if any(ch in mode for ch in ("w", "a", "x")):
+                    self.outputs.add(t)
+                else:
+                    self.inputs.add(t)
+
+        # Path.read_text / read_bytes / write_text / write_bytes
+        if func_name in ("read_text", "read_bytes") and isinstance(node.func, ast.Attribute):
+            for t in self._resolve_arg_paths(node.func.value):
+                self.inputs.add(t)
+        elif func_name in ("write_text", "write_bytes") and isinstance(node.func, ast.Attribute):
+            for t in self._resolve_arg_paths(node.func.value):
+                self.outputs.add(t)
+
+        # Helper-wrapped registry/sitemap/json writers & loaders
+        if any(k in func_name.lower() for k in ("write", "save", "dump", "export", "guarded_write")):
+            for arg in node.args:
+                for t in self._resolve_arg_paths(arg):
+                    self.outputs.add(t)
+        elif any(k in func_name.lower() for k in ("load", "read", "parse", "fetch")):
+            for arg in node.args:
+                for t in self._resolve_arg_paths(arg):
+                    self.inputs.add(t)
+
+        self.generic_visit(node)
+
+    def _resolve_arg_paths(self, expr: ast.AST) -> list[str]:
+        found = []
+        if isinstance(expr, ast.Name) and expr.id in self.var_paths:
+            art = self._classify_artifact(self.var_paths[expr.id])
+            if art:
+                found.append(art)
+        for s in _extract_str_literals(expr):
+            art = self._classify_artifact(s)
+            if art:
+                found.append(art)
+        return found
+
+    def visit_Subscript(self, node: ast.Subscript) -> None:
+        # os.environ["X"]
+        if isinstance(node.value, ast.Attribute) and node.value.attr == "environ":
+            for s in _extract_str_literals(node.slice):
+                if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", s):
+                    self.env_vars.add(s)
+        self.generic_visit(node)
+
+    def visit_Constant(self, node: ast.Constant) -> None:
+        if isinstance(node.value, str):
+            val = node.value
+            m = re.search(r"https?://([a-zA-Z0-9.-]+)", val)
+            if m:
+                domain = m.group(1)
+                if not domain.endswith(("example.com", "w3.org", "schema.org")):
+                    self.apis.add(domain)
+            # Catch implicit state/manifest strings mentioned in constants
+            art = self._classify_artifact(val)
+            if art and "/" not in art and art not in self.outputs:
+                # Only treat bare known state files as weak/referenced if not already output
+                pass
+
+
+class RootHTMLAnalyzer(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.internal_routes = set()
+        self.external_links = set()
+        self.controls = set()
+        self.has_storage = False
+        self.js_funcs = set()
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attr_dict = dict(attrs)
+        href = attr_dict.get("href", "")
+        if href:
+            if href.startswith(("http://", "https://")):
+                self.external_links.add(href)
+            elif not href.startswith(("#", "mailto:", "javascript:")):
+                self.internal_routes.add(href)
+        if tag in ("input", "select", "textarea", "button"):
+            el_id = attr_dict.get("id")
+            if el_id:
+                self.controls.add(f"{tag}#{el_id}")
+
+
 def parse_workflows() -> list[dict]:
     workflows = []
     if not WORKFLOWS_DIR.exists():
         return workflows
-
     for yml_path in sorted(WORKFLOWS_DIR.glob("*.y*ml")):
-        text = yml_path.read_text(encoding="utf-8", errors="ignore")
-        rel_path = yml_path.relative_to(REPO_ROOT).as_posix()
+        text = yml_path.read_text(encoding="utf-8", errors="replace")
+        rel = yml_path.relative_to(ROOT).as_posix()
 
-        name_match = re.search(r"^name:\s*(.+)$", text, re.MULTILINE)
-        wf_name = name_match.group(1).strip().strip("'\"") if name_match else yml_path.stem
-
-        crons = re.findall(r"cron:\s*['\"]([^'\"]+)['\"]", text)
         triggers = []
+        crons = re.findall(r"-\s*cron:\s*['\"]([^'\"]+)['\"]", text)
         if crons:
             triggers.append(f"cron({', '.join(crons)})")
-        if re.search(r"^\s*workflow_dispatch:", text, re.MULTILINE):
+        if "workflow_dispatch" in text:
             triggers.append("manual")
-        if re.search(r"^\s*push:", text, re.MULTILINE):
+        if re.search(r"^\s*push\s*:", text, re.MULTILINE):
             triggers.append("push")
 
-        # Deduplicate executed python scripts while preserving order
-        raw_calls = re.findall(r"python3?\s+(?:-[a-zA-Z]\s+)?([^\s;&|\"']+\.py)", text)
-        py_calls = list(dict.fromkeys(raw_calls))
+        py_targets = re.findall(r"python3?\s+([^\s'\"&|;]+\.py)", text)
         secrets = sorted(set(re.findall(r"secrets\.([A-Z0-9_]+)", text)))
+        has_shell = bool(re.search(r"^\s*run\s*:", text, re.MULTILINE)) and not py_targets
 
         workflows.append({
-            "file": rel_path,
-            "name": wf_name,
-            "triggers": ", ".join(triggers) if triggers else "other",
-            "scripts": py_calls,
+            "path": rel,
+            "name": yml_path.name,
+            "trigger": ", ".join(triggers) if triggers else "—",
+            "executes": list(dict.fromkeys(py_targets)),
             "secrets": secrets,
-            "git": get_git_provenance(rel_path),
+            "shell_only": has_shell,
         })
     return workflows
 
 
-# ---------------------------------------------------------------------------
-# 2. PYTHON AST ANALYZER (With Variable/Path Resolution)
-# ---------------------------------------------------------------------------
-def _extract_str_template(node: ast.AST, var_paths: dict[str, str] | None = None) -> str | None:
-    """Reconstructs static strings, Path variables, or f-string path templates."""
-    if isinstance(node, ast.Name) and var_paths and node.id in var_paths:
-        return var_paths[node.id]
-    if isinstance(node, ast.Constant) and isinstance(node.value, str):
-        return node.value
-    if isinstance(node, ast.JoinedStr):
-        parts = []
-        for val in node.values:
-            if isinstance(val, ast.Constant) and isinstance(val.value, str):
-                parts.append(val.value)
-            elif isinstance(val, ast.FormattedValue):
-                parts.append("{var}")
-        return "".join(parts)
-    if isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
-        left = _extract_str_template(node.left, var_paths)
-        right = _extract_str_template(node.right, var_paths)
-        if left and right:
-            return f"{left.rstrip('/')}/{right.lstrip('/')}"
-    if isinstance(node, ast.Call):
-        # Handle Path("foo/bar")
-        if isinstance(node.func, ast.Name) and node.func.id == "Path" and node.args:
-            return _extract_str_template(node.args[0], var_paths)
+def summarize_with_openrouter(rel_path: str, analyzer: PyFileAnalyzer, source: str, api_key: str) -> str | None:
+    lines = source.splitlines()
+    head = "\n".join(lines[:90])
+    tail = "\n".join(lines[-50:]) if len(lines) > 90 else ""
+    digest = (
+        f"File: {rel_path} ({len(lines)} lines)\n"
+        f"Imports: {', '.join(sorted(analyzer.imports))}\n"
+        f"Env vars: {', '.join(sorted(analyzer.env_vars))}\n"
+        f"Inputs: {', '.join(sorted(analyzer.inputs))}\n"
+        f"Outputs: {', '.join(sorted(analyzer.outputs))}\n"
+        f"APIs: {', '.join(sorted(analyzer.apis))}\n"
+        f"Functions: {', '.join(analyzer.signatures[:20])}\n\n"
+        f"--- HEAD ---\n{head}\n"
+        f"--- TAIL ---\n{tail}"
+    )
+
+    payload = json.dumps({
+        "model": "openrouter/free",
+        "messages": [
+            {
+                "role": "system",
+                "content": (
+                    "You are a terse systems architect documenting a Python automation engine. "
+                    "Reply in at most 2 plain sentences (max 38 words total). "
+                    "Sentence 1: exact job this script performs. "
+                    "Sentence 2: upstream inputs required and downstream files/APIs mutated. "
+                    "No markdown, no bullet points, no filler."
+                ),
+            },
+            {"role": "user", "content": digest},
+        ],
+        "temperature": 0.1,
+        "max_tokens": 120,
+    }).encode("utf-8")
+
+    req = urllib.request.Request(
+        "https://openrouter.ai/api/v1/chat/completions",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json",
+            "HTTP-Referer": "https://github.com/samsivaji1297-byte/FMMediaEnterprises-Hub",
+            "X-Title": "FMMediaEnterprises Repo Mapper",
+        },
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(req, timeout=25) as resp:
+            body = json.loads(resp.read().decode("utf-8"))
+            choices = body.get("choices") or []
+            if choices:
+                text = (choices[0].get("message", {}).get("content") or "").strip()
+                text = re.sub(r"\s+", " ", text)
+                return text or None
+    except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, json.JSONDecodeError):
+        return None
     return None
 
 
-class PyFileAnalyzer(ast.NodeVisitor):
-    def __init__(self, rel_path: str):
-        self.rel_path = rel_path
-        self.imports: set[str] = set()
-        self.functions: list[str] = []
-        self.classes: list[str] = []
-        self.env_vars: set[str] = set()
-        self.file_reads: set[str] = set()
-        self.file_writes: set[str] = set()
-        self.subprocess_calls: set[str] = set()
-        self.external_apis: set[str] = set()
-        self.string_paths: list[tuple[int, str]] = []
-        self.var_paths: dict[str, str] = {}
-
-    def visit_Assign(self, node: ast.Assign):
-        # Track constants like REGISTRY_FILE = Path("data/tools_registry.json")
-        val_str = _extract_str_template(node.value, self.var_paths)
-        if val_str and ("/" in val_str or "." in val_str):
-            for target in node.targets:
-                if isinstance(target, ast.Name):
-                    self.var_paths[target.id] = val_str
-        self.generic_visit(node)
-
-    def visit_Import(self, node: ast.Import):
-        for alias in node.names:
-            self.imports.add(alias.name)
-        self.generic_visit(node)
-
-    def visit_ImportFrom(self, node: ast.ImportFrom):
-        if node.module:
-            self.imports.add(node.module)
-        self.generic_visit(node)
-
-    def visit_ClassDef(self, node: ast.ClassDef):
-        self.classes.append(node.name)
-        self.generic_visit(node)
-
-    def visit_FunctionDef(self, node: ast.FunctionDef):
-        args = [a.arg for a in node.args.args if a.arg != "self"]
-        self.functions.append(f"{node.name}({', '.join(args[:4])})")
-        self.generic_visit(node)
-
-    def visit_AsyncFunctionDef(self, node: ast.AsyncFunctionDef):
-        args = [a.arg for a in node.args.args if a.arg != "self"]
-        self.functions.append(f"async {node.name}({', '.join(args[:4])})")
-        self.generic_visit(node)
-
-    def visit_Call(self, node: ast.Call):
-        func_name = self._get_call_name(node.func)
-
-        # Environment variables
-        if func_name in {"os.getenv", "os.environ.get"} and node.args:
-            val = _extract_str_template(node.args[0], self.var_paths)
-            if val:
-                self.env_vars.add(val)
-
-        # open() reads & writes (resolving Path variables too)
-        if func_name == "open" and node.args:
-            target = _extract_str_template(node.args[0], self.var_paths)
-            mode = "r"
-            if len(node.args) > 1 and isinstance(node.args[1], ast.Constant):
-                mode = str(node.args[1].value)
-            for kw in node.keywords:
-                if kw.arg == "mode" and isinstance(kw.value, ast.Constant):
-                    mode = str(kw.value.value)
-            if target:
-                clean_target = self._normalize_repo_rel(target)
-                if any(m in mode for m in ("w", "a", "x")):
-                    self.file_writes.add(clean_target)
-                else:
-                    self.file_reads.add(clean_target)
-
-        # Path(...).write_text / write_bytes / read_text / read_bytes
-        if isinstance(node.func, ast.Attribute):
-            attr = node.func.attr
-            if attr in {"write_text", "write_bytes"}:
-                target = _extract_str_template(node.func.value, self.var_paths)
-                if target:
-                    self.file_writes.add(self._normalize_repo_rel(target))
-            elif attr in {"read_text", "read_bytes"}:
-                target = _extract_str_template(node.func.value, self.var_paths)
-                if target:
-                    self.file_reads.add(self._normalize_repo_rel(target))
-
-        # Subprocess calls
-        if func_name in {"subprocess.run", "subprocess.Popen", "subprocess.call", "os.system"}:
-            for arg in node.args:
-                if isinstance(arg, (ast.List, ast.Tuple)):
-                    for elt in arg.elts:
-                        val = _extract_str_template(elt, self.var_paths)
-                        if val and val.endswith(".py"):
-                            self.subprocess_calls.add(val)
-                else:
-                    val = _extract_str_template(arg, self.var_paths)
-                    if val and ".py" in val:
-                        self.subprocess_calls.add(val)
-
-        # External API domains
-        for arg in node.args:
-            val = _extract_str_template(arg, self.var_paths)
-            if val and val.startswith(("http://", "https://")):
-                domain_match = re.match(r"https?://([^/]+)", val)
-                if domain_match:
-                    self.external_apis.add(domain_match.group(1))
-
-        self.generic_visit(node)
-
-    def visit_Subscript(self, node: ast.Subscript):
-        name = self._get_call_name(node.value)
-        if name == "os.environ" and isinstance(node.slice, ast.Constant) and isinstance(node.slice.value, str):
-            self.env_vars.add(node.slice.value)
-        self.generic_visit(node)
-
-    def visit_Constant(self, node: ast.Constant):
-        if isinstance(node.value, str):
-            val = node.value.strip()
-            # Skip URLs, MIME types, format strings, and wildcard globs (* or ?)
-            if (
-                "/" in val
-                and not val.startswith(("http://", "https://", "//", "/", "application/", "text/", "image/", "video/"))
-                and re.search(r"\.(py|json|csv|html|xml|md|txt|mp4|png|jpg|yml|yaml)$", val)
-                and "{" not in val
-                and "*" not in val
-                and "?" not in val
-            ):
-                self.string_paths.append((node.lineno, val))
-
-    def _normalize_repo_rel(self, path_str: str) -> str:
-        # Strip leading REPO_ROOT/ or root/ placeholders if reconstructed from Path expressions
-        return re.sub(r"^(?:REPO_ROOT|PROJECT_ROOT|ROOT|BASE_DIR)/", "", path_str).lstrip("./")
-
-    def _get_call_name(self, node: ast.AST) -> str:
-        if isinstance(node, ast.Name):
-            return node.id
-        if isinstance(node, ast.Attribute):
-            base = self._get_call_name(node.value)
-            return f"{base}.{node.attr}" if base else node.attr
-        return ""
-
-
-def parse_python_files() -> dict[str, dict]:
-    py_files = {}
-    if not SCRIPTS_DIR.exists():
-        return py_files
-
-    for py_path in sorted(SCRIPTS_DIR.rglob("*.py")):
-        if any(part in IGNORE_DIRS for part in py_path.parts):
+def discover_python_files() -> tuple[list[Path], list[Path]]:
+    script_files = sorted(SCRIPTS_DIR.rglob("*.py")) if SCRIPTS_DIR.exists() else []
+    external_py = []
+    for p in sorted(ROOT.rglob("*.py")):
+        if any(part in IGNORED_DIRS for part in p.parts):
             continue
-        rel_path = py_path.relative_to(REPO_ROOT).as_posix()
-        source = py_path.read_text(encoding="utf-8", errors="ignore")
+        if SCRIPTS_DIR not in p.parents:
+            external_py.append(p)
+    return script_files, external_py
+
+
+def audit_html(html_info: RootHTMLAnalyzer) -> tuple[list[str], list[str]]:
+    broken = []
+    repo_prefix = f"/{ROOT.name}/"
+    for route in sorted(html_info.internal_routes):
+        norm = route
+        if norm.startswith(repo_prefix):
+            norm = norm[len(repo_prefix):]
+        norm = norm.lstrip("./")
+        if not norm:
+            continue
+        target = ROOT / norm
+        if not target.exists() and not (target / "index.html").exists():
+            broken.append(route)
+
+    unlinked = []
+    tools_dir = ROOT / "tools"
+    if tools_dir.exists():
+        linked_norm = {r.lstrip("./") for r in html_info.internal_routes}
+        for sub in sorted(tools_dir.iterdir()):
+            if sub.is_dir() and (sub / "index.html").exists():
+                rel_route = f"tools/{sub.name}/"
+                if rel_route not in linked_norm and f"/{rel_route}" not in linked_norm:
+                    unlinked.append(f"/{rel_route}")
+    return broken, unlinked
+
+
+def main() -> None:
+    now_aedt = datetime.datetime.now(AEDT).strftime("%Y-%m-%d %H:%M AEDT")
+    workflows = parse_workflows()
+    script_files, external_py = discover_python_files()
+    all_py_files = script_files + external_py
+
+    cache = load_summary_cache()
+    openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
+    api_calls_made = 0
+    max_api_calls_per_run = 15  # Protects 50 RPD / 20 RPM free ceiling
+
+    py_records = []
+    total_py_lines = 0
+
+    for py_path in all_py_files:
+        rel = py_path.relative_to(ROOT).as_posix()
+        source = py_path.read_text(encoding="utf-8", errors="replace")
         line_count = len(source.splitlines())
+        total_py_lines += line_count
+        file_hash = sha256_file(py_path)
 
-        try:
-            tree = ast.parse(source, filename=rel_path)
-            docstring = ast.get_docstring(tree) or ""
-            first_doc_line = docstring.strip().splitlines()[0] if docstring.strip() else "—"
-            analyzer = PyFileAnalyzer(rel_path)
-            analyzer.visit(tree)
+        analyzer = PyFileAnalyzer(rel, source)
+        analyzer.analyze()
 
-            py_files[rel_path] = {
-                "lines": line_count,
-                "summary": first_doc_line,
-                "imports": sorted(analyzer.imports),
-                "classes": analyzer.classes,
-                "functions": analyzer.functions,
-                "env_vars": sorted(analyzer.env_vars),
-                "reads": sorted(analyzer.file_reads),
-                "writes": sorted(analyzer.file_writes),
-                "subprocesses": sorted(analyzer.subprocess_calls),
-                "apis": sorted(analyzer.external_apis),
-                "string_paths": analyzer.string_paths,
-                "git": get_git_provenance(rel_path),
-            }
-        except SyntaxError as e:
-            py_files[rel_path] = {
-                "lines": line_count,
-                "summary": f"SYNTAX ERROR line {e.lineno}: {e.msg}",
-                "imports": [], "classes": [], "functions": [],
-                "env_vars": [], "reads": [], "writes": [],
-                "subprocesses": [], "apis": [], "string_paths": [],
-                "git": get_git_provenance(rel_path),
-            }
-    return py_files
+        cached_entry = cache.get(rel, {})
+        purpose = ""
+        summary_source = "ast"
 
+        if cached_entry.get("hash") == file_hash and cached_entry.get("summary"):
+            purpose = cached_entry["summary"]
+            summary_source = cached_entry.get("source", "ai-cached")
+        elif openrouter_key and api_calls_made < max_api_calls_per_run:
+            if api_calls_made > 0:
+                time.sleep(3.5)  # Stay safely below 20 RPM limit
+            ai_summary = summarize_with_openrouter(rel, analyzer, source, openrouter_key)
+            api_calls_made += 1
+            if ai_summary:
+                purpose = ai_summary
+                summary_source = "openrouter-cached"
+                cache[rel] = {
+                    "hash": file_hash,
+                    "summary": ai_summary,
+                    "source": summary_source,
+                    "updated_aedt": now_aedt,
+                }
 
-# ---------------------------------------------------------------------------
-# 3. ROOT HTML & CLIENT JS PARSER
-# ---------------------------------------------------------------------------
-class RootHTMLAnalyzer(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.links: list[str] = []
-        self.assets: list[str] = []
-        self.inputs: list[str] = []
-        self.in_script = False
-        self.script_blocks: list[str] = []
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]):
-        attr_dict = dict(attrs)
-        if tag == "a" and attr_dict.get("href"):
-            self.links.append(attr_dict["href"])
-        elif tag == "link" and attr_dict.get("href"):
-            self.assets.append(attr_dict["href"])
-        elif tag == "script":
-            if attr_dict.get("src"):
-                self.assets.append(attr_dict["src"])
+        if not purpose:
+            if analyzer.docstring:
+                purpose = analyzer.docstring
+                summary_source = "docstring"
+            elif cached_entry.get("summary"):
+                purpose = f"{cached_entry['summary']} *(stale cache)*"
+                summary_source = "stale-cache"
             else:
-                self.in_script = True
-        elif tag in {"input", "select", "textarea", "button"}:
-            ident = attr_dict.get("id") or attr_dict.get("name") or attr_dict.get("onclick") or tag
-            self.inputs.append(f"{tag}#{ident}")
+                purpose = "—"
 
-    def handle_endtag(self, tag: str):
-        if tag == "script":
-            self.in_script = False
+        py_records.append({
+            "rel": rel,
+            "lines": line_count,
+            "in_scripts": SCRIPTS_DIR in py_path.parents,
+            "analyzer": analyzer,
+            "purpose": purpose,
+            "summary_source": summary_source,
+            "git": get_git_provenance(rel),
+        })
 
-    def handle_data(self, data: str):
-        if self.in_script:
-            self.script_blocks.append(data)
+    # Prune deleted files from cache
+    active_rels = {r["rel"] for r in py_records}
+    cache = {k: v for k, v in cache.items() if k in active_rels}
+    save_summary_cache(cache)
 
+    # Parse index.html
+    html_lines = 0
+    html_info = RootHTMLAnalyzer()
+    broken_links = []
+    unlinked_tools = []
+    if INDEX_HTML.exists():
+        html_src = INDEX_HTML.read_text(encoding="utf-8", errors="replace")
+        html_lines = len(html_src.splitlines())
+        html_info.feed(html_src)
+        html_info.has_storage = bool(re.search(r"localStorage|sessionStorage|URLSearchParams", html_src))
+        html_info.js_funcs = set(re.findall(r"function\s+([a-zA-Z0-9_]+)\s*\(", html_src))
+        broken_links, unlinked_tools = audit_html(html_info)
 
-def parse_root_html() -> dict:
-    index_path = REPO_ROOT / "index.html"
-    if not index_path.exists():
-        return {}
+    # Build Mermaid graph
+    node_ids: dict[str, str] = {}
+    mermaid_lines = ["```mermaid", "flowchart LR"]
 
-    raw = index_path.read_text(encoding="utf-8", errors="ignore")
-    parser = RootHTMLAnalyzer()
-    parser.feed(raw)
-
-    internal_routes = []
-    external_links = []
-    for href in parser.links:
-        if href.startswith("#") or href.startswith("mailto:") or href.startswith("javascript:"):
-            continue
-        if href.startswith(("http://", "https://")):
-            if "samsivaji1297-byte.github.io/FMMediaEnterprises-Hub" in href:
-                route = href.split("FMMediaEnterprises-Hub", 1)[1] or "/"
-                internal_routes.append(route)
+    def get_node(label: str, shape: str = "rect") -> str:
+        if label not in node_ids:
+            nid = f"N{len(node_ids)}"
+            node_ids[label] = nid
+            if shape == "stadium":
+                mermaid_lines.append(f'    {nid}(["{label}"])')
             else:
-                external_links.append(href)
-        else:
-            internal_routes.append(href)
+                mermaid_lines.append(f'    {nid}["{label}"]')
+        return node_ids[label]
 
-    js_code = "\n".join(parser.script_blocks)
-    js_funcs = sorted(set(re.findall(r"function\s+([a-zA-Z0-9_]+)\s*\(", js_code)))
-    js_fetches = sorted(set(re.findall(r"fetch\(\s*['\"]([^'\"]+)['\"]", js_code)))
-    uses_storage = bool(re.search(r"(localStorage|sessionStorage|URLSearchParams)", js_code))
-
-    return {
-        "lines": len(raw.splitlines()),
-        "internal_routes": sorted(set(internal_routes)),
-        "external_links": sorted(set(external_links)),
-        "assets": sorted(set(parser.assets)),
-        "inputs": sorted(set(parser.inputs)),
-        "js_funcs": js_funcs,
-        "js_fetches": js_fetches,
-        "uses_storage": uses_storage,
-        "git": get_git_provenance("index.html"),
-    }
-
-
-# ---------------------------------------------------------------------------
-# 4. HEALTH, WIRING & BROKEN-PATH AUDITOR
-# ---------------------------------------------------------------------------
-def audit_repo(workflows: list[dict], py_files: dict[str, dict], html_info: dict) -> dict:
-    issues = []
-    triggered_scripts = set()
+    known_py_rels = {r["rel"] for r in py_records}
+    py_by_stem = {Path(r["rel"]).stem: r["rel"] for r in py_records}
+    missing_wf_targets = []
 
     for wf in workflows:
-        for script_ref in wf["scripts"]:
-            triggered_scripts.add(script_ref)
-            if not (REPO_ROOT / script_ref).exists():
-                issues.append(f"**Broken Workflow Target:** `{wf['file']}` calls `{script_ref}` (file not found)")
+        wf_label = f"{wf['name']}<br/>({wf['trigger']})"
+        wf_nid = get_node(wf_label)
+        for target in wf["executes"]:
+            t_nid = get_node(target)
+            mermaid_lines.append(f"    {wf_nid} --> {t_nid}")
+            if target not in known_py_rels:
+                missing_wf_targets.append((wf["path"], target))
 
-    stem_to_paths = defaultdict(list)
-    for rel_path in py_files:
-        stem_to_paths[Path(rel_path).stem].append(rel_path)
+    for rec in py_records:
+        src_nid = get_node(rec["rel"])
+        az: PyFileAnalyzer = rec["analyzer"]
+        for imp in sorted(az.imports):
+            base_imp = imp.split(".")[0]
+            if base_imp in py_by_stem and py_by_stem[base_imp] != rec["rel"]:
+                imp_nid = get_node(py_by_stem[base_imp])
+                mermaid_lines.append(f"    {src_nid} -.->|imports| {imp_nid}")
+        for inp in sorted(az.inputs):
+            in_nid = get_node(inp, shape="stadium")
+            mermaid_lines.append(f"    {in_nid} ==>|reads| {src_nid}")
+        for out in sorted(az.outputs):
+            out_nid = get_node(out, shape="stadium")
+            mermaid_lines.append(f"    {src_nid} ==>|writes| {out_nid}")
 
-    imported_scripts = set()
-    for rel_path, info in py_files.items():
-        for imp in info["imports"]:
-            leaf = imp.split(".")[-1]
-            if leaf in stem_to_paths:
-                for target in stem_to_paths[leaf]:
-                    if target != rel_path:
-                        imported_scripts.add(target)
+    mermaid_lines.append("```")
 
-        for sub in info["subprocesses"]:
-            if not (REPO_ROOT / sub).exists():
-                issues.append(f"**Broken Subprocess Path:** `{rel_path}` invokes `{sub}` (file not found)")
-            else:
-                imported_scripts.add(sub)
-
-        for lineno, spath in info["string_paths"]:
-            if spath in info["writes"]:
-                continue
-            if not (REPO_ROOT / spath).exists():
-                issues.append(f"**Missing Referenced Path:** `{rel_path}:{lineno}` references `{spath}`")
-
-    linked_routes = set()
-    if html_info:
-        for route in html_info["internal_routes"]:
-            clean_route = route.split("?")[0].split("#")[0].lstrip("/")
-            if not clean_route:
-                continue
-            linked_routes.add(clean_route.rstrip("/"))
-            candidate_file = REPO_ROOT / clean_route
-            candidate_dir_index = REPO_ROOT / clean_route / "index.html"
-            if not candidate_file.exists() and not candidate_dir_index.exists():
-                issues.append(f"**Broken Root HTML Link:** `index.html` links to `{route}` (target not found)")
-
-    orphans = [
-        rel_path for rel_path in sorted(py_files)
-        if not rel_path.endswith("__init__.py")
-        and rel_path not in triggered_scripts
-        and rel_path not in imported_scripts
-    ]
-
-    unlinked_pages = []
-    for folder in ("tools", "wiki"):
-        folder_path = REPO_ROOT / folder
-        if folder_path.exists():
-            for child in sorted(folder_path.iterdir()):
-                if child.is_dir() and (child / "index.html").exists():
-                    route_key = f"{folder}/{child.name}"
-                    if route_key not in linked_routes:
-                        unlinked_pages.append(f"/{route_key}/")
-
-    return {
-        "issues": issues,
-        "orphans": orphans,
-        "unlinked_pages": unlinked_pages,
-        "stem_to_paths": stem_to_paths,
-    }
-
-
-# ---------------------------------------------------------------------------
-# 5. MARKDOWN GENERATOR
-# ---------------------------------------------------------------------------
-def build_markdown(workflows: list[dict], py_files: dict[str, dict], html_info: dict, audit: dict) -> str:
-    now_str = datetime.now(AEDT).strftime("%Y-%m-%d %H:%M AEDT")
-    total_py_lines = sum(v["lines"] for v in py_files.values())
-
-    lines = [
+    # Assemble Markdown
+    out = [
         "# REPO_MAP.md — Automated System, Flow & Provenance Architecture",
-        f"> Auto-generated on `{now_str}` | **{len(workflows)}** Workflows | **{len(py_files)}** Python Scripts (`{total_py_lines:,}` lines) | Root HTML: `{html_info.get('lines', 0):,}` lines",
+        (
+            f"> Auto-generated on `{now_aedt}` | **{len(workflows)}** Workflows | "
+            f"**{len(py_records)}** Python Scripts (`{total_py_lines:,}` lines) | "
+            f"Root HTML: `{html_lines:,}` lines"
+        ),
+        "",
+        "## 0. Map Authority & Blind-Spot Boundaries",
+        "- **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.",
+        "- **Inferred / Cached (Verify Before Major Refactors):** AI purpose summaries (`.repo_intel/engine_summaries.json`, SHA-256 invalidated on file edit) and helper-wrapped file writes.",
+        "- **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.",
         "",
         "## 1. Health & Broken-Reference Audit",
     ]
 
-    if audit["issues"]:
-        for issue in audit["issues"]:
-            lines.append(f"- [!] {issue}")
-    else:
-        lines.append("- [OK] Zero broken workflow targets, subprocess paths, or root HTML routes detected.")
+    for wf_path, missing_t in missing_wf_targets:
+        out.append(f"- [!] **Missing Workflow Script Target:** `{wf_path}` executes `{missing_t}` (not found in repo)")
+    for ext_p in external_py:
+        out.append(f"- [!] **Non-`scripts/` Python File:** `{ext_p.relative_to(ROOT).as_posix()}` sits outside `scripts/` (included in scan below)")
+    for bl in broken_links:
+        out.append(f"- [!] **Broken Root HTML Link:** `index.html` links to `{bl}` (target not found)")
+    if unlinked_tools:
+        preview = ", ".join(f"`{u}`" for u in unlinked_tools[:10])
+        more = f" (+{len(unlinked_tools) - 10} more)" if len(unlinked_tools) > 10 else ""
+        out.append(f"- **Pages Not Linked in Root `index.html` ({len(unlinked_tools)}):** {preview}{more}")
+    if not (missing_wf_targets or external_py or broken_links or unlinked_tools):
+        out.append("- All workflow targets, Python paths, and root HTML routes verified clean.")
 
-    if audit["orphans"]:
-        lines.append(f"- **Unwired / Orphaned Scripts ({len(audit['orphans'])}):** " + ", ".join(f"`{o}`" for o in audit["orphans"]))
-    if audit["unlinked_pages"]:
-        sample = ", ".join(f"`{p}`" for p in audit["unlinked_pages"][:10])
-        extra = f" (+{len(audit['unlinked_pages']) - 10} more)" if len(audit["unlinked_pages"]) > 10 else ""
-        lines.append(f"- **Pages Not Linked in Root `index.html` ({len(audit['unlinked_pages'])}):** {sample}{extra}")
-
-    # Section 2: Mermaid Process Flow
-    lines.extend([
+    out.extend([
         "",
         "## 2. End-to-End Execution & Data Flow",
-        "```mermaid",
-        "flowchart LR",
-    ])
-
-    node_ids = {}
-    def get_id(label: str) -> str:
-        if label not in node_ids:
-            node_ids[label] = f"N{len(node_ids)}"
-        return node_ids[label]
-
-    for wf in workflows:
-        wf_id = get_id(wf["file"])
-        lines.append(f'    {wf_id}["{Path(wf["file"]).name}<br/>({wf["triggers"]})"]')
-        for sc in wf["scripts"]:
-            sc_id = get_id(sc)
-            lines.append(f'    {sc_id}["{sc}"]')
-            lines.append(f"    {wf_id} --> {sc_id}")
-
-    for rel_path, info in py_files.items():
-        src_id = get_id(rel_path)
-        lines.append(f'    {src_id}["{rel_path}"]')
-        for imp in info["imports"]:
-            leaf = imp.split(".")[-1]
-            for target in audit["stem_to_paths"].get(leaf, []):
-                if target != rel_path:
-                    tgt_id = get_id(target)
-                    lines.append(f"    {src_id} -.->|imports| {tgt_id}")
-        for w in info["writes"]:
-            art_id = get_id(f"ART:{w}")
-            lines.append(f'    {art_id}(["{w}"])')
-            lines.append(f"    {src_id} ==>|writes| {art_id}")
-        for r in info["reads"]:
-            art_id = get_id(f"ART:{r}")
-            lines.append(f'    {art_id}(["{r}"])')
-            lines.append(f"    {art_id} ==>|reads| {src_id}")
-
-    lines.append("```")
-
-    # Section 3: Workflows Table
-    lines.extend([
+        *mermaid_lines,
         "",
         "## 3. GitHub Actions Workflows (`.github/workflows/`)",
         "| Workflow | Trigger | Executes | Secrets Used |",
         "| :--- | :--- | :--- | :--- |",
     ])
-    for wf in workflows:
-        exec_str = ", ".join(f"`{s}`" for s in wf["scripts"]) or "—"
-        sec_str = ", ".join(f"`{s}`" for s in wf["secrets"]) or "—"
-        lines.append(f"| `{wf['file']}` | {wf['triggers']} | {exec_str} | {sec_str} |")
 
-    # Section 4: Git Provenance & Lineage Matrix (Replaces manual chat tracking)
-    lines.extend([
+    for wf in workflows:
+        exec_str = ", ".join(f"`{e}`" for e in wf["executes"]) if wf["executes"] else ("*(shell/inline)*" if wf["shell_only"] else "—")
+        sec_str = ", ".join(f"`{s}`" for s in wf["secrets"]) if wf["secrets"] else "—"
+        out.append(f"| `{wf['path']}` | {wf['trigger']} | {exec_str} | {sec_str} |")
+
+    out.extend([
         "",
         "## 4. File Provenance & Evolution Matrix (`git log`)",
         "| File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |",
         "| :--- | :---: | :---: | :---: | :--- |",
     ])
-    for wf in workflows:
-        g = wf["git"]
-        lines.append(f"| `{wf['file']}` | {g['origin']} | {g['last_mod']} | {g['commits']} | {g['last_msg']} |")
-    for rel_path, info in py_files.items():
-        g = info["git"]
-        lines.append(f"| `{rel_path}` | {g['origin']} | {g['last_mod']} | {g['commits']} | {g['last_msg']} |")
-    if html_info:
-        g = html_info["git"]
-        lines.append(f"| `index.html` | {g['origin']} | {g['last_mod']} | {g['commits']} | {g['last_msg']} |")
 
-    # Section 5: Python Modules Inventory
-    lines.extend([
+    provenance_targets = (
+        [(wf["path"], get_git_provenance(wf["path"])) for wf in workflows]
+        + [(r["rel"], r["git"]) for r in py_records]
+        + ([("index.html", get_git_provenance("index.html"))] if INDEX_HTML.exists() else [])
+    )
+    for fpath, g in provenance_targets:
+        out.append(f"| `{fpath}` | {g['origin']} | {g['modified']} | {g['commits']} | {g['note']} |")
+
+    out.extend([
         "",
-        "## 5. Python Engines & Modules (`scripts/`)",
+        "## 5. Python Engines & Modules (Full Repo Scan)",
     ])
-    for rel_path, info in py_files.items():
-        lines.append(f"### `{rel_path}` ({info['lines']} lines)")
-        lines.append(f"- **Purpose:** {info['summary']}")
-        if info["imports"]:
-            lines.append(f"- **Imports:** `{', '.join(info['imports'])}`")
-        if info["reads"]:
-            lines.append(f"- **Inputs (Reads):** {', '.join(f'`{r}`' for r in info['reads'])}")
-        if info["writes"]:
-            lines.append(f"- **Outputs (Writes):** {', '.join(f'`{w}`' for w in info['writes'])}")
-        if info["apis"]:
-            lines.append(f"- **External APIs:** {', '.join(f'`{a}`' for a in info['apis'])}")
-        if info["env_vars"]:
-            lines.append(f"- **Env / Secrets:** {', '.join(f'`{e}`' for e in info['env_vars'])}")
-        if info["classes"] or info["functions"]:
-            sigs = [f"class {c}" for c in info["classes"]] + info["functions"]
-            lines.append(f"- **Signatures:** `{', '.join(sigs[:12])}`" + (" ..." if len(sigs) > 12 else ""))
-        lines.append("")
 
-    # Section 6: Root HTML Hub Wiring
-    if html_info:
-        lines.extend([
+    for rec in py_records:
+        az: PyFileAnalyzer = rec["analyzer"]
+        out.append(f"### `{rec['rel']}` ({rec['lines']} lines)")
+        out.append(f"- **Purpose ({rec['summary_source']}):** {rec['purpose']}")
+        if az.imports:
+            out.append(f"- **Imports:** `{', '.join(sorted(az.imports))}`")
+        if az.inputs:
+            out.append(f"- **Inputs (Reads):** `{', '.join(sorted(az.inputs))}`")
+        if az.outputs:
+            out.append(f"- **Outputs (Writes):** `{', '.join(sorted(az.outputs))}`")
+        if az.apis:
+            out.append(f"- **External APIs:** `{', '.join(sorted(az.apis))}`")
+        if az.env_vars:
+            out.append(f"- **Env / Secrets:** `{', '.join(sorted(az.env_vars))}`")
+        if az.signatures:
+            sig_list = az.signatures[:12]
+            suffix = " ..." if len(az.signatures) > 12 else ""
+            out.append(f"- **Signatures:** `{', '.join(sig_list)}`{suffix}")
+        out.append("")
+
+    if INDEX_HTML.exists():
+        out.extend([
             "## 6. Root HTML Hub (`index.html`)",
-            f"- **Size:** {html_info['lines']} lines | **Client Storage/Query:** {'Yes' if html_info['uses_storage'] else 'No'}",
-            f"- **Internal Routes ({len(html_info['internal_routes'])}):** " + (", ".join(f"`{r}`" for r in html_info["internal_routes"][:20]) or "None"),
-            f"- **External Destinations ({len(html_info['external_links'])}):** " + (", ".join(f"`{e}`" for e in html_info["external_links"][:15]) or "None"),
-            f"- **Interactive Inputs/Controls:** " + (", ".join(f"`{i}`" for i in html_info["inputs"][:15]) or "None"),
-            f"- **JS Functions / Fetch Calls:** `{', '.join(html_info['js_funcs'] + html_info['js_fetches']) or 'None'}`",
+            f"- **Size:** {html_lines} lines | **Client Storage/Query:** {'Yes' if html_info.has_storage else 'No'}",
+            f"- **Internal Routes ({len(html_info.internal_routes)}):** {', '.join(f'`{r}`' for r in sorted(html_info.internal_routes)) or '—'}",
+            f"- **External Destinations ({len(html_info.external_links)}):** {', '.join(f'`{r}`' for r in sorted(html_info.external_links)) or '—'}",
+            f"- **Interactive Inputs/Controls:** {', '.join(f'`{c}`' for c in sorted(html_info.controls)) or '—'}",
+            f"- **JS Functions / Fetch Calls:** `{', '.join(sorted(html_info.js_funcs)) or '—'}`",
+            "",
         ])
 
-    return "\n".join(lines).strip() + "\n"
-
-
-def main():
-    workflows = parse_workflows()
-    py_files = parse_python_files()
-    html_info = parse_root_html()
-    audit = audit_repo(workflows, py_files, html_info)
-    markdown = build_markdown(workflows, py_files, html_info, audit)
-    OUTPUT_FILE.write_text(markdown, encoding="utf-8")
-    print(f"Generated {OUTPUT_FILE.relative_to(REPO_ROOT)} ({len(markdown.splitlines())} lines)")
+    OUTPUT_MAP.write_text("\n".join(out).rstrip() + "\n", encoding="utf-8")
+    print(f"[REPO_MAP] Generated {OUTPUT_MAP.name} | AI calls made: {api_calls_made}")
 
 
 if __name__ == "__main__":
