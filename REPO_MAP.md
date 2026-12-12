@@ -21,7 +21,7 @@ flowchart LR
     N6 --> N7
     N8["scripts/media/publish_carousel.py"]
     N6 --> N8
-    N9["publishreelengine.yml<br/>(cron(41 * * * *), manual)"]
+    N9["publishinstagramreelengine.yml<br/>(cron(41 * * * *), manual)"]
     N10["scripts/media/generate_reel.py"]
     N9 --> N10
     N11["scripts/media/publish_reel.py"]
@@ -91,7 +91,7 @@ flowchart LR
 | `.github/workflows/download_reel.yml` | manual | — | — |
 | `.github/workflows/openrouter-test.yml` | manual | — | `OPENROUTER_API_KEY` |
 | `.github/workflows/publishinstagramcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
-| `.github/workflows/publishreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
+| `.github/workflows/publishinstagramreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `research_engine.py` | — |
 | `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
 | `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | — |
@@ -99,29 +99,29 @@ flowchart LR
 ## 4. File Provenance & Evolution Matrix (`git log`)
 | File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |
 | :--- | :---: | :---: | :---: | :--- |
-| `.github/workflows/arepo-inventory.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/blogger_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/download_reel.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/openrouter-test.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/publishinstagramcarouselengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/publishreelengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/research_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/traffic_harvester.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/config.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/media/generate_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/media/generate_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/media/publish_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/media/publish_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/publishing/publish_to_blogger.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/publishing/stage_and_transform.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/traffic/demand_harvester.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/traffic/guardrails.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/traffic/matrix_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/traffic/syndicator.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `scripts/traffic/wiki_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
-| `index.html` | 2026-12-12 | 2026-12-12 11:37 | 1 | Update and rename publishcarouselengine.yml to publishi… |
+| `.github/workflows/arepo-inventory.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/blogger_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/download_reel.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/openrouter-test.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/publishinstagramcarouselengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/publishinstagramreelengine.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/research_pipeline.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/traffic_harvester.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/config.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/media/generate_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/media/generate_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/media/publish_carousel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/media/publish_reel.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/publishing/publish_to_blogger.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/publishing/stage_and_transform.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/traffic/demand_harvester.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/traffic/guardrails.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/traffic/matrix_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/traffic/syndicator.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `scripts/traffic/wiki_compiler.py` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
+| `index.html` | 2026-12-12 | 2026-12-12 11:37 | 1 | Rename workflow to Instagram Reel Engine |
 
 ## 5. Python Engines & Modules (`scripts/`)
 ### `scripts/config.py` (103 lines)
