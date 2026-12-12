@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 21:13 AEDT` | **9** Workflows | **14** Python Scripts (`8,250` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-12 21:15 AEDT` | **9** Workflows | **14** Python Scripts (`8,250` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -100,7 +100,7 @@ Sitemap: <dynamic>/sitemap.xml"])
 | `.github/workflows/publishinstagramreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `research_engine.py` | — |
 | `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
-| `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | — |
+| `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | `OPENROUTER_API_KEY` |
 
 ## 4. File Provenance & Evolution Matrix (`git log`)
 | File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |
@@ -113,7 +113,7 @@ Sitemap: <dynamic>/sitemap.xml"])
 | `.github/workflows/publishinstagramreelengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 19 | Rename workflow to Instagram Reel Engine |
 | `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-09-26 12:51 | 6 | Update research_pipeline.yml |
 | `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
-| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 11:40 | 3 | Update update_repo_map.yml |
+| `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:15 | 4 | Update update_repo_map.yml |
 | `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 9 | Rename config.py to scripts/config.py |
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:13 | 4 | Update generate_repo_map.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
