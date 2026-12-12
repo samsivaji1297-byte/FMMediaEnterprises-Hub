@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3)."""
+"""Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3 - Single File)."""
 
 import ast
 import datetime
@@ -11,7 +11,6 @@ import subprocess
 import time
 import urllib.error
 import urllib.request
-from collections import defaultdict
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -20,31 +19,15 @@ SCRIPTS_DIR = ROOT / "scripts"
 WORKFLOWS_DIR = ROOT / ".github" / "workflows"
 INDEX_HTML = ROOT / "index.html"
 OUTPUT_MAP = ROOT / "REPO_MAP.md"
-INTEL_DIR = ROOT / ".repo_intel"
-CACHE_FILE = INTEL_DIR / "engine_summaries.json"
 
 AEDT = datetime.timezone(datetime.timedelta(hours=11))
 
 ARTIFACT_EXTS = (".json", ".txt", ".xml", ".md", ".csv", ".html", ".mp4", ".png")
-IGNORED_DIRS = {".git", ".github", ".repo_intel", "__pycache__", "node_modules", ".venv", "venv"}
+IGNORED_DIRS = {".git", ".github", "__pycache__", "node_modules", ".venv", "venv"}
 
 
-def sha256_file(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
-
-
-def load_summary_cache() -> dict:
-    if CACHE_FILE.exists():
-        try:
-            return json.loads(CACHE_FILE.read_text(encoding="utf-8"))
-        except Exception:
-            return {}
-    return {}
-
-
-def save_summary_cache(cache: dict) -> None:
-    INTEL_DIR.mkdir(parents=True, exist_ok=True)
-    CACHE_FILE.write_text(json.dumps(cache, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+def sha256_text(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def get_git_provenance(rel_path: str) -> dict:
@@ -105,7 +88,6 @@ class PyFileAnalyzer(ast.NodeVisitor):
         self.source = source
         self.docstring = ""
         self.imports = set()
-        self.local_imports = set()
         self.env_vars = set()
         self.apis = set()
         self.inputs = set()
@@ -144,8 +126,6 @@ class PyFileAnalyzer(ast.NodeVisitor):
     def visit_ImportFrom(self, node: ast.ImportFrom) -> None:
         if node.module:
             self.imports.add(node.module)
-            if node.level > 0:
-                self.local_imports.add(node.module)
 
     def visit_ClassDef(self, node: ast.ClassDef) -> None:
         self.signatures.append(f"class {node.name}")
@@ -168,13 +148,11 @@ class PyFileAnalyzer(ast.NodeVisitor):
         elif isinstance(node.func, ast.Attribute):
             func_name = node.func.attr
 
-        # Env vars: os.getenv("X") / os.environ.get("X")
         if func_name in ("getenv", "get") and node.args:
             for s in _extract_str_literals(node.args[0]):
                 if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", s):
                     self.env_vars.add(s)
 
-        # Direct open(path, mode)
         if func_name == "open" and node.args:
             mode = "r"
             if len(node.args) > 1:
@@ -186,14 +164,12 @@ class PyFileAnalyzer(ast.NodeVisitor):
                     m_vals = _extract_str_literals(kw.value)
                     if m_vals:
                         mode = m_vals[0]
-            targets = self._resolve_arg_paths(node.args[0])
-            for t in targets:
+            for t in self._resolve_arg_paths(node.args[0]):
                 if any(ch in mode for ch in ("w", "a", "x")):
                     self.outputs.add(t)
                 else:
                     self.inputs.add(t)
 
-        # Path.read_text / read_bytes / write_text / write_bytes
         if func_name in ("read_text", "read_bytes") and isinstance(node.func, ast.Attribute):
             for t in self._resolve_arg_paths(node.func.value):
                 self.inputs.add(t)
@@ -201,7 +177,6 @@ class PyFileAnalyzer(ast.NodeVisitor):
             for t in self._resolve_arg_paths(node.func.value):
                 self.outputs.add(t)
 
-        # Helper-wrapped registry/sitemap/json writers & loaders
         if any(k in func_name.lower() for k in ("write", "save", "dump", "export", "guarded_write")):
             for arg in node.args:
                 for t in self._resolve_arg_paths(arg):
@@ -226,7 +201,6 @@ class PyFileAnalyzer(ast.NodeVisitor):
         return found
 
     def visit_Subscript(self, node: ast.Subscript) -> None:
-        # os.environ["X"]
         if isinstance(node.value, ast.Attribute) and node.value.attr == "environ":
             for s in _extract_str_literals(node.slice):
                 if re.fullmatch(r"[A-Z][A-Z0-9_]{2,}", s):
@@ -235,17 +209,11 @@ class PyFileAnalyzer(ast.NodeVisitor):
 
     def visit_Constant(self, node: ast.Constant) -> None:
         if isinstance(node.value, str):
-            val = node.value
-            m = re.search(r"https?://([a-zA-Z0-9.-]+)", val)
+            m = re.search(r"https?://([a-zA-Z0-9.-]+)", node.value)
             if m:
                 domain = m.group(1)
                 if not domain.endswith(("example.com", "w3.org", "schema.org")):
                     self.apis.add(domain)
-            # Catch implicit state/manifest strings mentioned in constants
-            art = self._classify_artifact(val)
-            if art and "/" not in art and art not in self.outputs:
-                # Only treat bare known state files as weak/referenced if not already output
-                pass
 
 
 class RootHTMLAnalyzer(HTMLParser):
@@ -406,7 +374,7 @@ def main() -> None:
     script_files, external_py = discover_python_files()
     all_py_files = script_files + external_py
 
-    cache = load_summary_cache()
+    seen_hashes: dict[str, str] = {}
     openrouter_key = os.getenv("OPENROUTER_API_KEY", "").strip()
     api_calls_made = 0
     max_api_calls_per_run = 15  # Protects 50 RPD / 20 RPM free ceiling
@@ -419,59 +387,43 @@ def main() -> None:
         source = py_path.read_text(encoding="utf-8", errors="replace")
         line_count = len(source.splitlines())
         total_py_lines += line_count
-        file_hash = sha256_file(py_path)
+        content_hash = sha256_text(source)
 
         analyzer = PyFileAnalyzer(rel, source)
         analyzer.analyze()
 
-        cached_entry = cache.get(rel, {})
         purpose = ""
         summary_source = "ast"
 
-        if cached_entry.get("hash") == file_hash and cached_entry.get("summary"):
-            purpose = cached_entry["summary"]
-            summary_source = cached_entry.get("source", "ai-cached")
+        if content_hash in seen_hashes:
+            purpose = seen_hashes[content_hash]
+            summary_source = "dedup-hash"
         elif openrouter_key and api_calls_made < max_api_calls_per_run:
             if api_calls_made > 0:
-                time.sleep(3.5)  # Stay safely below 20 RPM limit
+                time.sleep(3.5)
             ai_summary = summarize_with_openrouter(rel, analyzer, source, openrouter_key)
             api_calls_made += 1
             if ai_summary:
                 purpose = ai_summary
-                summary_source = "openrouter-cached"
-                cache[rel] = {
-                    "hash": file_hash,
-                    "summary": ai_summary,
-                    "source": summary_source,
-                    "updated_aedt": now_aedt,
-                }
+                seen_hashes[content_hash] = ai_summary
+                summary_source = "openrouter"
 
         if not purpose:
             if analyzer.docstring:
                 purpose = analyzer.docstring
                 summary_source = "docstring"
-            elif cached_entry.get("summary"):
-                purpose = f"{cached_entry['summary']} *(stale cache)*"
-                summary_source = "stale-cache"
             else:
                 purpose = "—"
 
         py_records.append({
             "rel": rel,
             "lines": line_count,
-            "in_scripts": SCRIPTS_DIR in py_path.parents,
             "analyzer": analyzer,
             "purpose": purpose,
             "summary_source": summary_source,
             "git": get_git_provenance(rel),
         })
 
-    # Prune deleted files from cache
-    active_rels = {r["rel"] for r in py_records}
-    cache = {k: v for k, v in cache.items() if k in active_rels}
-    save_summary_cache(cache)
-
-    # Parse index.html
     html_lines = 0
     html_info = RootHTMLAnalyzer()
     broken_links = []
@@ -484,7 +436,6 @@ def main() -> None:
         html_info.js_funcs = set(re.findall(r"function\s+([a-zA-Z0-9_]+)\s*\(", html_src))
         broken_links, unlinked_tools = audit_html(html_info)
 
-    # Build Mermaid graph
     node_ids: dict[str, str] = {}
     mermaid_lines = ["```mermaid", "flowchart LR"]
 
@@ -528,7 +479,6 @@ def main() -> None:
 
     mermaid_lines.append("```")
 
-    # Assemble Markdown
     out = [
         "# REPO_MAP.md — Automated System, Flow & Provenance Architecture",
         (
@@ -539,7 +489,7 @@ def main() -> None:
         "",
         "## 0. Map Authority & Blind-Spot Boundaries",
         "- **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.",
-        "- **Inferred / Cached (Verify Before Major Refactors):** AI purpose summaries (`.repo_intel/engine_summaries.json`, SHA-256 invalidated on file edit) and helper-wrapped file writes.",
+        "- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free`) and helper-wrapped file writes.",
         "- **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.",
         "",
         "## 1. Health & Broken-Reference Audit",
