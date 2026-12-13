@@ -3,8 +3,8 @@
 
 Relocated from root research_engine.py into scripts/intelligence/ and upgraded to treat
 the live web as structured database tables:
-  1. Search Demand & Long-Tail Intent (DDG SERP + Google Autocomplete)
-  2. Buyer Psychology / Pain Triggers (Reddit friction queries)
+  1. Search Demand & Long-Tail Intent (Multi-backend DDGS + Google Autocomplete)
+  2. Buyer Psychology / Pain Triggers (DDGS Reddit + Reddit JSON + HN Algolia fallback)
   3. Commercial Reality / Pricing Proof (Marketplace & Gumroad price signals)
   4. Schema-on-Read Extraction (via core/llm_router.py -> desire, pain, pricing, gaps)
 
@@ -20,6 +20,7 @@ import os
 import random
 import re
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -57,6 +58,7 @@ DEFAULT_SEEDS = [
 ]
 
 PRICE_PATTERN = re.compile(r"(?:US\$|AU\$|\$)\s?(\d{1,4}(?:\.\d{1,2})?)", re.IGNORECASE)
+DDGS_BACKENDS = ("auto", "bing", "brave", "yahoo", "mojeek", "duckduckgo")
 
 
 def now_aedt() -> datetime:
@@ -76,6 +78,21 @@ def slugify_topic(topic: str) -> str:
 def hyphen_slug(topic: str) -> str:
     clean = re.sub(r"[^a-z0-9]+", "-", topic.strip().lower())
     return clean.strip("-")[:80] or "research-topic"
+
+
+def _clean_str_list(val: Any) -> list[str]:
+    if not isinstance(val, list):
+        if isinstance(val, str) and val.strip():
+            return [val.strip()]
+        return []
+    cleaned: list[str] = []
+    for item in val:
+        if item is None:
+            continue
+        text = str(item).strip()
+        if text and text.lower() not in ("none", "null", "n/a"):
+            cleaned.append(text)
+    return cleaned
 
 
 def _resolve_seed_path(seed_file: str | Path) -> Path:
@@ -110,22 +127,115 @@ def get_random_seed(seed_file: str | Path = "seed_topics.txt") -> str:
 
 def fetch_autocomplete_suggestions(query: str, timeout: int = 10) -> list[str]:
     """Query Google Autocomplete suggest endpoint for live long-tail search intent."""
-    url = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
-        {"client": "firefox", "q": query}
+    suggestions: list[str] = []
+    seen: set[str] = set()
+
+    queries = [query, f"{query} reddit", f"{query} template"]
+    for q in queries:
+        url = "https://suggestqueries.google.com/complete/search?" + urllib.parse.urlencode(
+            {"client": "firefox", "q": q}
+        )
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; SovereignIntel/1.0)"},
+            method="GET",
+        )
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                payload = json.loads(resp.read().decode("utf-8", errors="replace"))
+            if isinstance(payload, list) and len(payload) > 1 and isinstance(payload[1], list):
+                for item in payload[1]:
+                    s = str(item).strip()
+                    if s and s.lower() not in seen:
+                        seen.add(s.lower())
+                        suggestions.append(s)
+        except Exception:
+            continue
+    return suggestions[:15]
+
+
+def _ddgs_text_resilient(query: str, max_results: int = 5) -> list[dict[str, Any]]:
+    """Run DDGS text search across single backends to avoid ddgs multi-backend race failures."""
+    if DDGS is None:
+        return []
+
+    last_err: Exception | None = None
+    for idx, backend in enumerate(DDGS_BACKENDS):
+        try:
+            with DDGS() as ddgs:
+                try:
+                    hits = list(ddgs.text(query, max_results=max_results, backend=backend))
+                except TypeError:
+                    hits = list(ddgs.text(query, max_results=max_results))
+                if hits:
+                    return hits
+        except Exception as exc:
+            last_err = exc
+        if idx < len(DDGS_BACKENDS) - 1:
+            time.sleep(0.6)
+
+    if last_err:
+        print(f"[WARN] DDGS backends exhausted for '{query[:60]}': {last_err}")
+    return []
+
+
+def _fetch_reddit_json_fallback(query: str, limit: int = 5) -> list[dict[str, Any]]:
+    """Direct Reddit search JSON fallback when SERP metasearch returns empty."""
+    url = "https://www.reddit.com/search.json?" + urllib.parse.urlencode(
+        {"q": query, "limit": limit, "sort": "relevance", "t": "year"}
     )
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "Mozilla/5.0 (compatible; SovereignIntel/1.0)"},
+        headers={"User-Agent": "SovereignIntelBot/1.0 (+https://github.com/samsivaji1297-byte)"},
         method="GET",
     )
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as resp:
-            payload = json.loads(resp.read().decode("utf-8", errors="replace"))
-        if isinstance(payload, list) and len(payload) > 1 and isinstance(payload[1], list):
-            return [str(item).strip() for item in payload[1] if str(item).strip()][:12]
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        children = data.get("data", {}).get("children", [])
+        results: list[dict[str, Any]] = []
+        for child in children[:limit]:
+            post = child.get("data", {})
+            title = str(post.get("title") or "").strip()
+            permalink = str(post.get("permalink") or "").strip()
+            selftext = str(post.get("selftext") or "").strip().replace("\n", " ")
+            if title:
+                results.append(
+                    {
+                        "title": title,
+                        "href": f"https://www.reddit.com{permalink}" if permalink else "",
+                        "body": selftext[:320] or f"r/{post.get('subreddit', 'reddit')} discussion",
+                    }
+                )
+        return results
     except Exception:
-        pass
-    return []
+        return []
+
+
+def _fetch_hn_algolia_fallback(query: str, limit: int = 5) -> list[dict[str, Any]]:
+    """Free, zero-auth Hacker News Algolia API fallback for discussion/tool signals."""
+    url = "https://hn.algolia.com/api/v1/search?" + urllib.parse.urlencode(
+        {"query": query, "tags": "story", "hitsPerPage": limit}
+    )
+    req = urllib.request.Request(url, headers={"Accept": "application/json"}, method="GET")
+    try:
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            data = json.loads(resp.read().decode("utf-8", errors="replace"))
+        results: list[dict[str, Any]] = []
+        for hit in data.get("hits", [])[:limit]:
+            title = str(hit.get("title") or "").strip()
+            href = str(hit.get("url") or f"https://news.ycombinator.com/item?id={hit.get('objectID', '')}")
+            if title:
+                results.append(
+                    {
+                        "title": title,
+                        "href": href,
+                        "body": f"HN points={hit.get('points', 0)}, comments={hit.get('num_comments', 0)}",
+                    }
+                )
+        return results
+    except Exception:
+        return []
 
 
 def _extract_price_mentions(items: list[dict[str, Any]]) -> list[float]:
@@ -163,58 +273,83 @@ def _synthesize_buyer_intelligence(
     market_results: list[dict[str, Any]],
     extracted_prices: list[float],
 ) -> dict[str, Any]:
-    """Use llm_router (Groq primary for fast JSON extraction) with deterministic fallback."""
-    compact_context = {
-        "topic": topic,
-        "autocomplete_queries": autocomplete[:8],
-        "web_serp": [
-            {"title": r.get("title", ""), "snippet": r.get("body", "")[:180]}
-            for r in web_results[:4]
-        ],
-        "reddit_pain_threads": [
-            {"title": r.get("title", ""), "snippet": r.get("body", "")[:220]}
-            for r in forum_results[:5]
-        ],
-        "marketplace_offers": [
-            {"title": r.get("title", ""), "href": r.get("href", ""), "snippet": r.get("body", "")[:180]}
-            for r in market_results[:5]
-        ],
-        "observed_price_mentions": extracted_prices[:10],
-    }
+    """Use llm_router (Groq primary for fast JSON extraction) with sanitized deterministic fallback."""
+    has_live_context = bool(autocomplete or web_results or forum_results or market_results)
 
-    system_prompt = (
-        "You are a Market & Buyer-Psychology Analyst. Convert live web, Reddit, and marketplace "
-        "snippets into strict JSON buyer intelligence. Ground pain triggers and prices strictly in the "
-        "supplied snippets; never invent verified sales figures."
-    )
-    user_prompt = (
-        "Extract structured JSON with exact keys:\n"
-        "- core_human_desire: one of ['STATUS_AGENCY', 'WEALTH_MONEY', 'LEVERAGE_SPEED', 'PAIN_ESCAPE', 'CONTROL_AGENCY']\n"
-        "- buyer_pain_triggers: list of 3 concise strings explaining WHY buyers are frustrated or buying\n"
-        "- exact_buyer_language: list of 3 short verbatim or near-verbatim phrases from the snippets\n"
-        "- competitor_flaws_and_gaps: list of 2 concise gaps in existing tools/offers\n"
-        "- price_band: {min_observed: number|null, max_observed: number|null, suggested_anchor_aud: number, rationale: string}\n"
-        "- suggested_angles: list of 2 actionable tool or digital-product concepts\n\n"
-        f"Live Context:\n{json.dumps(compact_context, ensure_ascii=False)}"
-    )
+    if has_live_context:
+        compact_context = {
+            "topic": topic,
+            "autocomplete_queries": autocomplete[:8],
+            "web_serp": [
+                {"title": r.get("title", ""), "snippet": str(r.get("body", ""))[:180]}
+                for r in web_results[:4]
+            ],
+            "reddit_pain_threads": [
+                {"title": r.get("title", ""), "snippet": str(r.get("body", ""))[:220]}
+                for r in forum_results[:5]
+            ],
+            "marketplace_offers": [
+                {"title": r.get("title", ""), "href": r.get("href", ""), "snippet": str(r.get("body", ""))[:180]}
+                for r in market_results[:5]
+            ],
+            "observed_price_mentions": extracted_prices[:10],
+        }
 
-    try:
-        resp = route_llm_call(
-            task_name="research_live_query_extract",
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
-            preferred_tier="groq",
-            json_mode=True,
-            temperature=0.2,
-            max_tokens=1100,
+        system_prompt = (
+            "You are a Market & Buyer-Psychology Analyst. Convert live web, Reddit, and marketplace "
+            "snippets into strict JSON buyer intelligence. Ground pain triggers and prices in the "
+            "supplied context; always return non-null string lists."
         )
-        parsed = parse_json_response(resp["text"])
-        if isinstance(parsed, dict):
-            parsed["epistemic_tier"] = "AI_HYPOTHESIS"
-            parsed["extractor_provider"] = resp.get("provider")
-            return parsed
-    except Exception:
-        pass
+        user_prompt = (
+            "Extract structured JSON with exact keys:\n"
+            "- core_human_desire: one of ['STATUS_AGENCY', 'WEALTH_MONEY', 'LEVERAGE_SPEED', 'PAIN_ESCAPE', 'CONTROL_AGENCY']\n"
+            "- buyer_pain_triggers: list of 3 concise non-empty strings explaining WHY buyers are frustrated or buying\n"
+            "- exact_buyer_language: list of 3 short non-empty phrases from the context\n"
+            "- competitor_flaws_and_gaps: list of 2 concise non-empty gaps in existing tools/offers\n"
+            "- price_band: {min_observed: number|null, max_observed: number|null, suggested_anchor_aud: number, rationale: string}\n"
+            "- suggested_angles: list of 2 actionable non-empty tool or digital-product concepts\n\n"
+            f"Live Context:\n{json.dumps(compact_context, ensure_ascii=False)}"
+        )
+
+        try:
+            resp = route_llm_call(
+                task_name="research_live_query_extract",
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                preferred_tier="groq",
+                json_mode=True,
+                temperature=0.2,
+                max_tokens=1100,
+            )
+            parsed = parse_json_response(resp["text"])
+            if isinstance(parsed, dict):
+                price_band = parsed.get("price_band")
+                if not isinstance(price_band, dict):
+                    price_band = {}
+                return {
+                    "core_human_desire": str(
+                        parsed.get("core_human_desire") or _infer_desire_heuristic(topic, "")
+                    ),
+                    "buyer_pain_triggers": _clean_str_list(parsed.get("buyer_pain_triggers"))
+                    or [f"Friction and unmet demand around {topic}"],
+                    "exact_buyer_language": _clean_str_list(parsed.get("exact_buyer_language"))
+                    or autocomplete[:3]
+                    or [topic],
+                    "competitor_flaws_and_gaps": _clean_str_list(parsed.get("competitor_flaws_and_gaps"))
+                    or ["Existing solutions are fragmented and lack clear execution steps."],
+                    "price_band": {
+                        "min_observed": price_band.get("min_observed"),
+                        "max_observed": price_band.get("max_observed"),
+                        "suggested_anchor_aud": float(price_band.get("suggested_anchor_aud") or 29.0),
+                        "rationale": str(price_band.get("rationale") or "Synthesized from live context"),
+                    },
+                    "suggested_angles": _clean_str_list(parsed.get("suggested_angles"))
+                    or [f"{topic.title()} Interactive Diagnostic"],
+                    "epistemic_tier": "AI_HYPOTHESIS",
+                    "extractor_provider": resp.get("provider"),
+                }
+        except Exception:
+            pass
 
     combined_text = " ".join(
         f"{r.get('title', '')} {r.get('body', '')}" for r in (forum_results + market_results)
@@ -223,15 +358,14 @@ def _synthesize_buyer_intelligence(
     max_p = max(extracted_prices) if extracted_prices else None
     anchor = round(sum(extracted_prices) / len(extracted_prices), 2) if extracted_prices else 29.0
 
+    fallback_triggers = _clean_str_list([r.get("title") for r in forum_results[:3]]) or [
+        f"Friction and decision paralysis around {topic}"
+    ]
+
     return {
         "core_human_desire": _infer_desire_heuristic(topic, combined_text),
-        "buyer_pain_triggers": [
-            r.get("title", "").strip()
-            for r in forum_results[:3]
-            if r.get("title", "").strip()
-        ]
-        or [f"Friction and decision paralysis around {topic}"],
-        "exact_buyer_language": autocomplete[:3] or [topic],
+        "buyer_pain_triggers": fallback_triggers,
+        "exact_buyer_language": _clean_str_list(autocomplete[:3]) or [topic],
         "competitor_flaws_and_gaps": [
             "Existing tools add complexity instead of a 1-step operational protocol."
         ],
@@ -313,7 +447,7 @@ def _update_signals_ledger(signal_record: dict[str, Any]) -> dict[str, Any]:
 
 
 def run_seo_research(topic: str | None = None) -> dict[str, Any]:
-    """Run dual-table + live-query market collection for a topic and update ledgers + markdown."""
+    """Run multi-table live-query market collection for a topic and update ledgers + markdown."""
     if not topic:
         topic = get_random_seed()
 
@@ -321,40 +455,30 @@ def run_seo_research(topic: str | None = None) -> dict[str, Any]:
     print(f"[INFO] Running live-query intelligence harvest for: '{clean_topic}'")
 
     autocomplete = fetch_autocomplete_suggestions(clean_topic)
-    web_results: list[dict[str, Any]] = []
-    forum_results: list[dict[str, Any]] = []
-    market_results: list[dict[str, Any]] = []
 
-    if DDGS is None:
-        print("[WARN] Neither 'ddgs' nor 'duckduckgo_search' is installed; skipping SERP scrape.")
-    else:
-        with DDGS() as ddgs:
-            try:
-                print("[*] Querying Intent Table (General Web SERP)...")
-                web_results = list(ddgs.text(clean_topic, max_results=5))
-            except Exception as e:
-                print(f"[ERROR] Web search failed: {e}")
+    print("[*] Querying Intent Table (General Web SERP)...")
+    web_results = _ddgs_text_resilient(clean_topic, max_results=5)
+    if not web_results:
+        web_results = _fetch_hn_algolia_fallback(clean_topic, limit=5)
 
-            try:
-                print("[*] Querying Psychology/Pain Table (Reddit Friction)...")
-                pain_query = (
-                    f'{clean_topic} site:reddit.com '
-                    '("struggling" OR "overwhelmed" OR "waste of money" OR "wish" OR "help")'
-                )
-                forum_results = list(ddgs.text(pain_query, max_results=5))
-                if not forum_results:
-                    forum_results = list(ddgs.text(f"{clean_topic} site:reddit.com", max_results=5))
-            except Exception as e:
-                print(f"[ERROR] Forum search failed: {e}")
+    print("[*] Querying Psychology/Pain Table (Reddit Friction)...")
+    pain_query = (
+        f'{clean_topic} site:reddit.com '
+        '("struggling" OR "overwhelmed" OR "waste of money" OR "wish" OR "help")'
+    )
+    forum_results = _ddgs_text_resilient(pain_query, max_results=5)
+    if not forum_results:
+        forum_results = _ddgs_text_resilient(f"{clean_topic} site:reddit.com", max_results=5)
+    if not forum_results:
+        forum_results = _fetch_reddit_json_fallback(clean_topic, limit=5)
 
-            try:
-                print("[*] Querying Transaction/Pricing Table (Marketplace Proof)...")
-                market_query = (
-                    f'{clean_topic} (site:gumroad.com OR "template" OR "tracker" OR "system" OR "$")'
-                )
-                market_results = list(ddgs.text(market_query, max_results=5))
-            except Exception as e:
-                print(f"[ERROR] Marketplace search failed: {e}")
+    print("[*] Querying Transaction/Pricing Table (Marketplace Proof)...")
+    market_query = (
+        f'{clean_topic} (site:gumroad.com OR "template" OR "tracker" OR "system" OR "$")'
+    )
+    market_results = _ddgs_text_resilient(market_query, max_results=5)
+    if not market_results:
+        market_results = _ddgs_text_resilient(f"{clean_topic} template OR toolkit OR course", max_results=5)
 
     extracted_prices = _extract_price_mentions(market_results + web_results)
     buyer_intel = _synthesize_buyer_intelligence(
@@ -370,7 +494,7 @@ def run_seo_research(topic: str | None = None) -> dict[str, Any]:
         min(
             10.0,
             2.5
-            + min(3.0, len(autocomplete) * 0.3)
+            + min(3.0, len(autocomplete) * 0.25)
             + min(2.0, len(forum_results) * 0.4)
             + min(1.5, len(market_results) * 0.3)
             + (1.0 if extracted_prices else 0.0),
@@ -397,16 +521,20 @@ def run_seo_research(topic: str | None = None) -> dict[str, Any]:
         "signal_epistemic_tier": "ESTIMATE" if (autocomplete or web_results or forum_results) else "AI_HYPOTHESIS",
         "buyer_intelligence": buyer_intel,
         "sample_sources": {
-            "web": [r.get("href", "") for r in web_results[:3] if r.get("href")],
-            "reddit": [r.get("href", "") for r in forum_results[:3] if r.get("href")],
-            "marketplace": [r.get("href", "") for r in market_results[:3] if r.get("href")],
+            "web": [str(r.get("href") or "") for r in web_results[:3] if r.get("href")],
+            "reddit": [str(r.get("href") or "") for r in forum_results[:3] if r.get("href")],
+            "marketplace": [str(r.get("href") or "") for r in market_results[:3] if r.get("href")],
         },
     }
     persisted = _update_signals_ledger(signal_record)
 
-    # Build backward-compatible Markdown dossier for ResearchFactory/ & downstream engines
     utc_now = datetime.now(timezone.utc)
     timestamp_str = f"{aedt_now.strftime('%Y-%m-%d %H:%M:%S AEDT')} ({utc_now.strftime('%H:%M:%S UTC')})"
+
+    pain_list = _clean_str_list(buyer_intel.get("buyer_pain_triggers"))
+    lang_list = _clean_str_list(buyer_intel.get("exact_buyer_language"))
+    gaps_list = _clean_str_list(buyer_intel.get("competitor_flaws_and_gaps"))
+    anchor_aud = (buyer_intel.get("price_band") or {}).get("suggested_anchor_aud", 29.0)
 
     md_lines = [
         f"# SEO & Market Intelligence Signal: {clean_topic}",
@@ -417,10 +545,10 @@ def run_seo_research(topic: str | None = None) -> dict[str, Any]:
         "---",
         "",
         "## 0. Structured Buyer Intelligence (Schema-on-Read)",
-        f"- **Pain Triggers:** {'; '.join(buyer_intel.get('buyer_pain_triggers', []))}",
-        f"- **Exact Buyer Language:** {'; '.join(buyer_intel.get('exact_buyer_language', []))}",
-        f"- **Competitor Gaps:** {'; '.join(buyer_intel.get('competitor_flaws_and_gaps', []))}",
-        f"- **Observed Prices:** {extracted_prices or 'None extracted'} | **Anchor:** ${buyer_intel.get('price_band', {}).get('suggested_anchor_aud', 29.0)} AUD",
+        f"- **Pain Triggers:** {'; '.join(pain_list) or 'Pending signal validation'}",
+        f"- **Exact Buyer Language:** {'; '.join(lang_list) or clean_topic}",
+        f"- **Competitor Gaps:** {'; '.join(gaps_list) or 'Pending competitor analysis'}",
+        f"- **Observed Prices:** {extracted_prices or 'None extracted'} | **Anchor:** ${anchor_aud} AUD",
         "",
         "## 1. Web SERP Articles & Insights",
         "",
