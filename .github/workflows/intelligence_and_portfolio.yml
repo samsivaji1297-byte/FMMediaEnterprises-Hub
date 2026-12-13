@@ -1,4 +1,4 @@
-name: Intelligence Scorer & Asset Portfolio
+name: Intelligence Scorer, Asset Portfolio & Financial Command
 
 on:
   schedule:
@@ -20,6 +20,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Run Financial Integrity Gate (Unit Tests)
+        run: python -m unittest scripts/finance/test_financial_integrity.py
+
       - name: Install minimal dependencies
         run: |
           python -m pip install --upgrade pip
@@ -27,6 +30,7 @@ jobs:
 
       - name: Run Division 01 — Opportunity Scorer
         env:
+          PYTHONPATH: .:scripts
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
@@ -35,11 +39,19 @@ jobs:
 
       - name: Run Division 04 — Portfolio Sync
         env:
+          PYTHONPATH: .:scripts
           GSC_CREDENTIALS_JSON: ${{ secrets.GSC_CREDENTIALS_JSON }}
           GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
           GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
         run: |
           python scripts/portfolio/sync_portfolio.py
+
+      - name: Run Divisions II & III — Financial Reconciliation & Asset Economics
+        env:
+          PYTHONPATH: .:scripts
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: |
+          python scripts/finance/reconcile_revenue.py
 
       - name: Commit updated Sovereign ledgers
         run: |
@@ -47,7 +59,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/ledgers/*.json
-            git commit -m "chore(sovereign): sync opportunity, portfolio & telemetry ledgers [skip ci]"
+            git commit -m "chore(sovereign): sync opportunity, portfolio & financial ledgers [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}"
             git push
           else
