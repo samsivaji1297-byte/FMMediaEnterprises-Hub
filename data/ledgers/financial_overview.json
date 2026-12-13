@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "timezone": "AEDT (UTC+11)",
+  "last_run_aedt": "2026-12-14T10:44:55+11:00",
+  "last_verified_sync_aedt": null,
+  "integration_health": {
+    "gumroad_token_configured": false,
+    "sales_api": {
+      "status": "SKIPPED_NO_TOKEN",
+      "http_status": null,
+      "message": "GUMROAD_ACCESS_TOKEN not set; preserved existing ledgers",
+      "records_fetched": 0
+    },
+    "products_api": {
+      "status": "SKIPPED_NO_TOKEN",
+      "http_status": null,
+      "message": "GUMROAD_ACCESS_TOKEN not set",
+      "records_fetched": 0
+    },
+    "payouts_api": {
+      "status": "SKIPPED_NO_TOKEN",
+      "http_status": null,
+      "message": "GUMROAD_ACCESS_TOKEN not set",
+      "records_fetched": 0
+    }
+  },
+  "daily": {
+    "start_date_aedt": "2026-12-14",
+    "end_date_aedt": "2026-12-14",
+    "transaction_count": 0,
+    "paid_sales_count": 0,
+    "refund_count": 0,
+    "gross_aud": "0.00",
+    "fees_aud": "0.00",
+    "refunds_aud": "0.00",
+    "net_revenue_aud": "0.00"
+  },
+  "weekly": {
+    "start_date_aedt": "2026-12-08",
+    "end_date_aedt": "2026-12-14",
+    "transaction_count": 0,
+    "paid_sales_count": 0,
+    "refund_count": 0,
+    "gross_aud": "0.00",
+    "fees_aud": "0.00",
+    "refunds_aud": "0.00",
+    "net_revenue_aud": "0.00"
+  },
+  "monthly": {
+    "start_date_aedt": "2026-11-15",
+    "end_date_aedt": "2026-12-14",
+    "transaction_count": 0,
+    "paid_sales_count": 0,
+    "refund_count": 0,
+    "gross_aud": "0.00",
+    "fees_aud": "0.00",
+    "refunds_aud": "0.00",
+    "net_revenue_aud": "0.00"
+  },
+  "all_time": {
+    "start_date_aedt": null,
+    "end_date_aedt": null,
+    "transaction_count": 0,
+    "paid_sales_count": 0,
+    "refund_count": 0,
+    "gross_aud": "0.00",
+    "fees_aud": "0.00",
+    "refunds_aud": "0.00",
+    "net_revenue_aud": "0.00"
+  },
+  "available_cash_aud": "0.00",
+  "pending_payouts_aud": "0.00",
+  "revenue_by_product": [],
+  "revenue_concentration_top1_pct": "0.00",
+  "attention_without_purchase_alerts": [],
+  "epistemic_summary": {}
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "timezone": "AEDT (UTC+11)",
+  "last_updated_aedt": "2026-12-14T10:44:55+11:00",
+  "payouts_received": [],
+  "operating_expenses": [],
+  "cash_reserves": "0.00",
+  "committed_capital": "0.00",
+  "total_payouts_received_aud": "0.00",
+  "total_operating_expenses_aud": "0.00",
+  "net_cash_balance_aud": "0.00",
+  "pending_payouts_aud": "0.00",
+  "available_deployable_cash_aud": "0.00",
+  "epistemic_notes": "available_deployable_cash_aud reflects settled payouts_received minus operating_expenses, cash_reserves, and committed_capital. Unpaid gross sales and pending/payable balances are excluded."
+}

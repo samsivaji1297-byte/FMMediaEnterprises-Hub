@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-13T13:39:24+11:00",
-  "current_date_aedt": "2026-12-13",
+  "updated_at_aedt": "2026-12-14T10:44:53+11:00",
+  "current_date_aedt": "2026-12-14",
   "safety_guards": {
     "openrouter_daily_limit": 20,
     "openrouter_hard_ceiling": 50,
@@ -11,13 +11,13 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 6,
-      "success": 6,
+      "calls": 5,
+      "success": 5,
       "errors": 0
     },
     "groq": {
-      "calls": 2,
-      "success": 2,
+      "calls": 0,
+      "success": 0,
       "errors": 0
     },
     "openrouter": {
@@ -28,8 +28,8 @@
   },
   "lifetime_counts": {
     "gemini": {
-      "calls": 6,
-      "success": 6,
+      "calls": 11,
+      "success": 11,
       "errors": 0
     },
     "groq": {
@@ -43,7 +43,28 @@
       "errors": 0
     }
   },
-  "daily_history": [],
+  "daily_history": [
+    {
+      "date_aedt": "2026-12-13",
+      "counts": {
+        "gemini": {
+          "calls": 6,
+          "success": 6,
+          "errors": 0
+        },
+        "groq": {
+          "calls": 2,
+          "success": 2,
+          "errors": 0
+        },
+        "openrouter": {
+          "calls": 0,
+          "success": 0,
+          "errors": 0
+        }
+      }
+    }
+  ],
   "recent_calls": [
     {
       "timestamp_aedt": "2026-12-13T13:21:33+11:00",
@@ -115,6 +136,51 @@
       "model": "gemini-3.8-flash",
       "status": "success",
       "latency_ms": 44959,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-14T10:41:51+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 14416,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-14T10:42:48+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 56781,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-14T10:43:56+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 67576,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-14T10:44:24+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 28447,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-14T10:44:53+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 28441,
       "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]
