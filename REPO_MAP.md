@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-13 12:53 AEDT` | **9** Workflows | **15** Python Scripts (`10,256` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-13 12:59 AEDT` | **9** Workflows | **16** Python Scripts (`10,865` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -53,39 +53,47 @@ flowchart LR
     N23 ==>|reads| N20
     N20 ==>|writes| N22
     N24["scripts/core/llm_router.py"]
-    N25["scripts/intelligence/research_engine.py"]
+    N25["scripts/intelligence/opportunity_scorer.py"]
     N26(["data/ledgers/market_signals.json"])
     N26 ==>|reads| N25
-    N25 ==>|writes| N26
-    N27(["latest_research.md"])
+    N27(["data/ledgers/opportunity_ledger.json"])
+    N27 ==>|reads| N25
+    N28(["data/ledgers/opportunity_seeds.json"])
+    N28 ==>|reads| N25
+    N29(["validated_demand.json"])
+    N29 ==>|reads| N25
     N25 ==>|writes| N27
+    N30["scripts/intelligence/research_engine.py"]
+    N26 ==>|reads| N30
+    N30 ==>|writes| N26
+    N31(["latest_research.md"])
+    N30 ==>|writes| N31
     N7 -.->|imports| N21
-    N28(["template.html"])
-    N7 ==>|writes| N28
+    N32(["template.html"])
+    N7 ==>|writes| N32
     N10 -.->|imports| N21
-    N29(["reel_metadata.json"])
-    N10 ==>|writes| N29
-    N10 ==>|writes| N28
-    N29 ==>|reads| N11
-    N11 ==>|writes| N29
+    N33(["reel_metadata.json"])
+    N10 ==>|writes| N33
+    N10 ==>|writes| N32
+    N33 ==>|reads| N11
+    N11 ==>|writes| N33
     N3 -.->|imports| N21
     N2 -.->|imports| N21
-    N30(["posted_history.json"])
-    N30 ==>|reads| N2
-    N31(["latest_blogger.md"])
-    N2 ==>|writes| N31
-    N2 ==>|writes| N30
-    N32(["tools/registry.json"])
-    N32 ==>|reads| N15
-    N33(["validated_demand.json"])
-    N15 ==>|writes| N33
-    N34["scripts/traffic/guardrails.py"]
-    N16 -.->|imports| N34
-    N35(["sitemap.xml"])
-    N35 ==>|reads| N16
-    N33 ==>|reads| N16
-    N36(["robots.txt"])
-    N16 ==>|writes| N36
+    N34(["posted_history.json"])
+    N34 ==>|reads| N2
+    N35(["latest_blogger.md"])
+    N2 ==>|writes| N35
+    N2 ==>|writes| N34
+    N36(["tools/registry.json"])
+    N36 ==>|reads| N15
+    N15 ==>|writes| N29
+    N37["scripts/traffic/guardrails.py"]
+    N16 -.->|imports| N37
+    N38(["sitemap.xml"])
+    N38 ==>|reads| N16
+    N29 ==>|reads| N16
+    N39(["robots.txt"])
+    N16 ==>|writes| N39
     N17 ==>|writes| N23
 ```
 
@@ -117,6 +125,7 @@ flowchart LR
 | `scripts/config.py` | 2026-10-02 | 2026-12-13 12:50 | 10 | Update config.py |
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:38 | 6 | Update generate_repo_map.py |
 | `scripts/core/llm_router.py` | 2026-12-13 | 2026-12-13 12:45 | 1 | Create llm_router.py |
+| `scripts/intelligence/opportunity_scorer.py` | 2026-12-13 | 2026-12-13 12:58 | 1 | Create opportunity_scorer.py |
 | `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 12:53 | 2 | Rename intelligence/research_engine.py to scripts/intel… |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
@@ -153,6 +162,13 @@ flowchart LR
 - **External APIs:** `openrouter.ai, samsivaji1297-byte.github.io`
 - **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY`
 - **Signatures:** `now_aedt(), now_aedt_iso(), today_aedt_str(), _empty_provider_stats(), _empty_telemetry(date_str), load_telemetry(path), save_telemetry(data, path), record_telemetry(), openrouter_remaining_today(path), parse_json_response(text), _call_gemini(system_prompt, user_prompt, json_mode, temperature, max_tokens), _call_groq(system_prompt, user_prompt, json_mode, temperature, max_tokens)` ...
+
+### `scripts/intelligence/opportunity_scorer.py` (609 lines)
+- **Purpose (docstring):** Division 01 — 11-Factor Opportunity Scoring & Velocity Engine.
+- **Imports:** `__future__, core.llm_router, datetime, json, math, pathlib, re, sys, typing, urllib.parse`
+- **Inputs (Reads):** `data/ledgers/market_signals.json, data/ledgers/opportunity_ledger.json, data/ledgers/opportunity_seeds.json, validated_demand.json`
+- **Outputs (Writes):** `data/ledgers/opportunity_ledger.json`
+- **Signatures:** `now_aedt_iso(), _slugify(text), _read_json_safe(path), _clamp_10(value), _extract_slug_from_url(url_or_path), _build_gsc_slug_lookup(vd), _extract_candidates(), _deterministic_demand_score(cand), _heuristic_factor_baseline(cand), _enrich_batch_with_llm(batch), _determine_routing(score, factors, fit), score_opportunities()`
 
 ### `scripts/intelligence/research_engine.py` (507 lines)
 - **Purpose (docstring):** Division 01 — Live-Query Web Intelligence Collector.
