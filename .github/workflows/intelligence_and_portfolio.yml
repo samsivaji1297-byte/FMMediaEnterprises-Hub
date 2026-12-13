@@ -1,0 +1,55 @@
+name: Intelligence Scorer & Asset Portfolio
+
+on:
+  schedule:
+    - cron: "30 15 * * *" # 02:30 AEDT (UTC+11)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sovereign-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install minimal dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-genai groq google-api-python-client google-auth
+
+      - name: Run Division 01 — Opportunity Scorer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python scripts/intelligence/opportunity_scorer.py
+
+      - name: Run Division 04 — Portfolio Sync
+        env:
+          GSC_CREDENTIALS_JSON: ${{ secrets.GSC_CREDENTIALS_JSON }}
+          GSC_SITE_URL: ${{ secrets.GSC_SITE_URL }}
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: |
+          python scripts/portfolio/sync_portfolio.py
+
+      - name: Commit updated Sovereign ledgers
+        run: |
+          if [ -n "$(git status --porcelain data/ledgers/)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/ledgers/*.json
+            git commit -m "chore(sovereign): sync opportunity, portfolio & telemetry ledgers [skip ci]"
+            git pull --rebase origin "${{ github.ref_name }}"
+            git push
+          else
+            echo "No Sovereign ledger changes to commit."
+          fi
