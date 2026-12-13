@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-12T23:03:51.500719+00:00",
+  "generated_at_utc": "2026-12-13T01:44:50.590794+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
   "product_focus": "Replacing unreliable motivation with one protected daily 90-minute block.",
   "theme": "protocol",
-  "design_id": "split_verdict",
+  "design_id": "obsidian_kinetic",
   "cta_mode": "bio",
   "angle_id": "proto_motivation_trap",
   "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.79,
-  "duration": 19.79,
+  "duration_sec": 20.99,
+  "duration": 20.99,
   "fps": 30,
   "script": {
-    "hookText": "Your motivation keeps vanishing before you start.",
-    "lockInText": "If you rely on motivation, you'll never finish that project.",
-    "point1": "Reserve a single 90\u2011minute slot, no excuses.",
-    "point2": "Turn off notifications, focus on your top priority.",
-    "point3": "Track every day in the identity tracker.",
-    "takeawayText": "Share this with someone who still waits for motivation; lock 90 minutes daily.",
+    "hookText": "You keep missing goals because you wait for motivation.",
+    "lockInText": "Motivation vanishes by Wednesday, so lock in a daily 90-minute focus.",
+    "point1": "Block the first 90 minutes before distractions creep in.",
+    "point2": "Close all tabs, focus on one high-impact task.",
+    "point3": "Record each completed block in the 30-day tracker.",
+    "takeawayText": "Send this to anyone stuck in the motivation trap: log 90 minutes daily.",
     "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
