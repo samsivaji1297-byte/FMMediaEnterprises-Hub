@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "timezone": "AEDT (UTC+11)",
+  "last_updated_aedt": null,
+  "reserve_target_pct": "30.00",
+  "max_single_asset_concentration_pct": "50.00",
+  "allocations": [],
+  "scenarios": []
+}
