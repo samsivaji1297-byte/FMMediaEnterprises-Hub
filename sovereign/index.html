@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT SOVEREIGN — Central Command Centre</title>
+  <style>
+    :root {
+      --bg: #0B0D11;
+      --surface: #12151C;
+      --surface-elevated: #171B24;
+      --border: #1E2430;
+      --text: #E5E7EB;
+      --muted: #8B94A7;
+      --blue: #3B82F6;
+      --blue-dim: rgba(59, 130, 246, 0.14);
+      --gold: #FFD700;
+      --gold-dim: rgba(255, 215, 0, 0.12);
+      --green: #10B981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --amber: #F59E0B;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --purple: #A78BFA;
+      --purple-dim: rgba(167, 139, 250, 0.14);
+      --red: #EF4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+    .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(18, 21, 28, 0.94);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .container { max-width: 1380px; margin: 0 auto; padding: 0 20px; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 0;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--blue);
+      box-shadow: 0 0 10px var(--blue);
+    }
+    .brand h1 { font-size: 15px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .brand small { display: block; color: var(--muted); font-size: 11px; letter-spacing: 0.04em; }
+
+    .header-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 600; letter-spacing: 0.04em;
+      padding: 5px 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .pill-autonomy {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: var(--blue-dim);
+      color: #93C5FD;
+    }
+    .pill-aedt { color: var(--muted); font-family: var(--mono); }
+
+    nav.tabs {
+      display: flex; gap: 4px; overflow-x: auto;
+      border-top: 1px solid var(--border);
+      padding: 6px 0 0;
+    }
+    .tab-btn {
+      background: transparent; border: none; color: var(--muted);
+      font-size: 13px; font-weight: 600; padding: 10px 14px;
+      cursor: pointer; border-bottom: 2px solid transparent;
+      white-space: nowrap; transition: color 0.15s, border-color 0.15s;
+    }
+    .tab-btn:hover { color: var(--text); }
+    .tab-btn.active { color: var(--blue); border-bottom-color: var(--blue); }
+
+    main { padding: 22px 0 48px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .kpi-label {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
+      color: var(--muted); margin-bottom: 8px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .kpi-value { font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); }
+
+    .badge {
+      display: inline-flex; align-items: center;
+      font-family: var(--mono); font-size: 10px; font-weight: 700;
+      letter-spacing: 0.04em; padding: 2px 7px; border-radius: 4px;
+      border: 1px solid transparent; text-transform: uppercase;
+    }
+    .b-verified { color: var(--green); background: var(--green-dim); border-color: rgba(16,185,129,0.3); }
+    .b-estimate, .b-claim { color: var(--amber); background: var(--amber-dim); border-color: rgba(245,158,11,0.3); }
+    .b-ai { color: var(--purple); background: var(--purple-dim); border-color: rgba(167,139,250,0.3); }
+    .b-gold { color: var(--gold); background: var(--gold-dim); border-color: rgba(255,215,0,0.35); }
+    .b-blue { color: #93C5FD; background: var(--blue-dim); border-color: rgba(59,130,246,0.35); }
+    .b-red { color: var(--red); background: var(--red-dim); border-color: rgba(239,68,68,0.3); }
+    .b-muted { color: var(--muted); background: rgba(139,148,167,0.12); border-color: var(--border); }
+
+    .section-title {
+      font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    .div-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .div-card h3 { font-size: 14px; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 8px; }
+    .div-card p { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .div-foot { font-size: 11px; color: var(--muted); font-family: var(--mono); border-top: 1px solid var(--border); padding-top: 8px; }
+
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      margin-bottom: 14px;
+    }
+    input[type="search"], select {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 8px 12px; border-radius: 7px; font-size: 13px; outline: none;
+    }
+    input[type="search"]:focus, select:focus { border-color: var(--blue); }
+    input[type="search"] { min-width: 240px; flex: 1; max-width: 380px; }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      text-align: left; padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    th {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); background: var(--surface-elevated);
+      user-select: none;
+    }
+    th.sortable { cursor: pointer; }
+    th.sortable:hover { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: rgba(255, 255, 255, 0.02); }
+    a.link { color: #93C5FD; text-decoration: none; }
+    a.link:hover { text-decoration: underline; }
+
+    .opp-list { display: flex; flex-direction: column; gap: 12px; }
+    .opp-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; overflow: hidden;
+    }
+    .opp-head {
+      padding: 14px 16px; cursor: pointer;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .opp-head:hover { background: rgba(255, 255, 255, 0.02); }
+    .opp-title { font-size: 15px; font-weight: 600; }
+    .opp-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .opp-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .score-chip {
+      font-family: var(--mono); font-size: 16px; font-weight: 700;
+      padding: 4px 10px; border-radius: 6px;
+      border: 1px solid var(--border); background: var(--surface-elevated);
+    }
+    .opp-body {
+      display: none; border-top: 1px solid var(--border);
+      padding: 16px; background: var(--surface-elevated);
+    }
+    .opp-card.open .opp-body { display: block; }
+
+    .breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 10px 18px;
+      margin-bottom: 16px;
+    }
+    .bar-row { font-size: 12px; }
+    .bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--text); }
+    .bar-track { height: 6px; border-radius: 99px; background: #0B0D11; border: 1px solid var(--border); overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--blue); border-radius: 99px; }
+
+    .qual-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px;
+    }
+    .qual-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 12px; font-size: 12px;
+    }
+    .qual-box h4 {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between;
+    }
+    .qual-box ul { padding-left: 16px; color: var(--text); }
+    .qual-box li { margin-bottom: 4px; }
+
+    .empty-state {
+      padding: 28px; text-align: center; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 10px;
+      font-size: 13px;
+    }
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <div>
+            <h1>Project Sovereign // Command Centre</h1>
+            <small>samsivaji1297-byte/FMMediaEnterprises-Hub &middot; Epistemic Telemetry UI</small>
+          </div>
+        </div>
+        <div class="header-meta">
+          <span class="pill pill-autonomy">LEVEL 3 — Operational Autonomy</span>
+          <span class="pill pill-aedt" id="aedtClock">AEDT: --:--:--</span>
+        </div>
+      </div>
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview">Executive Overview</button>
+        <button class="tab-btn" data-tab="portfolio">Asset Portfolio (Div 04)</button>
+        <button class="tab-btn" data-tab="opportunities">Opportunity Intelligence (Div 01)</button>
+        <button class="tab-btn" data-tab="telemetry">LLM &amp; Infra Telemetry</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: EXECUTIVE OVERVIEW -->
+    <section id="tab-overview" class="tab-panel active">
+      <div class="kpi-grid" id="overviewKpis"></div>
+      <div class="section-title">
+        <span>Sovereign Division Readiness Matrix (Div 01–06)</span>
+        <span class="num" id="lastSyncBadge" style="font-size:11px;">Sync: awaiting ledger</span>
+      </div>
+      <div class="div-grid" id="divisionGrid"></div>
+      <div class="section-title">
+        <span>Live-Query Market Signal Radar</span>
+        <span class="num" id="signalsBadge" style="font-size:11px;">Signals: awaiting run</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Topic / Signal</th>
+              <th>Core Desire</th>
+              <th>Strength</th>
+              <th>Momentum</th>
+              <th>Observed Prices</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody id="signalsSummaryBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 2: ASSET PORTFOLIO -->
+    <section id="tab-portfolio" class="tab-panel">
+      <div class="controls">
+        <input type="search" id="assetSearch" placeholder="Search assets by title, slug, or category..." />
+        <select id="assetTypeFilter">
+          <option value="all">All Asset Types</option>
+          <option value="utility">Utilities (/tools/)</option>
+          <option value="wiki">Wiki (/wiki/)</option>
+          <option value="gumroad">Gumroad SKUs</option>
+        </select>
+        <select id="assetTierFilter">
+          <option value="all">All Epistemic Tiers</option>
+          <option value="VERIFIED_API">VERIFIED_API</option>
+          <option value="ESTIMATE">ESTIMATE</option>
+          <option value="SELLER_CLAIM">SELLER_CLAIM</option>
+          <option value="AI_HYPOTHESIS">AI_HYPOTHESIS</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Type</th>
+              <th class="sortable" data-sort="impressions_28d">28d Impr &#8597;</th>
+              <th class="sortable" data-sort="clicks_28d">28d Clicks &#8597;</th>
+              <th class="sortable" data-sort="revenue_aud">Revenue (AUD) &#8597;</th>
+              <th class="sortable" data-sort="operating_cost_aud">OpEx (AUD) &#8597;</th>
+              <th class="sortable" data-sort="noi_aud">NOI (AUD) &#8597;</th>
+              <th>Provenance</th>
+            </tr>
+          </thead>
+          <tbody id="portfolioBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 3: OPPORTUNITY INTELLIGENCE -->
+    <section id="tab-opportunities" class="tab-panel">
+      <div class="controls">
+        <input type="search" id="oppSearch" placeholder="Filter opportunities by keyword, desire, or category..." />
+        <select id="oppRouteFilter">
+          <option value="all">All Recommendations</option>
+          <option value="AUTO_BUILD_UTILITY">AUTO_BUILD_UTILITY (&ge;72)</option>
+          <option value="HUMAN_REVIEW_PRODUCT">HUMAN_REVIEW_PRODUCT (&ge;75)</option>
+          <option value="WATCHLIST">WATCHLIST (55–74)</option>
+          <option value="REJECT">REJECT (&lt;55)</option>
+        </select>
+      </div>
+      <div class="opp-list" id="opportunityList"></div>
+    </section>
+
+    <!-- TAB 4: LLM & INFRASTRUCTURE TELEMETRY -->
+    <section id="tab-telemetry" class="tab-panel">
+      <div class="kpi-grid" id="telemetryKpis"></div>
+      <div class="two-col">
+        <div class="card">
+          <div class="section-title"><span>Provider Daily Quotas &amp; Safety Headroom</span></div>
+          <div id="providerBars"></div>
+        </div>
+        <div class="card">
+          <div class="section-title"><span>Recent Router Calls &amp; Fallbacks</span></div>
+          <div class="table-wrap" style="border:none;">
+            <table>
+              <thead>
+                <tr><th>Time (AEDT)</th><th>Task</th><th>Provider / Model</th><th>Latency</th><th>Status</th></tr>
+              </thead>
+              <tbody id="recentCallsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <div class="section-title"><span>Active GitHub Actions Workflows (Parsed from REPO_MAP.md)</span></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Workflow</th><th>Schedule / Trigger</th><th>Executes</th><th>Secrets</th></tr>
+          </thead>
+          <tbody id="workflowsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const STATE = {
+      portfolio: null,
+      opportunities: null,
+      telemetry: null,
+      signals: null,
+      workflows: [],
+      assetSort: { key: "impressions_28d", dir: -1 },
+    };
+
+    function esc(val) {
+      return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-AU");
+    }
+
+    function fmtAud(n) {
+      return "$" + Number(n || 0).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function tierBadge(tier) {
+      const t = String(tier || "ESTIMATE").toUpperCase();
+      if (t === "VERIFIED_API") return `<span class="badge b-verified">VERIFIED_API</span>`;
+      if (t === "SELLER_CLAIM") return `<span class="badge b-claim">SELLER_CLAIM</span>`;
+      if (t === "AI_HYPOTHESIS") return `<span class="badge b-ai">AI_HYPOTHESIS</span>`;
+      return `<span class="badge b-estimate">ESTIMATE</span>`;
+    }
+
+    function routeBadge(route) {
+      const r = String(route || "WATCHLIST");
+      if (r === "HUMAN_REVIEW_PRODUCT") return `<span class="badge b-gold">${esc(r)}</span>`;
+      if (r === "AUTO_BUILD_UTILITY") return `<span class="badge b-blue">${esc(r)}</span>`;
+      if (r === "REJECT") return `<span class="badge b-red">${esc(r)}</span>`;
+      return `<span class="badge b-muted">${esc(r)}</span>`;
+    }
+
+    function updateAedtClock() {
+      const now = new Date();
+      const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+      const aedt = new Date(utcMs + 11 * 3600000);
+      const pad = (x) => String(x).padStart(2, "0");
+      const str = `${aedt.getFullYear()}-${pad(aedt.getMonth() + 1)}-${pad(aedt.getDate())} ${pad(aedt.getHours())}:${pad(aedt.getMinutes())}:${pad(aedt.getSeconds())} AEDT`;
+      document.getElementById("aedtClock").textContent = str;
+    }
+    setInterval(updateAedtClock, 1000);
+    updateAedtClock();
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    async function fetchJsonSafe(path) {
+      try {
+        const res = await fetch(path, { cache: "no-store" });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch {
+        return null;
+      }
+    }
+
+    async function fetchTextSafe(path) {
+      try {
+        const res = await fetch(path, { cache: "no-store" });
+        if (!res.ok) return "";
+        return await res.text();
+      } catch {
+        return "";
+      }
+    }
+
+    function parseRepoMapWorkflows(md) {
+      if (!md) return [];
+      const lines = md.split(/\r?\n/);
+      const rows = [];
+      let inWorkflowSection = false;
+      for (const line of lines) {
+        if (line.startsWith("## 3. GitHub Actions Workflows")) {
+          inWorkflowSection = true;
+          continue;
+        }
+        if (inWorkflowSection && line.startsWith("## ")) break;
+        if (inWorkflowSection && line.startsWith("|") && !line.includes("| Workflow |") && !line.includes("| :---")) {
+          const cols = line.split("|").slice(1, -1).map((c) => c.trim().replace(/`/g, ""));
+          if (cols.length >= 4) {
+            rows.push({ workflow: cols[0], trigger: cols[1], executes: cols[2], secrets: cols[3] });
+          }
+        }
+      }
+      return rows;
+    }
+
+    function renderOverview() {
+      const p = STATE.portfolio?.summary || {};
+      const o = STATE.opportunities?.summary || {};
+      const t = STATE.telemetry || {};
+      const s = STATE.signals || {};
+      const daily = t.daily_counts || {};
+      const orUsed = Number(daily.openrouter?.calls || 0);
+      const orLimit = Number(t.safety_guards?.openrouter_daily_limit || 20);
+      const totalCallsToday = ["gemini", "groq", "openrouter"].reduce((acc, k) => acc + Number(daily[k]?.calls || 0), 0);
+
+      document.getElementById("lastSyncBadge").textContent =
+        "Portfolio Sync: " + (STATE.portfolio?.generated_at_aedt || "Pending initial run");
+      document.getElementById("signalsBadge").textContent =
+        "Signals Tracked: " + fmtNum(s.total_signals || 0) + (s.updated_at_aedt ? ` (${s.updated_at_aedt})` : "");
+
+      const kpis = [
+        {
+          label: "Total Owned Assets",
+          val: fmtNum(p.total_assets || 0),
+          sub: `${fmtNum(p.utilities_count || 0)} tools · ${fmtNum(p.wiki_count || 0)} wiki · ${fmtNum(p.gumroad_count || 0)} SKUs`,
+          badge: tierBadge(p.total_assets ? "VERIFIED_API" : "ESTIMATE"),
+        },
+        {
+          label: "28d Organic Reach",
+          val: fmtNum(p.total_28d_impressions || 0),
+          sub: `${fmtNum(p.total_28d_clicks || 0)} verified/tracked clicks`,
+          badge: tierBadge(p.traffic_epistemic_tier || "ESTIMATE"),
+        },
+        {
+          label: "Monthly Net Income (AUD)",
+          val: fmtAud(p.net_operating_income_aud || 0),
+          sub: `Gross ${fmtAud(p.gross_revenue_aud || 0)} − OpEx ${fmtAud(p.operating_cost_aud || 0)}`,
+          badge: tierBadge(p.financial_epistemic_tier || "ESTIMATE"),
+        },
+        {
+          label: "Top Opportunity Score",
+          val: o.top_opportunity_score ? `${Number(o.top_opportunity_score).toFixed(1)} / 100` : "—",
+          sub: o.top_opportunity_title ? esc(o.top_opportunity_title) : "Run opportunity_scorer.py",
+          badge: `<span class="badge b-gold">11-FACTOR</span>`,
+        },
+        {
+          label: "LLM Router Health",
+          val: `${totalCallsToday} calls`,
+          sub: `OpenRouter guard: ${orUsed}/${orLimit} RPD used`,
+          badge: orUsed < orLimit ? `<span class="badge b-verified">NOMINAL</span>` : `<span class="badge b-red">OR GUARD HIT</span>`,
+        },
+      ];
+
+      document.getElementById("overviewKpis").innerHTML = kpis
+        .map(
+          (k) => `
+          <div class="card">
+            <div class="kpi-label"><span>${esc(k.label)}</span>${k.badge}</div>
+            <div class="kpi-value num">${k.val}</div>
+            <div class="kpi-sub">${k.sub}</div>
+          </div>`
+        )
+        .join("");
+
+      const rc = o.routing_counts || {};
+      const divisions = [
+        {
+          name: "01. Intelligence Engine",
+          status: STATE.opportunities ? "ACTIVE" : "READY",
+          badge: STATE.opportunities ? "b-verified" : "b-blue",
+          desc: "Live-query market radar + 11-factor opportunity scoring & velocity tracking.",
+          foot: `${fmtNum(o.total_evaluated || 0)} scored · ${fmtNum(rc.AUTO_BUILD_UTILITY || 0)} auto-build · ${fmtNum(rc.HUMAN_REVIEW_PRODUCT || 0)} human review`,
+        },
+        {
+          name: "02. Production Engine",
+          status: "ACTIVE",
+          badge: "b-verified",
+          desc: "Programmatic utility & wiki compilers plus IG Reel/Carousel synthesis engines.",
+          foot: `${fmtNum(p.utilities_count || 0)} utilities + ${fmtNum(p.wiki_count || 0)} wiki pages live`,
+        },
+        {
+          name: "03. Distribution Engine",
+          status: "ACTIVE",
+          badge: "b-verified",
+          desc: "Automated Blogger, Dev.to syndication, Instagram Reels & Carousels.",
+          foot: `${STATE.workflows.length || 9} workflows mapped in REPO_MAP.md`,
+        },
+        {
+          name: "04. Asset Ownership",
+          status: STATE.portfolio ? "ACTIVE" : "READY",
+          badge: STATE.portfolio ? "b-verified" : "b-blue",
+          desc: "Unified inventory & P&L ledger across /tools/, /wiki/, and Gumroad SKUs.",
+          foot: `NOI: ${fmtAud(p.net_operating_income_aud || 0)} · OpEx baseline $0.00`,
+        },
+        {
+          name: "05. Acquisition Intelligence",
+          status: "PHASE 2",
+          badge: "b-muted",
+          desc: "Seller-claim vs verified-metric underwriting with hard human-only approval gate.",
+          foot: "Target: scripts/acquisition/deal_evaluator.py",
+        },
+        {
+          name: "06. Capital Allocation",
+          status: "PHASE 3",
+          badge: "b-muted",
+          desc: "Deterministic cash-flow & reinvestment allocation reading asset_portfolio.json.",
+          foot: "Target: scripts/capital/allocator.py",
+        },
+      ];
+
+      document.getElementById("divisionGrid").innerHTML = divisions
+        .map(
+          (d) => `
+          <div class="card div-card">
+            <h3><span>${esc(d.name)}</span><span class="badge ${d.badge}">${esc(d.status)}</span></h3>
+            <p>${esc(d.desc)}</p>
+            <div class="div-foot">${esc(d.foot)}</div>
+          </div>`
+        )
+        .join("");
+
+      const sigEntries = Object.values(s.signals || {});
+      sigEntries.sort((a, b) => Number(b.signal_strength || 0) - Number(a.signal_strength || 0));
+      document.getElementById("signalsSummaryBody").innerHTML = sigEntries.length
+        ? sigEntries.slice(0, 12).map((sig) => {
+            const bi = sig.buyer_intelligence || {};
+            const delta = Number(sig.momentum_delta || 0);
+            const deltaStr = delta === 0 ? "0.00" : (delta > 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
+            const prices = (sig.observed_prices || []).length
+              ? sig.observed_prices.map((x) => "$" + x).slice(0, 4).join(", ")
+              : `Anchor $${bi.price_band?.suggested_anchor_aud || 29}`;
+            return `
+              <tr>
+                <td>
+                  <strong>${esc(sig.topic)}</strong>
+                  <div style="font-size:11px;color:var(--muted);">Obs #${fmtNum(sig.observation_count || 1)} &middot; Autocomplete: ${fmtNum(sig.autocomplete_count || 0)} &middot; Reddit: ${fmtNum(sig.forum_result_count || 0)}</div>
+                </td>
+                <td><span class="badge b-blue">${esc(bi.core_human_desire || "CONTROL_AGENCY")}</span></td>
+                <td class="num">${Number(sig.signal_strength || 0).toFixed(2)} / 10</td>
+                <td class="num" style="color:${delta > 0 ? "var(--green)" : delta < 0 ? "var(--red)" : "var(--muted)"};">${deltaStr}</td>
+                <td class="num" style="font-size:12px;">${esc(prices)}</td>
+                <td>${tierBadge(sig.signal_epistemic_tier || "ESTIMATE")}</td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No live-query signals collected yet. Run <code>python scripts/intelligence/research_engine.py</code>.</td></tr>`;
+    }
+
+    function renderPortfolio() {
+      const tbody = document.getElementById("portfolioBody");
+      const assets = STATE.portfolio?.assets;
+      if (!assets || !assets.length) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No asset ledger found at <code>../data/ledgers/asset_portfolio.json</code>. Run <code>python scripts/portfolio/sync_portfolio.py</code> or trigger <code>sovereign_sync.yml</code>.</div></td></tr>`;
+        return;
+      }
+
+      const q = document.getElementById("assetSearch").value.trim().toLowerCase();
+      const typeF = document.getElementById("assetTypeFilter").value;
+      const tierF = document.getElementById("assetTierFilter").value;
+
+      const filtered = assets.filter((a) => {
+        if (typeF !== "all" && a.asset_type !== typeF) return false;
+        const primaryTier = a.asset_type === "gumroad" ? a.financial_epistemic_tier : a.traffic_epistemic_tier;
+        if (tierF !== "all" && primaryTier !== tierF && a.financial_epistemic_tier !== tierF) return false;
+        if (q) {
+          const hay = `${a.title} ${a.slug} ${a.category} ${a.bridge_offer || ""}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const { key, dir } = STATE.assetSort;
+      filtered.sort((a, b) => ((Number(a[key]) || 0) - (Number(b[key]) || 0)) * dir);
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No assets match the current filter.</div></td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered
+        .map((a) => {
+          const provTier = a.asset_type === "gumroad" ? a.financial_epistemic_tier : a.traffic_epistemic_tier;
+          const posStr = Number(a.gsc_position || 0) > 0 ? ` &middot; Pos ${Number(a.gsc_position).toFixed(1)}` : "";
+          const bridgeStr = a.bridge_offer ? ` &middot; Bridge: ${esc(a.bridge_offer)}` : "";
+          const clusters = (a.cluster_links || []).length
+            ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">Cluster: ${esc(a.cluster_links.slice(0, 3).join(", "))}</div>`
+            : "";
+          return `
+            <tr>
+              <td>
+                <a class="link" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
+                <div style="font-size:11px;color:var(--muted);">${esc(a.category)} &middot; <span class="num">${esc(a.slug)}</span>${posStr}${bridgeStr}</div>
+                ${clusters}
+              </td>
+              <td><span class="badge b-blue">${esc(a.asset_type)}</span></td>
+              <td class="num">${fmtNum(a.impressions_28d)}</td>
+              <td class="num">${fmtNum(a.clicks_28d)}</td>
+              <td class="num">${fmtAud(a.revenue_aud)}</td>
+              <td class="num">${fmtAud(a.operating_cost_aud)}</td>
+              <td class="num" style="font-weight:600;color:${Number(a.noi_aud) > 0 ? "var(--green)" : "var(--text)"};">${fmtAud(a.noi_aud)}</td>
+              <td>${tierBadge(provTier)}</td>
+            </tr>`;
+        })
+        .join("");
+    }
+
+    function renderOpportunities() {
+      const container = document.getElementById("opportunityList");
+      const items = STATE.opportunities?.opportunities;
+      if (!items || !items.length) {
+        container.innerHTML = `<div class="empty-state">No opportunity ledger found at <code>../data/ledgers/opportunity_ledger.json</code>. Run <code>python scripts/intelligence/opportunity_scorer.py</code>.</div>`;
+        return;
+      }
+
+      const q = document.getElementById("oppSearch").value.trim().toLowerCase();
+      const rf = document.getElementById("oppRouteFilter").value;
+
+      const filtered = items.filter((o) => {
+        if (rf !== "all" && o.routing_recommendation !== rf) return false;
+        if (q) {
+          const desire = o.buyer_intelligence?.core_human_desire || "";
+          if (!`${o.title} ${o.slug} ${o.category} ${desire}`.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-state">No opportunities match the active filter.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((o, idx) => {
+          const tel = o.telemetry || {};
+          const qual = o.qualitative_analysis || {};
+          const rev = qual.revenue_scenarios || {};
+          const breakdown = o.criteria_breakdown || {};
+          const bi = o.buyer_intelligence || null;
+          const delta = Number(o.score_delta || 0);
+          const deltaTag = delta !== 0
+            ? `<span class="badge ${delta > 0 ? "b-verified" : "b-red"}">${delta > 0 ? "+" : ""}${delta.toFixed(1)}</span>`
+            : "";
+
+          const scoreColor =
+            o.opportunity_score >= 75 ? "var(--gold)" : o.opportunity_score >= 72 ? "var(--blue)" : "var(--text)";
+
+          const barsHtml = Object.entries(breakdown)
+            .map(([crit, info]) => {
+              const pct = Math.min(100, Math.max(0, Number(info.score || 0) * 10));
+              return `
+                <div class="bar-row">
+                  <div class="bar-label">
+                    <span>${esc(crit.replace(/_/g, " "))} <span style="color:var(--muted);">(${info.weight_pct}%)</span></span>
+                    <span class="num">${Number(info.score || 0).toFixed(1)}/10 &nbsp;${tierBadge(info.epistemic_tier)}</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%;"></div></div>
+                </div>`;
+            })
+            .join("");
+
+          const risksHtml = (qual.principal_risks || []).map((r) => `<li>${esc(r)}</li>`).join("");
+          const buyerIntelHtml = bi
+            ? `
+              <div class="qual-box">
+                <h4><span>Buyer Psychology (${esc(bi.core_human_desire || "CONTROL_AGENCY")})</span>${tierBadge(bi.epistemic_tier || "AI_HYPOTHESIS")}</h4>
+                <ul>${(bi.buyer_pain_triggers || []).map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+                ${(bi.exact_buyer_language || []).length ? `<div style="margin-top:8px;color:var(--muted);font-size:11px;">Language: ${esc(bi.exact_buyer_language.join(" · "))}</div>` : ""}
+              </div>`
+            : "";
+
+          return `
+            <div class="opp-card${idx === 0 ? " open" : ""}">
+              <div class="opp-head" onclick="this.parentElement.classList.toggle('open')">
+                <div>
+                  <div class="opp-title">${esc(o.title)}</div>
+                  <div class="opp-meta">
+                    ${esc(o.category)} &middot; Source: <span class="num">${esc(o.source)}</span> &middot;
+                    GSC 28d: <span class="num">${fmtNum(tel.gsc_impressions_28d)} impr / ${fmtNum(tel.gsc_clicks_28d)} clicks</span> &middot;
+                    Autocomplete: <span class="num">${fmtNum(tel.autocomplete_hits)}</span>
+                  </div>
+                </div>
+                <div class="opp-right">
+                  ${deltaTag}
+                  ${tierBadge(o.epistemic_tier)}
+                  ${routeBadge(o.routing_recommendation)}
+                  <div class="score-chip" style="color:${scoreColor};">${Number(o.opportunity_score).toFixed(1)}</div>
+                </div>
+              </div>
+              <div class="opp-body">
+                <div class="breakdown-grid">${barsHtml}</div>
+                <div class="qual-grid">
+                  ${buyerIntelHtml}
+                  <div class="qual-box">
+                    <h4><span>Principal Risks</span>${tierBadge(qual.epistemic_tier || "AI_HYPOTHESIS")}</h4>
+                    <ul>${risksHtml}</ul>
+                  </div>
+                  <div class="qual-box">
+                    <h4><span>Monthly Revenue Scenarios (AUD)</span>${tierBadge(rev.epistemic_tier || "AI_HYPOTHESIS")}</h4>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Bear:</span><strong>${fmtAud(rev.bear_monthly_aud)}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Base:</span><strong>${fmtAud(rev.base_monthly_aud)}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;"><span>Bull:</span><strong>${fmtAud(rev.bull_monthly_aud)}</strong></div>
+                  </div>
+                  <div class="qual-box">
+                    <h4><span>Recommended Next Action</span>${tierBadge(qual.epistemic_tier || "AI_HYPOTHESIS")}</h4>
+                    <p style="color:var(--text);">${esc(qual.recommended_next_action || "")}</p>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function renderTelemetry() {
+      const t = STATE.telemetry;
+      const daily = t?.daily_counts || {};
+      const lifetime = t?.lifetime_counts || {};
+      const orLimit = Number(t?.safety_guards?.openrouter_daily_limit || 20);
+      const orUsed = Number(daily.openrouter?.calls || 0);
+
+      document.getElementById("telemetryKpis").innerHTML = [
+        { label: "Active Telemetry Date", val: esc(t?.current_date_aedt || "—"), sub: "Resets 00:00 AEDT (UTC+11)" },
+        { label: "Gemini Calls Today", val: fmtNum(daily.gemini?.calls || 0), sub: `Lifetime: ${fmtNum(lifetime.gemini?.calls || 0)} (${fmtNum(lifetime.gemini?.errors || 0)} err)` },
+        { label: "Groq Calls Today", val: fmtNum(daily.groq?.calls || 0), sub: `Lifetime: ${fmtNum(lifetime.groq?.calls || 0)} (${fmtNum(lifetime.groq?.errors || 0)} err)` },
+        { label: "OpenRouter Headroom", val: `${Math.max(0, orLimit - orUsed)} / ${orLimit}`, sub: `Hard free ceiling: 50 RPD` },
+      ]
+        .map(
+          (k) => `
+          <div class="card">
+            <div class="kpi-label"><span>${k.label}</span>${tierBadge("VERIFIED_API")}</div>
+            <div class="kpi-value num">${k.val}</div>
+            <div class="kpi-sub">${k.sub}</div>
+          </div>`
+        )
+        .join("");
+
+      const providers = [
+        { key: "gemini", label: "Tier 1 — Google Gemini", limit: 250, color: "var(--blue)" },
+        { key: "groq", label: "Tier 2 — Groq", limit: 500, color: "var(--green)" },
+        { key: "openrouter", label: "Tier 3 — OpenRouter (openrouter/free)", limit: orLimit, color: "var(--gold)" },
+      ];
+      document.getElementById("providerBars").innerHTML = providers
+        .map((p) => {
+          const d = daily[p.key] || { calls: 0, success: 0, errors: 0 };
+          const pct = Math.min(100, (Number(d.calls || 0) / p.limit) * 100);
+          return `
+            <div class="bar-row" style="margin-bottom:14px;">
+              <div class="bar-label">
+                <span>${esc(p.label)}</span>
+                <span class="num">${fmtNum(d.calls)} calls (${fmtNum(d.success)} ok / ${fmtNum(d.errors)} err)</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${p.color};"></div></div>
+            </div>`;
+        })
+        .join("");
+
+      const calls = (t?.recent_calls || []).slice().reverse().slice(0, 20);
+      document.getElementById("recentCallsBody").innerHTML = calls.length
+        ? calls
+            .map(
+              (c) => `
+              <tr>
+                <td class="num" style="font-size:11px;">${esc((c.timestamp_aedt || "").replace("T", " ").slice(0, 19))}</td>
+                <td>${esc(c.task_name)}</td>
+                <td class="num" style="font-size:11px;">${esc(c.provider)} / ${esc(c.model)}${c.fallback_from ? ` <span class="badge b-claim">from ${esc(c.fallback_from)}</span>` : ""}</td>
+                <td class="num">${fmtNum(c.latency_ms)} ms</td>
+                <td>${c.status === "success" ? `<span class="badge b-verified">OK</span>` : `<span class="badge b-red">ERR</span>`}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="5" style="color:var(--muted);text-align:center;">No LLM router telemetry recorded yet.</td></tr>`;
+
+      document.getElementById("workflowsBody").innerHTML = STATE.workflows.length
+        ? STATE.workflows
+            .map(
+              (w) => `
+              <tr>
+                <td class="num" style="font-size:12px;">${esc(w.workflow)}</td>
+                <td class="num" style="font-size:12px;">${esc(w.trigger)}</td>
+                <td class="num" style="font-size:12px;">${esc(w.executes)}</td>
+                <td class="num" style="font-size:11px;color:var(--muted);">${esc(w.secrets)}</td>
+              </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Could not load ../REPO_MAP.md workflow inventory.</td></tr>`;
+    }
+
+    document.getElementById("assetSearch").addEventListener("input", renderPortfolio);
+    document.getElementById("assetTypeFilter").addEventListener("change", renderPortfolio);
+    document.getElementById("assetTierFilter").addEventListener("change", renderPortfolio);
+    document.getElementById("oppSearch").addEventListener("input", renderOpportunities);
+    document.getElementById("oppRouteFilter").addEventListener("change", renderOpportunities);
+
+    document.querySelectorAll("th.sortable").forEach((th) => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (STATE.assetSort.key === key) {
+          STATE.assetSort.dir *= -1;
+        } else {
+          STATE.assetSort = { key, dir: -1 };
+        }
+        renderPortfolio();
+      });
+    });
+
+    async function init() {
+      const [portfolio, opportunities, telemetry, signals, repoMapMd] = await Promise.all([
+        fetchJsonSafe("../data/ledgers/asset_portfolio.json"),
+        fetchJsonSafe("../data/ledgers/opportunity_ledger.json"),
+        fetchJsonSafe("../data/ledgers/llm_telemetry.json"),
+        fetchJsonSafe("../data/ledgers/market_signals.json"),
+        fetchTextSafe("../REPO_MAP.md"),
+      ]);
+      STATE.portfolio = portfolio;
+      STATE.opportunities = opportunities;
+      STATE.telemetry = telemetry;
+      STATE.signals = signals;
+      STATE.workflows = parseRepoMapWorkflows(repoMapMd);
+
+      renderOverview();
+      renderPortfolio();
+      renderOpportunities();
+      renderTelemetry();
+    }
+
+    init();
+  </script>
+</body>
+</html>
