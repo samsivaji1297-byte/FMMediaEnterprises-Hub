@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-13 12:59 AEDT` | **9** Workflows | **16** Python Scripts (`10,865` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-13 13:10 AEDT` | **10** Workflows | **17** Python Scripts (`11,485` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,7 +7,6 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Health & Broken-Reference Audit
-- [!] **Missing Workflow Script Target:** `.github/workflows/research_pipeline.yml` executes `research_engine.py` (not found in repo)
 - **Pages Not Linked in Root `index.html` (52):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+42 more)
 
 ## 2. End-to-End Execution & Data Flow
@@ -20,81 +19,90 @@ flowchart LR
     N3["scripts/publishing/publish_to_blogger.py"]
     N1 --> N3
     N4["download_reel.yml<br/>(manual)"]
-    N5["openrouter-test.yml<br/>(manual)"]
-    N6["publishinstagramcarouselengine.yml<br/>(cron(23 */2 * * *), manual)"]
-    N7["scripts/media/generate_carousel.py"]
-    N6 --> N7
-    N8["scripts/media/publish_carousel.py"]
-    N6 --> N8
-    N9["publishinstagramreelengine.yml<br/>(cron(41 * * * *), manual)"]
-    N10["scripts/media/generate_reel.py"]
+    N5["intelligence_and_portfolio.yml<br/>(cron(30 15 * * *), manual)"]
+    N6["scripts/intelligence/opportunity_scorer.py"]
+    N5 --> N6
+    N7["scripts/portfolio/sync_portfolio.py"]
+    N5 --> N7
+    N8["openrouter-test.yml<br/>(manual)"]
+    N9["publishinstagramcarouselengine.yml<br/>(cron(23 */2 * * *), manual)"]
+    N10["scripts/media/generate_carousel.py"]
     N9 --> N10
-    N11["scripts/media/publish_reel.py"]
+    N11["scripts/media/publish_carousel.py"]
     N9 --> N11
-    N12["research_pipeline.yml<br/>(cron(0 9 * * *), manual)"]
-    N13["research_engine.py"]
+    N12["publishinstagramreelengine.yml<br/>(cron(41 * * * *), manual)"]
+    N13["scripts/media/generate_reel.py"]
     N12 --> N13
-    N14["traffic_harvester.yml<br/>(cron(0 2 * * *), manual)"]
-    N15["scripts/traffic/demand_harvester.py"]
-    N14 --> N15
-    N16["scripts/traffic/matrix_compiler.py"]
-    N14 --> N16
-    N17["scripts/traffic/wiki_compiler.py"]
-    N14 --> N17
-    N18["scripts/traffic/syndicator.py"]
-    N14 --> N18
-    N19["update_repo_map.yml<br/>(manual, push)"]
-    N20["scripts/core/generate_repo_map.py"]
-    N19 --> N20
-    N21["scripts/config.py"]
-    N22(["REPO_MAP.md"])
-    N22 ==>|reads| N20
-    N23(["index.html"])
-    N23 ==>|reads| N20
-    N20 ==>|writes| N22
-    N24["scripts/core/llm_router.py"]
-    N25["scripts/intelligence/opportunity_scorer.py"]
-    N26(["data/ledgers/market_signals.json"])
-    N26 ==>|reads| N25
-    N27(["data/ledgers/opportunity_ledger.json"])
-    N27 ==>|reads| N25
-    N28(["data/ledgers/opportunity_seeds.json"])
-    N28 ==>|reads| N25
-    N29(["validated_demand.json"])
-    N29 ==>|reads| N25
-    N25 ==>|writes| N27
-    N30["scripts/intelligence/research_engine.py"]
-    N26 ==>|reads| N30
-    N30 ==>|writes| N26
-    N31(["latest_research.md"])
-    N30 ==>|writes| N31
-    N7 -.->|imports| N21
-    N32(["template.html"])
-    N7 ==>|writes| N32
-    N10 -.->|imports| N21
-    N33(["reel_metadata.json"])
+    N14["scripts/media/publish_reel.py"]
+    N12 --> N14
+    N15["research_pipeline.yml<br/>(cron(0 9 * * *), manual)"]
+    N16["scripts/intelligence/research_engine.py"]
+    N15 --> N16
+    N17["traffic_harvester.yml<br/>(cron(0 2 * * *), manual)"]
+    N18["scripts/traffic/demand_harvester.py"]
+    N17 --> N18
+    N19["scripts/traffic/matrix_compiler.py"]
+    N17 --> N19
+    N20["scripts/traffic/wiki_compiler.py"]
+    N17 --> N20
+    N21["scripts/traffic/syndicator.py"]
+    N17 --> N21
+    N22["update_repo_map.yml<br/>(manual, push)"]
+    N23["scripts/core/generate_repo_map.py"]
+    N22 --> N23
+    N24["scripts/config.py"]
+    N25(["REPO_MAP.md"])
+    N25 ==>|reads| N23
+    N26(["index.html"])
+    N26 ==>|reads| N23
+    N23 ==>|writes| N25
+    N27["scripts/core/llm_router.py"]
+    N28(["data/ledgers/market_signals.json"])
+    N28 ==>|reads| N6
+    N29(["data/ledgers/opportunity_ledger.json"])
+    N29 ==>|reads| N6
+    N30(["data/ledgers/opportunity_seeds.json"])
+    N30 ==>|reads| N6
+    N31(["validated_demand.json"])
+    N31 ==>|reads| N6
+    N6 ==>|writes| N29
+    N28 ==>|reads| N16
+    N16 ==>|writes| N28
+    N32(["latest_research.md"])
+    N16 ==>|writes| N32
+    N10 -.->|imports| N24
+    N33(["template.html"])
     N10 ==>|writes| N33
-    N10 ==>|writes| N32
-    N33 ==>|reads| N11
-    N11 ==>|writes| N33
-    N3 -.->|imports| N21
-    N2 -.->|imports| N21
-    N34(["posted_history.json"])
-    N34 ==>|reads| N2
-    N35(["latest_blogger.md"])
-    N2 ==>|writes| N35
-    N2 ==>|writes| N34
+    N13 -.->|imports| N24
+    N34(["reel_metadata.json"])
+    N13 ==>|writes| N34
+    N13 ==>|writes| N33
+    N34 ==>|reads| N14
+    N14 ==>|writes| N34
+    N35(["data/ledgers/asset_portfolio.json"])
+    N35 ==>|reads| N7
+    N26 ==>|reads| N7
     N36(["tools/registry.json"])
-    N36 ==>|reads| N15
-    N15 ==>|writes| N29
-    N37["scripts/traffic/guardrails.py"]
-    N16 -.->|imports| N37
-    N38(["sitemap.xml"])
-    N38 ==>|reads| N16
-    N29 ==>|reads| N16
-    N39(["robots.txt"])
-    N16 ==>|writes| N39
-    N17 ==>|writes| N23
+    N36 ==>|reads| N7
+    N31 ==>|reads| N7
+    N7 ==>|writes| N35
+    N3 -.->|imports| N24
+    N2 -.->|imports| N24
+    N37(["posted_history.json"])
+    N37 ==>|reads| N2
+    N38(["latest_blogger.md"])
+    N2 ==>|writes| N38
+    N2 ==>|writes| N37
+    N36 ==>|reads| N18
+    N18 ==>|writes| N31
+    N39["scripts/traffic/guardrails.py"]
+    N19 -.->|imports| N39
+    N40(["sitemap.xml"])
+    N40 ==>|reads| N19
+    N31 ==>|reads| N19
+    N41(["robots.txt"])
+    N19 ==>|writes| N41
+    N20 ==>|writes| N26
 ```
 
 ## 3. GitHub Actions Workflows (`.github/workflows/`)
@@ -103,10 +111,11 @@ flowchart LR
 | `.github/workflows/arepo-inventory.yml` | cron(0 21 * * *), manual | *(shell/inline)* | — |
 | `.github/workflows/blogger_pipeline.yml` | cron(15 22 * * *, 15 10 * * *), manual | `scripts/publishing/stage_and_transform.py`, `scripts/publishing/publish_to_blogger.py` | `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN`, `GEMINI_API_KEY`, `GROQ_API_KEY` |
 | `.github/workflows/download_reel.yml` | manual | *(shell/inline)* | — |
+| `.github/workflows/intelligence_and_portfolio.yml` | cron(30 15 * * *), manual | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL`, `GUMROAD_ACCESS_TOKEN`, `OPENROUTER_API_KEY` |
 | `.github/workflows/openrouter-test.yml` | manual | *(shell/inline)* | `OPENROUTER_API_KEY` |
 | `.github/workflows/publishinstagramcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/publishinstagramreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
-| `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `research_engine.py` | — |
+| `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `scripts/intelligence/research_engine.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` |
 | `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
 | `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | `OPENROUTER_API_KEY` |
 
@@ -116,10 +125,11 @@ flowchart LR
 | `.github/workflows/arepo-inventory.yml` | 2026-12-09 | 2026-12-09 21:24 | 1 | Create arepo-inventory.yml |
 | `.github/workflows/blogger_pipeline.yml` | 2026-09-19 | 2026-12-11 10:24 | 7 | Update blogger_pipeline.yml |
 | `.github/workflows/download_reel.yml` | 2026-11-03 | 2026-11-03 13:02 | 6 | Update download_reel.yml |
+| `.github/workflows/intelligence_and_portfolio.yml` | 2026-12-13 | 2026-12-13 13:09 | 1 | Create intelligence_and_portfolio.yml |
 | `.github/workflows/openrouter-test.yml` | 2026-12-11 | 2026-12-11 22:38 | 1 | Create openrouter-test.yml |
 | `.github/workflows/publishinstagramcarouselengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 13 | Update and rename publishcarouselengine.yml to publishi… |
 | `.github/workflows/publishinstagramreelengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 19 | Rename workflow to Instagram Reel Engine |
-| `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-09-26 12:51 | 6 | Update research_pipeline.yml |
+| `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-12-13 13:10 | 7 | Update research_pipeline.yml |
 | `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
 | `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
 | `scripts/config.py` | 2026-10-02 | 2026-12-13 12:50 | 10 | Update config.py |
@@ -131,6 +141,7 @@ flowchart LR
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
 | `scripts/media/publish_reel.py` | 2026-11-09 | 2026-12-12 21:30 | 14 | Update publish_reel.py |
+| `scripts/portfolio/sync_portfolio.py` | 2026-12-13 | 2026-12-13 13:05 | 1 | Create sync_portfolio.py |
 | `scripts/publishing/publish_to_blogger.py` | 2026-09-19 | 2026-12-11 10:23 | 13 | Update publish_to_blogger.py |
 | `scripts/publishing/stage_and_transform.py` | 2026-09-19 | 2026-12-11 10:48 | 39 | Update stage_and_transform.py |
 | `scripts/traffic/demand_harvester.py` | 2026-11-25 | 2026-12-12 10:07 | 15 | Rename demand_harvester.py to scripts/traffic/demand_ha… |
@@ -209,6 +220,15 @@ flowchart LR
 - **External APIs:** `graph.facebook.com, raw.githubusercontent.com`
 - **Env / Secrets:** `GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY, IG_ACCESS_TOKEN, IG_USER_ID`
 - **Signatures:** `resolve_project_root(), get_reel_public_url(video_path), load_reel_metadata(output_dir), _clean_ig_caption_text(raw_text), _limit_hashtags(raw_hashtags, max_tags), _verify_original_non_watermarked_render(video_path, metadata), build_product_caption_and_comment(metadata), write_telemetry_summary(metadata, metadata_path, creation_id, media_id), ensure_url_accessible(url, max_retries, delay), wait_for_reel_ready(creation_id, max_attempts, delay_seconds), publish_reel_to_ig()`
+
+### `scripts/portfolio/sync_portfolio.py` (620 lines)
+- **Purpose (docstring):** Division 04 — Asset Ownership Engine.
+- **Imports:** `__future__, datetime, google.oauth2, googleapiclient.discovery, html, json, os, pathlib, re, typing, urllib.error, urllib.parse, urllib.request`
+- **Inputs (Reads):** `data/ledgers/asset_portfolio.json, index.html, tools/registry.json, validated_demand.json`
+- **Outputs (Writes):** `data/ledgers/asset_portfolio.json`
+- **External APIs:** `api.gumroad.com, fmframeworks.gumroad.com, samsivaji1297-byte.github.io, www.googleapis.com`
+- **Env / Secrets:** `GSC_CREDENTIALS_JSON, GSC_SITE_URL, GUMROAD_ACCESS_TOKEN`
+- **Signatures:** `now_aedt_iso(), file_mtime_aedt(path), resolve_base_url(), _read_json_safe(path), _extract_html_title(html_text, fallback), _slug_to_title(slug), _normalize_path_key(url_or_path), fetch_gsc_page_metrics(), _load_tools_metadata_map(), discover_utilities(base_url, gsc_metrics), discover_wiki_pages(base_url, gsc_metrics, utility_slugs), _fetch_live_gumroad_products(token)` ...
 
 ### `scripts/publishing/publish_to_blogger.py` (468 lines)
 - **Purpose (ast):** —
