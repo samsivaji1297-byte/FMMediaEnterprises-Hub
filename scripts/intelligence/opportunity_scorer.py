@@ -48,8 +48,8 @@ CRITERIA_WEIGHTS: dict[str, int] = {
     "ownership_potential": 3,
 }
 
-BATCH_SIZE = 8
-MAX_BATCHES_PER_RUN = 4
+BATCH_SIZE = 4
+MAX_BATCHES_PER_RUN = 6
 
 
 def now_aedt_iso() -> str:
@@ -174,7 +174,6 @@ def _extract_candidates() -> list[dict[str, Any]]:
             else ("ESTIMATE" if (ac_hits > 0 or proof_count > 0) else "AI_HYPOTHESIS"),
         }
 
-    # Add any GSC-indexed tool slugs not explicitly listed in utilities array
     for slug, gsc in gsc_by_slug.items():
         if slug not in candidates_by_slug and gsc.get("section") == "tools":
             title = " ".join(w.capitalize() for w in slug.split("-"))
@@ -197,7 +196,6 @@ def _extract_candidates() -> list[dict[str, Any]]:
                 "demand_epistemic_tier": "VERIFIED_API",
             }
 
-    # Merge Live-Query Market Signals from scripts/intelligence/research_engine.py
     ms = _read_json_safe(MARKET_SIGNALS_PATH)
     if isinstance(ms, dict) and isinstance(ms.get("signals"), dict):
         for slug, sig in ms["signals"].items():
@@ -233,7 +231,7 @@ def _extract_candidates() -> list[dict[str, Any]]:
                 ),
                 "observed_prices": prices,
                 "raw_notes": existing.get("raw_notes")
-                or "; ".join(bi.get("buyer_pain_triggers", [])[:2]),
+                or "; ".join(str(x) for x in bi.get("buyer_pain_triggers", [])[:2] if x),
                 "buyer_intelligence": bi,
                 "momentum_delta": float(sig.get("momentum_delta", 0.0) or 0.0),
                 "demand_epistemic_tier": (
@@ -243,7 +241,6 @@ def _extract_candidates() -> list[dict[str, Any]]:
                 ),
             }
 
-    # Merge Optional Manual Opportunity Seeds
     seeds = _read_json_safe(SEEDS_PATH)
     seed_items: list[dict[str, Any]] = []
     if isinstance(seeds, list):
@@ -294,15 +291,18 @@ def _deterministic_demand_score(cand: dict[str, Any]) -> tuple[float, str]:
     proof = int(cand.get("marketplace_proof_count", 0))
 
     if clicks > 0 or impr > 0:
-        impr_pts = min(6.0, math.log10(impr + 1.0) * 2.2)
-        click_pts = min(4.0, math.log10(clicks + 1.0) * 2.2)
-        return _clamp_10(max(4.5, impr_pts + click_pts)), "VERIFIED_API"
+        impr_pts = min(6.0, math.log10(impr + 1.0) * 2.4)
+        click_pts = min(4.0, math.log10(clicks + 1.0) * 2.4)
+        return _clamp_10(max(5.2, impr_pts + click_pts)), "VERIFIED_API"
 
-    if ac_hits > 0 or proof > 0:
-        score = 4.5 + min(3.2, ac_hits * 0.45) + min(2.0, proof * 0.5)
+    if ac_hits > 1 or proof > 0:
+        score = 4.2 + min(2.8, ac_hits * 0.35) + min(2.0, proof * 0.45)
         return _clamp_10(score), "ESTIMATE"
 
-    return 4.0, "AI_HYPOTHESIS"
+    if ac_hits == 1:
+        return 3.6, "ESTIMATE"
+
+    return 3.0, "AI_HYPOTHESIS"
 
 
 def _heuristic_factor_baseline(cand: dict[str, Any]) -> dict[str, dict[str, Any]]:
@@ -323,25 +323,70 @@ def _heuristic_factor_baseline(cand: dict[str, Any]) -> dict[str, dict[str, Any]
         "optimizer",
         "diagnostic",
     )
-    fit_bonus = 1.4 if any(t in title_lower for t in high_intent_terms) else 0.0
-    price_bonus = 0.8 if prices else (0.5 if has_bridge else 0.0)
+    fit_bonus = 1.0 if any(t in title_lower for t in high_intent_terms) else 0.0
+    price_bonus = 0.8 if prices else (0.4 if has_bridge else 0.0)
 
     return {
         "demonstrated_demand": {"score": demand_val, "epistemic_tier": demand_tier},
         "revenue_potential": {
-            "score": _clamp_10((7.4 if is_product else 6.1) + price_bonus),
+            "score": _clamp_10((6.8 if is_product else 5.2) + price_bonus),
             "epistemic_tier": "SELLER_CLAIM" if prices else "ESTIMATE",
         },
-        "automation_potential": {"score": 8.6 if not is_product else 7.6, "epistemic_tier": "ESTIMATE"},
-        "operating_cost_efficiency": {"score": 9.6, "epistemic_tier": "ESTIMATE"},
-        "entry_barriers_advantage": {"score": _clamp_10(6.4 + fit_bonus * 0.5), "epistemic_tier": "AI_HYPOTHESIS"},
-        "initial_capital_efficiency": {"score": 9.5, "epistemic_tier": "ESTIMATE"},
-        "time_to_market": {"score": 8.6 if not is_product else 6.9, "epistemic_tier": "ESTIMATE"},
-        "strategic_fit": {"score": _clamp_10(7.4 + fit_bonus + (0.6 if has_bridge else 0.0)), "epistemic_tier": "ESTIMATE"},
-        "competition_headroom": {"score": 6.3, "epistemic_tier": "AI_HYPOTHESIS"},
-        "scalability": {"score": 8.1, "epistemic_tier": "AI_HYPOTHESIS"},
-        "ownership_potential": {"score": 9.2, "epistemic_tier": "ESTIMATE"},
+        "automation_potential": {"score": 8.0 if not is_product else 7.0, "epistemic_tier": "ESTIMATE"},
+        "operating_cost_efficiency": {"score": 9.2, "epistemic_tier": "ESTIMATE"},
+        "entry_barriers_advantage": {"score": _clamp_10(5.5 + fit_bonus * 0.5), "epistemic_tier": "AI_HYPOTHESIS"},
+        "initial_capital_efficiency": {"score": 9.2, "epistemic_tier": "ESTIMATE"},
+        "time_to_market": {"score": 8.0 if not is_product else 6.4, "epistemic_tier": "ESTIMATE"},
+        "strategic_fit": {"score": _clamp_10(6.4 + fit_bonus + (0.6 if has_bridge else 0.0)), "epistemic_tier": "ESTIMATE"},
+        "competition_headroom": {"score": 5.6, "epistemic_tier": "AI_HYPOTHESIS"},
+        "scalability": {"score": 7.4, "epistemic_tier": "AI_HYPOTHESIS"},
+        "ownership_potential": {"score": 8.8, "epistemic_tier": "ESTIMATE"},
     }
+
+
+def _normalize_llm_evaluations(parsed: Any, batch: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    batch_slugs = {c["slug"] for c in batch}
+    title_to_slug = {c["title"].lower(): c["slug"] for c in batch}
+    slugified_title_to_slug = {_slugify(c["title"]): c["slug"] for c in batch}
+
+    raw_container: Any = parsed
+    if isinstance(parsed, dict) and "evaluations" in parsed:
+        raw_container = parsed["evaluations"]
+
+    normalized: dict[str, dict[str, Any]] = {}
+
+    if isinstance(raw_container, dict):
+        for k, v in raw_container.items():
+            if not isinstance(v, dict):
+                continue
+            key_str = str(k).strip()
+            target_slug = None
+            if key_str in batch_slugs:
+                target_slug = key_str
+            elif key_str.lower() in title_to_slug:
+                target_slug = title_to_slug[key_str.lower()]
+            elif _slugify(key_str) in slugified_title_to_slug:
+                target_slug = slugified_title_to_slug[_slugify(key_str)]
+            elif _slugify(key_str) in batch_slugs:
+                target_slug = _slugify(key_str)
+            if target_slug:
+                normalized[target_slug] = v
+    elif isinstance(raw_container, list):
+        for item in raw_container:
+            if not isinstance(item, dict):
+                continue
+            cand_key = str(item.get("slug") or item.get("title") or "").strip()
+            target_slug = None
+            if cand_key in batch_slugs:
+                target_slug = cand_key
+            elif cand_key.lower() in title_to_slug:
+                target_slug = title_to_slug[cand_key.lower()]
+            elif _slugify(cand_key) in batch_slugs:
+                target_slug = _slugify(cand_key)
+            if target_slug:
+                normalized[target_slug] = item
+
+    return normalized
 
 
 def _enrich_batch_with_llm(batch: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
@@ -356,42 +401,49 @@ def _enrich_batch_with_llm(batch: list[dict[str, Any]]) -> dict[str, dict[str, A
             "gsc_clicks_28d": c["gsc_clicks_28d"],
             "autocomplete_hits": c["autocomplete_hits"],
             "observed_prices": c.get("observed_prices", []),
-            "notes": c["raw_notes"][:180],
+            "notes": c["raw_notes"][:160],
         }
         for c in batch
     ]
 
     system_prompt = (
-        "You are an analytical venture & digital-asset underwriter for FMMediaEnterprises-Hub. "
-        "Evaluate each opportunity cleanly. Do NOT fabricate verified traffic or sales numbers. "
-        "Respond in strict JSON only."
+        "You are a quantitative venture & digital-asset underwriter for FMMediaEnterprises-Hub. "
+        "Differentiate scores realistically across candidates (do not assign identical flat scores). "
+        "Never fabricate verified traffic. Respond with compact, valid JSON only."
     )
     user_prompt = (
-        "Return strict JSON with top-level key 'evaluations' mapping each slug -> object with:\n"
+        "Return strict JSON with top-level key 'evaluations' mapping each exact slug -> object with:\n"
         "- scores: {revenue_potential, automation_potential, entry_barriers_advantage, time_to_market, "
-        "strategic_fit, competition_headroom, scalability, ownership_potential} (0-10 floats)\n"
-        "- principal_risks: list of 2 concise risk strings\n"
+        "strategic_fit, competition_headroom, scalability, ownership_potential} (0-10 floats, realistic spread)\n"
+        "- principal_risks: list of 2 concise specific risk strings\n"
         "- revenue_scenarios: {bear_monthly_aud: number, base_monthly_aud: number, bull_monthly_aud: number}\n"
-        "- recommended_next_action: 1 concise actionable sentence\n"
+        "- recommended_next_action: 1 concise specific sentence\n"
         "- product_or_utility_fit: 'utility' or 'product'\n\n"
         f"Candidates:\n{json.dumps(compact_inputs, ensure_ascii=False)}"
     )
 
-    resp = route_llm_call(
-        task_name="opportunity_scorer_batch",
-        system_prompt=system_prompt,
-        user_prompt=user_prompt,
-        preferred_tier="gemini",
-        json_mode=True,
-        temperature=0.2,
-        max_tokens=2200,
-    )
-    parsed = parse_json_response(resp["text"])
-    if isinstance(parsed, dict) and isinstance(parsed.get("evaluations"), dict):
-        return parsed["evaluations"]
-    if isinstance(parsed, dict):
-        return parsed
-    return {}
+    last_err: Exception | None = None
+    for tier in ("gemini", "groq"):
+        try:
+            resp = route_llm_call(
+                task_name="opportunity_scorer_batch",
+                system_prompt=system_prompt,
+                user_prompt=user_prompt,
+                preferred_tier=tier,
+                json_mode=True,
+                temperature=0.25,
+                max_tokens=4096,
+            )
+            parsed = parse_json_response(resp["text"])
+            mapped = _normalize_llm_evaluations(parsed, batch)
+            if mapped:
+                return mapped
+            raise ValueError(f"Parsed JSON from {tier} contained 0 matching candidate slugs")
+        except Exception as exc:
+            last_err = exc
+            print(f"[WARN] Batch enrichment tier '{tier}' failed: {exc}")
+
+    raise RuntimeError(f"All enrichment attempts failed: {last_err}")
 
 
 def _determine_routing(score: float, factors: dict[str, dict[str, Any]], fit: str) -> str:
@@ -431,18 +483,24 @@ def score_opportunities() -> dict[str, Any]:
 
     llm_enrichments: dict[str, dict[str, Any]] = {}
     llm_used = False
+    consecutive_failures = 0
     max_to_enrich = min(len(candidates), BATCH_SIZE * MAX_BATCHES_PER_RUN)
+
     for idx in range(0, max_to_enrich, BATCH_SIZE):
         batch = candidates[idx : idx + BATCH_SIZE]
         if not batch:
             break
         try:
             batch_res = _enrich_batch_with_llm(batch)
-            if isinstance(batch_res, dict):
+            if batch_res:
                 llm_enrichments.update(batch_res)
                 llm_used = True
-        except Exception:
-            break
+                consecutive_failures = 0
+        except Exception as exc:
+            consecutive_failures += 1
+            print(f"[WARN] Skipping LLM batch {idx // BATCH_SIZE + 1}: {exc}")
+            if consecutive_failures >= 2:
+                break
 
     now_iso = now_aedt_iso()
     scored_records: list[dict[str, Any]] = []
@@ -484,8 +542,9 @@ def score_opportunities() -> dict[str, Any]:
 
         routing = _determine_routing(opportunity_score, factors, fit)
 
-        risks = ai_data.get("principal_risks")
-        if not isinstance(risks, list) or not risks:
+        raw_risks = ai_data.get("principal_risks")
+        risks = [str(r).strip() for r in raw_risks if r is not None and str(r).strip()] if isinstance(raw_risks, list) else []
+        if not risks:
             risks = [
                 "Organic demand validation pending higher Search Console impression volume.",
                 "Conversion relies on clear bridge-offer alignment and internal cluster linking.",
@@ -561,11 +620,11 @@ def score_opportunities() -> dict[str, Any]:
                     for crit in CRITERIA_WEIGHTS
                 },
                 "qualitative_analysis": {
-                    "principal_risks": [str(r) for r in risks[:4]],
+                    "principal_risks": risks[:4],
                     "revenue_scenarios": {
-                        "bear_monthly_aud": float(scenarios.get("bear_monthly_aud", 0.0)),
-                        "base_monthly_aud": float(scenarios.get("base_monthly_aud", 0.0)),
-                        "bull_monthly_aud": float(scenarios.get("bull_monthly_aud", 0.0)),
+                        "bear_monthly_aud": float(scenarios.get("bear_monthly_aud") or 0.0),
+                        "base_monthly_aud": float(scenarios.get("base_monthly_aud") or 0.0),
+                        "bull_monthly_aud": float(scenarios.get("bull_monthly_aud") or 0.0),
                         "epistemic_tier": "AI_HYPOTHESIS",
                     },
                     "recommended_next_action": next_action,
