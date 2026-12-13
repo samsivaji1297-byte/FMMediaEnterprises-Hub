@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-13 12:46 AEDT` | **9** Workflows | **15** Python Scripts (`9,831` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-13 12:53 AEDT` | **9** Workflows | **15** Python Scripts (`10,256` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,7 +7,7 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Health & Broken-Reference Audit
-- [!] **Non-`scripts/` Python File:** `research_engine.py` sits outside `scripts/` (included in scan below)
+- [!] **Missing Workflow Script Target:** `.github/workflows/research_pipeline.yml` executes `research_engine.py` (not found in repo)
 - **Pages Not Linked in Root `index.html` (52):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+42 more)
 
 ## 2. End-to-End Execution & Data Flow
@@ -53,33 +53,39 @@ flowchart LR
     N23 ==>|reads| N20
     N20 ==>|writes| N22
     N24["scripts/core/llm_router.py"]
+    N25["scripts/intelligence/research_engine.py"]
+    N26(["data/ledgers/market_signals.json"])
+    N26 ==>|reads| N25
+    N25 ==>|writes| N26
+    N27(["latest_research.md"])
+    N25 ==>|writes| N27
     N7 -.->|imports| N21
-    N25(["template.html"])
-    N7 ==>|writes| N25
+    N28(["template.html"])
+    N7 ==>|writes| N28
     N10 -.->|imports| N21
-    N26(["reel_metadata.json"])
-    N10 ==>|writes| N26
-    N10 ==>|writes| N25
-    N26 ==>|reads| N11
-    N11 ==>|writes| N26
+    N29(["reel_metadata.json"])
+    N10 ==>|writes| N29
+    N10 ==>|writes| N28
+    N29 ==>|reads| N11
+    N11 ==>|writes| N29
     N3 -.->|imports| N21
     N2 -.->|imports| N21
-    N27(["posted_history.json"])
-    N27 ==>|reads| N2
-    N28(["latest_blogger.md"])
-    N2 ==>|writes| N28
-    N2 ==>|writes| N27
-    N29(["tools/registry.json"])
-    N29 ==>|reads| N15
-    N30(["validated_demand.json"])
-    N15 ==>|writes| N30
-    N31["scripts/traffic/guardrails.py"]
-    N16 -.->|imports| N31
-    N32(["sitemap.xml"])
-    N32 ==>|reads| N16
-    N30 ==>|reads| N16
-    N33(["robots.txt"])
-    N16 ==>|writes| N33
+    N30(["posted_history.json"])
+    N30 ==>|reads| N2
+    N31(["latest_blogger.md"])
+    N2 ==>|writes| N31
+    N2 ==>|writes| N30
+    N32(["tools/registry.json"])
+    N32 ==>|reads| N15
+    N33(["validated_demand.json"])
+    N15 ==>|writes| N33
+    N34["scripts/traffic/guardrails.py"]
+    N16 -.->|imports| N34
+    N35(["sitemap.xml"])
+    N35 ==>|reads| N16
+    N33 ==>|reads| N16
+    N36(["robots.txt"])
+    N16 ==>|writes| N36
     N17 ==>|writes| N23
 ```
 
@@ -108,9 +114,10 @@ flowchart LR
 | `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-09-26 12:51 | 6 | Update research_pipeline.yml |
 | `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
 | `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
-| `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 9 | Rename config.py to scripts/config.py |
+| `scripts/config.py` | 2026-10-02 | 2026-12-13 12:50 | 10 | Update config.py |
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:38 | 6 | Update generate_repo_map.py |
 | `scripts/core/llm_router.py` | 2026-12-13 | 2026-12-13 12:45 | 1 | Create llm_router.py |
+| `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 12:53 | 2 | Rename intelligence/research_engine.py to scripts/intel… |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
@@ -122,15 +129,14 @@ flowchart LR
 | `scripts/traffic/matrix_compiler.py` | 2026-10-27 | 2026-12-12 10:10 | 18 | Rename matrix_compiler.py to scripts/traffic/matrix_com… |
 | `scripts/traffic/syndicator.py` | 2026-12-03 | 2026-12-12 10:11 | 2 | Rename syndicator.py to scripts/traffic/syndicator.py |
 | `scripts/traffic/wiki_compiler.py` | 2026-12-02 | 2026-12-12 10:10 | 2 | Rename wiki_compiler.py to scripts/traffic/wiki_compile… |
-| `research_engine.py` | 2026-09-21 | 2026-09-26 12:53 | 24 | Update research_engine.py |
 | `index.html` | 2026-11-22 | 2026-12-08 10:58 | 9 | Update index.html |
 
 ## 5. Python Engines & Modules (Full Repo Scan)
-### `scripts/config.py` (103 lines)
-- **Purpose (ast):** —
-- **Imports:** `google, google.genai.errors, groq, os, random, time, typing`
+### `scripts/config.py` (190 lines)
+- **Purpose (docstring):** Backward-compatible Multi-Provider LLM configuration facade.
+- **Imports:** `__future__, core.llm_router, google, google.genai.errors, groq, inspect, os, pathlib, random, sys, time, typing`
 - **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY`
-- **Signatures:** `get_client(), get_groq_client(), call_with_fallback(gemini_api_func_builder, groq_api_func_builder, model_chain, max_retries_per_model, initial_delay, backoff_factor)`
+- **Signatures:** `get_client(), get_groq_client(), _infer_caller_task(), _normalize_tier(tier), call_with_fallback(gemini_api_func_builder, groq_api_func_builder, model_chain, max_retries_per_model, initial_delay, backoff_factor)`
 
 ### `scripts/core/generate_repo_map.py` (675 lines)
 - **Purpose (docstring):** Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3 - Single File).
@@ -147,6 +153,15 @@ flowchart LR
 - **External APIs:** `openrouter.ai, samsivaji1297-byte.github.io`
 - **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY`
 - **Signatures:** `now_aedt(), now_aedt_iso(), today_aedt_str(), _empty_provider_stats(), _empty_telemetry(date_str), load_telemetry(path), save_telemetry(data, path), record_telemetry(), openrouter_remaining_today(path), parse_json_response(text), _call_gemini(system_prompt, user_prompt, json_mode, temperature, max_tokens), _call_groq(system_prompt, user_prompt, json_mode, temperature, max_tokens)` ...
+
+### `scripts/intelligence/research_engine.py` (507 lines)
+- **Purpose (docstring):** Division 01 — Live-Query Web Intelligence Collector.
+- **Imports:** `__future__, core.llm_router, datetime, ddgs, duckduckgo_search, json, os, pathlib, random, re, sys, typing, urllib.error, urllib.parse, urllib.request`
+- **Inputs (Reads):** `data/ledgers/market_signals.json`
+- **Outputs (Writes):** `data/ledgers/market_signals.json, latest_research.md`
+- **External APIs:** `suggestqueries.google.com`
+- **Env / Secrets:** `RESEARCH_BATCH_SIZE, RESEARCH_TOPIC`
+- **Signatures:** `now_aedt(), now_aedt_iso(), slugify_topic(topic), hyphen_slug(topic), _resolve_seed_path(seed_file), get_random_seed(seed_file), fetch_autocomplete_suggestions(query, timeout), _extract_price_mentions(items), _infer_desire_heuristic(topic, context_blob), _synthesize_buyer_intelligence(topic, autocomplete, web_results, forum_results, market_results, extracted_prices), _load_signals_ledger(), _update_signals_ledger(signal_record)` ...
 
 ### `scripts/media/generate_carousel.py` (228 lines)
 - **Purpose (ast):** —
@@ -231,11 +246,6 @@ flowchart LR
 - **Outputs (Writes):** `index.html`
 - **External APIs:** `creativecommons.org, samsivaji1297-byte.github.io`
 - **Signatures:** `slugify(text), escape_html(text), load_tools_registry(), build_wiki_jsonld(entry, page_url), render_wiki_page(entry, related_tools), render_wiki_index(entries), sync_llms_txt(entries), sync_sitemap(entries), main()`
-
-### `research_engine.py` (169 lines)
-- **Purpose (ast):** —
-- **Imports:** `datetime, ddgs, duckduckgo_search, os, random, re, sys`
-- **Signatures:** `slugify_topic(topic), get_random_seed(seed_file), run_seo_research(topic)`
 
 ## 6. Root HTML Hub (`index.html`)
 - **Size:** 1073 lines | **Client Storage/Query:** No
