@@ -1,15 +1,67 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-13 13:32 AEDT` | **10** Workflows | **17** Python Scripts (`11,672` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-13 21:20 AEDT` | **10** Workflows | **17** Python Scripts (`12,312` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
-- **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
-- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free` / fallback `:free`) and helper-wrapped file writes.
+- **Verified (100% Deterministic):** Workflow cron/manual triggers (UTC + AEDT), `python` CLI targets, direct & transitive module imports, AST-resolved `Path` & `open()` I/O, HTML `fetch()` bindings, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
+- **Inferred (Verify Before Major Refactors):** AI purpose summaries (`openrouter/free` / fallback `:free`) and helper-wrapped dynamic writes.
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
-## 1. Health & Broken-Reference Audit
+## 1. Delta Since Previous Map
+- **Appeared (9):** HTML hub `partners/index.html`, HTML hub `sovereign/index.html`, HTML hub `wiki/index.html`, artifact `ResearchFactory/latest_research.md`, artifact `data/ledgers/llm_telemetry.json`, artifact `llms.txt`, artifact `syndication_log.json`, artifact `tools/index.html`, artifact `wiki/index.html`
+- **Disappeared (6):** artifact `index.html`, artifact `latest_blogger.md`, artifact `latest_research.md`, artifact `posted_history.json`, artifact `reel_metadata.json`, artifact `template.html`
+- **Modified Scripts (10):** `scripts/core/generate_repo_map.py` (675→1315 lines, +640, I/O edges updated), `scripts/intelligence/research_engine.py` (635→635 lines, 0, I/O edges updated), `scripts/media/generate_carousel.py` (228→228 lines, 0, I/O edges updated), `scripts/media/generate_reel.py` (3097→3097 lines, 0, I/O edges updated), `scripts/media/publish_reel.py` (286→286 lines, 0, I/O edges updated), `scripts/portfolio/sync_portfolio.py` (620→620 lines, 0, I/O edges updated), `scripts/publishing/stage_and_transform.py` (458→458 lines, 0, I/O edges updated), `scripts/traffic/matrix_compiler.py` (1198→1198 lines, 0, I/O edges updated), `scripts/traffic/syndicator.py` (190→190 lines, 0, I/O edges updated), `scripts/traffic/wiki_compiler.py` (534→534 lines, 0, I/O edges updated)
+- **New Health Warnings (1):** **Missing Reader Input (Zero Writers):** `data/ledgers/opportunity_seeds.json` is read by `scripts/intelligence/opportunity_scorer.py` but has no writer and does not exist on disk
+
+## 2. Health & Broken-Reference Audit
+- [!] **Missing Reader Input (Zero Writers):** `data/ledgers/opportunity_seeds.json` is read by `scripts/intelligence/opportunity_scorer.py` but has no writer and does not exist on disk
 - **Pages Not Linked in Root `index.html` (52):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+42 more)
 
-## 2. End-to-End Execution & Data Flow
+## 3. GitHub Actions Workflows (`.github/workflows/`)
+| Workflow | Trigger | Executes | Secrets Used |
+| :--- | :--- | :--- | :--- |
+| `.github/workflows/arepo-inventory.yml` | cron(0 21 * * *), manual | *(shell/inline)* | — |
+| `.github/workflows/blogger_pipeline.yml` | cron(15 22 * * *, 15 10 * * *), manual | `scripts/publishing/stage_and_transform.py`, `scripts/publishing/publish_to_blogger.py` | `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN`, `GEMINI_API_KEY`, `GROQ_API_KEY` |
+| `.github/workflows/download_reel.yml` | manual | *(shell/inline)* | — |
+| `.github/workflows/intelligence_and_portfolio.yml` | cron(30 15 * * *), manual | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL`, `GUMROAD_ACCESS_TOKEN`, `OPENROUTER_API_KEY` |
+| `.github/workflows/openrouter-test.yml` | manual | *(shell/inline)* | `OPENROUTER_API_KEY` |
+| `.github/workflows/publishinstagramcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
+| `.github/workflows/publishinstagramreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
+| `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `scripts/intelligence/research_engine.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` |
+| `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
+| `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | `OPENROUTER_API_KEY` |
+
+## 4. Operational Status Matrix
+| Component | Type | Implemented | Scheduled (UTC / AEDT) | Executed | Verified |
+| :--- | :---: | :---: | :--- | :---: | :--- |
+| `.github/workflows/arepo-inventory.yml` | Workflow | YES | YES (`0 21 * * *` → 08:00 (+1d) AEDT) | YES | YES |
+| `.github/workflows/blogger_pipeline.yml` | Workflow | YES | YES (`15 22 * * *, 15 10 * * *` → 09:15 (+1d) AEDT, 21:15 AEDT) | YES | YES |
+| `.github/workflows/download_reel.yml` | Workflow | YES | No (manual/push) | YES | YES |
+| `.github/workflows/intelligence_and_portfolio.yml` | Workflow | YES | YES (`30 15 * * *` → 02:30 (+1d) AEDT) | YES | YES |
+| `.github/workflows/openrouter-test.yml` | Workflow | YES | No (manual/push) | YES | YES |
+| `.github/workflows/publishinstagramcarouselengine.yml` | Workflow | YES | YES (`23 */2 * * *` → Every 2h at :23 AEDT) | YES | YES |
+| `.github/workflows/publishinstagramreelengine.yml` | Workflow | YES | YES (`41 * * * *` → Hourly :41 AEDT) | YES | YES |
+| `.github/workflows/research_pipeline.yml` | Workflow | YES | YES (`0 9 * * *` → 20:00 AEDT) | YES | YES |
+| `.github/workflows/traffic_harvester.yml` | Workflow | YES | YES (`0 2 * * *` → 13:00 AEDT) | YES | YES |
+| `.github/workflows/update_repo_map.yml` | Workflow | YES | No (manual/push) | YES | YES |
+| `scripts/config.py` | Python | YES | Hourly :41 AEDT, Every 2h at :23 AEDT, 09:15 (+1d) AEDT, 21:15 AEDT | YES (Imported) | YES |
+| `scripts/core/generate_repo_map.py` | Python | YES | No (manual/on-demand) | YES (CLI: update_repo_map.yml) | YES |
+| `scripts/core/llm_router.py` | Python | YES | 20:00 AEDT, Hourly :41 AEDT, 02:30 (+1d) AEDT | YES (Imported) | YES |
+| `scripts/intelligence/opportunity_scorer.py` | Python | YES | 02:30 (+1d) AEDT | YES (CLI: intelligence_and_portfolio.yml) | WARN (missing input `data/ledgers/opportunity_seeds.json`) |
+| `scripts/intelligence/research_engine.py` | Python | YES | 20:00 AEDT | YES (CLI: research_pipeline.yml) | YES |
+| `scripts/media/generate_carousel.py` | Python | YES | Every 2h at :23 AEDT | YES (CLI: publishinstagramcarouselengine.yml) | YES |
+| `scripts/media/generate_reel.py` | Python | YES | Hourly :41 AEDT | YES (CLI: publishinstagramreelengine.yml) | YES |
+| `scripts/media/publish_carousel.py` | Python | YES | Every 2h at :23 AEDT | YES (CLI: publishinstagramcarouselengine.yml) | YES |
+| `scripts/media/publish_reel.py` | Python | YES | Hourly :41 AEDT | YES (CLI: publishinstagramreelengine.yml) | YES |
+| `scripts/portfolio/sync_portfolio.py` | Python | YES | 02:30 (+1d) AEDT | YES (CLI: intelligence_and_portfolio.yml) | YES |
+| `scripts/publishing/publish_to_blogger.py` | Python | YES | 09:15 (+1d) AEDT, 21:15 AEDT | YES (CLI: blogger_pipeline.yml) | YES |
+| `scripts/publishing/stage_and_transform.py` | Python | YES | 09:15 (+1d) AEDT, 21:15 AEDT | YES (CLI: blogger_pipeline.yml) | YES |
+| `scripts/traffic/demand_harvester.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
+| `scripts/traffic/guardrails.py` | Python | YES | 13:00 AEDT | YES (Imported) | YES |
+| `scripts/traffic/matrix_compiler.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
+| `scripts/traffic/syndicator.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
+| `scripts/traffic/wiki_compiler.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
+
+## 5. End-to-End Execution & Data Flow
 ```mermaid
 flowchart LR
     N0["arepo-inventory.yml<br/>(cron(0 21 * * *), manual)"]
@@ -51,75 +103,143 @@ flowchart LR
     N23["scripts/core/generate_repo_map.py"]
     N22 --> N23
     N24["scripts/config.py"]
-    N25(["REPO_MAP.md"])
-    N25 ==>|reads| N23
-    N26(["index.html"])
+    N25["scripts/core/llm_router.py"]
+    N24 -.->|imports| N25
+    N26(["REPO_MAP.md"])
     N26 ==>|reads| N23
-    N23 ==>|writes| N25
-    N27["scripts/core/llm_router.py"]
-    N28(["data/ledgers/market_signals.json"])
+    N23 ==>|writes| N26
+    N6 -.->|imports| N25
+    N27(["data/ledgers/market_signals.json"])
+    N27 ==>|reads| N6
+    N28(["data/ledgers/opportunity_ledger.json"])
     N28 ==>|reads| N6
-    N29(["data/ledgers/opportunity_ledger.json"])
+    N29(["data/ledgers/opportunity_seeds.json"])
     N29 ==>|reads| N6
-    N30(["data/ledgers/opportunity_seeds.json"])
+    N30(["validated_demand.json"])
     N30 ==>|reads| N6
-    N31(["validated_demand.json"])
-    N31 ==>|reads| N6
-    N6 ==>|writes| N29
-    N28 ==>|reads| N16
-    N16 ==>|writes| N28
-    N32(["latest_research.md"])
-    N16 ==>|writes| N32
+    N6 ==>|writes| N28
+    N16 -.->|imports| N25
+    N27 ==>|reads| N16
+    N31(["ResearchFactory/latest_research.md"])
+    N16 ==>|writes| N31
+    N16 ==>|writes| N27
     N10 -.->|imports| N24
-    N33(["template.html"])
-    N10 ==>|writes| N33
     N13 -.->|imports| N24
-    N34(["reel_metadata.json"])
-    N13 ==>|writes| N34
-    N13 ==>|writes| N33
-    N34 ==>|reads| N14
-    N14 ==>|writes| N34
-    N35(["data/ledgers/asset_portfolio.json"])
-    N35 ==>|reads| N7
-    N26 ==>|reads| N7
-    N36(["tools/registry.json"])
-    N36 ==>|reads| N7
-    N31 ==>|reads| N7
-    N7 ==>|writes| N35
+    N32(["data/ledgers/asset_portfolio.json"])
+    N32 ==>|reads| N7
+    N33(["tools/registry.json"])
+    N33 ==>|reads| N7
+    N30 ==>|reads| N7
+    N7 ==>|writes| N32
     N3 -.->|imports| N24
     N2 -.->|imports| N24
-    N37(["posted_history.json"])
-    N37 ==>|reads| N2
-    N38(["latest_blogger.md"])
-    N2 ==>|writes| N38
-    N2 ==>|writes| N37
-    N36 ==>|reads| N18
-    N18 ==>|writes| N31
-    N39["scripts/traffic/guardrails.py"]
-    N19 -.->|imports| N39
-    N40(["sitemap.xml"])
-    N40 ==>|reads| N19
-    N31 ==>|reads| N19
-    N41(["robots.txt"])
-    N19 ==>|writes| N41
-    N20 ==>|writes| N26
+    N33 ==>|reads| N18
+    N18 ==>|writes| N30
+    N34["scripts/traffic/guardrails.py"]
+    N19 -.->|imports| N34
+    N35(["sitemap.xml"])
+    N35 ==>|reads| N19
+    N33 ==>|reads| N19
+    N30 ==>|reads| N19
+    N36(["robots.txt"])
+    N19 ==>|writes| N36
+    N37(["tools/index.html"])
+    N19 ==>|writes| N37
+    N38(["llms.txt"])
+    N38 ==>|reads| N21
+    N39(["syndication_log.json"])
+    N39 ==>|reads| N21
+    N21 ==>|writes| N39
+    N38 ==>|reads| N20
+    N35 ==>|reads| N20
+    N33 ==>|reads| N20
+    N20 ==>|writes| N38
+    N20 ==>|writes| N35
+    N40(["wiki/index.html"])
+    N20 ==>|writes| N40
+    N41["sovereign/index.html"]
+    N26 ==>|fetches| N41
+    N32 ==>|fetches| N41
+    N42(["data/ledgers/llm_telemetry.json"])
+    N42 ==>|fetches| N41
+    N27 ==>|fetches| N41
+    N28 ==>|fetches| N41
 ```
 
-## 3. GitHub Actions Workflows (`.github/workflows/`)
-| Workflow | Trigger | Executes | Secrets Used |
-| :--- | :--- | :--- | :--- |
-| `.github/workflows/arepo-inventory.yml` | cron(0 21 * * *), manual | *(shell/inline)* | — |
-| `.github/workflows/blogger_pipeline.yml` | cron(15 22 * * *, 15 10 * * *), manual | `scripts/publishing/stage_and_transform.py`, `scripts/publishing/publish_to_blogger.py` | `BLOGGER_BLOG_ID`, `BLOGGER_CLIENT_ID`, `BLOGGER_CLIENT_SECRET`, `BLOGGER_REFRESH_TOKEN`, `GEMINI_API_KEY`, `GROQ_API_KEY` |
-| `.github/workflows/download_reel.yml` | manual | *(shell/inline)* | — |
-| `.github/workflows/intelligence_and_portfolio.yml` | cron(30 15 * * *), manual | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL`, `GUMROAD_ACCESS_TOKEN`, `OPENROUTER_API_KEY` |
-| `.github/workflows/openrouter-test.yml` | manual | *(shell/inline)* | `OPENROUTER_API_KEY` |
-| `.github/workflows/publishinstagramcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
-| `.github/workflows/publishinstagramreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
-| `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `scripts/intelligence/research_engine.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` |
-| `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
-| `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | `OPENROUTER_API_KEY` |
+## 6. Data Lineage & Artifact Inventory
+| Artifact | On Disk | Size / Lines | Modified (AEDT) | Writers (Producers) | Readers (Consumers) | Health |
+| :--- | :---: | :---: | :---: | :--- | :--- | :--- |
+| `REPO_MAP.md` | YES | 22.6 KB / 291L | 2026-12-13 21:20 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
+| `ResearchFactory/latest_research.md` | YES | 11.8 KB / 130L | 2026-12-13 21:20 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
+| `data/ledgers/asset_portfolio.json` | YES | 67.0 KB / 1760L | 2026-12-13 21:20 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
+| `data/ledgers/llm_telemetry.json` | YES | 3.0 KB / 121L | 2026-12-13 21:20 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/market_signals.json` | YES | 7.9 KB / 153L | 2026-12-13 21:20 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_ledger.json` | YES | 64.6 KB / 2061L | 2026-12-13 21:20 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_seeds.json` | NO | — | — | — | `scripts/intelligence/opportunity_scorer.py` | WARN (Missing reader input) |
+| `llms.txt` | YES | 14.4 KB / 73L | 2026-12-13 21:20 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `robots.txt` | YES | 105 B / 4L | 2026-12-13 21:20 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `sitemap.xml` | YES | 12.7 KB / 313L | 2026-12-13 21:20 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-13 21:20 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
+| `tools/index.html` | YES | 26.3 KB / 412L | 2026-12-13 21:20 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `tools/registry.json` | YES | 109.6 KB / 3046L | 2026-12-13 21:20 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `validated_demand.json` | YES | 26.6 KB / 701L | 2026-12-13 21:20 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
+| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-13 21:20 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
 
-## 4. File Provenance & Evolution Matrix (`git log`)
+## 7. Integration & Dependency Health
+### LLM Providers & Router Usage
+- **Unified Router (`scripts/core/llm_router.py`):** `scripts/config.py`, `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`
+- **Legacy Telemetry Facade (`scripts/config.py`):** `scripts/media/generate_carousel.py`, `scripts/media/generate_reel.py`, `scripts/publishing/publish_to_blogger.py`, `scripts/publishing/stage_and_transform.py`
+- **Direct Provider Calls (Bypassing Router):** `scripts/core/generate_repo_map.py`, `scripts/traffic/demand_harvester.py`
+
+### External Services & API Domains
+| Domain | Consuming Scripts |
+| :--- | :--- |
+| `api.groq.com` | `scripts/traffic/demand_harvester.py` |
+| `api.gumroad.com` | `scripts/portfolio/sync_portfolio.py` |
+| `creativecommons.org` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` |
+| `dev.to` | `scripts/traffic/syndicator.py` |
+| `duckduckgo.com` | `scripts/traffic/demand_harvester.py` |
+| `fmframeworks.gumroad.com` | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/publish_to_blogger.py`, `scripts/publishing/stage_and_transform.py`, `scripts/traffic/matrix_compiler.py` |
+| `fonts.googleapis.com` | `scripts/media/generate_carousel.py`, `scripts/media/generate_reel.py` |
+| `github.com` | `scripts/core/generate_repo_map.py`, `scripts/intelligence/research_engine.py` |
+| `graph.facebook.com` | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` |
+| `hn.algolia.com` | `scripts/intelligence/research_engine.py` |
+| `images.unsplash.com` | `scripts/media/generate_carousel.py` |
+| `news.ycombinator.com` | `scripts/intelligence/research_engine.py` |
+| `oauth2.googleapis.com` | `scripts/publishing/publish_to_blogger.py` |
+| `openrouter.ai` | `scripts/core/generate_repo_map.py`, `scripts/core/llm_router.py` |
+| `raw.githubusercontent.com` | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` |
+| `samsivaji1297-byte.github.io` | `scripts/core/llm_router.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/publish_to_blogger.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` |
+| `suggestqueries.google.com` | `scripts/intelligence/research_engine.py`, `scripts/traffic/demand_harvester.py` |
+| `www.googleapis.com` | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/publish_to_blogger.py`, `scripts/traffic/demand_harvester.py` |
+| `www.reddit.com` | `scripts/intelligence/research_engine.py` |
+| `www.sitemaps.org` | `scripts/traffic/guardrails.py` |
+
+### Secret & Env Surface Area
+| Variable / Secret | Workflow Secrets | Python Consumers (`os.getenv` / `environ`) | Status |
+| :--- | :--- | :--- | :--- |
+| `BLOGGER_BLOG_ID` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
+| `BLOGGER_CLIENT_ID` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
+| `BLOGGER_CLIENT_SECRET` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
+| `BLOGGER_REFRESH_TOKEN` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
+| `DEVTO_API_KEY` | `traffic_harvester.yml` | `scripts/traffic/syndicator.py` | Configured & Consumed |
+| `GEMINI_API_KEY` | `blogger_pipeline.yml`, `intelligence_and_portfolio.yml`, `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml`, `research_pipeline.yml` | `scripts/config.py`, `scripts/core/llm_router.py` | Configured & Consumed |
+| `GITHUB_REPOSITORY` | — | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` | Runtime / Optional Env |
+| `GITHUB_STEP_SUMMARY` | — | `scripts/media/publish_reel.py` | Runtime / Optional Env |
+| `GROQ_API_KEY` | `blogger_pipeline.yml`, `intelligence_and_portfolio.yml`, `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml`, `research_pipeline.yml`, `traffic_harvester.yml` | `scripts/config.py`, `scripts/core/llm_router.py`, `scripts/traffic/demand_harvester.py` | Configured & Consumed |
+| `GSC_CREDENTIALS_JSON` | `intelligence_and_portfolio.yml`, `traffic_harvester.yml` | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py` | Configured & Consumed |
+| `GSC_SITE_URL` | `intelligence_and_portfolio.yml`, `traffic_harvester.yml` | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py` | Configured & Consumed |
+| `GUMROAD_ACCESS_TOKEN` | `intelligence_and_portfolio.yml` | `scripts/portfolio/sync_portfolio.py` | Configured & Consumed |
+| `IG_ACCESS_TOKEN` | `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml` | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` | Configured & Consumed |
+| `IG_USER_ID` | `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml` | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` | Configured & Consumed |
+| `OPENROUTER_API_KEY` | `intelligence_and_portfolio.yml`, `openrouter-test.yml`, `research_pipeline.yml`, `update_repo_map.yml` | `scripts/core/generate_repo_map.py`, `scripts/core/llm_router.py` | Configured & Consumed |
+| `REEL_DESIGN` | — | `scripts/media/generate_reel.py` | Runtime / Optional Env |
+| `REEL_HOOK_STYLE` | — | `scripts/media/generate_reel.py` | Runtime / Optional Env |
+| `REEL_TTS_VOICE` | — | `scripts/media/generate_reel.py` | Runtime / Optional Env |
+| `RESEARCH_BATCH_SIZE` | — | `scripts/intelligence/research_engine.py` | Runtime / Optional Env |
+| `RESEARCH_TOPIC` | — | `scripts/intelligence/research_engine.py` | Runtime / Optional Env |
+
+## 8. File Provenance & Evolution Matrix (`git log`)
 | File | Originated | Last Modified (AEDT) | Commits | Latest Commit Note |
 | :--- | :---: | :---: | :---: | :--- |
 | `.github/workflows/arepo-inventory.yml` | 2026-12-09 | 2026-12-09 21:24 | 1 | Create arepo-inventory.yml |
@@ -133,7 +253,7 @@ flowchart LR
 | `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
 | `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
 | `scripts/config.py` | 2026-10-02 | 2026-12-13 12:50 | 10 | Update config.py |
-| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:38 | 6 | Update generate_repo_map.py |
+| `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-13 21:20 | 7 | Update generate_repo_map.py |
 | `scripts/core/llm_router.py` | 2026-12-13 | 2026-12-13 12:45 | 1 | Create llm_router.py |
 | `scripts/intelligence/opportunity_scorer.py` | 2026-12-13 | 2026-12-13 13:32 | 2 | Update opportunity_scorer.py |
 | `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 13:18 | 3 | Update research_engine.py |
@@ -150,22 +270,25 @@ flowchart LR
 | `scripts/traffic/syndicator.py` | 2026-12-03 | 2026-12-12 10:11 | 2 | Rename syndicator.py to scripts/traffic/syndicator.py |
 | `scripts/traffic/wiki_compiler.py` | 2026-12-02 | 2026-12-12 10:10 | 2 | Rename wiki_compiler.py to scripts/traffic/wiki_compile… |
 | `index.html` | 2026-11-22 | 2026-12-08 10:58 | 9 | Update index.html |
+| `sovereign/index.html` | 2026-12-13 | 2026-12-13 13:07 | 1 | Create index.html |
+| `wiki/index.html` | 2026-12-02 | 2026-12-02 11:01 | 1 | chore: harvest demand & compile micro-utilities |
+| `partners/index.html` | 2026-12-01 | 2026-12-01 12:21 | 3 | Update index.html |
 
-## 5. Python Engines & Modules (Full Repo Scan)
+## 9. Python Engines & Modules (Full Repo Scan)
 ### `scripts/config.py` (190 lines)
 - **Purpose (docstring):** Backward-compatible Multi-Provider LLM configuration facade.
 - **Imports:** `__future__, core.llm_router, google, google.genai.errors, groq, inspect, os, pathlib, random, sys, time, typing`
 - **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY`
 - **Signatures:** `get_client(), get_groq_client(), _infer_caller_task(), _normalize_tier(tier), call_with_fallback(gemini_api_func_builder, groq_api_func_builder, model_chain, max_retries_per_model, initial_delay, backoff_factor)`
 
-### `scripts/core/generate_repo_map.py` (675 lines)
-- **Purpose (docstring):** Zero-Dependency Repository Process, Dependency, Git Provenance & AI Summary Mapper (v3 - Single File).
-- **Imports:** `ast, datetime, hashlib, html.parser, json, os, pathlib, re, subprocess, time, urllib.error, urllib.request`
-- **Inputs (Reads):** `REPO_MAP.md, index.html`
+### `scripts/core/generate_repo_map.py` (1315 lines)
+- **Purpose (docstring):** Zero-Dependency Repository Process, Dependency, Lineage, Operational & Delta Mapper (v4 - Single File).
+- **Imports:** `__future__, ast, datetime, hashlib, html.parser, json, os, pathlib, re, subprocess, time, typing, urllib.error, urllib.request`
+- **Inputs (Reads):** `REPO_MAP.md`
 - **Outputs (Writes):** `REPO_MAP.md`
 - **External APIs:** `github.com, openrouter.ai`
 - **Env / Secrets:** `OPENROUTER_API_KEY`
-- **Signatures:** `sha256_text(text), get_git_provenance(rel_path), _extract_str_literals(node), class PyFileAnalyzer, __init__(rel_path, source), analyze(), _classify_artifact(candidate), visit_Assign(node), visit_Import(node), visit_ImportFrom(node), visit_ClassDef(node), visit_FunctionDef(node)` ...
+- **Signatures:** `sha256_text(text), format_size(num_bytes), get_git_provenance(rel_path), _cron_utc_to_aedt(cron_expr), _extract_str_literals(node, var_paths), class PyFileAnalyzer, __init__(rel_path, source), analyze(), _normalize_var_literal(raw), _classify_artifact(candidate), visit_Assign(node), visit_AnnAssign(node)` ...
 
 ### `scripts/core/llm_router.py` (458 lines)
 - **Purpose (docstring):** Unified 3-tier Multi-LLM Router with AEDT daily telemetry & free-tier safety guards.
@@ -185,7 +308,7 @@ flowchart LR
 - **Purpose (docstring):** Division 01 — Live-Query Web Intelligence Collector.
 - **Imports:** `__future__, core.llm_router, datetime, ddgs, duckduckgo_search, json, os, pathlib, random, re, sys, time, typing, urllib.error, urllib.parse, urllib.request`
 - **Inputs (Reads):** `data/ledgers/market_signals.json`
-- **Outputs (Writes):** `data/ledgers/market_signals.json, latest_research.md`
+- **Outputs (Writes):** `ResearchFactory/latest_research.md, data/ledgers/market_signals.json`
 - **External APIs:** `github.com, hn.algolia.com, news.ycombinator.com, suggestqueries.google.com, www.reddit.com`
 - **Env / Secrets:** `RESEARCH_BATCH_SIZE, RESEARCH_TOPIC`
 - **Signatures:** `now_aedt(), now_aedt_iso(), slugify_topic(topic), hyphen_slug(topic), _clean_str_list(val), _resolve_seed_path(seed_file), get_random_seed(seed_file), fetch_autocomplete_suggestions(query, timeout), _ddgs_text_resilient(query, max_results), _fetch_reddit_json_fallback(query, limit), _fetch_hn_algolia_fallback(query, limit), _extract_price_mentions(items)` ...
@@ -193,14 +316,12 @@ flowchart LR
 ### `scripts/media/generate_carousel.py` (228 lines)
 - **Purpose (ast):** —
 - **Imports:** `config, json, pathlib, playwright.sync_api, random, sys, time`
-- **Outputs (Writes):** `template.html`
 - **External APIs:** `fonts.googleapis.com, images.unsplash.com`
 - **Signatures:** `resolve_project_root(), generate_carousel_deck(), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), render_carousel(slides)`
 
 ### `scripts/media/generate_reel.py` (3097 lines)
 - **Purpose (ast):** —
 - **Imports:** `asyncio, concurrent.futures, config, datetime, edge_tts, inspect, json, math, os, pathlib, playwright.sync_api, random, re, shutil, subprocess, sys`
-- **Outputs (Writes):** `reel_metadata.json, template.html`
 - **External APIs:** `fonts.googleapis.com`
 - **Env / Secrets:** `REEL_DESIGN, REEL_HOOK_STYLE, REEL_TTS_VOICE`
 - **Signatures:** `resolve_project_root(), ensure_dependencies(), _choose_design_id(), _enforce_ig_cta(raw_footer, product, theme, cta_mode), generate_modular_reel_content(), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), _normalize_content_payload(content), _prepare_tts_text(text), _probe_audio_duration(audio_path)` ...
@@ -215,8 +336,6 @@ flowchart LR
 ### `scripts/media/publish_reel.py` (286 lines)
 - **Purpose (ast):** —
 - **Imports:** `datetime, json, os, pathlib, re, requests, sys, time`
-- **Inputs (Reads):** `reel_metadata.json`
-- **Outputs (Writes):** `reel_metadata.json`
 - **External APIs:** `graph.facebook.com, raw.githubusercontent.com`
 - **Env / Secrets:** `GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY, IG_ACCESS_TOKEN, IG_USER_ID`
 - **Signatures:** `resolve_project_root(), get_reel_public_url(video_path), load_reel_metadata(output_dir), _clean_ig_caption_text(raw_text), _limit_hashtags(raw_hashtags, max_tags), _verify_original_non_watermarked_render(video_path, metadata), build_product_caption_and_comment(metadata), write_telemetry_summary(metadata, metadata_path, creation_id, media_id), ensure_url_accessible(url, max_retries, delay), wait_for_reel_ready(creation_id, max_attempts, delay_seconds), publish_reel_to_ig()`
@@ -224,7 +343,7 @@ flowchart LR
 ### `scripts/portfolio/sync_portfolio.py` (620 lines)
 - **Purpose (docstring):** Division 04 — Asset Ownership Engine.
 - **Imports:** `__future__, datetime, google.oauth2, googleapiclient.discovery, html, json, os, pathlib, re, typing, urllib.error, urllib.parse, urllib.request`
-- **Inputs (Reads):** `data/ledgers/asset_portfolio.json, index.html, tools/registry.json, validated_demand.json`
+- **Inputs (Reads):** `data/ledgers/asset_portfolio.json, tools/registry.json, validated_demand.json`
 - **Outputs (Writes):** `data/ledgers/asset_portfolio.json`
 - **External APIs:** `api.gumroad.com, fmframeworks.gumroad.com, samsivaji1297-byte.github.io, www.googleapis.com`
 - **Env / Secrets:** `GSC_CREDENTIALS_JSON, GSC_SITE_URL, GUMROAD_ACCESS_TOKEN`
@@ -240,8 +359,6 @@ flowchart LR
 ### `scripts/publishing/stage_and_transform.py` (458 lines)
 - **Purpose (ast):** —
 - **Imports:** `config, datetime, google.genai, json, pathlib, re, sys`
-- **Inputs (Reads):** `posted_history.json`
-- **Outputs (Writes):** `latest_blogger.md, posted_history.json`
 - **External APIs:** `fmframeworks.gumroad.com`
 - **Signatures:** `resolve_project_root(), normalize_title(title), is_duplicate_title(title, history), select_framing_angle(history_count), sync_markdown_title(markdown_text, new_title), get_recent_titles(), record_title(title), extract_section(content, tag_name), parse_blogger_metadata(blogger_markdown), build_json_ld(title, tags, description), inject_blogger_schema(blogger_markdown), generate_recognition_assets(raw_payload, angle, banned_titles)` ...
 
@@ -255,7 +372,7 @@ flowchart LR
 - **Signatures:** `is_low_intent_or_navigational(text), is_vague_or_generic_slug(slug), is_actionable_query(text), is_niche_relevant(text), fetch_json_with_status(url, headers, timeout), harvest_autocomplete(query), harvest_marketplace_proof(), harvest_google_autocomplete(), harvest_gsc_telemetry(), _parse_json_loose(raw_text), _pick_archetype(text, idx), _sanitize_slug(raw_slug, fallback_text)` ...
 
 ### `scripts/traffic/guardrails.py` (246 lines)
-- **Purpose (openrouter):** Validates and atomically <!-- sha256:d20e0444be5e6444dcdf17dd1e3a7fe6b1e9d0776fea84d7306f1902149a86c6 -->
+- **Purpose (ast):** —
 - **Imports:** `datetime, json, pathlib, xml.etree.ElementTree`
 - **External APIs:** `www.sitemaps.org`
 - **Signatures:** `class GuardrailError, _entry_key(entry), load_existing_registry(registry_path), extract_registry_slugs(entries), merge_registry_entries(existing_entries, incoming_entries), guarded_write_registry(candidate_entries, registry_path, min_floor, preserve_container_dict), load_existing_sitemap_urls(sitemap_path), guarded_write_sitemap(candidate_urls, sitemap_path, min_floor)`
@@ -263,8 +380,8 @@ flowchart LR
 ### `scripts/traffic/matrix_compiler.py` (1198 lines)
 - **Purpose (ast):** —
 - **Imports:** `datetime, guardrails, html, json, os, shutil`
-- **Inputs (Reads):** `sitemap.xml, validated_demand.json`
-- **Outputs (Writes):** `robots.txt`
+- **Inputs (Reads):** `sitemap.xml, tools/registry.json, validated_demand.json`
+- **Outputs (Writes):** `robots.txt, tools/index.html`
 - **External APIs:** `creativecommons.org, fmframeworks.gumroad.com, samsivaji1297-byte.github.io`
 - **Env / Secrets:** `GSC_SITE_URL`
 - **Signatures:** `resolve_base_url(), utility_page_url(slug), hub_page_url(), build_triangulated_jsonld(title, slug, description, category, faq_items), compile_llms_txt(tools_manifest, wiki_manifest, output_path), _core_slug_tokens(slug), is_valid_new_slug(slug, active_slugs), load_persistent_registry(), _find_page_metrics(slug, gsc_page_metrics), merge_and_prune_utilities(existing_utils, fresh_utils, gsc_page_metrics), save_persistent_registry(utilities), cleanup_stale_folders(active_slugs)` ...
@@ -272,6 +389,8 @@ flowchart LR
 ### `scripts/traffic/syndicator.py` (190 lines)
 - **Purpose (ast):** —
 - **Imports:** `datetime, json, os, pathlib, re, urllib.error, urllib.request`
+- **Inputs (Reads):** `llms.txt, syndication_log.json`
+- **Outputs (Writes):** `syndication_log.json`
 - **External APIs:** `dev.to, samsivaji1297-byte.github.io`
 - **Env / Secrets:** `DEVTO_API_KEY`
 - **Signatures:** `load_log(), save_log(log_data), parse_llms_txt(), build_article_payload(entry), post_to_devto(api_key, payload), main()`
@@ -279,13 +398,40 @@ flowchart LR
 ### `scripts/traffic/wiki_compiler.py` (534 lines)
 - **Purpose (ast):** —
 - **Imports:** `datetime, json, os, pathlib, re`
-- **Outputs (Writes):** `index.html`
+- **Inputs (Reads):** `llms.txt, sitemap.xml, tools/registry.json`
+- **Outputs (Writes):** `llms.txt, sitemap.xml, wiki/index.html`
 - **External APIs:** `creativecommons.org, samsivaji1297-byte.github.io`
 - **Signatures:** `slugify(text), escape_html(text), load_tools_registry(), build_wiki_jsonld(entry, page_url), render_wiki_page(entry, related_tools), render_wiki_index(entries), sync_llms_txt(entries), sync_sitemap(entries), main()`
 
-## 6. Root HTML Hub (`index.html`)
-- **Size:** 1073 lines | **Client Storage/Query:** No
+## 10. HTML Hubs & Command Interfaces
+### `index.html` (1073 lines)
+- **Client Storage/Query:** No
+- **Fetched Artifacts (0):** —
 - **Internal Routes (8):** `./`, `./llms.txt`, `./partners/`, `./tools/90-minute-block-yield-scorecard/`, `./tools/digital-product-revenue-calculator/`, `./wiki/`, `./wiki/90-minute-execution-compression/`, `/FMMediaEnterprises-Hub/partners/`
 - **External Destinations (3):** `https://fmframeworks.gumroad.com/l/90Minute-ProtocolTracker?wanted=true`, `https://fmframeworks.gumroad.com/l/CompressionSystem?wanted=true`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/`
 - **Interactive Inputs/Controls:** `button#resetDiagBtn`
-- **JS Functions / Fetch Calls:** `evaluateAndRender, readSelections, resetDiagnostic`
+- **JS Functions:** `evaluateAndRender, readSelections, resetDiagnostic`
+
+### `sovereign/index.html` (906 lines)
+- **Client Storage/Query:** No
+- **Fetched Artifacts (5):** `REPO_MAP.md`, `data/ledgers/asset_portfolio.json`, `data/ledgers/llm_telemetry.json`, `data/ledgers/market_signals.json`, `data/ledgers/opportunity_ledger.json`
+- **Internal Routes (0):** —
+- **External Destinations (0):** —
+- **Interactive Inputs/Controls:** `input#assetSearch`, `input#oppSearch`, `select#assetTierFilter`, `select#assetTypeFilter`, `select#oppRouteFilter`
+- **JS Functions:** `esc, fetchJsonSafe, fetchTextSafe, fmtAud, fmtNum, init, parseRepoMapWorkflows, renderOpportunities, renderOverview, renderPortfolio, renderTelemetry, routeBadge, tierBadge, updateAedtClock`
+
+### `wiki/index.html` (72 lines)
+- **Client Storage/Query:** No
+- **Fetched Artifacts (0):** —
+- **Internal Routes (0):** —
+- **External Destinations (9):** `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/partners/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/compression-velocity-ratio/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/intent-first-micro-utility/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/sovereign-operator-loop/`, `https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/zero-cac-syndicate-distribution/`
+- **Interactive Inputs/Controls:** —
+- **JS Functions:** `—`
+
+### `partners/index.html` (79 lines)
+- **Client Storage/Query:** Yes
+- **Fetched Artifacts (0):** —
+- **Internal Routes (0):** —
+- **External Destinations (1):** `https://fmframeworks.gumroad.com/affiliates`
+- **Interactive Inputs/Controls:** `input#affId`
+- **JS Functions:** `copySwipe, renderVault, updateLinks`
