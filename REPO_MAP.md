@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-13 13:10 AEDT` | **10** Workflows | **17** Python Scripts (`11,485` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-13 13:18 AEDT` | **10** Workflows | **17** Python Scripts (`11,613` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -136,7 +136,7 @@ flowchart LR
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:38 | 6 | Update generate_repo_map.py |
 | `scripts/core/llm_router.py` | 2026-12-13 | 2026-12-13 12:45 | 1 | Create llm_router.py |
 | `scripts/intelligence/opportunity_scorer.py` | 2026-12-13 | 2026-12-13 12:58 | 1 | Create opportunity_scorer.py |
-| `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 12:53 | 2 | Rename intelligence/research_engine.py to scripts/intel… |
+| `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 13:18 | 3 | Update research_engine.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
@@ -181,14 +181,14 @@ flowchart LR
 - **Outputs (Writes):** `data/ledgers/opportunity_ledger.json`
 - **Signatures:** `now_aedt_iso(), _slugify(text), _read_json_safe(path), _clamp_10(value), _extract_slug_from_url(url_or_path), _build_gsc_slug_lookup(vd), _extract_candidates(), _deterministic_demand_score(cand), _heuristic_factor_baseline(cand), _enrich_batch_with_llm(batch), _determine_routing(score, factors, fit), score_opportunities()`
 
-### `scripts/intelligence/research_engine.py` (507 lines)
+### `scripts/intelligence/research_engine.py` (635 lines)
 - **Purpose (docstring):** Division 01 — Live-Query Web Intelligence Collector.
-- **Imports:** `__future__, core.llm_router, datetime, ddgs, duckduckgo_search, json, os, pathlib, random, re, sys, typing, urllib.error, urllib.parse, urllib.request`
+- **Imports:** `__future__, core.llm_router, datetime, ddgs, duckduckgo_search, json, os, pathlib, random, re, sys, time, typing, urllib.error, urllib.parse, urllib.request`
 - **Inputs (Reads):** `data/ledgers/market_signals.json`
 - **Outputs (Writes):** `data/ledgers/market_signals.json, latest_research.md`
-- **External APIs:** `suggestqueries.google.com`
+- **External APIs:** `github.com, hn.algolia.com, news.ycombinator.com, suggestqueries.google.com, www.reddit.com`
 - **Env / Secrets:** `RESEARCH_BATCH_SIZE, RESEARCH_TOPIC`
-- **Signatures:** `now_aedt(), now_aedt_iso(), slugify_topic(topic), hyphen_slug(topic), _resolve_seed_path(seed_file), get_random_seed(seed_file), fetch_autocomplete_suggestions(query, timeout), _extract_price_mentions(items), _infer_desire_heuristic(topic, context_blob), _synthesize_buyer_intelligence(topic, autocomplete, web_results, forum_results, market_results, extracted_prices), _load_signals_ledger(), _update_signals_ledger(signal_record)` ...
+- **Signatures:** `now_aedt(), now_aedt_iso(), slugify_topic(topic), hyphen_slug(topic), _clean_str_list(val), _resolve_seed_path(seed_file), get_random_seed(seed_file), fetch_autocomplete_suggestions(query, timeout), _ddgs_text_resilient(query, max_results), _fetch_reddit_json_fallback(query, limit), _fetch_hn_algolia_fallback(query, limit), _extract_price_mentions(items)` ...
 
 ### `scripts/media/generate_carousel.py` (228 lines)
 - **Purpose (ast):** —
