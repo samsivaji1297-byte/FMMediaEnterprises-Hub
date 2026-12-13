@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-12T16:43:34.781664Z",
-  "count": 54,
+  "updated_at": "2026-12-13T15:46:32.628572Z",
+  "count": 57,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -3041,6 +3041,177 @@
         }
       ],
       "created_at": "2026-12-12T16:43:34.780911Z"
+    },
+    {
+      "slug": "solo-leveling-self-improvement-system-diagnostic",
+      "title": "Solo Leveling Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "solo leveling self improvement system",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for solo leveling self improvement system.",
+      "archetype": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in—channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'solo leveling self improvement system', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-13T15:46:32.627808Z"
+    },
+    {
+      "slug": "sell-downloadable-products-with-gumroad-calculator",
+      "title": "Sell Downloadable Products With Gumroad: Revenue Calculator",
+      "target_query": "sell downloadable products with gumroad",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for sell downloadable products with gumroad.",
+      "archetype": "revenue_calculator",
+      "bridge_offer": "compression",
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'sell downloadable products with gumroad', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-13T15:46:32.627808Z"
+    },
+    {
+      "slug": "solo-runway-burn-rate-analyzer",
+      "title": "Solo Founder Burn‑Rate Analyzer",
+      "target_query": "wealth building runway",
+      "meta_description": "Calculate how many months of runway you have based on personal expenses and solo income streams.",
+      "archetype": "financial_runway",
+      "direct_answer": "Divide your total cash reserves by your monthly net burn rate to get runway months.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "List monthly essential expenses (rent, food, health).",
+          "Subtract average monthly solo income.",
+          "Result = months of runway."
+        ],
+        "mid": [
+          "Add a buffer for irregular income months (10%).",
+          "Model a 5% expense increase quarterly.",
+          "Re‑calculate runway with the adjusted figures."
+        ],
+        "high": [
+          "Integrate with a personal finance app to auto‑track income/expenses.",
+          "Run scenario planning for new product launches.",
+          "Use the Sovereignty Framework to design a leverage‑first growth plan."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-13T15:46:32.627808Z"
     }
   ]
 }
