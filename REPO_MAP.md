@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-12 21:38 AEDT` | **9** Workflows | **14** Python Scripts (`9,373` lines) | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-13 12:46 AEDT` | **9** Workflows | **15** Python Scripts (`9,831` lines) | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers, `python` CLI targets, direct module imports, literal/resolved `Path` & `open()` I/O, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -8,7 +8,7 @@
 
 ## 1. Health & Broken-Reference Audit
 - [!] **Non-`scripts/` Python File:** `research_engine.py` sits outside `scripts/` (included in scan below)
-- **Pages Not Linked in Root `index.html` (49):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+39 more)
+- **Pages Not Linked in Root `index.html` (52):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+42 more)
 
 ## 2. End-to-End Execution & Data Flow
 ```mermaid
@@ -52,33 +52,34 @@ flowchart LR
     N23(["index.html"])
     N23 ==>|reads| N20
     N20 ==>|writes| N22
+    N24["scripts/core/llm_router.py"]
     N7 -.->|imports| N21
-    N24(["template.html"])
-    N7 ==>|writes| N24
+    N25(["template.html"])
+    N7 ==>|writes| N25
     N10 -.->|imports| N21
-    N25(["reel_metadata.json"])
+    N26(["reel_metadata.json"])
+    N10 ==>|writes| N26
     N10 ==>|writes| N25
-    N10 ==>|writes| N24
-    N25 ==>|reads| N11
-    N11 ==>|writes| N25
+    N26 ==>|reads| N11
+    N11 ==>|writes| N26
     N3 -.->|imports| N21
     N2 -.->|imports| N21
-    N26(["posted_history.json"])
-    N26 ==>|reads| N2
-    N27(["latest_blogger.md"])
+    N27(["posted_history.json"])
+    N27 ==>|reads| N2
+    N28(["latest_blogger.md"])
+    N2 ==>|writes| N28
     N2 ==>|writes| N27
-    N2 ==>|writes| N26
-    N28(["tools/registry.json"])
-    N28 ==>|reads| N15
-    N29(["validated_demand.json"])
-    N15 ==>|writes| N29
-    N30["scripts/traffic/guardrails.py"]
-    N16 -.->|imports| N30
-    N31(["sitemap.xml"])
-    N31 ==>|reads| N16
-    N29 ==>|reads| N16
-    N32(["robots.txt"])
-    N16 ==>|writes| N32
+    N29(["tools/registry.json"])
+    N29 ==>|reads| N15
+    N30(["validated_demand.json"])
+    N15 ==>|writes| N30
+    N31["scripts/traffic/guardrails.py"]
+    N16 -.->|imports| N31
+    N32(["sitemap.xml"])
+    N32 ==>|reads| N16
+    N30 ==>|reads| N16
+    N33(["robots.txt"])
+    N16 ==>|writes| N33
     N17 ==>|writes| N23
 ```
 
@@ -109,6 +110,7 @@ flowchart LR
 | `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
 | `scripts/config.py` | 2026-10-02 | 2026-12-11 10:11 | 9 | Rename config.py to scripts/config.py |
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-12 21:38 | 6 | Update generate_repo_map.py |
+| `scripts/core/llm_router.py` | 2026-12-13 | 2026-12-13 12:45 | 1 | Create llm_router.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-11 21:58 | 5 | Update publish_carousel.py |
@@ -138,6 +140,13 @@ flowchart LR
 - **External APIs:** `github.com, openrouter.ai`
 - **Env / Secrets:** `OPENROUTER_API_KEY`
 - **Signatures:** `sha256_text(text), get_git_provenance(rel_path), _extract_str_literals(node), class PyFileAnalyzer, __init__(rel_path, source), analyze(), _classify_artifact(candidate), visit_Assign(node), visit_Import(node), visit_ImportFrom(node), visit_ClassDef(node), visit_FunctionDef(node)` ...
+
+### `scripts/core/llm_router.py` (458 lines)
+- **Purpose (docstring):** Unified 3-tier Multi-LLM Router with AEDT daily telemetry & free-tier safety guards.
+- **Imports:** `__future__, datetime, google, google.genai, groq, json, os, pathlib, re, time, typing, urllib.error, urllib.request`
+- **External APIs:** `openrouter.ai, samsivaji1297-byte.github.io`
+- **Env / Secrets:** `GEMINI_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY`
+- **Signatures:** `now_aedt(), now_aedt_iso(), today_aedt_str(), _empty_provider_stats(), _empty_telemetry(date_str), load_telemetry(path), save_telemetry(data, path), record_telemetry(), openrouter_remaining_today(path), parse_json_response(text), _call_gemini(system_prompt, user_prompt, json_mode, temperature, max_tokens), _call_groq(system_prompt, user_prompt, json_mode, temperature, max_tokens)` ...
 
 ### `scripts/media/generate_carousel.py` (228 lines)
 - **Purpose (ast):** —
@@ -195,7 +204,7 @@ flowchart LR
 - **Signatures:** `is_low_intent_or_navigational(text), is_vague_or_generic_slug(slug), is_actionable_query(text), is_niche_relevant(text), fetch_json_with_status(url, headers, timeout), harvest_autocomplete(query), harvest_marketplace_proof(), harvest_google_autocomplete(), harvest_gsc_telemetry(), _parse_json_loose(raw_text), _pick_archetype(text, idx), _sanitize_slug(raw_slug, fallback_text)` ...
 
 ### `scripts/traffic/guardrails.py` (246 lines)
-- **Purpose (ast):** —
+- **Purpose (openrouter):** Validates and atomically <!-- sha256:d20e0444be5e6444dcdf17dd1e3a7fe6b1e9d0776fea84d7306f1902149a86c6 -->
 - **Imports:** `datetime, json, pathlib, xml.etree.ElementTree`
 - **External APIs:** `www.sitemaps.org`
 - **Signatures:** `class GuardrailError, _entry_key(entry), load_existing_registry(registry_path), extract_registry_slugs(entries), merge_registry_entries(existing_entries, incoming_entries), guarded_write_registry(candidate_entries, registry_path, min_floor, preserve_container_dict), load_existing_sitemap_urls(sitemap_path), guarded_write_sitemap(candidate_urls, sitemap_path, min_floor)`
