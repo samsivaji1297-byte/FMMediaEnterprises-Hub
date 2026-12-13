@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-14 10:20 AEDT` | **10** Workflows | **18** Python Scripts (`13,727` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-14 10:23 AEDT` | **10** Workflows | **19** Python Scripts (`14,199` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers (UTC + AEDT), `python` CLI targets, direct & transitive module imports, AST-resolved `Path` & `open()` I/O, HTML `fetch()` bindings, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,11 +7,12 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Delta Since Previous Map
-- **Appeared (1):** script `scripts/finance/reconcile_revenue.py`
-- **New Health Warnings (1):** **Orphaned Python Script:** `scripts/finance/reconcile_revenue.py` is neither executed by a workflow nor imported by an executed engine
+- **Appeared (1):** script `scripts/finance/test_financial_integrity.py`
+- **New Health Warnings (1):** **Orphaned Python Script:** `scripts/finance/test_financial_integrity.py` is neither executed by a workflow nor imported by an executed engine
 
 ## 2. Health & Broken-Reference Audit
 - [!] **Orphaned Python Script:** `scripts/finance/reconcile_revenue.py` is neither executed by a workflow nor imported by an executed engine
+- [!] **Orphaned Python Script:** `scripts/finance/test_financial_integrity.py` is neither executed by a workflow nor imported by an executed engine
 - **Pages Not Linked in Root `index.html` (55):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+45 more)
 
 ## 3. GitHub Actions Workflows (`.github/workflows/`)
@@ -45,6 +46,7 @@
 | `scripts/core/generate_repo_map.py` | Python | YES | No (manual/on-demand) | YES (CLI: update_repo_map.yml) | YES |
 | `scripts/core/llm_router.py` | Python | YES | 20:00 AEDT, Hourly :41 AEDT, 02:30 (+1d) AEDT | YES (Imported) | YES |
 | `scripts/finance/reconcile_revenue.py` | Python | YES | No (manual/on-demand) | NO (Orphaned) | WARN (unreferenced) |
+| `scripts/finance/test_financial_integrity.py` | Python | YES | No (manual/on-demand) | NO (Orphaned) | WARN (unreferenced) |
 | `scripts/intelligence/opportunity_scorer.py` | Python | YES | 02:30 (+1d) AEDT | YES (CLI: intelligence_and_portfolio.yml) | YES |
 | `scripts/intelligence/research_engine.py` | Python | YES | 20:00 AEDT | YES (CLI: research_pipeline.yml) | YES |
 | `scripts/media/generate_carousel.py` | Python | YES | Every 2h at :23 AEDT | YES (CLI: publishinstagramcarouselengine.yml) | YES |
@@ -108,82 +110,84 @@ flowchart LR
     N26 ==>|reads| N23
     N23 ==>|writes| N26
     N27["scripts/finance/reconcile_revenue.py"]
+    N28["scripts/finance/test_financial_integrity.py"]
+    N28 -.->|imports| N27
     N6 -.->|imports| N25
-    N28(["data/ledgers/market_signals.json"])
-    N28 ==>|reads| N6
-    N29(["data/ledgers/opportunity_ledger.json"])
+    N29(["data/ledgers/market_signals.json"])
     N29 ==>|reads| N6
-    N30(["data/ledgers/opportunity_seeds.json"])
+    N30(["data/ledgers/opportunity_ledger.json"])
     N30 ==>|reads| N6
-    N31(["validated_demand.json"])
+    N31(["data/ledgers/opportunity_seeds.json"])
     N31 ==>|reads| N6
-    N6 ==>|writes| N29
+    N32(["validated_demand.json"])
+    N32 ==>|reads| N6
+    N6 ==>|writes| N30
     N16 -.->|imports| N25
-    N28 ==>|reads| N16
-    N32(["ResearchFactory/latest_research.md"])
-    N16 ==>|writes| N32
-    N16 ==>|writes| N28
+    N29 ==>|reads| N16
+    N33(["ResearchFactory/latest_research.md"])
+    N16 ==>|writes| N33
+    N16 ==>|writes| N29
     N10 -.->|imports| N24
     N13 -.->|imports| N24
-    N33(["data/ledgers/asset_portfolio.json"])
-    N33 ==>|reads| N7
-    N34(["tools/registry.json"])
+    N34(["data/ledgers/asset_portfolio.json"])
     N34 ==>|reads| N7
-    N31 ==>|reads| N7
-    N7 ==>|writes| N33
+    N35(["tools/registry.json"])
+    N35 ==>|reads| N7
+    N32 ==>|reads| N7
+    N7 ==>|writes| N34
     N3 -.->|imports| N24
     N2 -.->|imports| N24
-    N34 ==>|reads| N18
-    N18 ==>|writes| N31
-    N35["scripts/traffic/guardrails.py"]
-    N19 -.->|imports| N35
-    N36(["sitemap.xml"])
-    N36 ==>|reads| N19
-    N34 ==>|reads| N19
-    N31 ==>|reads| N19
-    N37(["robots.txt"])
-    N19 ==>|writes| N37
-    N38(["tools/index.html"])
+    N35 ==>|reads| N18
+    N18 ==>|writes| N32
+    N36["scripts/traffic/guardrails.py"]
+    N19 -.->|imports| N36
+    N37(["sitemap.xml"])
+    N37 ==>|reads| N19
+    N35 ==>|reads| N19
+    N32 ==>|reads| N19
+    N38(["robots.txt"])
     N19 ==>|writes| N38
-    N39(["llms.txt"])
-    N39 ==>|reads| N21
-    N40(["syndication_log.json"])
+    N39(["tools/index.html"])
+    N19 ==>|writes| N39
+    N40(["llms.txt"])
     N40 ==>|reads| N21
-    N21 ==>|writes| N40
-    N39 ==>|reads| N20
-    N36 ==>|reads| N20
-    N34 ==>|reads| N20
-    N20 ==>|writes| N39
-    N20 ==>|writes| N36
-    N41(["wiki/index.html"])
-    N20 ==>|writes| N41
-    N42["sovereign/index.html"]
-    N26 ==>|fetches| N42
-    N33 ==>|fetches| N42
-    N43(["data/ledgers/llm_telemetry.json"])
-    N43 ==>|fetches| N42
-    N28 ==>|fetches| N42
-    N29 ==>|fetches| N42
+    N41(["syndication_log.json"])
+    N41 ==>|reads| N21
+    N21 ==>|writes| N41
+    N40 ==>|reads| N20
+    N37 ==>|reads| N20
+    N35 ==>|reads| N20
+    N20 ==>|writes| N40
+    N20 ==>|writes| N37
+    N42(["wiki/index.html"])
+    N20 ==>|writes| N42
+    N43["sovereign/index.html"]
+    N26 ==>|fetches| N43
+    N34 ==>|fetches| N43
+    N44(["data/ledgers/llm_telemetry.json"])
+    N44 ==>|fetches| N43
+    N29 ==>|fetches| N43
+    N30 ==>|fetches| N43
 ```
 
 ## 6. Data Lineage & Artifact Inventory
 | Artifact | On Disk | Size / Lines | Modified (AEDT) | Writers (Producers) | Readers (Consumers) | Health |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `REPO_MAP.md` | YES | 36.8 KB / 433L | 2026-12-14 10:20 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
-| `ResearchFactory/latest_research.md` | YES | 11.8 KB / 130L | 2026-12-14 10:20 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
-| `data/ledgers/asset_portfolio.json` | YES | 67.0 KB / 1760L | 2026-12-14 10:20 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
-| `data/ledgers/llm_telemetry.json` | YES | 3.0 KB / 121L | 2026-12-14 10:20 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/market_signals.json` | YES | 7.9 KB / 153L | 2026-12-14 10:20 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_ledger.json` | YES | 64.6 KB / 2061L | 2026-12-14 10:20 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-14 10:20 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
-| `llms.txt` | YES | 15.2 KB / 76L | 2026-12-14 10:20 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `robots.txt` | YES | 105 B / 4L | 2026-12-14 10:20 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `sitemap.xml` | YES | 13.3 KB / 328L | 2026-12-14 10:20 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-14 10:20 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
-| `tools/index.html` | YES | 27.8 KB / 433L | 2026-12-14 10:20 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `tools/registry.json` | YES | 116.4 KB / 3217L | 2026-12-14 10:20 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `validated_demand.json` | YES | 27.0 KB / 701L | 2026-12-14 10:20 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
-| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-14 10:20 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
+| `REPO_MAP.md` | YES | 38.5 KB / 450L | 2026-12-14 10:23 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
+| `ResearchFactory/latest_research.md` | YES | 11.8 KB / 130L | 2026-12-14 10:23 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
+| `data/ledgers/asset_portfolio.json` | YES | 67.0 KB / 1760L | 2026-12-14 10:23 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
+| `data/ledgers/llm_telemetry.json` | YES | 3.0 KB / 121L | 2026-12-14 10:23 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/market_signals.json` | YES | 7.9 KB / 153L | 2026-12-14 10:23 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_ledger.json` | YES | 64.6 KB / 2061L | 2026-12-14 10:23 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-14 10:23 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
+| `llms.txt` | YES | 15.2 KB / 76L | 2026-12-14 10:23 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `robots.txt` | YES | 105 B / 4L | 2026-12-14 10:23 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `sitemap.xml` | YES | 13.3 KB / 328L | 2026-12-14 10:23 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-14 10:23 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
+| `tools/index.html` | YES | 27.8 KB / 433L | 2026-12-14 10:23 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `tools/registry.json` | YES | 116.4 KB / 3217L | 2026-12-14 10:23 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `validated_demand.json` | YES | 27.0 KB / 701L | 2026-12-14 10:23 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
+| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-14 10:23 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
 
 ## 7. Integration & Dependency Health
 ### LLM Providers & Router Usage
@@ -200,7 +204,7 @@ flowchart LR
 | `creativecommons.org` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` |
 | `dev.to` | `scripts/traffic/syndicator.py` |
 | `duckduckgo.com` | `scripts/traffic/demand_harvester.py` |
-| `fmframeworks.gumroad.com` | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/publish_to_blogger.py`, `scripts/publishing/stage_and_transform.py`, `scripts/traffic/matrix_compiler.py` |
+| `fmframeworks.gumroad.com` | `scripts/finance/test_financial_integrity.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/publish_to_blogger.py`, `scripts/publishing/stage_and_transform.py`, `scripts/traffic/matrix_compiler.py` |
 | `fonts.googleapis.com` | `scripts/media/generate_carousel.py`, `scripts/media/generate_reel.py` |
 | `github.com` | `scripts/core/generate_repo_map.py`, `scripts/intelligence/research_engine.py` |
 | `graph.facebook.com` | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` |
@@ -261,6 +265,7 @@ flowchart LR
 | `scripts/core/generate_repo_map.py` | 2026-12-12 | 2026-12-13 21:20 | 7 | Update generate_repo_map.py |
 | `scripts/core/llm_router.py` | 2026-12-13 | 2026-12-13 12:45 | 1 | Create llm_router.py |
 | `scripts/finance/reconcile_revenue.py` | 2026-12-14 | 2026-12-14 10:20 | 1 | Create reconcile_revenue.py |
+| `scripts/finance/test_financial_integrity.py` | 2026-12-14 | 2026-12-14 10:23 | 1 | Create test_financial_integrity.py |
 | `scripts/intelligence/opportunity_scorer.py` | 2026-12-13 | 2026-12-13 13:32 | 2 | Update opportunity_scorer.py |
 | `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 13:18 | 3 | Update research_engine.py |
 | `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-11 21:55 | 19 | Update generate_carousel.py |
@@ -309,6 +314,12 @@ flowchart LR
 - **External APIs:** `api.frankfurter.app, api.gumroad.com`
 - **Env / Secrets:** `ESTIMATE, GUMROAD_ACCESS_TOKEN, HYPOTHESIS, MANUAL_VERIFIED, VERIFIED_API`
 - **Signatures:** `now_aedt(), now_aedt_iso(), to_aedt_iso(timestamp_str), parse_iso_aedt(timestamp_str), d(value, default), q_money(value), q_rate(value), q_str(value), r_str(value), cents_to_decimal(cents_value), resolve_project_root(), read_json_safe(path, default)` ...
+
+### `scripts/finance/test_financial_integrity.py` (472 lines)
+- **Purpose (docstring):** Deterministic unit test suite for Project Sovereign Financial Integrity.
+- **Imports:** `__future__, datetime, decimal, json, pathlib, reconcile_revenue, sys, tempfile, unittest`
+- **External APIs:** `fmframeworks.gumroad.com`
+- **Signatures:** `class FakeGumroadClient, __init__(sales, products, payouts, sales_error, payouts_error), fetch_sales(), fetch_products(), fetch_payouts(), class TestFinancialIntegrity, setUp(), test_decimal_multicurrency_precision(), test_refund_and_fee_deduction_invariant(), test_duplicate_external_tx_id_idempotency_and_failure_preservation(), test_unpaid_gross_revenue_separated_from_available_cash(), test_asset_economic_classification_and_attention_alerts()`
 
 ### `scripts/intelligence/opportunity_scorer.py` (668 lines)
 - **Purpose (docstring):** Division 01 — 11-Factor Opportunity Scoring & Velocity Engine.
