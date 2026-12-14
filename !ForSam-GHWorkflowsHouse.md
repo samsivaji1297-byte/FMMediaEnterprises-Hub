@@ -203,3 +203,4 @@
 | `GSC_CREDENTIALS_JSON` | Full contents of `blogger-pipeline-509101-048f2d8c738a.json` (copy and paste the entire JSON file) |
 |DEVTO_API_KEY| Dev.to API Key `https://dev.to/settings/extensions` (sign in using GitHub Account) | 
 | INDEXNOW_KEY | The Bing Webmaster Tools Key |  
+|GUMROAD_ACCESS_TOKEN | The Gumroad API Key |
