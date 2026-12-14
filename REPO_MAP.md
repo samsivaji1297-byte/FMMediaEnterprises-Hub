@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-14 12:37 AEDT` | **10** Workflows | **21** Python Scripts (`15,515` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-14 12:41 AEDT` | **10** Workflows | **21** Python Scripts (`15,515` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers (UTC + AEDT), `python` CLI targets, direct & transitive module imports, AST-resolved `Path` & `open()` I/O, HTML `fetch()` bindings, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,8 +7,7 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Delta Since Previous Map
-- **Appeared (1):** script `scripts/acquisition/deal_evaluator.py`
-- **Resolved Health Warnings (1):** **Orphaned Python Script:** `scripts/finance/capital_allocator.py` is neither executed by a workflow nor imported by an executed engine
+- No structural changes detected since previous map.
 
 ## 2. Health & Broken-Reference Audit
 - [!] **Orphaned Python Script:** `scripts/finance/test_financial_integrity.py` is neither executed by a workflow nor imported by an executed engine
@@ -170,9 +169,17 @@ flowchart LR
     N23 ==>|writes| N44
     N45["sovereign/index.html"]
     N29 ==>|fetches| N45
-    N36 ==>|fetches| N45
-    N46(["data/ledgers/llm_telemetry.json"])
+    N46(["data/ledgers/acquisition_pipeline.json"])
     N46 ==>|fetches| N45
+    N36 ==>|fetches| N45
+    N47(["data/ledgers/capital_ledger.json"])
+    N47 ==>|fetches| N45
+    N48(["data/ledgers/cash_ledger.json"])
+    N48 ==>|fetches| N45
+    N49(["data/ledgers/financial_overview.json"])
+    N49 ==>|fetches| N45
+    N50(["data/ledgers/llm_telemetry.json"])
+    N50 ==>|fetches| N45
     N31 ==>|fetches| N45
     N32 ==>|fetches| N45
 ```
@@ -180,26 +187,26 @@ flowchart LR
 ## 6. Data Lineage & Artifact Inventory
 | Artifact | On Disk | Size / Lines | Modified (AEDT) | Writers (Producers) | Readers (Consumers) | Health |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `REPO_MAP.md` | YES | 41.3 KB / 475L | 2026-12-14 12:37 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
-| `ResearchFactory/latest_research.md` | YES | 12.5 KB / 130L | 2026-12-14 12:37 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
-| `data/ledgers/acquisition_pipeline.json` | YES | 248 B / 13L | 2026-12-14 12:37 AEDT | — | — | Static / Unreferenced |
-| `data/ledgers/asset_portfolio.json` | YES | 92.4 KB / 2368L | 2026-12-14 12:37 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
-| `data/ledgers/capital_ledger.json` | YES | 214 B / 9L | 2026-12-14 12:37 AEDT | — | — | Static / Unreferenced |
-| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2026-12-14 12:37 AEDT | — | — | Static / Unreferenced |
-| `data/ledgers/financial_overview.json` | YES | 2.0 KB / 77L | 2026-12-14 12:37 AEDT | — | — | Static / Unreferenced |
-| `data/ledgers/llm_telemetry.json` | YES | 5.2 KB / 205L | 2026-12-14 12:37 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/market_signals.json` | YES | 12.3 KB / 230L | 2026-12-14 12:37 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_ledger.json` | YES | 64.2 KB / 2041L | 2026-12-14 12:37 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-14 12:37 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
-| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2026-12-14 12:37 AEDT | — | — | Static / Unreferenced |
-| `llms.txt` | YES | 15.2 KB / 76L | 2026-12-14 12:37 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `robots.txt` | YES | 105 B / 4L | 2026-12-14 12:37 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `sitemap.xml` | YES | 13.3 KB / 328L | 2026-12-14 12:37 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-14 12:37 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
-| `tools/index.html` | YES | 27.8 KB / 433L | 2026-12-14 12:37 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `tools/registry.json` | YES | 116.4 KB / 3217L | 2026-12-14 12:37 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `validated_demand.json` | YES | 27.0 KB / 701L | 2026-12-14 12:37 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
-| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-14 12:37 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
+| `REPO_MAP.md` | YES | 42.4 KB / 485L | 2026-12-14 12:41 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
+| `ResearchFactory/latest_research.md` | YES | 12.5 KB / 130L | 2026-12-14 12:41 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
+| `data/ledgers/acquisition_pipeline.json` | YES | 248 B / 13L | 2026-12-14 12:41 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/asset_portfolio.json` | YES | 92.4 KB / 2368L | 2026-12-14 12:41 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
+| `data/ledgers/capital_ledger.json` | YES | 214 B / 9L | 2026-12-14 12:41 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2026-12-14 12:41 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/financial_overview.json` | YES | 2.0 KB / 77L | 2026-12-14 12:41 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/llm_telemetry.json` | YES | 5.2 KB / 205L | 2026-12-14 12:41 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/market_signals.json` | YES | 12.3 KB / 230L | 2026-12-14 12:41 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_ledger.json` | YES | 64.2 KB / 2041L | 2026-12-14 12:41 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-14 12:41 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
+| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2026-12-14 12:41 AEDT | — | — | Static / Unreferenced |
+| `llms.txt` | YES | 15.2 KB / 76L | 2026-12-14 12:41 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `robots.txt` | YES | 105 B / 4L | 2026-12-14 12:41 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `sitemap.xml` | YES | 13.3 KB / 328L | 2026-12-14 12:41 AEDT | `scripts/traffic/wiki_compiler.py` | `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-14 12:41 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
+| `tools/index.html` | YES | 27.8 KB / 433L | 2026-12-14 12:41 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `tools/registry.json` | YES | 116.4 KB / 3217L | 2026-12-14 12:41 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `validated_demand.json` | YES | 27.0 KB / 701L | 2026-12-14 12:41 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
+| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-14 12:41 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
 
 ## 7. Integration & Dependency Health
 ### LLM Providers & Router Usage
@@ -295,7 +302,7 @@ flowchart LR
 | `scripts/traffic/syndicator.py` | 2026-12-03 | 2026-12-12 10:11 | 2 | Rename syndicator.py to scripts/traffic/syndicator.py |
 | `scripts/traffic/wiki_compiler.py` | 2026-12-02 | 2026-12-12 10:10 | 2 | Rename wiki_compiler.py to scripts/traffic/wiki_compile… |
 | `index.html` | 2026-11-22 | 2026-12-08 10:58 | 9 | Update index.html |
-| `sovereign/index.html` | 2026-12-13 | 2026-12-13 13:07 | 1 | Create index.html |
+| `sovereign/index.html` | 2026-12-13 | 2026-12-14 12:41 | 2 | Update index.html |
 | `wiki/index.html` | 2026-12-02 | 2026-12-02 11:01 | 1 | chore: harvest demand & compile micro-utilities |
 | `partners/index.html` | 2026-12-01 | 2026-12-01 12:21 | 3 | Update index.html |
 
@@ -460,13 +467,13 @@ flowchart LR
 - **Interactive Inputs/Controls:** `button#resetDiagBtn`
 - **JS Functions:** `evaluateAndRender, readSelections, resetDiagnostic`
 
-### `sovereign/index.html` (906 lines)
+### `sovereign/index.html` (1336 lines)
 - **Client Storage/Query:** No
-- **Fetched Artifacts (5):** `REPO_MAP.md`, `data/ledgers/asset_portfolio.json`, `data/ledgers/llm_telemetry.json`, `data/ledgers/market_signals.json`, `data/ledgers/opportunity_ledger.json`
+- **Fetched Artifacts (9):** `REPO_MAP.md`, `data/ledgers/acquisition_pipeline.json`, `data/ledgers/asset_portfolio.json`, `data/ledgers/capital_ledger.json`, `data/ledgers/cash_ledger.json`, `data/ledgers/financial_overview.json`, `data/ledgers/llm_telemetry.json`, `data/ledgers/market_signals.json`, `data/ledgers/opportunity_ledger.json`
 - **Internal Routes (0):** —
 - **External Destinations (0):** —
-- **Interactive Inputs/Controls:** `input#assetSearch`, `input#oppSearch`, `select#assetTierFilter`, `select#assetTypeFilter`, `select#oppRouteFilter`
-- **JS Functions:** `esc, fetchJsonSafe, fetchTextSafe, fmtAud, fmtNum, init, parseRepoMapWorkflows, renderOpportunities, renderOverview, renderPortfolio, renderTelemetry, routeBadge, tierBadge, updateAedtClock`
+- **Interactive Inputs/Controls:** `input#assetSearch`, `input#oppSearch`, `select#assetClassFilter`, `select#assetTierFilter`, `select#assetTypeFilter`, `select#oppRouteFilter`
+- **JS Functions:** `apiStatusBadge, classBadge, esc, fetchJsonSafe, fetchTextSafe, fmtAud, fmtNum, fmtPct, init, parseRepoMapWorkflows, renderAssets, renderCapitalAndAcquisitions, renderExecutive, renderOpportunities, renderSystemHealth, routeBadge, tierBadge, updateAedtClock`
 
 ### `wiki/index.html` (72 lines)
 - **Client Storage/Query:** No
