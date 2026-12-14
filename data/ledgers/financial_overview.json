@@ -1,26 +1,26 @@
 {
   "schema_version": "1.0.0",
   "timezone": "AEDT (UTC+11)",
-  "last_run_aedt": "2026-12-14T10:44:55+11:00",
-  "last_verified_sync_aedt": null,
+  "last_run_aedt": "2026-12-14T12:50:26+11:00",
+  "last_verified_sync_aedt": "2026-12-14T12:50:26+11:00",
   "integration_health": {
-    "gumroad_token_configured": false,
+    "gumroad_token_configured": true,
     "sales_api": {
-      "status": "SKIPPED_NO_TOKEN",
-      "http_status": null,
-      "message": "GUMROAD_ACCESS_TOKEN not set; preserved existing ledgers",
+      "status": "OK",
+      "http_status": 200,
+      "message": "Synced sales successfully",
       "records_fetched": 0
     },
     "products_api": {
-      "status": "SKIPPED_NO_TOKEN",
-      "http_status": null,
-      "message": "GUMROAD_ACCESS_TOKEN not set",
-      "records_fetched": 0
+      "status": "OK",
+      "http_status": 200,
+      "message": "Synced products successfully",
+      "records_fetched": 6
     },
     "payouts_api": {
-      "status": "SKIPPED_NO_TOKEN",
-      "http_status": null,
-      "message": "GUMROAD_ACCESS_TOKEN not set",
+      "status": "OK",
+      "http_status": 200,
+      "message": "Synced payouts successfully",
       "records_fetched": 0
     }
   },

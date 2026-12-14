@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "timezone": "AEDT (UTC+11)",
-  "last_updated_aedt": null,
+  "last_updated_aedt": "2026-12-14T12:50:26+11:00",
   "provenance_tiers": [
     "INDEPENDENTLY_VERIFIED",
     "PARTIALLY_VERIFIED",
@@ -9,5 +9,26 @@
     "ESTIMATED",
     "UNKNOWN"
   ],
-  "targets": []
+  "targets": [],
+  "autonomous_execution_allowed": false,
+  "requires_human_approval": true,
+  "capital_context": {
+    "deployable_headroom_aud": "0.00",
+    "source": "data/ledgers/capital_ledger.json"
+  },
+  "summary": {
+    "total_targets": 0,
+    "status_counts": {
+      "READY_FOR_HUMAN_REVIEW": 0,
+      "NEEDS_VERIFICATION": 0,
+      "PASS_ON_ECONOMICS": 0
+    },
+    "provenance_counts": {
+      "INDEPENDENTLY_VERIFIED": 0,
+      "PARTIALLY_VERIFIED": 0,
+      "SELLER_REPORTED": 0,
+      "ESTIMATED": 0,
+      "UNKNOWN": 0
+    }
+  }
 }
