@@ -53,13 +53,28 @@ jobs:
         run: |
           python scripts/finance/reconcile_revenue.py
 
+      - name: Run Divisions IV & VI — Capital Allocation & Scenario Engine
+        env:
+          PYTHONPATH: .:scripts
+        run: |
+          python scripts/finance/capital_allocator.py
+
+      - name: Run Division V — Acquisition Deal Evaluator
+        env:
+          PYTHONPATH: .:scripts
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          python scripts/acquisition/deal_evaluator.py
+
       - name: Commit updated Sovereign ledgers
         run: |
           if [ -n "$(git status --porcelain data/ledgers/)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add data/ledgers/*.json
-            git commit -m "chore(sovereign): sync opportunity, portfolio & financial ledgers [skip ci]"
+            git commit -m "chore(sovereign): sync opportunity, portfolio, financial, capital & acquisition ledgers [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}"
             git push
           else
