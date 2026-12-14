@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-13T13:21:39+11:00",
-  "total_signals": 2,
+  "updated_at_aedt": "2026-12-14T11:39:26+11:00",
+  "total_signals": 3,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
@@ -144,6 +144,83 @@
         {
           "timestamp_aedt": "2026-12-13T13:21:39+11:00",
           "signal_strength": 7.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        }
+      ]
+    },
+    "fear-of-failure-starting-side-business": {
+      "slug": "fear-of-failure-starting-side-business",
+      "topic": "fear of failure starting side business",
+      "last_verified_aedt": "2026-12-14T11:39:26+11:00",
+      "autocomplete_count": 0,
+      "autocomplete_queries": [],
+      "web_result_count": 5,
+      "forum_result_count": 5,
+      "marketplace_proof_count": 5,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
+      "signal_epistemic_tier": "ESTIMATE",
+      "buyer_intelligence": {
+        "core_human_desire": "PAIN_ESCAPE",
+        "buyer_pain_triggers": [
+          "Fear of failure and anxiety about starting a side business",
+          "Worry about financial loss and not meeting big goals",
+          "Self-doubt and feeling not good enough"
+        ],
+        "exact_buyer_language": [
+          "fear of failure",
+          "anxiety and stress of starting your first side hustle",
+          "not being “good enough”"
+        ],
+        "competitor_flaws_and_gaps": [
+          "Lack of actionable, step‑by‑step guidance for beginners",
+          "No tools that address emotional barriers like fear of failure"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 99.0,
+          "rationale": "Typical price point for a focused online course or coaching program that addresses emotional barriers and provides practical steps."
+        },
+        "suggested_angles": [
+          "An interactive anxiety‑reduction roadmap app for side‑hustle starters",
+          "A micro‑course series on turning fear into actionable milestones"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "sample_sources": {
+        "web": [
+          "/go/v1/AYdn0OF-ZTLRax86pAFsF5gHegqANw7qlU3D2a2qgQ5uorB2DWTFQEY9BrpCJFDXkCD0uHLTh4fdhc_2B1sOUXNas_zoSI2w1Llo4cWC3DUnBKDH46Js9qurXzRV4-28U_p8dT_xSmr7jGU1iMYjZYZa35Tu3d9zG-rjpZGd1wtTgwUtNcP2eR_mCOMilvWhL3TA75H_uW5zJUZ802I0MJHw7jSo0mOn0tG4UJm86I0CpIjAHo3XyyqIPTJpgfeUhkgZQja0XZuKOCug5rEDsxbZoARY64H7oEJkZ4rxnliADwk",
+          "/go/v1/AYdn0OF-ZTLRax86pAFsF5gHegqANw7qlU3D2a2qgtBmnnhEQNhAxXbzmjG6Fughwl_Zxq3WLyCrlzX8XOm7EEi0_Z8BkfX9fma8JLo0aUJdwwzr1D5x-7BHvFNXOMvC9bTJAmeLOhm5OW1FQhnSJH1uckQEumsz-wycz8OrFAja4v2UbEf0iZGogxd6vhopxrpuE84ka43xmlZTnc_3Xt9YG5jlsSSYoJGi4CU1OcGsDNsM",
+          "/go/v1/AYdn0OF-ZTLRax86pAFsF5gHegqANw7qlU3D2a2qgywbGpOdRNluK-jtmUhXE-UX68u281ktcGYorI3rHeEvoTX4r88XjmVarlta7ZONs3vdzAgA0BVQcXO8FyJbJDuvBPNFjFp4u18jkWcAT8UD_GkP6QhWijqGYrhtpj52N6UxhJdRGD92fJX5d9jWaFveNJu8wnuNYpkg3vSs6nUI7e5T93UumpK04_KC21RMAh3CXNUvgq6bGPhxKl3EvbG4wPjJ1elBq0MMwdgl-7m8aq8SrvuY6w8"
+        ],
+        "reddit": [
+          "/go/v1/AcQiOqm5mYHSax86pAGgCqt2dRfsOhHeCbICBumVgPLvjfkzImtVkEs6Rd7DHW7U2axh1S1xxgWzaoHDn4t59R50EcwtcVG4DbCzlt9sJRiJJQVoAoewMo77bL1iu7JKtIxZwKpWEz-fKCmtjhYTi8OTE5lfrfMY98S2vaZpqjVWlaw3oNdPTGsoC81zNSyku_ATIXJ9UdS1TTGVV2j0pa9nD67D4UMsvA0-nYKX-Rw4QxsGYhHqk0Mfp3AizJ2i0qUE7m3NCXlVB4--9bjR4Hzu-d4XDg",
+          "/go/v1/AcQiOqm5mYHSax86pAGgCqt2dRfsOhHeCbICBumVgQqTdDLEzDA9fUNSDUF2kCrScIF9y-gzZzJjLZa8D0xlbPkBAZ_-j6XP6Dvr6ER3JDiLLa51y1pd3kYCn5NtkHZAUncupgJ2fXejqdbRUImMMffg5TY2qcmyx7H_kR_Jimf-nQzzFKYb4eJHIdxmHDrpYqop4tdb7Veus0z-rZg5HUENUmtbwkLULphze90NiSLir880gq_MrlRVkqErppAAh2E2BesIIWMwDTPcOYPdeZlSeLMO",
+          "/go/v1/AcQiOqm5mYHSax86pAGgCqt2dRfsOhHeCbICBumVgjYeFRZ6o3DIcvh1az0zjsFwZNmp4ok_5Fs7dj3DqZFpxNlIuvXRUOoj8BlpX2QvHpp7LTroIt13m27U8U9BD5qzLVXNytVoOdbsNlEyhxSX1IE_3Zq_vl7knEYSJTo5J0inAtnpNxsUCJWZQbmyxTO2gohIir1ssGl8ypSTuWsccT5jmQinURlDEcajCuVJ6p6e6D8KAzuLrL_D0sD8cNMzwDxzoSZSKZDAHZ3obrHIFyVhawY"
+        ],
+        "marketplace": [
+          "https://onlinelibrary.wiley.com/doi/10.1111/1467-8551.12785",
+          "https://kth.diva-portal.org/smash/get/diva2:1060623/FULLTEXT01.pdf",
+          "https://www.researchgate.net/publication/326242243_Startups'_Roads_to_Failure"
+        ]
+      },
+      "first_seen_aedt": "2026-12-14T11:39:20+11:00",
+      "observation_count": 2,
+      "momentum_delta": 0.0,
+      "history": [
+        {
+          "timestamp_aedt": "2026-12-14T11:39:20+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-14T11:39:26+11:00",
+          "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
         }
