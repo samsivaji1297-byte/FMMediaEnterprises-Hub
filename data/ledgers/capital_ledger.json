@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "timezone": "AEDT (UTC+11)",
-  "last_updated_aedt": "2026-12-14T12:50:26+11:00",
+  "last_updated_aedt": "2026-12-14T13:04:19+11:00",
   "reserve_target_pct": "30.00",
   "max_single_asset_concentration_pct": "50.00",
   "allocations": [],
@@ -165,12 +165,34 @@
   },
   "advisory_reinvestment_candidates": [
     {
-      "slug": "context-switch-cost-analyzer",
-      "title": "Context Switching Cost Analyzer",
-      "category": "execution_audit",
-      "opportunity_score": "75.14",
+      "slug": "ai-digital-product-system-thomas-calculator",
+      "title": "Ai Digital Product System Thomas: Revenue Calculator",
+      "category": "revenue_calculator",
+      "opportunity_score": "73.71",
       "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "2800.00",
+      "projected_base_monthly_aud": "2100.00",
+      "deployable_headroom_aud": "0.00",
+      "epistemic_tier": "ESTIMATE",
+      "requires_human_approval": true
+    },
+    {
+      "slug": "gumroad-price-optimizer",
+      "title": "Gumroad Price Optimizer",
+      "category": "GSC Indexed Tool",
+      "opportunity_score": "72.82",
+      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "projected_base_monthly_aud": "350.00",
+      "deployable_headroom_aud": "0.00",
+      "epistemic_tier": "VERIFIED_API",
+      "requires_human_approval": true
+    },
+    {
+      "slug": "sell-downloadable-products-with-gumroad-calculator",
+      "title": "Sell Downloadable Products With Gumroad: Revenue Calculator",
+      "category": "revenue_calculator",
+      "opportunity_score": "72.48",
+      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "projected_base_monthly_aud": "1100.00",
       "deployable_headroom_aud": "0.00",
       "epistemic_tier": "ESTIMATE",
       "requires_human_approval": true
@@ -179,31 +201,9 @@
       "slug": "onlyfans-creator-income-calculator",
       "title": "Onlyfans Creator Income Calculator: Revenue Calculator",
       "category": "revenue_calculator",
-      "opportunity_score": "73.35",
+      "opportunity_score": "72.26",
       "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "2600.00",
-      "deployable_headroom_aud": "0.00",
-      "epistemic_tier": "ESTIMATE",
-      "requires_human_approval": true
-    },
-    {
-      "slug": "ai-digital-product-system-thomas-calculator",
-      "title": "Ai Digital Product System Thomas: Revenue Calculator",
-      "category": "revenue_calculator",
-      "opportunity_score": "72.41",
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "1950.00",
-      "deployable_headroom_aud": "0.00",
-      "epistemic_tier": "ESTIMATE",
-      "requires_human_approval": true
-    },
-    {
-      "slug": "sell-downloadable-products-with-gumroad-calculator",
-      "title": "Sell Downloadable Products With Gumroad: Revenue Calculator",
-      "category": "revenue_calculator",
-      "opportunity_score": "72.40",
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "1800.00",
+      "projected_base_monthly_aud": "2400.00",
       "deployable_headroom_aud": "0.00",
       "epistemic_tier": "ESTIMATE",
       "requires_human_approval": true
