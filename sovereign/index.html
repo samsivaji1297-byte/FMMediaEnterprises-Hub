@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PROJECT SOVEREIGN — Central Command Centre</title>
+  <title>PROJECT SOVEREIGN — Financial &amp; Sovereign Command Centre</title>
   <style>
     :root {
       --bg: #0B0D11;
@@ -46,7 +46,7 @@
       top: 0;
       z-index: 30;
     }
-    .container { max-width: 1380px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1420px; margin: 0 auto; padding: 0 20px; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -76,6 +76,11 @@
       background: var(--blue-dim);
       color: #93C5FD;
     }
+    .pill-guard {
+      border-color: rgba(255, 215, 0, 0.4);
+      background: var(--gold-dim);
+      color: var(--gold);
+    }
     .pill-aedt { color: var(--muted); font-family: var(--mono); }
 
     nav.tabs {
@@ -98,7 +103,7 @@
 
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       margin-bottom: 22px;
     }
@@ -111,16 +116,16 @@
     .kpi-label {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em;
       color: var(--muted); margin-bottom: 8px;
-      display: flex; justify-content: space-between; align-items: center;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
     }
-    .kpi-value { font-size: 26px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .kpi-value { font-size: 24px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
     .kpi-sub { font-size: 12px; color: var(--muted); }
 
     .badge {
       display: inline-flex; align-items: center;
       font-family: var(--mono); font-size: 10px; font-weight: 700;
       letter-spacing: 0.04em; padding: 2px 7px; border-radius: 4px;
-      border: 1px solid transparent; text-transform: uppercase;
+      border: 1px solid transparent; text-transform: uppercase; white-space: nowrap;
     }
     .b-verified { color: var(--green); background: var(--green-dim); border-color: rgba(16,185,129,0.3); }
     .b-estimate, .b-claim { color: var(--amber); background: var(--amber-dim); border-color: rgba(245,158,11,0.3); }
@@ -131,9 +136,31 @@
     .b-muted { color: var(--muted); background: rgba(139,148,167,0.12); border-color: var(--border); }
 
     .section-title {
-      font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--muted); margin-bottom: 12px;
+      font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin: 20px 0 12px;
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-title:first-child { margin-top: 0; }
+
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .status-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .status-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      font-size: 12px;
     }
 
     .div-grid {
@@ -162,6 +189,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 10px;
+      margin-bottom: 18px;
     }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td {
@@ -212,7 +240,7 @@
       margin-bottom: 16px;
     }
     .bar-row { font-size: 12px; }
-    .bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--text); }
+    .bar-label { display: flex; justify-content: space-between; margin-bottom: 4px; color: var(--text); gap: 8px; }
     .bar-track { height: 6px; border-radius: 99px; background: #0B0D11; border: 1px solid var(--border); overflow: hidden; }
     .bar-fill { height: 100%; background: var(--blue); border-radius: 99px; }
 
@@ -225,13 +253,28 @@
     }
     .qual-box h4 {
       font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
-      color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between;
+      color: var(--muted); margin-bottom: 8px; display: flex; justify-content: space-between; gap: 8px;
     }
     .qual-box ul { padding-left: 16px; color: var(--text); }
     .qual-box li { margin-bottom: 4px; }
 
+    .guardrail-banner {
+      background: rgba(255, 215, 0, 0.07);
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
     .empty-state {
-      padding: 28px; text-align: center; color: var(--muted);
+      padding: 24px; text-align: center; color: var(--muted);
       background: var(--surface); border: 1px dashed var(--border); border-radius: 10px;
       font-size: 13px;
     }
@@ -245,33 +288,63 @@
         <div class="brand">
           <span class="brand-dot"></span>
           <div>
-            <h1>Project Sovereign // Command Centre</h1>
-            <small>samsivaji1297-byte/FMMediaEnterprises-Hub &middot; Epistemic Telemetry UI</small>
+            <h1>Project Sovereign // Financial &amp; Sovereign Command</h1>
+            <small>samsivaji1297-byte/FMMediaEnterprises-Hub &middot; Epistemic Telemetry &amp; Capital Advisory UI</small>
           </div>
         </div>
         <div class="header-meta">
-          <span class="pill pill-autonomy">LEVEL 3 — Operational Autonomy</span>
+          <span class="pill pill-guard">HUMAN APPROVAL GATE: ON</span>
+          <span class="pill pill-autonomy">SOVEREIGN SPRINTS A+B</span>
           <span class="pill pill-aedt" id="aedtClock">AEDT: --:--:--</span>
         </div>
       </div>
       <nav class="tabs" role="tablist">
-        <button class="tab-btn active" data-tab="overview">Executive Overview</button>
-        <button class="tab-btn" data-tab="portfolio">Asset Portfolio (Div 04)</button>
-        <button class="tab-btn" data-tab="opportunities">Opportunity Intelligence (Div 01)</button>
-        <button class="tab-btn" data-tab="telemetry">LLM &amp; Infra Telemetry</button>
+        <button class="tab-btn active" data-tab="executive">1. Executive &amp; Revenue</button>
+        <button class="tab-btn" data-tab="assets">2. Asset Economics</button>
+        <button class="tab-btn" data-tab="opportunities">3. Opportunities</button>
+        <button class="tab-btn" data-tab="capital">4. Capital &amp; Acquisitions</button>
+        <button class="tab-btn" data-tab="system">5. System &amp; LLM Health</button>
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <!-- TAB 1: EXECUTIVE OVERVIEW -->
-    <section id="tab-overview" class="tab-panel active">
-      <div class="kpi-grid" id="overviewKpis"></div>
+    <!-- TAB 1: EXECUTIVE & REVENUE -->
+    <section id="tab-executive" class="tab-panel active">
+      <div class="kpi-grid" id="executiveKpis"></div>
+
       <div class="section-title">
-        <span>Sovereign Division Readiness Matrix (Div 01–06)</span>
-        <span class="num" id="lastSyncBadge" style="font-size:11px;">Sync: awaiting ledger</span>
+        <span>Revenue Windows, Integration Health &amp; Refresh Telemetry</span>
+        <span class="num" id="lastRefreshBadge" style="font-size:11px;">Last Refresh: awaiting sync</span>
+      </div>
+      <div class="status-strip" id="integrationStatusStrip"></div>
+
+      <div class="section-title">
+        <span>Attention-Without-Purchase Flags (High Organic Reach, 0 Verified Sales)</span>
+        <span class="num" id="attentionCountBadge" style="font-size:11px;">0 flags</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Asset</th>
+              <th>Type</th>
+              <th>Clicks</th>
+              <th>Impressions</th>
+              <th>Verified Sales</th>
+              <th>Recommended Action</th>
+            </tr>
+          </thead>
+          <tbody id="attentionAlertsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title">
+        <span>Sovereign Division Readiness Matrix (Divisions I–VI)</span>
+        <span class="num" id="portfolioSyncBadge" style="font-size:11px;">Portfolio Sync: awaiting ledger</span>
       </div>
       <div class="div-grid" id="divisionGrid"></div>
+
       <div class="section-title">
         <span>Live-Query Market Signal Radar</span>
         <span class="num" id="signalsBadge" style="font-size:11px;">Signals: awaiting run</span>
@@ -293,8 +366,8 @@
       </div>
     </section>
 
-    <!-- TAB 2: ASSET PORTFOLIO -->
-    <section id="tab-portfolio" class="tab-panel">
+    <!-- TAB 2: ASSET ECONOMICS -->
+    <section id="tab-assets" class="tab-panel">
       <div class="controls">
         <input type="search" id="assetSearch" placeholder="Search assets by title, slug, or category..." />
         <select id="assetTypeFilter">
@@ -303,9 +376,17 @@
           <option value="wiki">Wiki (/wiki/)</option>
           <option value="gumroad">Gumroad SKUs</option>
         </select>
+        <select id="assetClassFilter">
+          <option value="all">All Classifications</option>
+          <option value="PRODUCTIVE">PRODUCTIVE</option>
+          <option value="ATTENTION_NO_CONVERSION">ATTENTION_NO_CONVERSION</option>
+          <option value="UNDERPERFORMING">UNDERPERFORMING</option>
+          <option value="DORMANT">DORMANT</option>
+        </select>
         <select id="assetTierFilter">
           <option value="all">All Epistemic Tiers</option>
           <option value="VERIFIED_API">VERIFIED_API</option>
+          <option value="MANUAL_VERIFIED">MANUAL_VERIFIED</option>
           <option value="ESTIMATE">ESTIMATE</option>
           <option value="SELLER_CLAIM">SELLER_CLAIM</option>
           <option value="AI_HYPOTHESIS">AI_HYPOTHESIS</option>
@@ -319,9 +400,10 @@
               <th>Type</th>
               <th class="sortable" data-sort="impressions_28d">28d Impr &#8597;</th>
               <th class="sortable" data-sort="clicks_28d">28d Clicks &#8597;</th>
-              <th class="sortable" data-sort="revenue_aud">Revenue (AUD) &#8597;</th>
+              <th class="sortable" data-sort="verified_revenue_aud">Verified Rev (AUD) &#8597;</th>
               <th class="sortable" data-sort="operating_cost_aud">OpEx (AUD) &#8597;</th>
-              <th class="sortable" data-sort="noi_aud">NOI (AUD) &#8597;</th>
+              <th class="sortable" data-sort="net_operating_contribution_aud">NOI (AUD) &#8597;</th>
+              <th>Classification</th>
               <th>Provenance</th>
             </tr>
           </thead>
@@ -330,7 +412,7 @@
       </div>
     </section>
 
-    <!-- TAB 3: OPPORTUNITY INTELLIGENCE -->
+    <!-- TAB 3: OPPORTUNITIES -->
     <section id="tab-opportunities" class="tab-panel">
       <div class="controls">
         <input type="search" id="oppSearch" placeholder="Filter opportunities by keyword, desire, or category..." />
@@ -345,17 +427,79 @@
       <div class="opp-list" id="opportunityList"></div>
     </section>
 
-    <!-- TAB 4: LLM & INFRASTRUCTURE TELEMETRY -->
-    <section id="tab-telemetry" class="tab-panel">
+    <!-- TAB 4: CAPITAL & ACQUISITIONS -->
+    <section id="tab-capital" class="tab-panel">
+      <div class="guardrail-banner">
+        <div>
+          <strong style="color:var(--gold);">READ-ONLY CAPITAL &amp; ACQUISITION ADVISORY:</strong>
+          Zero autonomous transfers, offers, or deployments. All capital allocations and acquisition bids require explicit human sign-off.
+        </div>
+        <span class="badge b-gold">requires_human_approval: true</span>
+      </div>
+
+      <div class="kpi-grid" id="capitalKpis"></div>
+
+      <div class="section-title">
+        <span>Deterministic Capital Scenarios &amp; Guardrails</span>
+        <span class="num" id="capitalUpdatedBadge" style="font-size:11px;">Capital Sync: awaiting run</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Category</th>
+              <th>Deployed (AUD)</th>
+              <th>Post Headroom (AUD)</th>
+              <th>Post Monthly Rev / OpEx</th>
+              <th>Post Net CF / Mo</th>
+              <th>Post Runway</th>
+              <th>Top-1 Conc.</th>
+              <th>Guardrail</th>
+            </tr>
+          </thead>
+          <tbody id="scenariosBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title">
+        <span>Capital Allocations Register (Custom &amp; Proposed)</span>
+        <span class="num" id="allocationsBadge" style="font-size:11px;">0 allocations</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Allocation / Initiative</th>
+              <th>Category</th>
+              <th>Committed / Proposed (AUD)</th>
+              <th>Status</th>
+              <th>Provenance</th>
+              <th>Approval Gate</th>
+            </tr>
+          </thead>
+          <tbody id="allocationsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="section-title">
+        <span>Division V — Acquisition Pipeline &amp; Due-Diligence Evaluation</span>
+        <span class="num" id="acquisitionUpdatedBadge" style="font-size:11px;">Pipeline Sync: awaiting run</span>
+      </div>
+      <div class="opp-list" id="acquisitionList"></div>
+    </section>
+
+    <!-- TAB 5: SYSTEM & LLM HEALTH -->
+    <section id="tab-system" class="tab-panel">
       <div class="kpi-grid" id="telemetryKpis"></div>
       <div class="two-col">
         <div class="card">
-          <div class="section-title"><span>Provider Daily Quotas &amp; Safety Headroom</span></div>
+          <div class="section-title" style="margin-top:0;"><span>Provider Daily Quotas &amp; Safety Headroom</span></div>
           <div id="providerBars"></div>
         </div>
         <div class="card">
-          <div class="section-title"><span>Recent Router Calls &amp; Fallbacks</span></div>
-          <div class="table-wrap" style="border:none;">
+          <div class="section-title" style="margin-top:0;"><span>Recent Router Calls &amp; Fallbacks</span></div>
+          <div class="table-wrap" style="border:none;margin-bottom:0;">
             <table>
               <thead>
                 <tr><th>Time (AEDT)</th><th>Task</th><th>Provider / Model</th><th>Latency</th><th>Status</th></tr>
@@ -379,8 +523,12 @@
 
   <script>
     const STATE = {
+      overview: null,
+      cash: null,
       portfolio: null,
       opportunities: null,
+      capital: null,
+      acquisitions: null,
       telemetry: null,
       signals: null,
       workflows: [],
@@ -397,27 +545,61 @@
     }
 
     function fmtNum(n) {
+      if (n === null || n === undefined || n === "") return "—";
       return Number(n || 0).toLocaleString("en-AU");
     }
 
     function fmtAud(n) {
+      if (n === null || n === undefined || n === "") return "—";
       return "$" + Number(n || 0).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
+    function fmtPct(n) {
+      if (n === null || n === undefined || n === "") return "—";
+      return Number(n || 0).toFixed(2) + "%";
+    }
+
     function tierBadge(tier) {
-      const t = String(tier || "ESTIMATE").toUpperCase();
-      if (t === "VERIFIED_API") return `<span class="badge b-verified">VERIFIED_API</span>`;
-      if (t === "SELLER_CLAIM") return `<span class="badge b-claim">SELLER_CLAIM</span>`;
-      if (t === "AI_HYPOTHESIS") return `<span class="badge b-ai">AI_HYPOTHESIS</span>`;
-      return `<span class="badge b-estimate">ESTIMATE</span>`;
+      const t = String(tier || "UNKNOWN").toUpperCase();
+      if (t === "VERIFIED_API" || t === "INDEPENDENTLY_VERIFIED" || t === "MANUAL_VERIFIED") {
+        return `<span class="badge b-verified">${esc(t)}</span>`;
+      }
+      if (t === "PARTIALLY_VERIFIED") {
+        return `<span class="badge b-blue">${esc(t)}</span>`;
+      }
+      if (t === "SELLER_REPORTED" || t === "SELLER_CLAIM" || t === "ESTIMATED" || t === "ESTIMATE") {
+        return `<span class="badge b-estimate">${esc(t)}</span>`;
+      }
+      if (t === "AI_HYPOTHESIS" || t === "HYPOTHESIS") {
+        return `<span class="badge b-ai">${esc(t)}</span>`;
+      }
+      return `<span class="badge b-muted">${esc(t)}</span>`;
     }
 
     function routeBadge(route) {
       const r = String(route || "WATCHLIST");
-      if (r === "HUMAN_REVIEW_PRODUCT") return `<span class="badge b-gold">${esc(r)}</span>`;
+      if (r === "HUMAN_REVIEW_PRODUCT" || r === "READY_FOR_HUMAN_REVIEW") return `<span class="badge b-gold">${esc(r)}</span>`;
       if (r === "AUTO_BUILD_UTILITY") return `<span class="badge b-blue">${esc(r)}</span>`;
-      if (r === "REJECT") return `<span class="badge b-red">${esc(r)}</span>`;
+      if (r === "REJECT" || r === "PASS_ON_ECONOMICS" || r === "BREACH") return `<span class="badge b-red">${esc(r)}</span>`;
+      if (r === "NEEDS_VERIFICATION" || r === "WARN") return `<span class="badge b-estimate">${esc(r)}</span>`;
+      if (r === "PASS" || r === "PRODUCTIVE") return `<span class="badge b-verified">${esc(r)}</span>`;
       return `<span class="badge b-muted">${esc(r)}</span>`;
+    }
+
+    function classBadge(cls) {
+      const c = String(cls || "DORMANT").toUpperCase();
+      if (c === "PRODUCTIVE") return `<span class="badge b-verified">PRODUCTIVE</span>`;
+      if (c === "ATTENTION_NO_CONVERSION") return `<span class="badge b-gold">ATTENTION_NO_CONVERSION</span>`;
+      if (c === "UNDERPERFORMING") return `<span class="badge b-estimate">UNDERPERFORMING</span>`;
+      return `<span class="badge b-muted">${esc(c)}</span>`;
+    }
+
+    function apiStatusBadge(status) {
+      const s = String(status || "UNKNOWN").toUpperCase();
+      if (s === "OK") return `<span class="badge b-verified">OK</span>`;
+      if (s === "SKIPPED_NO_TOKEN" || s === "SCOPE_UNAVAILABLE") return `<span class="badge b-estimate">${esc(s)}</span>`;
+      if (s === "ERROR") return `<span class="badge b-red">ERROR</span>`;
+      return `<span class="badge b-muted">${esc(s)}</span>`;
     }
 
     function updateAedtClock() {
@@ -481,39 +663,59 @@
       return rows;
     }
 
-    function renderOverview() {
+    function renderExecutive() {
+      const ov = STATE.overview || {};
+      const cash = STATE.cash || {};
+      const cap = STATE.capital || {};
+      const capBase = cap.baseline || {};
       const p = STATE.portfolio?.summary || {};
       const o = STATE.opportunities?.summary || {};
-      const t = STATE.telemetry || {};
       const s = STATE.signals || {};
-      const daily = t.daily_counts || {};
-      const orUsed = Number(daily.openrouter?.calls || 0);
-      const orLimit = Number(t.safety_guards?.openrouter_daily_limit || 20);
-      const totalCallsToday = ["gemini", "groq", "openrouter"].reduce((acc, k) => acc + Number(daily[k]?.calls || 0), 0);
 
-      document.getElementById("lastSyncBadge").textContent =
+      const allTime = ov.all_time || {};
+      const monthly = ov.monthly || {};
+      const ih = ov.integration_health || {};
+      const salesApi = ih.sales_api || {};
+      const payoutsApi = ih.payouts_api || {};
+
+      const availCash = cash.available_deployable_cash_aud ?? ov.available_cash_aud ?? "0.00";
+      const reserves = cash.cash_reserves ?? capBase.reserve_target_aud ?? "0.00";
+      const pendingPayouts = cash.pending_payouts_aud ?? ov.pending_payouts_aud ?? "0.00";
+      const topConc = ov.revenue_concentration_top1_pct ?? capBase.top_asset_concentration_pct ?? "0.00";
+      const maxConc = cap.max_single_asset_concentration_pct || "50.00";
+      const concAlert = Number(topConc) > Number(maxConc);
+
+      document.getElementById("lastRefreshBadge").textContent =
+        "Financial Run: " + (ov.last_run_aedt || "Pending") + " · Verified Sync: " + (ov.last_verified_sync_aedt || "None yet");
+      document.getElementById("portfolioSyncBadge").textContent =
         "Portfolio Sync: " + (STATE.portfolio?.generated_at_aedt || "Pending initial run");
       document.getElementById("signalsBadge").textContent =
         "Signals Tracked: " + fmtNum(s.total_signals || 0) + (s.updated_at_aedt ? ` (${s.updated_at_aedt})` : "");
 
       const kpis = [
         {
-          label: "Total Owned Assets",
+          label: "All-Time Net vs Gross (AUD)",
+          val: fmtAud(allTime.net_revenue_aud ?? 0),
+          sub: `Gross ${fmtAud(allTime.gross_aud ?? 0)} · Fees ${fmtAud(allTime.fees_aud ?? 0)} · 30d Net ${fmtAud(monthly.net_revenue_aud ?? 0)}`,
+          badge: tierBadge(salesApi.status === "OK" ? "VERIFIED_API" : "ESTIMATE"),
+        },
+        {
+          label: "Available Cash vs Reserves",
+          val: fmtAud(availCash),
+          sub: `Reserves ${fmtAud(reserves)} · Pending Payouts ${fmtAud(pendingPayouts)} (excluded)`,
+          badge: tierBadge(payoutsApi.status === "OK" ? "VERIFIED_API" : "MANUAL_VERIFIED"),
+        },
+        {
+          label: "Top-1 Revenue Concentration",
+          val: fmtPct(topConc),
+          sub: `Guardrail Limit: ${fmtPct(maxConc)}${capBase.top_concentration_asset ? " · " + esc(capBase.top_concentration_asset) : ""}`,
+          badge: concAlert ? `<span class="badge b-red">CONCENTRATION ALERT</span>` : `<span class="badge b-verified">WITHIN LIMIT</span>`,
+        },
+        {
+          label: "Owned Assets & 28d Reach",
           val: fmtNum(p.total_assets || 0),
-          sub: `${fmtNum(p.utilities_count || 0)} tools · ${fmtNum(p.wiki_count || 0)} wiki · ${fmtNum(p.gumroad_count || 0)} SKUs`,
-          badge: tierBadge(p.total_assets ? "VERIFIED_API" : "ESTIMATE"),
-        },
-        {
-          label: "28d Organic Reach",
-          val: fmtNum(p.total_28d_impressions || 0),
-          sub: `${fmtNum(p.total_28d_clicks || 0)} verified/tracked clicks`,
+          sub: `${fmtNum(p.total_28d_impressions || 0)} impr · ${fmtNum(p.total_28d_clicks || 0)} clicks`,
           badge: tierBadge(p.traffic_epistemic_tier || "ESTIMATE"),
-        },
-        {
-          label: "Monthly Net Income (AUD)",
-          val: fmtAud(p.net_operating_income_aud || 0),
-          sub: `Gross ${fmtAud(p.gross_revenue_aud || 0)} − OpEx ${fmtAud(p.operating_cost_aud || 0)}`,
-          badge: tierBadge(p.financial_epistemic_tier || "ESTIMATE"),
         },
         {
           label: "Top Opportunity Score",
@@ -521,15 +723,9 @@
           sub: o.top_opportunity_title ? esc(o.top_opportunity_title) : "Run opportunity_scorer.py",
           badge: `<span class="badge b-gold">11-FACTOR</span>`,
         },
-        {
-          label: "LLM Router Health",
-          val: `${totalCallsToday} calls`,
-          sub: `OpenRouter guard: ${orUsed}/${orLimit} RPD used`,
-          badge: orUsed < orLimit ? `<span class="badge b-verified">NOMINAL</span>` : `<span class="badge b-red">OR GUARD HIT</span>`,
-        },
       ];
 
-      document.getElementById("overviewKpis").innerHTML = kpis
+      document.getElementById("executiveKpis").innerHTML = kpis
         .map(
           (k) => `
           <div class="card">
@@ -540,7 +736,64 @@
         )
         .join("");
 
+      const gscTier = p.traffic_epistemic_tier || "UNKNOWN";
+      const gscStatus = gscTier === "VERIFIED_API" ? "OK" : gscTier;
+      const stripCards = [
+        {
+          title: "Gumroad Integration",
+          rows: [
+            ["Token Configured", ih.gumroad_token_configured ? `<span class="badge b-verified">YES</span>` : `<span class="badge b-estimate">NO</span>`],
+            ["Sales API", `${apiStatusBadge(salesApi.status)} <span class="num" style="color:var(--muted);">${fmtNum(salesApi.records_fetched || 0)} tx</span>`],
+            ["Payouts API", `${apiStatusBadge(payoutsApi.status)} <span class="num" style="color:var(--muted);">${fmtNum(payoutsApi.records_fetched || 0)} payouts</span>`],
+          ],
+        },
+        {
+          title: "Google Search Console (GSC)",
+          rows: [
+            ["Telemetry Source", apiStatusBadge(gscStatus)],
+            ["28d Impressions / Clicks", `<span class="num">${fmtNum(p.total_28d_impressions || 0)} / ${fmtNum(p.total_28d_clicks || 0)}</span>`],
+            ["Utilities / Wiki Tracked", `<span class="num">${fmtNum(p.utilities_count || 0)} / ${fmtNum(p.wiki_count || 0)}</span>`],
+          ],
+        },
+        {
+          title: "Revenue Windows (AUD Net)",
+          rows: [
+            ["Daily / Weekly", `<span class="num">${fmtAud(ov.daily?.net_revenue_aud || 0)} / ${fmtAud(ov.weekly?.net_revenue_aud || 0)}</span>`],
+            ["Monthly (30d)", `<span class="num">${fmtAud(monthly.net_revenue_aud || 0)} (${fmtNum(monthly.paid_sales_count || 0)} sales)</span>`],
+            ["All-Time Settled Cash", `<span class="num">${fmtAud(cash.net_cash_balance_aud || 0)}</span>`],
+          ],
+        },
+      ];
+
+      document.getElementById("integrationStatusStrip").innerHTML = stripCards
+        .map(
+          (c) => `
+          <div class="status-item">
+            <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px;">${esc(c.title)}</div>
+            ${c.rows.map(([lbl, val]) => `<div class="status-row"><span style="color:var(--muted);">${esc(lbl)}</span><span>${val}</span></div>`).join("")}
+          </div>`
+        )
+        .join("");
+
+      const alerts = ov.attention_without_purchase_alerts || [];
+      document.getElementById("attentionCountBadge").textContent = `${alerts.length} flag${alerts.length === 1 ? "" : "s"}`;
+      document.getElementById("attentionAlertsBody").innerHTML = alerts.length
+        ? alerts.map(
+            (a) => `
+            <tr>
+              <td><strong>${esc(a.title)}</strong><div style="font-size:11px;color:var(--muted);">${esc(a.alert_reason || "")}</div></td>
+              <td><span class="badge b-blue">${esc(a.asset_type)}</span></td>
+              <td class="num">${fmtNum(a.clicks)}</td>
+              <td class="num">${fmtNum(a.impressions)}</td>
+              <td class="num">${fmtNum(a.verified_sales_count || 0)}</td>
+              <td style="font-size:12px;color:var(--muted);">${esc(a.recommended_action || "")}</td>
+            </tr>`
+          ).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No attention-without-purchase anomalies flagged in current sync.</td></tr>`;
+
       const rc = o.routing_counts || {};
+      const acqSum = STATE.acquisitions?.summary || {};
+      const capBaseUpdated = cap.last_updated_aedt ? "ACTIVE" : "READY";
       const divisions = [
         {
           name: "01. Intelligence Engine",
@@ -550,39 +803,32 @@
           foot: `${fmtNum(o.total_evaluated || 0)} scored · ${fmtNum(rc.AUTO_BUILD_UTILITY || 0)} auto-build · ${fmtNum(rc.HUMAN_REVIEW_PRODUCT || 0)} human review`,
         },
         {
-          name: "02. Production Engine",
+          name: "02 & 03. Production & Distribution",
           status: "ACTIVE",
           badge: "b-verified",
-          desc: "Programmatic utility & wiki compilers plus IG Reel/Carousel synthesis engines.",
-          foot: `${fmtNum(p.utilities_count || 0)} utilities + ${fmtNum(p.wiki_count || 0)} wiki pages live`,
+          desc: "Programmatic utilities, wiki pages, Blogger, Dev.to syndication & IG Reels/Carousels.",
+          foot: `${fmtNum(p.utilities_count || 0)} utilities · ${fmtNum(p.wiki_count || 0)} wiki · ${STATE.workflows.length || 10} workflows`,
         },
         {
-          name: "03. Distribution Engine",
-          status: "ACTIVE",
-          badge: "b-verified",
-          desc: "Automated Blogger, Dev.to syndication, Instagram Reels & Carousels.",
-          foot: `${STATE.workflows.length || 9} workflows mapped in REPO_MAP.md`,
-        },
-        {
-          name: "04. Asset Ownership",
-          status: STATE.portfolio ? "ACTIVE" : "READY",
-          badge: STATE.portfolio ? "b-verified" : "b-blue",
-          desc: "Unified inventory & P&L ledger across /tools/, /wiki/, and Gumroad SKUs.",
-          foot: `NOI: ${fmtAud(p.net_operating_income_aud || 0)} · OpEx baseline $0.00`,
+          name: "04. Asset Economics & Revenue",
+          status: STATE.overview ? "ACTIVE" : "READY",
+          badge: STATE.overview ? "b-verified" : "b-blue",
+          desc: "Gumroad API reconciliation, AEDT rollups, FX normalization & attention flags.",
+          foot: `All-Time Net ${fmtAud(allTime.net_revenue_aud || 0)} · ${alerts.length} attention flags`,
         },
         {
           name: "05. Acquisition Intelligence",
-          status: "PHASE 2",
-          badge: "b-muted",
-          desc: "Seller-claim vs verified-metric underwriting with hard human-only approval gate.",
-          foot: "Target: scripts/acquisition/deal_evaluator.py",
+          status: STATE.acquisitions?.last_updated_aedt ? "ACTIVE" : "READY",
+          badge: STATE.acquisitions?.last_updated_aedt ? "b-verified" : "b-blue",
+          desc: "Evidence-tagged valuation multiples & AI diligence checklist with human-only gate.",
+          foot: `${fmtNum(acqSum.total_targets || 0)} targets · Autonomous execution: FALSE`,
         },
         {
           name: "06. Capital Allocation",
-          status: "PHASE 3",
-          badge: "b-muted",
-          desc: "Deterministic cash-flow & reinvestment allocation reading asset_portfolio.json.",
-          foot: "Target: scripts/capital/allocator.py",
+          status: capBaseUpdated,
+          badge: capBaseUpdated === "ACTIVE" ? "b-verified" : "b-blue",
+          desc: "Deterministic Decimal cash headroom, reserve guardrails & 5 stress scenarios.",
+          foot: `Headroom ${fmtAud(capBase.deployable_headroom_aud || 0)} · ${fmtNum((cap.scenarios || []).length)} scenarios`,
         },
       ];
 
@@ -623,22 +869,32 @@
         : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No live-query signals collected yet. Run <code>python scripts/intelligence/research_engine.py</code>.</td></tr>`;
     }
 
-    function renderPortfolio() {
+    function renderAssets() {
       const tbody = document.getElementById("portfolioBody");
       const assets = STATE.portfolio?.assets;
       if (!assets || !assets.length) {
-        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No asset ledger found at <code>../data/ledgers/asset_portfolio.json</code>. Run <code>python scripts/portfolio/sync_portfolio.py</code> or trigger <code>sovereign_sync.yml</code>.</div></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">No asset ledger found at <code>../data/ledgers/asset_portfolio.json</code>. Run <code>sync_portfolio.py</code> and <code>reconcile_revenue.py</code>.</div></td></tr>`;
         return;
       }
 
       const q = document.getElementById("assetSearch").value.trim().toLowerCase();
       const typeF = document.getElementById("assetTypeFilter").value;
+      const classF = document.getElementById("assetClassFilter").value;
       const tierF = document.getElementById("assetTierFilter").value;
 
-      const filtered = assets.filter((a) => {
+      const enriched = assets.map((a) => ({
+        ...a,
+        _rev: a.verified_revenue_aud !== undefined ? Number(a.verified_revenue_aud) : Number(a.revenue_aud || 0),
+        _opex: Number(a.operating_cost_aud || 0),
+        _noi: a.net_operating_contribution_aud !== undefined ? Number(a.net_operating_contribution_aud) : Number(a.noi_aud || 0),
+        _class: String(a.economic_classification || "DORMANT").toUpperCase(),
+        _prov: a.asset_type === "gumroad" ? (a.financial_epistemic_tier || "ESTIMATE") : (a.traffic_epistemic_tier || "ESTIMATE"),
+      }));
+
+      const filtered = enriched.filter((a) => {
         if (typeF !== "all" && a.asset_type !== typeF) return false;
-        const primaryTier = a.asset_type === "gumroad" ? a.financial_epistemic_tier : a.traffic_epistemic_tier;
-        if (tierF !== "all" && primaryTier !== tierF && a.financial_epistemic_tier !== tierF) return false;
+        if (classF !== "all" && a._class !== classF) return false;
+        if (tierF !== "all" && a._prov !== tierF && a.financial_epistemic_tier !== tierF) return false;
         if (q) {
           const hay = `${a.title} ${a.slug} ${a.category} ${a.bridge_offer || ""}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -647,35 +903,38 @@
       });
 
       const { key, dir } = STATE.assetSort;
-      filtered.sort((a, b) => ((Number(a[key]) || 0) - (Number(b[key]) || 0)) * dir);
+      const getSortVal = (a) => {
+        if (key === "verified_revenue_aud") return a._rev;
+        if (key === "net_operating_contribution_aud") return a._noi;
+        if (key === "operating_cost_aud") return a._opex;
+        return Number(a[key] || 0);
+      };
+      filtered.sort((a, b) => (getSortVal(a) - getSortVal(b)) * dir);
 
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="8"><div class="empty-state">No assets match the current filter.</div></td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="9"><div class="empty-state">No assets match the current filter.</div></td></tr>`;
         return;
       }
 
       tbody.innerHTML = filtered
         .map((a) => {
-          const provTier = a.asset_type === "gumroad" ? a.financial_epistemic_tier : a.traffic_epistemic_tier;
           const posStr = Number(a.gsc_position || 0) > 0 ? ` &middot; Pos ${Number(a.gsc_position).toFixed(1)}` : "";
           const bridgeStr = a.bridge_offer ? ` &middot; Bridge: ${esc(a.bridge_offer)}` : "";
-          const clusters = (a.cluster_links || []).length
-            ? `<div style="font-size:11px;color:var(--muted);margin-top:2px;">Cluster: ${esc(a.cluster_links.slice(0, 3).join(", "))}</div>`
-            : "";
+          const salesMeta = a.verified_sales_count ? ` &middot; ${fmtNum(a.verified_sales_count)} sales` : "";
           return `
             <tr>
               <td>
                 <a class="link" href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a>
-                <div style="font-size:11px;color:var(--muted);">${esc(a.category)} &middot; <span class="num">${esc(a.slug)}</span>${posStr}${bridgeStr}</div>
-                ${clusters}
+                <div style="font-size:11px;color:var(--muted);">${esc(a.category)} &middot; <span class="num">${esc(a.slug)}</span>${posStr}${bridgeStr}${salesMeta}</div>
               </td>
               <td><span class="badge b-blue">${esc(a.asset_type)}</span></td>
               <td class="num">${fmtNum(a.impressions_28d)}</td>
               <td class="num">${fmtNum(a.clicks_28d)}</td>
-              <td class="num">${fmtAud(a.revenue_aud)}</td>
-              <td class="num">${fmtAud(a.operating_cost_aud)}</td>
-              <td class="num" style="font-weight:600;color:${Number(a.noi_aud) > 0 ? "var(--green)" : "var(--text)"};">${fmtAud(a.noi_aud)}</td>
-              <td>${tierBadge(provTier)}</td>
+              <td class="num">${fmtAud(a._rev)}</td>
+              <td class="num">${fmtAud(a._opex)}</td>
+              <td class="num" style="font-weight:600;color:${a._noi > 0 ? "var(--green)" : a._noi < 0 ? "var(--red)" : "var(--text)"};">${fmtAud(a._noi)}</td>
+              <td>${classBadge(a._class)}</td>
+              <td>${tierBadge(a._prov)}</td>
             </tr>`;
         })
         .join("");
@@ -788,7 +1047,157 @@
         .join("");
     }
 
-    function renderTelemetry() {
+    function renderCapitalAndAcquisitions() {
+      const cap = STATE.capital || {};
+      const base = cap.baseline || {};
+      const prov = base.provenance || {};
+      const acq = STATE.acquisitions || {};
+
+      document.getElementById("capitalUpdatedBadge").textContent =
+        "Capital Sync: " + (cap.last_updated_aedt || "Run scripts/finance/capital_allocator.py");
+      document.getElementById("acquisitionUpdatedBadge").textContent =
+        "Pipeline Sync: " + (acq.last_updated_aedt || "Run scripts/acquisition/deal_evaluator.py");
+
+      const runwayDisplay = base.runway_months !== null && base.runway_months !== undefined
+        ? `${Number(base.runway_months).toFixed(1)} mo`
+        : (base.runway_status === "SELF_SUSTAINING" ? "Self-Sustaining" : "Unbounded");
+
+      const capKpis = [
+        {
+          label: "Available Cash (AUD)",
+          val: fmtAud(base.available_cash_aud ?? 0),
+          sub: `Net Cash ${fmtAud(base.net_cash_balance_aud ?? 0)} · Committed ${fmtAud(base.committed_capital_aud ?? 0)}`,
+          badge: tierBadge(prov.cash_and_reserves || "ESTIMATE"),
+        },
+        {
+          label: "Deployable Headroom",
+          val: fmtAud(base.deployable_headroom_aud ?? 0),
+          sub: `Reserve Target ${fmtAud(base.reserve_target_aud ?? 0)} (${fmtPct(base.reserve_target_pct ?? cap.reserve_target_pct ?? 30)})`,
+          badge: `<span class="badge b-gold">APPROVAL REQ</span>`,
+        },
+        {
+          label: "Monthly OpEx & Runway",
+          val: runwayDisplay,
+          sub: `OpEx ${fmtAud(base.monthly_opex_aud ?? 0)}/mo · Rev ${fmtAud(base.monthly_verified_revenue_aud ?? 0)}/mo`,
+          badge: tierBadge(prov.monthly_opex || "ESTIMATE"),
+        },
+        {
+          label: "Concentration Guardrail",
+          val: fmtPct(base.top_asset_concentration_pct ?? 0),
+          sub: `Max Policy Limit: ${fmtPct(base.max_single_asset_concentration_pct ?? cap.max_single_asset_concentration_pct ?? 50)}`,
+          badge: base.concentration_alert ? `<span class="badge b-red">ALERT</span>` : `<span class="badge b-verified">OK</span>`,
+        },
+      ];
+
+      document.getElementById("capitalKpis").innerHTML = capKpis
+        .map(
+          (k) => `
+          <div class="card">
+            <div class="kpi-label"><span>${esc(k.label)}</span>${k.badge}</div>
+            <div class="kpi-value num">${k.val}</div>
+            <div class="kpi-sub">${k.sub}</div>
+          </div>`
+        )
+        .join("");
+
+      const scenarios = cap.scenarios || [];
+      document.getElementById("scenariosBody").innerHTML = scenarios.length
+        ? scenarios.map((sc) => {
+            const rw = sc.post_scenario_runway_months !== null && sc.post_scenario_runway_months !== undefined
+              ? `${Number(sc.post_scenario_runway_months).toFixed(1)} mo`
+              : (sc.post_scenario_runway_status === "SELF_SUSTAINING" ? "Self-Sustaining" : "Unbounded");
+            const cf = Number(sc.post_scenario_net_monthly_cashflow_aud || 0);
+            return `
+              <tr>
+                <td><strong>${esc(sc.label || sc.scenario_id)}</strong><div style="font-size:11px;color:var(--muted);" class="num">${esc(sc.scenario_id)}</div></td>
+                <td><span class="badge b-blue">${esc(sc.category || "scenario")}</span></td>
+                <td class="num">${fmtAud(sc.projected_deployed_aud)}</td>
+                <td class="num">${fmtAud(sc.post_scenario_deployable_headroom_aud)}</td>
+                <td class="num">${fmtAud(sc.post_scenario_monthly_revenue_aud)} / ${fmtAud(sc.post_scenario_monthly_opex_aud)}</td>
+                <td class="num" style="color:${cf < 0 ? "var(--red)" : cf > 0 ? "var(--green)" : "var(--text)"};">${fmtAud(cf)}</td>
+                <td class="num">${esc(rw)}</td>
+                <td class="num">${fmtPct(sc.projected_top_asset_concentration_pct)}</td>
+                <td>${routeBadge(sc.guardrail_status)}</td>
+              </tr>`;
+          }).join("")
+        : `<tr><td colspan="9" style="text-align:center;color:var(--muted);">No capital scenarios evaluated yet. Run <code>python scripts/finance/capital_allocator.py</code>.</td></tr>`;
+
+      const allocs = cap.allocations || [];
+      document.getElementById("allocationsBadge").textContent = `${allocs.length} allocation${allocs.length === 1 ? "" : "s"}`;
+      document.getElementById("allocationsBody").innerHTML = allocs.length
+        ? allocs.map((al) => `
+            <tr>
+              <td><strong>${esc(al.title || al.name || al.allocation_id || "Allocation")}</strong></td>
+              <td><span class="badge b-blue">${esc(al.category || "reinvestment")}</span></td>
+              <td class="num">${fmtAud(al.committed_amount_aud ?? al.amount_aud ?? 0)}</td>
+              <td>${routeBadge(String(al.status || "PROPOSED").toUpperCase())}</td>
+              <td>${tierBadge(al.epistemic_tier || "MANUAL_VERIFIED")}</td>
+              <td><span class="badge b-gold">HUMAN APPROVAL REQUIRED</span></td>
+            </tr>`).join("")
+        : `<tr><td colspan="6" style="text-align:center;color:var(--muted);">No manual or active capital allocations recorded in <code>capital_ledger.json</code>.</td></tr>`;
+
+      const targets = acq.targets || [];
+      const acqContainer = document.getElementById("acquisitionList");
+      if (!targets.length) {
+        acqContainer.innerHTML = `<div class="empty-state">No acquisition targets queued in <code>../data/ledgers/acquisition_pipeline.json</code>. Add candidate objects to <code>targets[]</code> and run <code>deal_evaluator.py</code>.</div>`;
+        return;
+      }
+
+      acqContainer.innerHTML = targets
+        .map((t, idx) => {
+          const val = t.valuation || {};
+          const checklist = (t.due_diligence_checklist || []).map((c) => `<li>${esc(c)}</li>`).join("");
+          const risks = (t.key_risks || []).map((r) => `<li>${esc(r)}</li>`).join("");
+          const missing = (val.missing_inputs || []).length
+            ? `<div style="margin-top:8px;color:var(--amber);font-size:11px;">Missing Inputs: ${esc(val.missing_inputs.join(", "))}</div>`
+            : "";
+
+          return `
+            <div class="opp-card${idx === 0 ? " open" : ""}">
+              <div class="opp-head" onclick="this.parentElement.classList.toggle('open')">
+                <div>
+                  <div class="opp-title">${esc(t.name || t.title || t.target_id || "Acquisition Target")}</div>
+                  <div class="opp-meta">
+                    ${esc(t.asset_type || t.category || "digital_asset")} &middot;
+                    Asking: <span class="num">${val.asking_price_aud !== null && val.asking_price_aud !== undefined ? fmtAud(val.asking_price_aud) : "UNKNOWN"}</span> &middot;
+                    Profit Mult: <span class="num">${val.profit_multiple ? val.profit_multiple + "x" : "—"}</span> &middot;
+                    Payback: <span class="num">${val.estimated_payback_months ? val.estimated_payback_months + " mo" : "—"}</span>
+                  </div>
+                </div>
+                <div class="opp-right">
+                  ${tierBadge(t.evidence_quality || "UNKNOWN")}
+                  ${routeBadge(t.status || "NEEDS_VERIFICATION")}
+                  <span class="badge b-muted">AUTO: FALSE</span>
+                </div>
+              </div>
+              <div class="opp-body">
+                <div class="qual-grid">
+                  <div class="qual-box">
+                    <h4><span>Deterministic Valuation (AUD)</span>${tierBadge(t.evidence_quality || "UNKNOWN")}</h4>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Asking Price:</span><strong>${val.asking_price_aud !== null && val.asking_price_aud !== undefined ? fmtAud(val.asking_price_aud) : "—"}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Annual Revenue / Profit:</span><strong>${val.annual_revenue_aud ? fmtAud(val.annual_revenue_aud) : "—"} / ${val.annual_profit_aud ? fmtAud(val.annual_profit_aud) : "—"}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Rev / Profit Multiples:</span><strong>${val.revenue_multiple ? val.revenue_multiple + "x" : "—"} / ${val.profit_multiple ? val.profit_multiple + "x" : "—"}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Monthly Net Cash Flow:</span><strong>${val.monthly_net_cash_flow_aud ? fmtAud(val.monthly_net_cash_flow_aud) : "—"}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;margin-bottom:4px;"><span>Cash-on-Cash Yield:</span><strong>${val.cash_on_cash_yield_pct ? val.cash_on_cash_yield_pct + "%" : "—"}</strong></div>
+                    <div class="num" style="display:flex;justify-content:space-between;"><span>Funding Gap vs Headroom:</span><strong>${val.funding_gap_vs_deployable_aud !== null && val.funding_gap_vs_deployable_aud !== undefined ? fmtAud(val.funding_gap_vs_deployable_aud) : "—"}</strong></div>
+                    ${missing}
+                  </div>
+                  <div class="qual-box">
+                    <h4><span>Due-Diligence Checklist</span>${tierBadge(t.qualitative_epistemic_tier || "DETERMINISTIC_FALLBACK")}</h4>
+                    <ul>${checklist}</ul>
+                  </div>
+                  <div class="qual-box">
+                    <h4><span>Key Underwriting Risks</span>${tierBadge(t.qualitative_epistemic_tier || "DETERMINISTIC_FALLBACK")}</h4>
+                    <ul>${risks}</ul>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        })
+        .join("");
+    }
+
+    function renderSystemHealth() {
       const t = STATE.telemetry;
       const daily = t?.daily_counts || {};
       const lifetime = t?.lifetime_counts || {};
@@ -862,9 +1271,10 @@
         : `<tr><td colspan="4" style="color:var(--muted);text-align:center;">Could not load ../REPO_MAP.md workflow inventory.</td></tr>`;
     }
 
-    document.getElementById("assetSearch").addEventListener("input", renderPortfolio);
-    document.getElementById("assetTypeFilter").addEventListener("change", renderPortfolio);
-    document.getElementById("assetTierFilter").addEventListener("change", renderPortfolio);
+    document.getElementById("assetSearch").addEventListener("input", renderAssets);
+    document.getElementById("assetTypeFilter").addEventListener("change", renderAssets);
+    document.getElementById("assetClassFilter").addEventListener("change", renderAssets);
+    document.getElementById("assetTierFilter").addEventListener("change", renderAssets);
     document.getElementById("oppSearch").addEventListener("input", renderOpportunities);
     document.getElementById("oppRouteFilter").addEventListener("change", renderOpportunities);
 
@@ -876,28 +1286,48 @@
         } else {
           STATE.assetSort = { key, dir: -1 };
         }
-        renderPortfolio();
+        renderAssets();
       });
     });
 
     async function init() {
-      const [portfolio, opportunities, telemetry, signals, repoMapMd] = await Promise.all([
+      const [
+        overview,
+        cash,
+        portfolio,
+        opportunities,
+        capital,
+        acquisitions,
+        telemetry,
+        signals,
+        repoMapMd,
+      ] = await Promise.all([
+        fetchJsonSafe("../data/ledgers/financial_overview.json"),
+        fetchJsonSafe("../data/ledgers/cash_ledger.json"),
         fetchJsonSafe("../data/ledgers/asset_portfolio.json"),
         fetchJsonSafe("../data/ledgers/opportunity_ledger.json"),
+        fetchJsonSafe("../data/ledgers/capital_ledger.json"),
+        fetchJsonSafe("../data/ledgers/acquisition_pipeline.json"),
         fetchJsonSafe("../data/ledgers/llm_telemetry.json"),
         fetchJsonSafe("../data/ledgers/market_signals.json"),
         fetchTextSafe("../REPO_MAP.md"),
       ]);
+
+      STATE.overview = overview;
+      STATE.cash = cash;
       STATE.portfolio = portfolio;
       STATE.opportunities = opportunities;
+      STATE.capital = capital;
+      STATE.acquisitions = acquisitions;
       STATE.telemetry = telemetry;
       STATE.signals = signals;
       STATE.workflows = parseRepoMapWorkflows(repoMapMd);
 
-      renderOverview();
-      renderPortfolio();
+      renderExecutive();
+      renderAssets();
       renderOpportunities();
-      renderTelemetry();
+      renderCapitalAndAcquisitions();
+      renderSystemHealth();
     }
 
     init();
