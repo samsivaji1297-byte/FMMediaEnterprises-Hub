@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-13T15:46:32.628572Z",
-  "count": 57,
+  "updated_at": "2026-12-14T17:03:11.520504Z",
+  "count": 60,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -3212,6 +3212,177 @@
         }
       ],
       "created_at": "2026-12-13T15:46:32.627808Z"
+    },
+    {
+      "slug": "gumroad-fee-analyzer",
+      "title": "Gumroad Fee Analyzer",
+      "target_query": "gumroad fees 2026",
+      "meta_description": "Calculate net earnings after Gumroad fees and plan optimal pricing for solo creators.",
+      "archetype": "revenue_calculator",
+      "direct_answer": "Gumroad takes 3.5% + $0.30 per transaction, so subtract that from your gross price to get net revenue.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Enter your product price into the fee calculator.",
+          "Subtract the displayed fee to see net earnings.",
+          "Round up your price to cover the fee margin."
+        ],
+        "mid": [
+          "Model three price points (low, medium, high) and compare net profit.",
+          "Test the medium price in a soft launch.",
+          "Analyze sales volume versus net profit to find the sweet spot."
+        ],
+        "high": [
+          "Add a subscription tier to reduce per‑sale fees.",
+          "Bundle multiple products to increase average order value.",
+          "Integrate a referral program to boost volume without raising price."
+        ]
+      },
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-14T17:03:11.518977Z"
+    },
+    {
+      "slug": "savings-leverage-planner",
+      "title": "Savings Leverage Planner",
+      "target_query": "wealth building through saving and budgeting",
+      "meta_description": "Plan how to leverage saved cash into high‑impact solo ventures without external funding.",
+      "archetype": "financial_runway",
+      "direct_answer": "Allocate 30% of saved cash to a low‑risk micro‑business, 20% to skill‑upgrading, and keep 50% as emergency runway.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Calculate total savings available for investment.",
+          "Divide into three buckets: runway, skill, micro‑business.",
+          "Set a 3‑month timeline for each allocation."
+        ],
+        "mid": [
+          "Research low‑cost business ideas that match your skill set.",
+          "Enroll in a focused up‑skill course.",
+          "Track ROI of each allocation monthly."
+        ],
+        "high": [
+          "Scale the micro‑business with automated sales funnels.",
+          "Reinvest profits into additional skill acquisition.",
+          "Create a personal wealth‑building dashboard to monitor growth."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-14T17:03:11.518977Z"
+    },
+    {
+      "slug": "deep-work-90min-audit",
+      "title": "90‑Minute Deep Work Execution Audit",
+      "target_query": "90 minute deep work",
+      "meta_description": "Audit your 90‑minute deep‑work blocks to spot focus leaks and boost output.",
+      "archetype": "execution_audit",
+      "direct_answer": "A 90‑minute deep‑work session should yield 2‑3 high‑value outputs if distractions are eliminated.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Set a timer for 90 minutes and close all non‑essential tabs.",
+          "Write a single, specific outcome at the start of the block.",
+          "Take a 5‑minute break and note what interrupted you."
+        ],
+        "mid": [
+          "Batch similar tasks before the block to reduce context switching.",
+          "Use a focus music playlist or white‑noise app.",
+          "Log each output and time spent to identify patterns."
+        ],
+        "high": [
+          "Implement a weekly sprint calendar with three 90‑minute blocks.",
+          "Automate environment setup with a one‑click focus script.",
+          "Scale by delegating low‑value tasks to virtual assistants."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-14T17:03:11.518977Z"
     }
   ]
 }
