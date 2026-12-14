@@ -1,0 +1,37 @@
+name: Build Attention Dispatches
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "dispatches_data.json"
+      - "scripts/traffic/dispatches_compiler.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-dispatches:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Dispatches Static Pages
+        run: python scripts/traffic/dispatches_compiler.py
+
+      - name: Commit and push generated dispatches
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dispatches/ sitemap.xml llms.txt
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: compile attention dispatches [skip ci]"
+            git push
+          fi
