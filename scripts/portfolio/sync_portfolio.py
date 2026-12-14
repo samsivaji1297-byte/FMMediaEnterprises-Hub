@@ -4,8 +4,9 @@
 Auto-discovers and reconciles all owned digital assets into data/ledgers/asset_portfolio.json:
   1. Programmatic Utilities (/tools/*/index.html + tools/registry.json)
   2. Canonical Knowledge Pages (/wiki/*/index.html)
-  3. Gumroad Digital Products (live Gumroad v2 API if GUMROAD_ACCESS_TOKEN set,
-     else preserves manually recorded figures without overwriting)
+  3. Gumroad Digital Products (live Gumroad v2 API deduplicated strictly by gumroad_product_id
+     when GUMROAD_ACCESS_TOKEN is set; otherwise preserves existing synced records without
+     injecting hardcoded phantom SKUs)
 
 Cross-references 28-day GSC clicks/impressions/position via live Search Console API
 (when GSC_CREDENTIALS_JSON is set) or validated_demand.json (`gsc_page_metrics` / `utilities`),
@@ -32,57 +33,6 @@ TOOLS_REGISTRY_PATH = PROJECT_ROOT / "tools" / "registry.json"
 VALIDATED_DEMAND_PATH = PROJECT_ROOT / "validated_demand.json"
 
 DEFAULT_BASE_URL = "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub"
-
-CORE_GUMROAD_SKUS: list[dict[str, Any]] = [
-    {
-        "slug": "CompressionSystem",
-        "title": "CompressionSystem",
-        "price_aud": 197.0,
-        "url": "https://fmframeworks.gumroad.com/l/CompressionSystem?wanted=true",
-        "category": "Execution Systems",
-        "bridge_keys": ["compression", "compressionsystem"],
-    },
-    {
-        "slug": "90Minute-ProtocolTracker",
-        "title": "90Minute-ProtocolTracker",
-        "price_aud": 27.0,
-        "url": "https://fmframeworks.gumroad.com/l/90Minute-ProtocolTracker?wanted=true",
-        "category": "Productivity Trackers",
-        "bridge_keys": ["90minute", "protocol", "tracker"],
-    },
-    {
-        "slug": "Operator-Mindset-Kit",
-        "title": "Operator Mindset Kit",
-        "price_aud": 97.0,
-        "url": "https://fmframeworks.gumroad.com/l/Operator-Mindset-Kit?wanted=true",
-        "category": "Operator Systems",
-        "bridge_keys": ["mindset", "operator"],
-    },
-    {
-        "slug": "Ghost-Protocol",
-        "title": "Ghost Protocol",
-        "price_aud": 247.0,
-        "url": "https://fmframeworks.gumroad.com/l/Ghost-Protocol?wanted=true",
-        "category": "Deep Work & Focus",
-        "bridge_keys": ["ghost", "deep-work"],
-    },
-    {
-        "slug": "ClauseVault",
-        "title": "ClauseVault",
-        "price_aud": 29.0,
-        "url": "https://fmframeworks.gumroad.com/l/ClauseVault?wanted=true",
-        "category": "Templates & Vaults",
-        "bridge_keys": ["clause", "vault"],
-    },
-    {
-        "slug": "Internal-Decision",
-        "title": "Internal Decision",
-        "price_aud": 47.0,
-        "url": "https://fmframeworks.gumroad.com/l/Internal-Decision?wanted=true",
-        "category": "Decision Frameworks",
-        "bridge_keys": ["decision", "internal-decision"],
-    },
-]
 
 
 def now_aedt_iso() -> str:
@@ -396,138 +346,138 @@ def discover_wiki_pages(
     return pages
 
 
-def _fetch_live_gumroad_products(token: str) -> dict[str, dict[str, Any]]:
-    url = "https://api.gumroad.com/v2/products?" + urllib.parse.urlencode({"access_token": token})
-    req = urllib.request.Request(url, headers={"Accept": "application/json"}, method="GET")
+def _extract_gumroad_slug(prod: dict[str, Any]) -> str:
+    custom_perm = str(prod.get("custom_permalink") or "").strip().strip("/")
+    if custom_perm:
+        return custom_perm
+    short_url = str(prod.get("short_url") or prod.get("url") or "").strip()
+    if short_url:
+        parsed = urllib.parse.urlparse(short_url)
+        parts = [p for p in parsed.path.split("/") if p]
+        if parts:
+            if parts[0] == "l" and len(parts) >= 2:
+                return parts[1]
+            return parts[-1]
+    name = str(prod.get("name") or prod.get("id") or "product").strip()
+    return re.sub(r"[^a-zA-Z0-9-]+", "-", name).strip("-") or str(prod.get("id") or "product")
+
+
+def _fetch_live_gumroad_products(token: str) -> list[dict[str, Any]]:
+    req = urllib.request.Request(
+        "https://api.gumroad.com/v2/products",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Accept": "application/json",
+            "User-Agent": "ProjectSovereign-Portfolio/1.0",
+        },
+        method="GET",
+    )
     with urllib.request.urlopen(req, timeout=25) as resp:
         payload = json.loads(resp.read().decode("utf-8"))
     if not payload.get("success"):
         raise RuntimeError(f"Gumroad API error: {payload}")
 
-    by_key: dict[str, dict[str, Any]] = {}
+    seen_ids: set[str] = set()
+    products: list[dict[str, Any]] = []
     for prod in payload.get("products", []):
         if not isinstance(prod, dict):
             continue
-        name = str(prod.get("name") or "").strip()
+        gid = str(prod.get("id") or "").strip()
+        if gid and gid in seen_ids:
+            continue
+        if gid:
+            seen_ids.add(gid)
+
+        name = str(prod.get("name") or "").strip() or "Unnamed Gumroad Product"
         short_url = str(prod.get("short_url") or prod.get("url") or "").strip()
-        permalink = short_url.rstrip("/").split("/")[-1].split("?")[0] if short_url else ""
+        slug = _extract_gumroad_slug(prod)
         sales_cents = float(prod.get("sales_cents") or 0.0)
         sales_count = int(prod.get("sales_count") or 0)
         price_cents = float(prod.get("price") or 0.0)
-        record = {
-            "title": name,
-            "gumroad_id": prod.get("id"),
-            "url": short_url,
-            "price_aud": round(price_cents / 100.0, 2) if price_cents else None,
-            "sales_count": sales_count,
-            "revenue_aud": round(sales_cents / 100.0, 2),
-            "published": bool(prod.get("published", True)),
-        }
-        if permalink:
-            by_key[permalink.lower()] = record
-        if name:
-            by_key[re.sub(r"[^a-z0-9]+", "", name.lower())] = record
-    return by_key
+
+        products.append(
+            {
+                "gumroad_id": gid,
+                "slug": slug,
+                "title": name,
+                "url": short_url,
+                "price_aud": round(price_cents / 100.0, 2) if price_cents else 0.0,
+                "sales_count": sales_count,
+                "revenue_aud": round(sales_cents / 100.0, 2),
+                "published": bool(prod.get("published", True)),
+            }
+        )
+
+    return products
 
 
 def reconcile_gumroad_products(
     existing_portfolio: dict[str, Any] | None,
     utilities: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
+    existing_by_id: dict[str, dict[str, Any]] = {}
     existing_by_slug: dict[str, dict[str, Any]] = {}
+    existing_verified_gumroad: list[dict[str, Any]] = []
+
     if isinstance(existing_portfolio, dict):
         for asset in existing_portfolio.get("assets", []):
-            if isinstance(asset, dict) and asset.get("asset_type") == "gumroad":
-                existing_by_slug[str(asset.get("slug", "")).lower()] = asset
+            if not isinstance(asset, dict) or asset.get("asset_type") != "gumroad":
+                continue
+            gid = str(asset.get("gumroad_product_id") or "").strip()
+            slug_l = str(asset.get("slug") or "").strip().lower()
+            if gid:
+                existing_by_id[gid] = asset
+            if slug_l:
+                existing_by_slug[slug_l] = asset
+            if asset.get("financial_epistemic_tier") in {"VERIFIED_API", "MANUAL_VERIFIED"}:
+                existing_verified_gumroad.append(asset)
 
-    live_map: dict[str, dict[str, Any]] = {}
     token = os.getenv("GUMROAD_ACCESS_TOKEN", "").strip()
+    live_products: list[dict[str, Any]] | None = None
     if token:
         try:
-            live_map = _fetch_live_gumroad_products(token)
+            live_products = _fetch_live_gumroad_products(token)
         except Exception:
-            live_map = {}
+            live_products = None
+
+    # If API token is missing or call fails, preserve only previously verified Gumroad records
+    if live_products is None:
+        return existing_verified_gumroad
 
     results: list[dict[str, Any]] = []
-    seen_keys: set[str] = set()
     now_iso = now_aedt_iso()
 
-    for sku in CORE_GUMROAD_SKUS:
-        slug = sku["slug"]
-        slug_lower = slug.lower()
-        norm_title = re.sub(r"[^a-z0-9]+", "", sku["title"].lower())
-        seen_keys.add(slug_lower)
-        seen_keys.add(norm_title)
+    for live in live_products:
+        gid = live["gumroad_id"]
+        slug = live["slug"]
+        title = live["title"]
+        prev = existing_by_id.get(gid) or existing_by_slug.get(slug.lower()) or {}
 
-        prev = existing_by_slug.get(slug_lower, {})
-        live = live_map.get(slug_lower) or live_map.get(norm_title)
-
-        if live:
-            revenue = float(live["revenue_aud"])
-            price_aud = float(live["price_aud"] or sku["price_aud"])
-            sales_count = int(live["sales_count"])
-            url = live["url"] or sku["url"]
-            if "wanted=true" not in url:
-                sep = "&" if "?" in url else "?"
-                url = f"{url}{sep}wanted=true"
-            fin_tier = "VERIFIED_API"
-            status = "LIVE" if live.get("published", True) else "UNPUBLISHED"
-        else:
-            revenue = float(prev.get("revenue_aud", 0.0) or 0.0)
-            price_aud = float(prev.get("price_aud", sku["price_aud"]) or sku["price_aud"])
-            sales_count = int(prev.get("sales_count", 0) or 0)
-            url = str(prev.get("url") or sku["url"])
-            fin_tier = str(prev.get("financial_epistemic_tier") or "ESTIMATE")
-            status = str(prev.get("status") or "CATALOG_SEEDED")
-
-        opex = float(prev.get("operating_cost_aud", 0.0) or 0.0)
-        bridge_keys = tuple(sku.get("bridge_keys", []))
-        feeder_tools = sorted(
-            u["slug"]
-            for u in utilities
-            if any(k in (u.get("bridge_offer", "").lower() + " " + u["slug"].lower()) for k in bridge_keys)
-        )
-
-        results.append(
-            {
-                "asset_id": f"gumroad:{slug}",
-                "asset_type": "gumroad",
-                "slug": slug,
-                "title": sku["title"],
-                "category": sku["category"],
-                "bridge_offer": slug,
-                "url": url,
-                "path": f"/gumroad/{slug}",
-                "status": status,
-                "price_aud": round(price_aud, 2),
-                "sales_count": sales_count,
-                "created_at_aedt": str(prev.get("created_at_aedt") or now_iso),
-                "modified_at_aedt": now_iso,
-                "clicks_28d": int(prev.get("clicks_28d", 0) or 0),
-                "impressions_28d": int(prev.get("impressions_28d", 0) or 0),
-                "gsc_position": 0.0,
-                "traffic_epistemic_tier": str(prev.get("traffic_epistemic_tier") or "ESTIMATE"),
-                "revenue_aud": round(revenue, 2),
-                "operating_cost_aud": round(opex, 2),
-                "noi_aud": round(revenue - opex, 2),
-                "financial_epistemic_tier": fin_tier,
-                "cluster_links": feeder_tools or prev.get("cluster_links", []),
-            }
-        )
-
-    for key, live in live_map.items():
-        if key in seen_keys:
-            continue
-        title = live.get("title") or key
-        slug = re.sub(r"[^a-zA-Z0-9-]+", "-", title).strip("-") or key
-        revenue = float(live.get("revenue_aud", 0.0))
-        url = str(live.get("url") or "")
+        url = str(live.get("url") or prev.get("url") or "").strip()
         if url and "wanted=true" not in url:
             sep = "&" if "?" in url else "?"
             url = f"{url}{sep}wanted=true"
+
+        revenue = float(live.get("revenue_aud", 0.0))
+        opex = float(prev.get("operating_cost_aud", 0.0) or 0.0)
+
+        slug_tokens = {
+            tok for tok in re.split(r"[^a-z0-9]+", (slug + " " + title).lower()) if len(tok) >= 4
+        }
+        feeder_tools = sorted(
+            u["slug"]
+            for u in utilities
+            if (
+                slug.lower() in str(u.get("bridge_offer") or "").lower()
+                or any(tok in (str(u.get("bridge_offer") or "").lower() + " " + u["slug"].lower()) for tok in slug_tokens)
+            )
+        )
+
+        asset_key = gid or slug
         results.append(
             {
-                "asset_id": f"gumroad:{slug}",
+                "asset_id": f"gumroad:{asset_key}",
+                "gumroad_product_id": gid,
                 "asset_type": "gumroad",
                 "slug": slug,
                 "title": title,
@@ -538,17 +488,17 @@ def reconcile_gumroad_products(
                 "status": "LIVE" if live.get("published", True) else "UNPUBLISHED",
                 "price_aud": round(float(live.get("price_aud") or 0.0), 2),
                 "sales_count": int(live.get("sales_count") or 0),
-                "created_at_aedt": now_iso,
+                "created_at_aedt": str(prev.get("created_at_aedt") or now_iso),
                 "modified_at_aedt": now_iso,
-                "clicks_28d": 0,
-                "impressions_28d": 0,
+                "clicks_28d": int(prev.get("clicks_28d", 0) or 0),
+                "impressions_28d": int(prev.get("impressions_28d", 0) or 0),
                 "gsc_position": 0.0,
-                "traffic_epistemic_tier": "ESTIMATE",
+                "traffic_epistemic_tier": str(prev.get("traffic_epistemic_tier") or "ESTIMATE"),
                 "revenue_aud": round(revenue, 2),
-                "operating_cost_aud": 0.0,
-                "noi_aud": round(revenue, 2),
+                "operating_cost_aud": round(opex, 2),
+                "noi_aud": round(revenue - opex, 2),
                 "financial_epistemic_tier": "VERIFIED_API",
-                "cluster_links": [],
+                "cluster_links": feeder_tools,
             }
         )
 
