@@ -160,8 +160,17 @@ def main(dry_run_override: bool | None = None) -> None:
         if isinstance(item, dict) and item.get("canonical_url")
     }
 
-    ordered = [e for e in entries if e["section"] == "wiki"] + [e for e in entries if e["section"] != "wiki"]
-    min_words = _env_int("DEVTO_MIN_BODY_WORDS", 300)
+    allowed_sections = {
+        s.strip().lower()
+        for s in os.environ.get("DEVTO_ALLOWED_SECTIONS", "wiki").split(",")
+        if s.strip()
+    }
+    eligible_entries = [e for e in entries if e["section"] in allowed_sections]
+    ordered = (
+        [e for e in eligible_entries if e["section"] == "wiki"]
+        + [e for e in eligible_entries if e["section"] != "wiki"]
+    )
+    min_words = _env_int("DEVTO_MIN_BODY_WORDS", 150)
 
     chosen_article: dict | None = None
     for candidate in ordered:
