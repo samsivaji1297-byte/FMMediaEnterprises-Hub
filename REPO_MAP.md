@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-14 21:51 AEDT` | **11** Workflows | **22** Python Scripts (`16,506` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-15 12:58 AEDT` | **11** Workflows | **22** Python Scripts (`16,506` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers (UTC + AEDT), `python` CLI targets, direct & transitive module imports, AST-resolved `Path` & `open()` I/O, HTML `fetch()` bindings, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,11 +7,12 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Delta Since Previous Map
-- **Appeared (4):** workflow `.github/workflows/build_dispatches.yml`, script `scripts/traffic/dispatches_compiler.py`, artifact `dispatches/index.html`, artifact `dispatches_data.json`
+- **New Health Warnings (1):** **Orphaned Python Script:** `scripts/traffic/syndicator.py` is neither executed by a workflow nor imported by an executed engine
 
 ## 2. Health & Broken-Reference Audit
 - [!] **Orphaned Python Script:** `scripts/finance/test_financial_integrity.py` is neither executed by a workflow nor imported by an executed engine
-- **Pages Not Linked in Root `index.html` (55):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/`, `/tools/dopamine-detox-efficiency-planner/` (+45 more)
+- [!] **Orphaned Python Script:** `scripts/traffic/syndicator.py` is neither executed by a workflow nor imported by an executed engine
+- **Pages Not Linked in Root `index.html` (58):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/deep-work-90min-audit/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/`, `/tools/digital-product-pricing-analyzer/`, `/tools/digital-product-profit-analyzer/`, `/tools/discipline-exam-scorecard/` (+48 more)
 
 ## 3. GitHub Actions Workflows (`.github/workflows/`)
 | Workflow | Trigger | Executes | Secrets Used |
@@ -25,7 +26,7 @@
 | `.github/workflows/publishinstagramcarouselengine.yml` | cron(23 */2 * * *), manual | `scripts/media/generate_carousel.py`, `scripts/media/publish_carousel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/publishinstagramreelengine.yml` | cron(41 * * * *), manual | `scripts/media/generate_reel.py`, `scripts/media/publish_reel.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `IG_ACCESS_TOKEN`, `IG_USER_ID` |
 | `.github/workflows/research_pipeline.yml` | cron(0 9 * * *), manual | `scripts/intelligence/research_engine.py` | `GEMINI_API_KEY`, `GROQ_API_KEY`, `OPENROUTER_API_KEY` |
-| `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py`, `scripts/traffic/syndicator.py` | `DEVTO_API_KEY`, `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
+| `.github/workflows/traffic_harvester.yml` | cron(0 2 * * *), manual | `scripts/traffic/demand_harvester.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | `GROQ_API_KEY`, `GSC_CREDENTIALS_JSON`, `GSC_SITE_URL` |
 | `.github/workflows/update_repo_map.yml` | manual, push | `scripts/core/generate_repo_map.py` | `OPENROUTER_API_KEY` |
 
 ## 4. Operational Status Matrix
@@ -62,7 +63,7 @@
 | `scripts/traffic/dispatches_compiler.py` | Python | YES | No (manual/on-demand) | YES (CLI: build_dispatches.yml) | YES |
 | `scripts/traffic/guardrails.py` | Python | YES | 13:00 AEDT | YES (Imported) | YES |
 | `scripts/traffic/matrix_compiler.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
-| `scripts/traffic/syndicator.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
+| `scripts/traffic/syndicator.py` | Python | YES | No (manual/on-demand) | NO (Orphaned) | WARN (unreferenced) |
 | `scripts/traffic/wiki_compiler.py` | Python | YES | 13:00 AEDT | YES (CLI: traffic_harvester.yml) | YES |
 
 ## 5. End-to-End Execution & Data Flow
@@ -110,83 +111,82 @@ flowchart LR
     N22 --> N24
     N25["scripts/traffic/wiki_compiler.py"]
     N22 --> N25
-    N26["scripts/traffic/syndicator.py"]
-    N22 --> N26
-    N27["update_repo_map.yml<br/>(manual, push)"]
-    N28["scripts/core/generate_repo_map.py"]
-    N27 --> N28
-    N29["scripts/core/llm_router.py"]
-    N12 -.->|imports| N29
-    N30["scripts/config.py"]
-    N30 -.->|imports| N29
-    N31(["REPO_MAP.md"])
-    N31 ==>|reads| N28
-    N28 ==>|writes| N31
-    N32["scripts/finance/test_financial_integrity.py"]
-    N32 -.->|imports| N10
-    N8 -.->|imports| N29
-    N33(["data/ledgers/market_signals.json"])
+    N26["update_repo_map.yml<br/>(manual, push)"]
+    N27["scripts/core/generate_repo_map.py"]
+    N26 --> N27
+    N28["scripts/core/llm_router.py"]
+    N12 -.->|imports| N28
+    N29["scripts/config.py"]
+    N29 -.->|imports| N28
+    N30(["REPO_MAP.md"])
+    N30 ==>|reads| N27
+    N27 ==>|writes| N30
+    N31["scripts/finance/test_financial_integrity.py"]
+    N31 -.->|imports| N10
+    N8 -.->|imports| N28
+    N32(["data/ledgers/market_signals.json"])
+    N32 ==>|reads| N8
+    N33(["data/ledgers/opportunity_ledger.json"])
     N33 ==>|reads| N8
-    N34(["data/ledgers/opportunity_ledger.json"])
+    N34(["data/ledgers/opportunity_seeds.json"])
     N34 ==>|reads| N8
-    N35(["data/ledgers/opportunity_seeds.json"])
+    N35(["validated_demand.json"])
     N35 ==>|reads| N8
-    N36(["validated_demand.json"])
-    N36 ==>|reads| N8
-    N8 ==>|writes| N34
-    N21 -.->|imports| N29
-    N33 ==>|reads| N21
-    N37(["ResearchFactory/latest_research.md"])
-    N21 ==>|writes| N37
-    N21 ==>|writes| N33
-    N15 -.->|imports| N30
-    N18 -.->|imports| N30
-    N38(["data/ledgers/asset_portfolio.json"])
+    N8 ==>|writes| N33
+    N21 -.->|imports| N28
+    N32 ==>|reads| N21
+    N36(["ResearchFactory/latest_research.md"])
+    N21 ==>|writes| N36
+    N21 ==>|writes| N32
+    N15 -.->|imports| N29
+    N18 -.->|imports| N29
+    N37(["data/ledgers/asset_portfolio.json"])
+    N37 ==>|reads| N9
+    N38(["tools/registry.json"])
     N38 ==>|reads| N9
-    N39(["tools/registry.json"])
-    N39 ==>|reads| N9
-    N36 ==>|reads| N9
-    N9 ==>|writes| N38
-    N3 -.->|imports| N30
-    N2 -.->|imports| N30
-    N39 ==>|reads| N23
-    N23 ==>|writes| N36
-    N40(["dispatches_data.json"])
-    N40 ==>|reads| N5
-    N41(["llms.txt"])
-    N41 ==>|reads| N5
-    N42(["sitemap.xml"])
-    N42 ==>|reads| N5
+    N35 ==>|reads| N9
+    N9 ==>|writes| N37
+    N3 -.->|imports| N29
+    N2 -.->|imports| N29
+    N38 ==>|reads| N23
+    N23 ==>|writes| N35
+    N39(["dispatches_data.json"])
     N39 ==>|reads| N5
-    N43(["dispatches/index.html"])
-    N5 ==>|writes| N43
-    N5 ==>|writes| N41
+    N40(["llms.txt"])
+    N40 ==>|reads| N5
+    N41(["sitemap.xml"])
+    N41 ==>|reads| N5
+    N38 ==>|reads| N5
+    N42(["dispatches/index.html"])
     N5 ==>|writes| N42
-    N44["scripts/traffic/guardrails.py"]
-    N24 -.->|imports| N44
-    N42 ==>|reads| N24
-    N39 ==>|reads| N24
-    N36 ==>|reads| N24
-    N45(["robots.txt"])
+    N5 ==>|writes| N40
+    N5 ==>|writes| N41
+    N43["scripts/traffic/guardrails.py"]
+    N24 -.->|imports| N43
+    N41 ==>|reads| N24
+    N38 ==>|reads| N24
+    N35 ==>|reads| N24
+    N44(["robots.txt"])
+    N24 ==>|writes| N44
+    N45(["tools/index.html"])
     N24 ==>|writes| N45
-    N46(["tools/index.html"])
-    N24 ==>|writes| N46
-    N41 ==>|reads| N26
+    N46["scripts/traffic/syndicator.py"]
+    N40 ==>|reads| N46
     N47(["syndication_log.json"])
-    N47 ==>|reads| N26
-    N26 ==>|writes| N47
+    N47 ==>|reads| N46
+    N46 ==>|writes| N47
+    N40 ==>|reads| N25
     N41 ==>|reads| N25
-    N42 ==>|reads| N25
-    N39 ==>|reads| N25
+    N38 ==>|reads| N25
+    N25 ==>|writes| N40
     N25 ==>|writes| N41
-    N25 ==>|writes| N42
     N48(["wiki/index.html"])
     N25 ==>|writes| N48
     N49["sovereign/index.html"]
-    N31 ==>|fetches| N49
+    N30 ==>|fetches| N49
     N50(["data/ledgers/acquisition_pipeline.json"])
     N50 ==>|fetches| N49
-    N38 ==>|fetches| N49
+    N37 ==>|fetches| N49
     N51(["data/ledgers/capital_ledger.json"])
     N51 ==>|fetches| N49
     N52(["data/ledgers/cash_ledger.json"])
@@ -195,35 +195,35 @@ flowchart LR
     N53 ==>|fetches| N49
     N54(["data/ledgers/llm_telemetry.json"])
     N54 ==>|fetches| N49
+    N32 ==>|fetches| N49
     N33 ==>|fetches| N49
-    N34 ==>|fetches| N49
 ```
 
 ## 6. Data Lineage & Artifact Inventory
 | Artifact | On Disk | Size / Lines | Modified (AEDT) | Writers (Producers) | Readers (Consumers) | Health |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `REPO_MAP.md` | YES | 42.7 KB / 492L | 2026-12-14 21:51 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
-| `ResearchFactory/latest_research.md` | YES | 12.5 KB / 130L | 2026-12-14 21:51 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
-| `data/ledgers/acquisition_pipeline.json` | YES | 800 B / 34L | 2026-12-14 21:51 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/asset_portfolio.json` | YES | 97.0 KB / 2467L | 2026-12-14 21:51 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
-| `data/ledgers/capital_ledger.json` | YES | 8.6 KB / 213L | 2026-12-14 21:51 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2026-12-14 21:51 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/financial_overview.json` | YES | 1.9 KB / 77L | 2026-12-14 21:51 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/llm_telemetry.json` | YES | 9.2 KB / 340L | 2026-12-14 21:51 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/market_signals.json` | YES | 12.3 KB / 230L | 2026-12-14 21:51 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_ledger.json` | YES | 74.9 KB / 2393L | 2026-12-14 21:51 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-14 21:51 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
-| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2026-12-14 21:51 AEDT | — | — | Static / Unreferenced |
-| `dispatches/index.html` | NO | — | — | `scripts/traffic/dispatches_compiler.py` | — | Pending first run |
-| `dispatches_data.json` | YES | 38.5 KB / 400L | 2026-12-14 21:51 AEDT | — | `scripts/traffic/dispatches_compiler.py` | OK |
-| `llms.txt` | YES | 15.2 KB / 76L | 2026-12-14 21:51 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `robots.txt` | YES | 105 B / 4L | 2026-12-14 21:51 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `sitemap.xml` | YES | 13.3 KB / 328L | 2026-12-14 21:51 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-14 21:51 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
-| `tools/index.html` | YES | 27.8 KB / 433L | 2026-12-14 21:51 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `tools/registry.json` | YES | 116.4 KB / 3217L | 2026-12-14 21:51 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `validated_demand.json` | YES | 27.0 KB / 701L | 2026-12-14 21:51 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
-| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-14 21:51 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
+| `REPO_MAP.md` | YES | 45.1 KB / 519L | 2026-12-15 12:58 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
+| `ResearchFactory/latest_research.md` | YES | 12.5 KB / 130L | 2026-12-15 12:58 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
+| `data/ledgers/acquisition_pipeline.json` | YES | 800 B / 34L | 2026-12-15 12:58 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/asset_portfolio.json` | YES | 97.0 KB / 2467L | 2026-12-15 12:58 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
+| `data/ledgers/capital_ledger.json` | YES | 8.6 KB / 213L | 2026-12-15 12:58 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2026-12-15 12:58 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/financial_overview.json` | YES | 1.9 KB / 77L | 2026-12-15 12:58 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/llm_telemetry.json` | YES | 9.2 KB / 340L | 2026-12-15 12:58 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/market_signals.json` | YES | 12.3 KB / 230L | 2026-12-15 12:58 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_ledger.json` | YES | 74.9 KB / 2393L | 2026-12-15 12:58 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-15 12:58 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
+| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2026-12-15 12:58 AEDT | — | — | Static / Unreferenced |
+| `dispatches/index.html` | YES | 26.7 KB / 693L | 2026-12-15 12:58 AEDT | `scripts/traffic/dispatches_compiler.py` | — | OK |
+| `dispatches_data.json` | YES | 38.5 KB / 400L | 2026-12-15 12:58 AEDT | — | `scripts/traffic/dispatches_compiler.py` | OK |
+| `llms.txt` | YES | 15.8 KB / 79L | 2026-12-15 12:58 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/syndicator.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `robots.txt` | YES | 105 B / 4L | 2026-12-15 12:58 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `sitemap.xml` | YES | 17.1 KB / 423L | 2026-12-15 12:58 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-15 12:58 AEDT | `scripts/traffic/syndicator.py` | `scripts/traffic/syndicator.py` | OK |
+| `tools/index.html` | YES | 29.1 KB / 454L | 2026-12-15 12:58 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `tools/registry.json` | YES | 122.1 KB / 3388L | 2026-12-15 12:58 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `validated_demand.json` | YES | 26.4 KB / 701L | 2026-12-15 12:58 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
+| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-15 12:58 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
 
 ## 7. Integration & Dependency Health
 ### LLM Providers & Router Usage
@@ -263,7 +263,7 @@ flowchart LR
 | `BLOGGER_CLIENT_ID` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
 | `BLOGGER_CLIENT_SECRET` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
 | `BLOGGER_REFRESH_TOKEN` | `blogger_pipeline.yml` | `scripts/publishing/publish_to_blogger.py` | Configured & Consumed |
-| `DEVTO_API_KEY` | `traffic_harvester.yml` | `scripts/traffic/syndicator.py` | Configured & Consumed |
+| `DEVTO_API_KEY` | — | `scripts/traffic/syndicator.py` | WARN (Code env missing from workflow secrets) |
 | `ESTIMATE` | — | `scripts/finance/reconcile_revenue.py` | WARN (Code env missing from workflow secrets) |
 | `GEMINI_API_KEY` | `blogger_pipeline.yml`, `intelligence_and_portfolio.yml`, `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml`, `research_pipeline.yml` | `scripts/config.py`, `scripts/core/llm_router.py` | Configured & Consumed |
 | `GITHUB_REPOSITORY` | — | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` | Runtime / Optional Env |
@@ -296,7 +296,7 @@ flowchart LR
 | `.github/workflows/publishinstagramcarouselengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 13 | Update and rename publishcarouselengine.yml to publishi… |
 | `.github/workflows/publishinstagramreelengine.yml` | 2026-11-05 | 2026-12-12 11:37 | 19 | Rename workflow to Instagram Reel Engine |
 | `.github/workflows/research_pipeline.yml` | 2026-09-21 | 2026-12-13 13:10 | 7 | Update research_pipeline.yml |
-| `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-12 10:14 | 7 | Update script paths in traffic_harvester workflow |
+| `.github/workflows/traffic_harvester.yml` | 2026-11-25 | 2026-12-15 12:58 | 8 | Update traffic_harvester.yml |
 | `.github/workflows/update_repo_map.yml` | 2026-12-12 | 2026-12-12 21:17 | 5 | Update update_repo_map.yml |
 | `scripts/acquisition/deal_evaluator.py` | 2026-12-14 | 2026-12-14 12:35 | 1 | Create deal_evaluator.py |
 | `scripts/config.py` | 2026-10-02 | 2026-12-13 12:50 | 10 | Update config.py |
@@ -372,7 +372,7 @@ flowchart LR
 - **Signatures:** `class FakeGumroadClient, __init__(sales, products, payouts, sales_error, payouts_error), fetch_sales(), fetch_products(), fetch_payouts(), class TestFinancialIntegrity, setUp(), test_decimal_multicurrency_precision(), test_refund_and_fee_deduction_invariant(), test_duplicate_external_tx_id_idempotency_and_failure_preservation(), test_unpaid_gross_revenue_separated_from_available_cash(), test_asset_economic_classification_and_attention_alerts()`
 
 ### `scripts/intelligence/opportunity_scorer.py` (668 lines)
-- **Purpose (docstring):** Division 01 — 11-Factor Opportunity Scoring & Velocity Engine.
+- **Purpose (openrouter):** Scores opportunities using 11 weighted factors from demand, market signals, and seeds, outputting routed recommendations with epistemic provenance. Reads validated_demand.json, market_signals.json, opportunity_seeds.json; mutates opportunity_ledger.json; calls LLM router for enrichment. <!-- sha256:edb984da7f18be899d39e68603ca025e92ac69a28e1f9243c3c5409ebb402329 -->
 - **Imports:** `__future__, core.llm_router, datetime, json, math, pathlib, re, sys, typing, urllib.parse`
 - **Inputs (Reads):** `data/ledgers/market_signals.json, data/ledgers/opportunity_ledger.json, data/ledgers/opportunity_seeds.json, validated_demand.json`
 - **Outputs (Writes):** `data/ledgers/opportunity_ledger.json`
