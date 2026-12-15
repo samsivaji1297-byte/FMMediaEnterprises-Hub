@@ -19,6 +19,25 @@ BLOCKED_LINK_SUBSTRINGS = (
     "utm_campaign=",
 )
 
+HUB_INDEX_PATHS = {
+    "",
+    "FMMediaEnterprises-Hub",
+    "FMMediaEnterprises-Hub/wiki",
+    "FMMediaEnterprises-Hub/tools",
+    "FMMediaEnterprises-Hub/partners",
+    "FMMediaEnterprises-Hub/dispatches",
+}
+
+
+def is_index_or_external_url(url: str) -> bool:
+    parsed = urllib.parse.urlparse(url)
+    if parsed.netloc and parsed.netloc != "samsivaji1297-byte.github.io":
+        return True
+    if is_blocked_url(url):
+        return True
+    norm_path = parsed.path.strip("/")
+    return norm_path in HUB_INDEX_PATHS
+
 
 def parse_llms_txt(path: Path = LLMS_TXT_PATH) -> list[dict]:
     if not path.exists():
@@ -43,10 +62,13 @@ def parse_llms_txt(path: Path = LLMS_TXT_PATH) -> list[dict]:
         match = pattern.match(line)
         if match:
             title, url, summary = match.groups()
+            clean_url = url.strip()
+            if section not in {"wiki", "tool"} or is_index_or_external_url(clean_url):
+                continue
             entries.append(
                 {
                     "title": title.strip(),
-                    "url": url.strip(),
+                    "url": clean_url,
                     "summary": summary.strip(),
                     "section": section,
                 }
@@ -64,8 +86,7 @@ def resolve_local_html_path(url: str) -> Path | None:
         path = ""
 
     if not path:
-        candidate = Path("index.html")
-        return candidate if candidate.is_file() else None
+        return None
 
     rel = Path(path)
     if rel.is_absolute() or ".." in rel.parts:
@@ -94,7 +115,22 @@ def word_count(text: str) -> int:
 class _HtmlToMarkdownParser(HTMLParser):
     """Converts compiled static HTML pages into clean technical Markdown."""
 
-    SKIP_TAGS = {"script", "style", "noscript", "svg", "nav", "footer", "button", "input", "select", "textarea"}
+    SKIP_TAGS = {
+        "head",
+        "title",
+        "meta",
+        "link",
+        "script",
+        "style",
+        "noscript",
+        "svg",
+        "nav",
+        "footer",
+        "button",
+        "input",
+        "select",
+        "textarea",
+    }
     SKIP_CLASS_TOKENS = (
         "topbar",
         "navbar",
@@ -104,9 +140,11 @@ class _HtmlToMarkdownParser(HTMLParser):
         "affiliate",
         "partner",
         "gumroad",
+        "cta-box",
         "promo",
         "ad-",
         "cookie",
+        "tag",
     )
 
     def __init__(self) -> None:
@@ -125,11 +163,24 @@ class _HtmlToMarkdownParser(HTMLParser):
         self._capturing_h1 = False
         self._h1_buf: list[str] = []
 
+        self._in_table = False
+        self._table_rows: list[list[str]] = []
+        self._current_row: list[str] = []
+        self._in_cell = False
+        self._cell_buf: list[str] = []
+
+    def _emit(self, text: str) -> None:
+        if self._in_cell:
+            self._cell_buf.append(text)
+        else:
+            self._chunks.append(text)
+
     def _should_skip_attrs(self, attrs: list[tuple[str, str | None]]) -> bool:
         for k, v in attrs:
             if k in {"class", "id", "role"} and v:
                 val = v.lower()
-                if any(tok in val for tok in self.SKIP_CLASS_TOKENS):
+                tokens = set(val.split())
+                if any(tok in tokens or (len(tok) > 3 and tok in val) for tok in self.SKIP_CLASS_TOKENS):
                     return True
                 if k == "role" and val in {"navigation", "banner", "contentinfo"}:
                     return True
@@ -156,34 +207,43 @@ class _HtmlToMarkdownParser(HTMLParser):
             self._capturing_h1 = True
             self._h1_buf = []
         elif tag in {"h2", "h3", "h4"}:
-            self._chunks.append(f"\n\n{'#' * int(tag[1])} ")
+            self._emit(f"\n\n{'#' * int(tag[1])} ")
         elif tag == "p":
-            self._chunks.append("\n\n")
+            self._emit("\n\n")
         elif tag == "br":
-            self._chunks.append("\n")
+            self._emit("\n")
         elif tag == "hr":
-            self._chunks.append("\n\n---\n\n")
+            self._emit("\n\n---\n\n")
         elif tag in {"ul", "ol"}:
             self._list_stack.append(tag)
-            self._chunks.append("\n")
+            self._emit("\n")
         elif tag == "li":
             indent = "  " * max(0, len(self._list_stack) - 1)
             prefix = "1. " if (self._list_stack and self._list_stack[-1] == "ol") else "- "
-            self._chunks.append(f"\n{indent}{prefix}")
+            self._emit(f"\n{indent}{prefix}")
+        elif tag == "table":
+            self._in_table = True
+            self._table_rows = []
+        elif tag == "tr" and self._in_table:
+            self._current_row = []
+        elif tag in {"th", "td"} and self._in_table:
+            self._in_cell = True
+            self._cell_buf = []
         elif tag == "pre":
             self._in_pre = True
-            self._chunks.append("\n\n```\n")
+            self._emit("\n\n```\n")
         elif tag == "code" and not self._in_pre:
             self._in_code = True
-            self._chunks.append("`")
+            self._emit("`")
         elif tag in {"strong", "b"}:
-            self._chunks.append("**")
+            self._emit("**")
         elif tag in {"em", "i"}:
-            self._chunks.append("*")
+            self._emit("*")
         elif tag == "blockquote":
-            self._chunks.append("\n\n> ")
+            self._emit("\n\n> ")
         elif tag == "a":
-            self._link_href = attr_map.get("href", "").strip()
+            href = attr_map.get("href", "").strip()
+            self._link_href = href
             self._link_text = []
 
     def handle_endtag(self, tag: str) -> None:
@@ -214,21 +274,42 @@ class _HtmlToMarkdownParser(HTMLParser):
                 self.h1_title = " ".join("".join(self._h1_buf).split()).strip()
             self._h1_buf = []
         elif tag in {"h2", "h3", "h4", "p", "blockquote"}:
-            self._chunks.append("\n\n")
+            self._emit("\n\n")
         elif tag in {"ul", "ol"}:
             if self._list_stack:
                 self._list_stack.pop()
-            self._chunks.append("\n")
+            self._emit("\n")
+        elif tag in {"th", "td"} and self._in_table and self._in_cell:
+            cell_text = " ".join("".join(self._cell_buf).split()).replace("|", "\\|").strip()
+            self._current_row.append(cell_text)
+            self._in_cell = False
+            self._cell_buf = []
+        elif tag == "tr" and self._in_table:
+            if self._current_row:
+                self._table_rows.append(self._current_row)
+            self._current_row = []
+        elif tag == "table" and self._in_table:
+            self._in_table = False
+            if self._table_rows:
+                col_count = max(len(r) for r in self._table_rows)
+                lines = []
+                for idx, row in enumerate(self._table_rows):
+                    padded = row + [""] * (col_count - len(row))
+                    lines.append("| " + " | ".join(padded) + " |")
+                    if idx == 0:
+                        lines.append("| " + " | ".join(["---"] * col_count) + " |")
+                self._chunks.append("\n\n" + "\n".join(lines) + "\n\n")
+            self._table_rows = []
         elif tag == "pre":
             self._in_pre = False
-            self._chunks.append("\n```\n\n")
+            self._emit("\n```\n\n")
         elif tag == "code" and not self._in_pre and self._in_code:
             self._in_code = False
-            self._chunks.append("`")
+            self._emit("`")
         elif tag in {"strong", "b"}:
-            self._chunks.append("**")
+            self._emit("**")
         elif tag in {"em", "i"}:
-            self._chunks.append("*")
+            self._emit("*")
         elif tag == "a" and self._link_href is not None:
             label = " ".join("".join(self._link_text).split()).strip()
             href = self._link_href
@@ -236,9 +317,9 @@ class _HtmlToMarkdownParser(HTMLParser):
             self._link_text = []
             if label:
                 if href.startswith(("http://", "https://")) and not is_blocked_url(href):
-                    self._chunks.append(f"[{label}]({href})")
+                    self._emit(f"[{label}]({href})")
                 else:
-                    self._chunks.append(label)
+                    self._emit(label)
 
     def handle_data(self, data: str) -> None:
         if self._in_jsonld:
@@ -255,7 +336,7 @@ class _HtmlToMarkdownParser(HTMLParser):
 
         text = data if self._in_pre else re.sub(r"[ \t\r\n]+", " ", data)
         if text:
-            self._chunks.append(text)
+            self._emit(text)
 
     def get_markdown(self) -> str:
         raw = html.unescape("".join(self._chunks))
@@ -333,7 +414,7 @@ def _strip_markdown_promos(md: str) -> str:
     return "\n".join(lines).strip()
 
 
-def extract_article(entry: dict, min_words: int = 300) -> dict | None:
+def extract_article(entry: dict, min_words: int = 150) -> dict | None:
     title = entry["title"]
     url = entry["url"]
     summary = entry["summary"]
@@ -342,20 +423,19 @@ def extract_article(entry: dict, min_words: int = 300) -> dict | None:
     slug = extract_slug(url)
 
     local_html = resolve_local_html_path(url)
-    extracted_md = ""
-    extracted_h1 = ""
-    faqs: list[tuple[str, str]] = []
+    if local_html is None:
+        print(f"Skipping '{title}': local HTML file not found for {url}.")
+        return None
 
-    if local_html is not None:
-        parser = _HtmlToMarkdownParser()
-        parser.feed(local_html.read_text(encoding="utf-8", errors="replace"))
-        parser.close()
-        extracted_md = parser.get_markdown()
-        extracted_h1 = parser.h1_title
-        faqs = _extract_faqs_from_jsonld(parser.jsonld_blocks)
+    parser = _HtmlToMarkdownParser()
+    parser.feed(local_html.read_text(encoding="utf-8", errors="replace"))
+    parser.close()
+    extracted_md = parser.get_markdown()
+    extracted_h1 = parser.h1_title
+    faqs = _extract_faqs_from_jsonld(parser.jsonld_blocks)
 
     sections: list[str] = []
-    if summary:
+    if summary and summary.lower() not in extracted_md.lower():
         sections.append(f"## Overview\n\n{summary}")
     if extracted_md:
         sections.append(extracted_md)
