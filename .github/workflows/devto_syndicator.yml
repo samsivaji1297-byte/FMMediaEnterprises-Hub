@@ -34,7 +34,8 @@ jobs:
           DEVTO_DRY_RUN: ${{ inputs.dry_run || false }}
           DEVTO_PUBLISH_MODE: "draft"
           DEVTO_MIN_DAYS_BETWEEN_POSTS: "7"
-          DEVTO_MIN_BODY_WORDS: "300"
+          DEVTO_ALLOWED_SECTIONS: "wiki"
+          DEVTO_MIN_BODY_WORDS: "150"
         run: python scripts/publishing/devto_adapter.py
 
       - name: Commit syndication log if updated
