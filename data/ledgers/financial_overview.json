@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
   "timezone": "AEDT (UTC+11)",
-  "last_run_aedt": "2026-12-14T16:51:53+11:00",
-  "last_verified_sync_aedt": "2026-12-14T16:51:53+11:00",
+  "last_run_aedt": "2026-12-15T23:15:59+11:00",
+  "last_verified_sync_aedt": "2026-12-15T23:15:59+11:00",
   "integration_health": {
     "gumroad_token_configured": true,
     "sales_api": {
@@ -25,8 +25,8 @@
     }
   },
   "daily": {
-    "start_date_aedt": "2026-12-14",
-    "end_date_aedt": "2026-12-14",
+    "start_date_aedt": "2026-12-15",
+    "end_date_aedt": "2026-12-15",
     "transaction_count": 0,
     "paid_sales_count": 0,
     "refund_count": 0,
@@ -36,8 +36,8 @@
     "net_revenue_aud": "0.00"
   },
   "weekly": {
-    "start_date_aedt": "2026-12-08",
-    "end_date_aedt": "2026-12-14",
+    "start_date_aedt": "2026-12-09",
+    "end_date_aedt": "2026-12-15",
     "transaction_count": 0,
     "paid_sales_count": 0,
     "refund_count": 0,
@@ -47,8 +47,8 @@
     "net_revenue_aud": "0.00"
   },
   "monthly": {
-    "start_date_aedt": "2026-11-15",
-    "end_date_aedt": "2026-12-14",
+    "start_date_aedt": "2026-11-16",
+    "end_date_aedt": "2026-12-15",
     "transaction_count": 0,
     "paid_sales_count": 0,
     "refund_count": 0,

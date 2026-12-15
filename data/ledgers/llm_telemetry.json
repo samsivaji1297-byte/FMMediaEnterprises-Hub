@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-15T17:17:50+11:00",
+  "updated_at_aedt": "2026-12-15T23:15:56+11:00",
   "current_date_aedt": "2026-12-15",
   "safety_guards": {
     "openrouter_daily_limit": 20,
@@ -11,8 +11,8 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 0,
-      "success": 0,
+      "calls": 5,
+      "success": 5,
       "errors": 0
     },
     "groq": {
@@ -28,8 +28,8 @@
   },
   "lifetime_counts": {
     "gemini": {
-      "calls": 26,
-      "success": 26,
+      "calls": 31,
+      "success": 31,
       "errors": 0
     },
     "groq": {
@@ -372,6 +372,51 @@
       "model": "openai/gpt-oss-20b",
       "status": "success",
       "latency_ms": 933,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-15T23:09:34+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 13444,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-15T23:12:09+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "success",
+      "latency_ms": 154356,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-15T23:13:16+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "success",
+      "latency_ms": 67481,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-15T23:13:40+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "success",
+      "latency_ms": 23586,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-15T23:15:56+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "success",
+      "latency_ms": 136722,
       "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]
