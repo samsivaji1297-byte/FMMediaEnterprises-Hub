@@ -1,0 +1,46 @@
+name: Dev.to Syndication Adapter
+
+on:
+  schedule:
+    # Weekly on Mondays at 03:00 UTC (14:00 AEDT)
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview payload without calling Dev.to API'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  syndicate-devto:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Dev.to Adapter
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+          DEVTO_SYNDICATION_ENABLED: ${{ vars.DEVTO_SYNDICATION_ENABLED || 'false' }}
+          DEVTO_DRY_RUN: ${{ inputs.dry_run || false }}
+          DEVTO_PUBLISH_MODE: "draft"
+          DEVTO_MIN_DAYS_BETWEEN_POSTS: "7"
+          DEVTO_MIN_BODY_WORDS: "300"
+        run: python scripts/publishing/devto_adapter.py
+
+      - name: Commit syndication log if updated
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add syndication_log.json
+          git diff --staged --quiet || git commit -m "chore: log Dev.to draft syndication"
+          git push
