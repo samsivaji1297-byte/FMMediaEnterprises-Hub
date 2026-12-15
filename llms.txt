@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-14
+Last Updated: 2026-12-15
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -70,6 +70,9 @@ Last Updated: 2026-12-14
 - [Gumroad Fee Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/gumroad-fee-analyzer/): Calculate net earnings after Gumroad fees and plan optimal pricing for solo creators.
 - [Savings Leverage Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/savings-leverage-planner/): Plan how to leverage saved cash into high‑impact solo ventures without external funding.
 - [90‑Minute Deep Work Execution Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-90min-audit/): Audit your 90‑minute deep‑work blocks to spot focus leaks and boost output.
+- [Discipline Shift Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/discipline-shift-diagnostic/): Assess your current discipline mindset and discover the shift needed for elite solo performance.
+- [Runway Savings Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/runway-savings-analyzer/): Analyze how your savings translate into runway months for solo entrepreneurship.
+- [90‑Minute Deep Work Block Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-block-audit/): Audit your 90‑minute deep work sessions to uncover focus leaks and boost output.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.

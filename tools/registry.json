@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T17:03:11.520504Z",
-  "count": 60,
+  "updated_at": "2026-12-15T21:25:46.197109Z",
+  "count": 63,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -3383,6 +3383,177 @@
         }
       ],
       "created_at": "2026-12-14T17:03:11.518977Z"
+    },
+    {
+      "slug": "discipline-shift-diagnostic",
+      "title": "Discipline Shift Diagnostic",
+      "target_query": "mindset shifts for leaders",
+      "meta_description": "Assess your current discipline mindset and discover the shift needed for elite solo performance.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Moving from a reactive to a proactive discipline mindset raises solo output by roughly 30%.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Answer a 5‑question self‑assessment on reaction vs. planning.",
+          "Identify the dominant mindset pattern.",
+          "Write one proactive goal for the next week."
+        ],
+        "mid": [
+          "Create a weekly planning ritual (30 min every Sunday).",
+          "Track adherence to the proactive goal daily.",
+          "Review results at week’s end and adjust."
+        ],
+        "high": [
+          "Enroll in the Mental Sovereignty Framework for deeper mindset rewiring.",
+          "Integrate the diagnostic into the Compression System’s daily dashboard.",
+          "Leverage the new discipline to launch a high‑ticket solo service."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-12-15T21:25:46.195345Z"
+    },
+    {
+      "slug": "runway-savings-analyzer",
+      "title": "Runway Savings Analyzer",
+      "target_query": "wealth building runway calculator",
+      "meta_description": "Analyze how your savings translate into runway months for solo entrepreneurship.",
+      "archetype": "financial_runway",
+      "direct_answer": "Every $1,000 saved adds roughly one month of runway if your monthly burn is $1,000.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Total your current liquid savings.",
+          "Divide by your average monthly burn rate.",
+          "Result = months of runway."
+        ],
+        "mid": [
+          "Set a monthly savings target equal to 20% of revenue.",
+          "Automate transfers to a high‑yield account.",
+          "Re‑calculate runway after each month."
+        ],
+        "high": [
+          "Apply the Mental Sovereignty Framework’s wealth‑building principles.",
+          "Invest surplus runway funds in low‑risk income assets.",
+          "Use the Compression System to monitor cash flow in real time."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-15T21:25:46.195345Z"
+    },
+    {
+      "slug": "deep-work-block-audit",
+      "title": "90‑Minute Deep Work Block Audit",
+      "target_query": "90 minute deep work blocks",
+      "meta_description": "Audit your 90‑minute deep work sessions to uncover focus leaks and boost output.",
+      "archetype": "execution_audit",
+      "direct_answer": "A 90‑minute deep work block should yield 70‑80% of your peak cognitive output when distractions are minimized.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Set a timer for 90 minutes and eliminate all notifications.",
+          "Identify the single most important task for the block.",
+          "Record the number of interruptions that occurred."
+        ],
+        "mid": [
+          "Apply the Pomodoro‑style 5‑minute micro‑breaks after each 30‑minute segment.",
+          "Use a focus‑tracking app to log mental fatigue levels.",
+          "Adjust task scope to fit within the 90‑minute window."
+        ],
+        "high": [
+          "Implement a custom environment (lighting, music, scent) optimized for flow.",
+          "Batch similar deep work blocks across the week to build a rhythm.",
+          "Integrate the Compression System to automate task segmentation and energy management."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-15T21:25:46.195345Z"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-14T17:03:11.303443Z",
-  "raw_signal_count": 324,
+  "updated_at": "2026-12-15T21:25:46.090679Z",
+  "raw_signal_count": 320,
   "gsc_opportunities": [],
   "gsc_page_metrics": {
     "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-timer-tool/index.html": {
@@ -15,8 +15,8 @@
     },
     "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/index.html": {
       "clicks": 0,
-      "impressions": 2,
-      "position": 40.0
+      "impressions": 5,
+      "position": 19.4
     },
     "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-discipline-diagnostic/index.html": {
       "clicks": 0,
@@ -26,12 +26,30 @@
   },
   "utilities": [
     {
-      "slug": "plan-self-improvement-system-diagnostic",
-      "title": "Plan Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "plan self improvement system",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for plan self improvement system.",
+      "slug": "discipline-shift-diagnostic",
+      "title": "Discipline Shift Diagnostic",
+      "target_query": "mindset shifts for leaders",
+      "meta_description": "Assess your current discipline mindset and discover the shift needed for elite solo performance.",
       "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Moving from a reactive to a proactive discipline mindset raises solo output by roughly 30%.",
       "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Answer a 5\u2011question self\u2011assessment on reaction vs. planning.",
+          "Identify the dominant mindset pattern.",
+          "Write one proactive goal for the next week."
+        ],
+        "mid": [
+          "Create a weekly planning ritual (30 min every Sunday).",
+          "Track adherence to the proactive goal daily.",
+          "Review results at week\u2019s end and adjust."
+        ],
+        "high": [
+          "Enroll in the Mental Sovereignty Framework for deeper mindset rewiring.",
+          "Integrate the diagnostic into the Compression System\u2019s daily dashboard.",
+          "Leverage the new discipline to launch a high\u2011ticket solo service."
+        ]
+      },
       "formula_mode": "readiness_score",
       "inputs": [
         {
@@ -61,49 +79,31 @@
           "unit": "/100",
           "weight": 1.2
         }
-      ],
-      "protocols": {
-        "low": [
-          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
-          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
-          "Replace reactive scrolling with deliberate physical resets and written self-audits."
-        ],
-        "mid": [
-          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
-          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
-          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
-        ],
-        "high": [
-          "Your internal frame is locked in\u2014channel this stability into high-stakes creative or financial execution.",
-          "Codify your personal operating principles so decisions require zero emotional deliberation.",
-          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'plan self improvement system', spot your primary bottleneck, and generate a calibrated action protocol."
+      ]
     },
     {
-      "slug": "gumroad-fee-analyzer",
-      "title": "Gumroad Fee Analyzer",
-      "target_query": "gumroad fees 2026",
-      "meta_description": "Calculate net earnings after Gumroad fees and plan optimal pricing for solo creators.",
+      "slug": "gumroad-price-optimizer",
+      "title": "Gumroad Price Optimizer",
+      "target_query": "digital product pricing",
+      "meta_description": "Calculate the optimal price for your Gumroad digital product to maximize revenue and conversions.",
       "archetype": "revenue_calculator",
-      "direct_answer": "Gumroad takes 3.5% + $0.30 per transaction, so subtract that from your gross price to get net revenue.",
+      "direct_answer": "For a solo\u2011creator digital product, pricing between $27\u2011$47 typically yields the highest conversion\u2011revenue sweet spot.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Enter your product price into the fee calculator.",
-          "Subtract the displayed fee to see net earnings.",
-          "Round up your price to cover the fee margin."
+          "Identify your product\u2019s core value proposition.",
+          "Set three price points (low, mid, high) within $20\u2011$60.",
+          "Run a 48\u2011hour A/B test on Gumroad."
         ],
         "mid": [
-          "Model three price points (low, medium, high) and compare net profit.",
-          "Test the medium price in a soft launch.",
-          "Analyze sales volume versus net profit to find the sweet spot."
+          "Analyze conversion rates for each price point.",
+          "Select the price with the best revenue per visitor ratio.",
+          "Add a limited\u2011time bonus to increase perceived value."
         ],
         "high": [
-          "Add a subscription tier to reduce per\u2011sale fees.",
-          "Bundle multiple products to increase average order value.",
-          "Integrate a referral program to boost volume without raising price."
+          "Implement the Compression System\u2019s dynamic pricing engine.",
+          "Create tiered bundles and upsells based on buyer behavior.",
+          "Scale pricing strategy across multiple products for portfolio growth."
         ]
       },
       "formula_mode": "revenue_projection",
@@ -138,28 +138,28 @@
       ]
     },
     {
-      "slug": "savings-leverage-planner",
-      "title": "Savings Leverage Planner",
-      "target_query": "wealth building through saving and budgeting",
-      "meta_description": "Plan how to leverage saved cash into high\u2011impact solo ventures without external funding.",
+      "slug": "runway-savings-analyzer",
+      "title": "Runway Savings Analyzer",
+      "target_query": "wealth building runway calculator",
+      "meta_description": "Analyze how your savings translate into runway months for solo entrepreneurship.",
       "archetype": "financial_runway",
-      "direct_answer": "Allocate 30% of saved cash to a low\u2011risk micro\u2011business, 20% to skill\u2011upgrading, and keep 50% as emergency runway.",
+      "direct_answer": "Every $1,000 saved adds roughly one month of runway if your monthly burn is $1,000.",
       "bridge_offer": "sovereignty",
       "protocols": {
         "low": [
-          "Calculate total savings available for investment.",
-          "Divide into three buckets: runway, skill, micro\u2011business.",
-          "Set a 3\u2011month timeline for each allocation."
+          "Total your current liquid savings.",
+          "Divide by your average monthly burn rate.",
+          "Result = months of runway."
         ],
         "mid": [
-          "Research low\u2011cost business ideas that match your skill set.",
-          "Enroll in a focused up\u2011skill course.",
-          "Track ROI of each allocation monthly."
+          "Set a monthly savings target equal to 20% of revenue.",
+          "Automate transfers to a high\u2011yield account.",
+          "Re\u2011calculate runway after each month."
         ],
         "high": [
-          "Scale the micro\u2011business with automated sales funnels.",
-          "Reinvest profits into additional skill acquisition.",
-          "Create a personal wealth\u2011building dashboard to monitor growth."
+          "Apply the Mental Sovereignty Framework\u2019s wealth\u2011building principles.",
+          "Invest surplus runway funds in low\u2011risk income assets.",
+          "Use the Compression System to monitor cash flow in real time."
         ]
       },
       "formula_mode": "wealth_ratio",
@@ -194,28 +194,28 @@
       ]
     },
     {
-      "slug": "deep-work-90min-audit",
-      "title": "90\u2011Minute Deep Work Execution Audit",
-      "target_query": "90 minute deep work",
-      "meta_description": "Audit your 90\u2011minute deep\u2011work blocks to spot focus leaks and boost output.",
+      "slug": "deep-work-block-audit",
+      "title": "90\u2011Minute Deep Work Block Audit",
+      "target_query": "90 minute deep work blocks",
+      "meta_description": "Audit your 90\u2011minute deep work sessions to uncover focus leaks and boost output.",
       "archetype": "execution_audit",
-      "direct_answer": "A 90\u2011minute deep\u2011work session should yield 2\u20113 high\u2011value outputs if distractions are eliminated.",
+      "direct_answer": "A 90\u2011minute deep work block should yield 70\u201180% of your peak cognitive output when distractions are minimized.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Set a timer for 90 minutes and close all non\u2011essential tabs.",
-          "Write a single, specific outcome at the start of the block.",
-          "Take a 5\u2011minute break and note what interrupted you."
+          "Set a timer for 90 minutes and eliminate all notifications.",
+          "Identify the single most important task for the block.",
+          "Record the number of interruptions that occurred."
         ],
         "mid": [
-          "Batch similar tasks before the block to reduce context switching.",
-          "Use a focus music playlist or white\u2011noise app.",
-          "Log each output and time spent to identify patterns."
+          "Apply the Pomodoro\u2011style 5\u2011minute micro\u2011breaks after each 30\u2011minute segment.",
+          "Use a focus\u2011tracking app to log mental fatigue levels.",
+          "Adjust task scope to fit within the 90\u2011minute window."
         ],
         "high": [
-          "Implement a weekly sprint calendar with three 90\u2011minute blocks.",
-          "Automate environment setup with a one\u2011click focus script.",
-          "Scale by delegating low\u2011value tasks to virtual assistants."
+          "Implement a custom environment (lighting, music, scent) optimized for flow.",
+          "Batch similar deep work blocks across the week to build a rhythm.",
+          "Integrate the Compression System to automate task segmentation and energy management."
         ]
       },
       "formula_mode": "time_saved",
@@ -250,10 +250,10 @@
       ]
     },
     {
-      "slug": "simple-self-improvement-guide-diagnostic",
-      "title": "Simple Self Improvement Guide: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "simple self improvement guide",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for simple self improvement guide.",
+      "slug": "self-improvement-build-system-diagnostic",
+      "title": "Self Improvement Build System: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "self improvement build system",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement build system.",
       "archetype": "sovereignty_diagnostic",
       "bridge_offer": "compression",
       "formula_mode": "readiness_score",
@@ -303,31 +303,31 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'simple self improvement guide', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement build system', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "solo-revenue-forecast-analyzer",
-      "title": "Solo Revenue Forecast Analyzer",
-      "target_query": "digital products best seller",
-      "meta_description": "Forecast monthly revenue for a solo digital\u2011product business based on conversion and traffic assumptions.",
+      "slug": "solo-launch-revenue-calculator",
+      "title": "Solo Launch Revenue Calculator",
+      "target_query": "digital products price list",
+      "meta_description": "Estimate launch revenue for a solo digital product based on price, traffic, and conversion rates.",
       "archetype": "revenue_calculator",
-      "direct_answer": "With 2,000 visitors and a 2.5% conversion rate at $27 each, expect roughly $1,350 in monthly revenue.",
+      "direct_answer": "A solo launch at $27 with 2% conversion from 5,000 visitors typically generates about $2,700 in revenue.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Estimate monthly website traffic.",
-          "Choose a realistic conversion rate (1\u20113%).",
-          "Multiply traffic \u00d7 conversion \u00d7 price to get forecast."
+          "Define your product price and target traffic volume.",
+          "Apply an industry\u2011average conversion rate (2%).",
+          "Multiply to get projected revenue."
         ],
         "mid": [
-          "Run a small ad test to validate traffic numbers.",
-          "Adjust conversion assumptions based on actual data.",
-          "Re\u2011calculate forecast and set a revenue goal."
+          "Refine conversion estimate using past campaign data.",
+          "Add a 10% uplift for email list pre\u2011launch.",
+          "Re\u2011calculate projected revenue."
         ],
         "high": [
-          "Scale traffic through content marketing and paid ads.",
-          "Introduce upsells to lift average order value.",
-          "Automate sales funnels to sustain growth without added effort."
+          "Use the Compression System to automate traffic\u2011to\u2011sale funnels.",
+          "Integrate upsell and cross\u2011sell modules for additional revenue streams.",
+          "Iterate launch parameters weekly for scaling."
         ]
       },
       "formula_mode": "revenue_projection",
@@ -362,12 +362,30 @@
       ]
     },
     {
-      "slug": "wealth-building-techniques-through-investing-analyzer",
-      "title": "Wealth Building Techniques Through Investing: Runway & Margin Analyzer",
-      "target_query": "wealth building techniques through investing",
-      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth building techniques through investing.",
+      "slug": "leverage-asset-runway-calculator",
+      "title": "Leverage Asset Runway Calculator",
+      "target_query": "wealth building assets",
+      "meta_description": "Calculate how leveraging existing assets extends your financial runway as a solo operator.",
       "archetype": "financial_runway",
+      "direct_answer": "Leveraging a $10,000 asset at 2x can add an additional 2 months of runway for a $5,000 monthly burn.",
       "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Identify one asset you can monetize (e.g., equipment, IP).",
+          "Estimate its liquidable value.",
+          "Apply a conservative leverage factor (1.5\u20112x)."
+        ],
+        "mid": [
+          "Create a short\u2011term lease or licensing agreement.",
+          "Add the projected cash inflow to your runway calculation.",
+          "Monitor repayment or revenue share terms."
+        ],
+        "high": [
+          "Integrate asset leverage into the Mental Sovereignty Framework\u2019s growth plan.",
+          "Use the Compression System to automate asset\u2011based invoicing.",
+          "Scale leverage across multiple assets for exponential runway growth."
+        ]
+      },
       "formula_mode": "wealth_ratio",
       "inputs": [
         {
@@ -397,49 +415,31 @@
           "unit": "%",
           "weight": 1.0
         }
-      ],
-      "protocols": {
-        "low": [
-          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
-          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
-          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
-        ],
-        "mid": [
-          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
-          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
-          "Cap fixed lifestyle overhead while scaling independent income streams."
-        ],
-        "high": [
-          "Your runway gives you high strategic leverage\u2014deploy excess capital into cash-flowing assets.",
-          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
-          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building techniques through investing', spot your primary bottleneck, and generate a calibrated action protocol."
+      ]
     },
     {
-      "slug": "context-switch-bottleneck-analyzer",
-      "title": "Context Switching Bottleneck Analyzer",
-      "target_query": "context switching in operating system",
-      "meta_description": "Identify how frequent context switches drain your solo\u2011operator productivity.",
+      "slug": "context-switch-cost-analyzer",
+      "title": "Context Switching Cost Analyzer",
+      "target_query": "cost of context switching",
+      "meta_description": "Calculate the hidden time loss from frequent context switches and learn to reduce it.",
       "archetype": "execution_audit",
-      "direct_answer": "Each unnecessary context switch adds roughly 15\u201130 seconds of mental load, eroding focus over time.",
+      "direct_answer": "Each context switch typically costs 15\u201125 minutes of lost productivity due to mental re\u2011orientation.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Track every task switch for one workday.",
-          "Count switches that exceed 30 seconds.",
-          "Note the trigger (email, notification, etc.)."
+          "Log every task change for a full workday.",
+          "Count the number of switches and note the duration of each.",
+          "Sum the total minutes lost."
         ],
         "mid": [
-          "Group similar tasks into dedicated time blocks.",
-          "Turn off non\u2011essential notifications during focus periods.",
-          "Use a single \u201cinbox\u201d window for all communications."
+          "Group similar tasks into batches to limit switches.",
+          "Use a single\u2011task timer to enforce focus periods.",
+          "Review the log weekly to identify patterns."
         ],
         "high": [
-          "Implement a Pomodoro\u2011style schedule with strict switch limits.",
-          "Deploy a custom script to mute distractions automatically.",
-          "Hire a part\u2011time admin to filter inbound requests."
+          "Implement the Compression System\u2019s automated workflow blocks.",
+          "Create a personal SOP that eliminates unnecessary switches.",
+          "Track improvements with the analyzer and iterate monthly."
         ]
       },
       "formula_mode": "time_saved",
@@ -474,10 +474,10 @@
       ]
     },
     {
-      "slug": "self-improvement-jim-rohn-diagnostic",
-      "title": "Self Improvement Jim Rohn: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "self improvement jim rohn",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement jim rohn.",
+      "slug": "self-improvement-review-overview-diagnostic",
+      "title": "Self Improvement Review Overview: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "self improvement review overview",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement review overview.",
       "archetype": "sovereignty_diagnostic",
       "bridge_offer": "compression",
       "formula_mode": "readiness_score",
@@ -527,15 +527,33 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement jim rohn', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement review overview', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "youtube-creator-income-calculator",
-      "title": "Youtube Creator Income Calculator: Revenue Calculator",
-      "target_query": "youtube creator income calculator",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for youtube creator income calculator.",
+      "slug": "product-bundle-pricing-analyzer",
+      "title": "Product Bundle Pricing Analyzer",
+      "target_query": "digital product automation",
+      "meta_description": "Determine the optimal bundle price for multiple digital products to boost average order value.",
       "archetype": "revenue_calculator",
+      "direct_answer": "Bundling three related products at a 20% discount typically raises average order value by 35% versus single sales.",
       "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Select 2\u20113 complementary digital products.",
+          "Calculate the sum of individual prices.",
+          "Apply a 20% discount to set bundle price."
+        ],
+        "mid": [
+          "Test the bundle on a small segment of your email list.",
+          "Measure lift in average order value.",
+          "Adjust discount level based on results."
+        ],
+        "high": [
+          "Deploy the Compression System\u2019s bundle automation workflow.",
+          "Create dynamic bundle recommendations based on buyer behavior.",
+          "Scale bundles across the entire product catalog."
+        ]
+      },
       "formula_mode": "revenue_projection",
       "inputs": [
         {
@@ -565,33 +583,33 @@
           "unit": "%",
           "weight": 1.0
         }
-      ],
-      "protocols": {
-        "low": [
-          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
-          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
-          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
-        ],
-        "mid": [
-          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
-          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
-          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
-        ],
-        "high": [
-          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
-          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
-          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'youtube creator income calculator', spot your primary bottleneck, and generate a calibrated action protocol."
+      ]
     },
     {
-      "slug": "community-wealth-building-consultation-analyzer",
-      "title": "Community Wealth Building Consultation: Runway & Margin Analyzer",
-      "target_query": "community wealth building consultation",
-      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for community wealth building consultation.",
+      "slug": "independent-income-runway-scorecard",
+      "title": "Independent Income Runway Scorecard",
+      "target_query": "wealth building program free",
+      "meta_description": "Score your current independent income streams against a runway benchmark for solo leverage.",
       "archetype": "financial_runway",
+      "direct_answer": "An independent income score above 75% indicates you have enough diversified streams to sustain a 12\u2011month runway.",
       "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "List all income sources and monthly earnings.",
+          "Calculate each source\u2019s percentage of total income.",
+          "Assign a stability rating (high, medium, low)."
+        ],
+        "mid": [
+          "Target to increase high\u2011stability sources to 60% of total income.",
+          "Develop one new digital product to diversify.",
+          "Re\u2011score after two months."
+        ],
+        "high": [
+          "Enroll in the Mental Sovereignty Framework for advanced income diversification.",
+          "Automate recurring revenue via the Compression System.",
+          "Aim for a score of 90% to unlock premium solo\u2011operator leverage."
+        ]
+      },
       "formula_mode": "wealth_ratio",
       "inputs": [
         {
@@ -621,49 +639,87 @@
           "unit": "%",
           "weight": 1.0
         }
-      ],
-      "protocols": {
-        "low": [
-          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
-          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
-          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
-        ],
-        "mid": [
-          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
-          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
-          "Cap fixed lifestyle overhead while scaling independent income streams."
-        ],
-        "high": [
-          "Your runway gives you high strategic leverage\u2014deploy excess capital into cash-flowing assets.",
-          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
-          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'community wealth building consultation', spot your primary bottleneck, and generate a calibrated action protocol."
+      ]
     },
     {
-      "slug": "habit-stack-execution-scorecard",
-      "title": "Habit\u2011Stack Execution Scorecard",
-      "target_query": "advanced self improvement system for productivity",
-      "meta_description": "Score your habit stack for maximum execution impact and pinpoint gaps.",
+      "slug": "focus-sprint-scorecard",
+      "title": "Focus Sprint Scorecard",
+      "target_query": "focus test results",
+      "meta_description": "Score your short\u2011term focus sprints and see where you can improve for higher output.",
       "archetype": "execution_audit",
-      "direct_answer": "A high\u2011impact habit stack combines a trigger, a tiny action, and an immediate reward for each habit.",
+      "direct_answer": "A well\u2011executed 25\u2011minute focus sprint should produce at least 85% of your planned deliverable.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "List three current daily habits.",
-          "Add a micro\u2011action that supports your main goal to each habit.",
-          "Assign a simple reward after completion."
+          "Choose a single deliverable and set a 25\u2011minute timer.",
+          "Work without interruption until the timer ends.",
+          "Rate your completion level on a 0\u2011100 scale."
         ],
         "mid": [
-          "Align each habit with a specific time cue (e.g., after coffee).",
-          "Track consistency for 14 days in a habit journal.",
-          "Adjust actions that feel friction\u2011heavy."
+          "Add a 5\u2011minute reflection period to note distractions.",
+          "Adjust the task size to fit the sprint window.",
+          "Track scores across five consecutive sprints."
         ],
         "high": [
-          "Layer new high\u2011value habits onto existing anchors.",
-          "Automate reminders via a habit\u2011tracking app.",
-          "Scale by teaching the stack to a peer or community."
+          "Integrate sprint data into the Compression System for automated pacing.",
+          "Scale to 2\u2011hour deep work blocks based on sprint mastery.",
+          "Use the scorecard to negotiate higher\u2011value solo contracts."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ]
+    },
+    {
+      "slug": "habit-bottleneck-diagnostic",
+      "title": "Habit Bottleneck Diagnostic",
+      "target_query": "self improvement consistency",
+      "meta_description": "Identify which daily habits are throttling your consistency and how to fix them.",
+      "archetype": "execution_audit",
+      "direct_answer": "The single habit that most often creates consistency bottlenecks is irregular sleep timing.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Track sleep and wake times for one week.",
+          "Note any days with less than 7 hours of sleep.",
+          "Record the impact on your primary work output."
+        ],
+        "mid": [
+          "Set a fixed bedtime and use a wind\u2011down routine.",
+          "Introduce a short morning habit (e.g., 5\u2011minute journaling).",
+          "Re\u2011measure output after two weeks."
+        ],
+        "high": [
+          "Apply the Compression System\u2019s habit\u2011stacking module.",
+          "Automate reminders and habit triggers via the system.",
+          "Scale the optimized habit stack to support multiple projects."
         ]
       },
       "formula_mode": "time_saved",
