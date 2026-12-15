@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-14T11:39:26+11:00",
-  "total_signals": 3,
+  "updated_at_aedt": "2026-12-15T17:17:50+11:00",
+  "total_signals": 4,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
@@ -79,71 +79,75 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-13T13:21:39+11:00",
+      "last_verified_aedt": "2026-12-15T17:17:50+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
       "forum_result_count": 5,
       "marketplace_proof_count": 5,
-      "observed_prices": [
-        1.0
-      ],
-      "pricing_epistemic_tier": "SELLER_CLAIM",
-      "signal_strength": 7.0,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear that failure will damage future credibility",
-          "Overwhelm from too many startup options",
-          "Uncertainty about market viability and funding"
+          "Fear that failure will damage future credibility with investors",
+          "Self-doubt at product launch",
+          "Fear of failure stops them from starting"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "overwhelmed with the idea of starting an online business",
-          "delay starting a business"
+          "self-doubt at product launch",
+          "future credibility with investors"
         ],
         "competitor_flaws_and_gaps": [
-          "Templates lack personalized coaching",
-          "Resources don't address psychological barriers like fear"
+          "Lack of tailored strategies to mitigate fear of failure",
+          "Insufficient actionable frameworks for confidence building"
         ],
         "price_band": {
-          "min_observed": 1.0,
+          "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Observed free template price is 1 AUD; a comprehensive program addressing fear and confidence is valued at ~49 AUD in the market"
+          "suggested_anchor_aud": 197.0,
+          "rationale": "Digital courses addressing fear of failure typically anchor around AUD 197 to balance perceived value and affordability."
         },
         "suggested_angles": [
-          "Interactive Fear-Management Bootcamp",
-          "AI-driven Startup Confidence Coach"
+          "Interactive Fear‑Management Blueprint: a step‑by‑step digital workbook with coaching prompts",
+          "Live Mastermind Program: weekly live sessions to tackle self‑doubt and build investor confidence"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AQ9qYPS7Qy5Vax4BDAFGjJ98KtuQOXwULZJrHp6zgNNTDqHu4ATwGYHbHSugXYl6ONrET8Oy900_z6FT0BWf_dRFU0VYf2806N7Kr3lVF-Gz8-Pdg655joLfQIJB5JWtOOmB0eSvW0fIVURr5Aqxittid5ZfrGzxjH2N2FlKcRMWFo5uFPiAAHzKOJY-BdTk45b52ULwdxsQACnw9lTgSsLyXHtHo8DWEXQRxAt5IyM0TXLVjM19BLTqdjoH3MvaBg",
-          "/go/v1/AQ9qYPS7Qy5Vax4BDAFGjJ98KtuQOXwULZJrHp6zgWqIXUuDcbiR6dotmHebZqe24Czg8tN8pJxQTPT2_PCnRfaAaPhp44zP11w_skFZcqmdpVoDmjU4tDplkkPsIw3GQ-648Hog-SGSFcPIaM6DcNHWgXTnTqf_kBXzojujuibclWa8sMnIcoA3kmGmfw-erRkzUNabmNqWF4_50FcnEDzDwsZAhVR_QrxAsuaeKt2E2d-stedXljEP",
-          "/go/v1/AQ9qYPS7Qy5Vax4BDAFGjJ98KtuQOXwULZJrHp6zgu4hVOM0-sKZ-RelfDRoWsIxruqeej9JlJ-YhztWtV4Phg6H16JRwunyfzCynOUZlmqzQRwFmmvshjrHvccFRDIrZIvSw8xmr1YjxMVF7d5ZJPRUG3tL-_X-TygsvXvce-QiDiWYQPxHSt316YpyPFGCBePdWUgMaobtFxtEd5XMIWjEHJmK1FKYsQeZD0hC9rRmkLJGBXlL4HhREkxFLflCI-okT5lVQ0bjgj2ogp22Cg"
+          "/go/v1/AUZ2kCAJ87r6ayDbXAGR9CQe2gmDXsvorZhLco3bgMEg-iIqsx8IgtdaY_BbZidHbN9BoRyovPD0uVBZHG0lt9Xfj1aQUZn9m3zzCj32tzoEL5Em55_d5UYhZ_QrqfvdmESzKdTZ-dYbQKD_yc7cXRlNW9EXU_i2VM1USlmUkqEMbDVl0fwBC02twS4RQFBTIPWhxPN6T0W74EV-tiR7ygyj8yHuDnI9SpptK5IIUaU-GHeZVFssMYIqvm2ubVit22YH",
+          "/go/v1/AUZ2kCAJ87r6ayDbXAGR9CQe2gmDXsvorZhLco3bgap5-s171H1nTzzvytp78ly_KjpNmskn0XfueOtiRwicY7AuB-u7D1S0E_tl7HxLzHnt7geKJN0rmiFapequyavHuzKCOY8EqiNWisxhAaH6VYQoybY6IMTc8uEKeZaUV0-tzq84g6VQAaJcDXFfyZJ9elZdv_8mQaHECNqZPkFM9DSwfzjXyDBkhJ0G5_KagenlRzOffPgdJP-aIBaVRaPOCw",
+          "/go/v1/AUZ2kCAJ87r6ayDbXAGR9CQe2gmDXsvorZhLco3bgmOe-hMvB0O03TWeaa41uH1qd5Wi4pQ6h58oGss1tM72C_tTKEIzc3agIJVmGtHIP6at5KyXmB5avsJi3tmXeKKI5JEVfekg3eiFWVW-7iUboQ2UpatKzlbial8jqNxoho0ETKQQ2X_bhZG4C_EJrB4Oo5tD-jxy7sz6GTZIjow4jkEvsRVWu6VWI95jvfxt619npZo-DQgF2BoE"
         ],
         "reddit": [
-          "https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/",
-          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/",
-          "https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/"
+          "/go/v1/ASt5AXQvuzyqayDbXAG_ZJrvROkgCClKybV5ugHNgOtobwIVXUDvEull74D_YKxipNOX-8RC4PTn3AKSpSB63EVG5qe-DFlsOBWJaegVEhqBbujZquKPRHHHV04dONIHoCSU1-WFrTIJG5G8ySwCOO2yDkabceMAq4TsIvQrPbS-2gYcwMZvfBrsWqrMDtANGp6EFuCtnVhCOXQKn6F0mkQkvuvuNSyBLiV7xDAteelesciGKg5nxvDGMG0EvSP_EhQvCoyp5pknWsZkvUgCSwLFqS1vRrv0hEhgAQ",
+          "/go/v1/ASt5AXQvuzyqayDbXAG_ZJrvROkgCClKybV5ugHNgTMqovlUT-pQKJb14mPjUEpY2z_FPk0hVhfwoeAXbp9dyO6RByWNJCAb_Dyax0D8-G9MNQx0-IOAQoKlG_lR8NcOhui0hcf0fNxSNRRrlSFAUOyqwBCvIlyZ9GPmcPdcl-z0S7gZ_bpW9kLKDH8M_s7EBTDthAHRtEV5rOu9F2d-O7hcxgu3Z5v5ajZ8qhANiG6JZ4UjPU5-llp-a2xjWiQu0cnhhoX1C3MY9uSIglSMQOQzHCYDCQ",
+          "/go/v1/ASt5AXQvuzyqayDbXAG_ZJrvROkgCClKybV5ugHNgjVmicU5rdX3mObiQaGi0qOWvLg4mYfDESPQellmxETD0Ia9WKutpuy8jFyH6z_5MzMUMfW6wQ7ZJiNTnOLO6rxOOFaarJVoiu0qaLGb9D9bX16qyMJIH9L7fhpr6QYgQfbQFXIJDUStrEMayjTwtQGMzShSc9EHUIMmRu8AlxGKOq0Pi0P_rs0EbGCupINj_BirbPfIOjZL7F2zv_OsTwC0D3QuZAvrDpeRcr7n7IhYbjQWLVi2u6Izj-rideQB"
         ],
         "marketplace": [
-          "https://quickbooks.intuit.com/r/starting-a-business/business-plan-template/",
-          "https://www.gemconsortium.org/file/open?fileId=51858",
-          "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf"
+          "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf",
+          "https://www.shopify.com/blog/become-an-entrepreneur",
+          "https://www.gemconsortium.org/file/open?fileId=51858"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 1,
-      "momentum_delta": 0.0,
+      "observation_count": 2,
+      "momentum_delta": -1.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-13T13:21:39+11:00",
           "signal_strength": 7.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-15T17:17:50+11:00",
+          "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
         }
@@ -220,6 +224,77 @@
         },
         {
           "timestamp_aedt": "2026-12-14T11:39:26+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        }
+      ]
+    },
+    "overwhelmed-by-too-many-productivity-systems": {
+      "slug": "overwhelmed-by-too-many-productivity-systems",
+      "topic": "overwhelmed by too many productivity systems",
+      "last_verified_aedt": "2026-12-15T17:17:45+11:00",
+      "autocomplete_count": 0,
+      "autocomplete_queries": [],
+      "web_result_count": 5,
+      "forum_result_count": 5,
+      "marketplace_proof_count": 5,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
+      "signal_epistemic_tier": "ESTIMATE",
+      "buyer_intelligence": {
+        "core_human_desire": "PAIN_ESCAPE",
+        "buyer_pain_triggers": [
+          "overwhelmed by tool overload",
+          "confusion disrupts workflow",
+          "time spent managing tools instead of doing"
+        ],
+        "exact_buyer_language": [
+          "overwhelmed by productivity advice",
+          "too many systems just shift the work into deciding",
+          "my anxiety is down because I'm not constantly trying to maintain a perfect productivity setup"
+        ],
+        "competitor_flaws_and_gaps": [
+          "too many options causing decision fatigue",
+          "lack of integration leading to fragmented workflow"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Typical price point for a digital productivity system that consolidates tools and offers a streamlined experience."
+        },
+        "suggested_angles": [
+          "One-Stop Productivity Hub that consolidates essential tools into a single interface",
+          "Decision-Making Framework that limits to 3 core productivity rules"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "sample_sources": {
+        "web": [
+          "/go/v1/AU6w5USbReOLayDbXAH2bwYqNu4M1fX-r5oDaZeGgCaW5di7grHFjlrSCxFGPgAJzZuz6j4pjQQ2kz-oVN7aeEaY9QWani9vyU9t11OeUBx1w0ZEOyv5KTo2BrKL_J_VcrmS9936n3EgzCQcyUpB9PEbQiCTMe_CvjziE0CCHD1TqUKPKATgxkHOZyWXPHff9qgzIObMlgW_zDW_pn7VV-Uv6w0IGQOdbo_9BEc3VYsk7a5e8SH4gOAvGgI",
+          "/go/v1/AU6w5USbReOLayDbXAH2bwYqNu4M1fX-r5oDaZeGheyHgYUAzdeYxVBxsdrpA4K7NK13OYBM6GDBEA32SSWQZafcMGnkuGjy5hM0eTblgD5J5OQaJKKI1Jk9OS1QlShNhW9IbWhpUltwoG2TTzxM8KIJhAUdG4NVBru6sfyQnfAr759SmeUSwJIQwacD6WukM2TEhjS06r1uIjaEOXDayhDzxj0yV9eUQyqkchvnjbM6kqUzZgGYZeJQstFyxY5d6QJ7LD3lJi0nZQE",
+          "/go/v1/AU6w5USbReOLayDbXAH2bwYqNu4M1fX-r5oDaZeGh9yfDP5phIFlVQmkPuJHW1SL0_NhGBviOoazvldopVuurFORxtp6DqNtVCby3yNp--BXpycZ_UZ5brJn6_zdUo3LdGwZhq11l6y9mO6QZqB8l2Ey3vQzR-A-UYSc89GpyWF9Mmp2p7aRy5Pxz28xOvnp5wwaxm7gyGU3bUN9UB0tP8jvUiIuOJFGyAvR7LscpgIaTnzSMbd59twVNanyBoHBj9ITPEHNTUGorOVccJ7619Hf75lZCA"
+        ],
+        "reddit": [
+          "/go/v1/AaVV9ilv1Lo2ayDbXAHMCyE_abqquUPFLAkyRl2VhhAwWKNRBSNsL0pZx508v_WjLeTlqUuI6u91cVQjK50dgsZNgODiSFfcFCWfaU4emarXyzQhCnCKYvgX3t_XygJ-yyi5MFfWGJZ90MnJU1BzDQR8wuzc_QroGj8EiRx1ABsQWO3hpLjQOBV8NPrmHDnBDLspUO8VNP3UBnYqiif1Txkm3lCGX40kPe8_Lx5GyTPgKv8MF-I-yW293yOjyX_CsyuqF3jWRXB8NBi9DBkXu1gxmw4ckwE",
+          "/go/v1/AaVV9ilv1Lo2ayDbXAHMCyE_abqquUPFLAkyRl2VgHNKjqDoZ4wH3189FoIzU2sXbFDfwsJKWfA-apHzTBDiFKMBYPiOXNuTzRPhulwFGovvft-q1iEGKNAHvZAxxyKEJhSOSxtrCGFiIrNa-T9xMJLiJu7I_NcdvznYo3mL2AkNNEmi-la_N5SJn1xWScca5ipBeRjzWYcTqeB_r2p9XuRBNyW8GEbYZQggxv7zYEcQiOe2wSyhwxV8ftEfqKGpIWp_GWWD4wMo9LmweqqZ9UcD",
+          "/go/v1/AaVV9ilv1Lo2ayDbXAHMCyE_abqquUPFLAkyRl2VgYzpekcLR8wnMr3d46IRUkOJDpbaWRiwuNLrEF4codAYBc3Ye4rOO70nXy1V7xQ-4ebBbqwfeJYyT_ZshoBnHAjPyemjCUloY44QIUk2YShZRsSzQG0E3gqWdb_fkYo1iwIBvfuI28OHNFaD23m-Reu7ZYNq9KwNxJROYEQKa8S9omOst0B6aWGx0mo4OYNyD4h8jKiOO94dgkLDYnSSlarBiAq2WTcHT_uqOeeF_uqMykcXEK7s6AQ"
+        ],
+        "marketplace": [
+          "https://dizees.gumroad.com/l/productivity",
+          "https://www.reddit.com/r/ADHD/comments/r2zi3r/i_spent_over_500_days_trying_productivity_apps_so/",
+          "https://netstorage.ringcentral.com/documents/connected_workplace.pdf"
+        ]
+      },
+      "first_seen_aedt": "2026-12-15T17:17:45+11:00",
+      "observation_count": 1,
+      "momentum_delta": 0.0,
+      "history": [
+        {
+          "timestamp_aedt": "2026-12-15T17:17:45+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
