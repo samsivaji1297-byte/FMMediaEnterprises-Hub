@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "timezone": "AEDT (UTC+11)",
-  "last_updated_aedt": "2026-12-16T18:42:30+11:00",
+  "last_updated_aedt": "2026-12-17T09:51:19+11:00",
   "reserve_target_pct": "30.00",
   "max_single_asset_concentration_pct": "50.00",
   "allocations": [],
@@ -168,7 +168,7 @@
       "slug": "income-control-side-hustle-friction",
       "title": "Income Control Side Hustle Friction",
       "category": "CONTROL_AGENCY",
-      "opportunity_score": "77.76",
+      "opportunity_score": "77.72",
       "routing_recommendation": "HUMAN_REVIEW_PRODUCT",
       "projected_base_monthly_aud": "3100.00",
       "deployable_headroom_aud": "0.00",
@@ -176,10 +176,21 @@
       "requires_human_approval": true
     },
     {
-      "slug": "leverage-asset-runway-calculator",
-      "title": "Leverage Asset Runway Calculator",
+      "slug": "gumroad-price-optimizer",
+      "title": "Gumroad Price Optimizer",
+      "category": "GSC Indexed Tool",
+      "opportunity_score": "74.97",
+      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "projected_base_monthly_aud": "750.00",
+      "deployable_headroom_aud": "0.00",
+      "epistemic_tier": "VERIFIED_API",
+      "requires_human_approval": true
+    },
+    {
+      "slug": "wealth-building-cornerstones-analyzer",
+      "title": "Wealth Building Cornerstones: Runway & Margin Analyzer",
       "category": "financial_runway",
-      "opportunity_score": "74.47",
+      "opportunity_score": "72.52",
       "routing_recommendation": "AUTO_BUILD_UTILITY",
       "projected_base_monthly_aud": "2400.00",
       "deployable_headroom_aud": "0.00",
@@ -187,25 +198,14 @@
       "requires_human_approval": true
     },
     {
-      "slug": "gumroad-price-optimizer",
-      "title": "Gumroad Price Optimizer",
-      "category": "revenue_calculator",
-      "opportunity_score": "72.57",
+      "slug": "overwhelmed-by-too-many-productivity-systems",
+      "title": "Overwhelmed By Too Many Productivity Systems",
+      "category": "PAIN_ESCAPE",
+      "opportunity_score": "72.42",
       "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "320.00",
+      "projected_base_monthly_aud": "8000.00",
       "deployable_headroom_aud": "0.00",
-      "epistemic_tier": "VERIFIED_API",
-      "requires_human_approval": true
-    },
-    {
-      "slug": "independent-income-runway-scorecard",
-      "title": "Independent Income Runway Scorecard",
-      "category": "financial_runway",
-      "opportunity_score": "72.38",
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "1850.00",
-      "deployable_headroom_aud": "0.00",
-      "epistemic_tier": "ESTIMATE",
+      "epistemic_tier": "AI_HYPOTHESIS",
       "requires_human_approval": true
     }
   ],
