@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-15T17:17:50+11:00",
-  "total_signals": 4,
+  "updated_at_aedt": "2026-12-16T15:11:38+11:00",
+  "total_signals": 5,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
@@ -79,65 +79,67 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-15T17:17:50+11:00",
+      "last_verified_aedt": "2026-12-16T15:11:21+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
       "forum_result_count": 5,
       "marketplace_proof_count": 5,
-      "observed_prices": [],
-      "pricing_epistemic_tier": "ESTIMATE",
-      "signal_strength": 6.0,
+      "observed_prices": [
+        1.0
+      ],
+      "pricing_epistemic_tier": "SELLER_CLAIM",
+      "signal_strength": 7.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear that failure will damage future credibility with investors",
-          "Self-doubt at product launch",
-          "Fear of failure stops them from starting"
+          "Fear of failure stalling launch",
+          "Overwhelm from too many unknowns",
+          "Lack of traction hindering funding"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "self-doubt at product launch",
-          "future credibility with investors"
+          "overwhelmed",
+          "lack of traction"
         ],
         "competitor_flaws_and_gaps": [
-          "Lack of tailored strategies to mitigate fear of failure",
-          "Insufficient actionable frameworks for confidence building"
+          "No actionable, step‑by‑step launch playbooks",
+          "Limited real‑time validation and risk‑mitigation tools"
         ],
         "price_band": {
-          "min_observed": null,
-          "max_observed": null,
-          "suggested_anchor_aud": 197.0,
-          "rationale": "Digital courses addressing fear of failure typically anchor around AUD 197 to balance perceived value and affordability."
+          "min_observed": 1.0,
+          "max_observed": 1.0,
+          "suggested_anchor_aud": 10.0,
+          "rationale": "Observed price is minimal; anchor at AUD10 to signal value while remaining affordable for early‑stage founders."
         },
         "suggested_angles": [
-          "Interactive Fear‑Management Blueprint: a step‑by‑step digital workbook with coaching prompts",
-          "Live Mastermind Program: weekly live sessions to tackle self‑doubt and build investor confidence"
+          "Interactive Startup Launch Blueprint with real‑time risk assessment",
+          "Mentorship & Validation Platform for early‑stage founders"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AUZ2kCAJ87r6ayDbXAGR9CQe2gmDXsvorZhLco3bgMEg-iIqsx8IgtdaY_BbZidHbN9BoRyovPD0uVBZHG0lt9Xfj1aQUZn9m3zzCj32tzoEL5Em55_d5UYhZ_QrqfvdmESzKdTZ-dYbQKD_yc7cXRlNW9EXU_i2VM1USlmUkqEMbDVl0fwBC02twS4RQFBTIPWhxPN6T0W74EV-tiR7ygyj8yHuDnI9SpptK5IIUaU-GHeZVFssMYIqvm2ubVit22YH",
-          "/go/v1/AUZ2kCAJ87r6ayDbXAGR9CQe2gmDXsvorZhLco3bgap5-s171H1nTzzvytp78ly_KjpNmskn0XfueOtiRwicY7AuB-u7D1S0E_tl7HxLzHnt7geKJN0rmiFapequyavHuzKCOY8EqiNWisxhAaH6VYQoybY6IMTc8uEKeZaUV0-tzq84g6VQAaJcDXFfyZJ9elZdv_8mQaHECNqZPkFM9DSwfzjXyDBkhJ0G5_KagenlRzOffPgdJP-aIBaVRaPOCw",
-          "/go/v1/AUZ2kCAJ87r6ayDbXAGR9CQe2gmDXsvorZhLco3bgmOe-hMvB0O03TWeaa41uH1qd5Wi4pQ6h58oGss1tM72C_tTKEIzc3agIJVmGtHIP6at5KyXmB5avsJi3tmXeKKI5JEVfekg3eiFWVW-7iUboQ2UpatKzlbial8jqNxoho0ETKQQ2X_bhZG4C_EJrB4Oo5tD-jxy7sz6GTZIjow4jkEvsRVWu6VWI95jvfxt619npZo-DQgF2BoE"
+          "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026",
+          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business",
+          "https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911"
         ],
         "reddit": [
-          "/go/v1/ASt5AXQvuzyqayDbXAG_ZJrvROkgCClKybV5ugHNgOtobwIVXUDvEull74D_YKxipNOX-8RC4PTn3AKSpSB63EVG5qe-DFlsOBWJaegVEhqBbujZquKPRHHHV04dONIHoCSU1-WFrTIJG5G8ySwCOO2yDkabceMAq4TsIvQrPbS-2gYcwMZvfBrsWqrMDtANGp6EFuCtnVhCOXQKn6F0mkQkvuvuNSyBLiV7xDAteelesciGKg5nxvDGMG0EvSP_EhQvCoyp5pknWsZkvUgCSwLFqS1vRrv0hEhgAQ",
-          "/go/v1/ASt5AXQvuzyqayDbXAG_ZJrvROkgCClKybV5ugHNgTMqovlUT-pQKJb14mPjUEpY2z_FPk0hVhfwoeAXbp9dyO6RByWNJCAb_Dyax0D8-G9MNQx0-IOAQoKlG_lR8NcOhui0hcf0fNxSNRRrlSFAUOyqwBCvIlyZ9GPmcPdcl-z0S7gZ_bpW9kLKDH8M_s7EBTDthAHRtEV5rOu9F2d-O7hcxgu3Z5v5ajZ8qhANiG6JZ4UjPU5-llp-a2xjWiQu0cnhhoX1C3MY9uSIglSMQOQzHCYDCQ",
-          "/go/v1/ASt5AXQvuzyqayDbXAG_ZJrvROkgCClKybV5ugHNgjVmicU5rdX3mObiQaGi0qOWvLg4mYfDESPQellmxETD0Ia9WKutpuy8jFyH6z_5MzMUMfW6wQ7ZJiNTnOLO6rxOOFaarJVoiu0qaLGb9D9bX16qyMJIH9L7fhpr6QYgQfbQFXIJDUStrEMayjTwtQGMzShSc9EHUIMmRu8AlxGKOq0Pi0P_rs0EbGCupINj_BirbPfIOjZL7F2zv_OsTwC0D3QuZAvrDpeRcr7n7IhYbjQWLVi2u6Izj-rideQB"
+          "https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/",
+          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/",
+          "https://www.reddit.com/r/roastmystartup/"
         ],
         "marketplace": [
           "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf",
-          "https://www.shopify.com/blog/become-an-entrepreneur",
-          "https://www.gemconsortium.org/file/open?fileId=51858"
+          "https://www.gemconsortium.org/file/open?fileId=51858",
+          "https://www2.gemconsortium.org/reports/latest-global-report"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 2,
-      "momentum_delta": -1.0,
+      "observation_count": 3,
+      "momentum_delta": 1.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-13T13:21:39+11:00",
@@ -148,6 +150,12 @@
         {
           "timestamp_aedt": "2026-12-15T17:17:50+11:00",
           "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-16T15:11:21+11:00",
+          "signal_strength": 7.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
         }
@@ -295,6 +303,73 @@
       "history": [
         {
           "timestamp_aedt": "2026-12-15T17:17:45+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        }
+      ]
+    },
+    "feeling-stuck-in-career-low-agency": {
+      "slug": "feeling-stuck-in-career-low-agency",
+      "topic": "feeling stuck in career low agency",
+      "last_verified_aedt": "2026-12-16T15:11:38+11:00",
+      "autocomplete_count": 0,
+      "autocomplete_queries": [],
+      "web_result_count": 0,
+      "forum_result_count": 5,
+      "marketplace_proof_count": 5,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
+      "signal_epistemic_tier": "ESTIMATE",
+      "buyer_intelligence": {
+        "core_human_desire": "CONTROL_AGENCY",
+        "buyer_pain_triggers": [
+          "Feeling stuck and lacking direction",
+          "Overwhelmed by endless choices and new responsibilities",
+          "Fear of failure and perceived lack of agency"
+        ],
+        "exact_buyer_language": [
+          "Feeling lost and overwhelmed",
+          "I have a hard time finding anything interesting or accessible to me",
+          "I reflected and realized I was overwhelmed because everything is brand new"
+        ],
+        "competitor_flaws_and_gaps": [
+          "Guided journals demand 20+ minutes daily, too time‑intensive for busy professionals",
+          "Existing resources lack personalized, actionable steps to quickly regain agency"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 50.0,
+          "rationale": "Typical digital career‑coaching tools range $30–$70 AUD; $50 balances affordability with perceived value."
+        },
+        "suggested_angles": [
+          "AI‑driven career path decision assistant that maps skills, interests, and market demand into a 30‑minute action plan",
+          "Microlearning skill‑boost modules bundled with instant feedback and progress tracking to accelerate agency"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "sample_sources": {
+        "web": [],
+        "reddit": [
+          "https://www.reddit.com/r/careeradvice/comments/17q02an/feeling_lost_and_overwhelmed_how_do_i_choose_a/",
+          "https://www.reddit.com/r/DecidingToBeBetter/comments/163azxm/feeling_lost_and_overwhelmed_regarding_career/",
+          "https://www.reddit.com/r/Career/comments/15oifgj/been_at_job_3_months_and_feeling_so_overwhelmed/"
+        ],
+        "marketplace": [
+          "https://angelabo.gumroad.com/l/journalebook",
+          "https://uk.linkedin.com/in/gemmarogerstherapy",
+          "https://www.reddit.com/r/graphic_design/comments/10sevns/feeling_lost_in_design_im_bombing_at_my_new_job/"
+        ]
+      },
+      "first_seen_aedt": "2026-12-16T15:11:38+11:00",
+      "observation_count": 1,
+      "momentum_delta": 0.0,
+      "history": [
+        {
+          "timestamp_aedt": "2026-12-16T15:11:38+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
