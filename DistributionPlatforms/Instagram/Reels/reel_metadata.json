@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-15T10:17:54.210464+00:00",
-  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "product_focus": "Contrasting six months of fragmented fake hustle against 30 logged days.",
-  "theme": "protocol",
+  "generated_at_utc": "2026-12-16T02:06:26.265979+00:00",
+  "product": "The Compression System",
+  "product_focus": "Turning weeks of over-researching into one focused 90-minute product sprint.",
+  "theme": "compression",
   "design_id": "terminal_monolith",
   "cta_mode": "bio",
-  "angle_id": "proto_fake_hustle_contrast",
-  "hook_style": "time_cost_contrast",
+  "angle_id": "comp_overresearch_sprint",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.9,
-  "duration": 19.9,
+  "duration_sec": 19.18,
+  "duration": 19.18,
   "fps": 30,
   "script": {
-    "hookText": "Six months of fake hustle vs thirty real days.",
-    "lockInText": "Ten scattered hours can't touch one protected 90-minute block.",
-    "point1": "Start your first 90-minute sprint before checking any message.",
-    "point2": "Finish a high-impact task before opening another app.",
-    "point3": "Mark each sprint on your 30-day identity tracker.",
-    "takeawayText": "Send this to anyone stuck in fake hustle: real minutes win.",
-    "footerLabel": "Link in bio for The 90-Minute Protocol."
+    "hookText": "Stop wasting weeks on endless product research",
+    "lockInText": "You think research is key, but it just stalls your launch",
+    "point1": "Choose one problem, set a 90-minute sprint",
+    "point2": "Draft fixes in three simple, actionable steps",
+    "point3": "Publish a live link tonight, no fluff",
+    "takeawayText": "Send this to anyone stuck in drafts: a 90-minute sprint beats endless perfection",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
