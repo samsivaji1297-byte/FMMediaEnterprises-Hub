@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-15
+Last Updated: 2026-12-16
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -73,6 +73,9 @@ Last Updated: 2026-12-15
 - [Discipline Shift Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/discipline-shift-diagnostic/): Assess your current discipline mindset and discover the shift needed for elite solo performance.
 - [Runway Savings Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/runway-savings-analyzer/): Analyze how your savings translate into runway months for solo entrepreneurship.
 - [90‑Minute Deep Work Block Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-block-audit/): Audit your 90‑minute deep work sessions to uncover focus leaks and boost output.
+- [Discipline & Emotional Control Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/discipline-emotion-diagnostic/): Evaluate your discipline and emotional regulation for solo execution.
+- [Digital Product Price Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-price-analyzer/): Analyze optimal price points for solo‑creator digital products.
+- [Wealth Building Techniques Through Business: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-techniques-through-business-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for wealth building techniques through business.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.

@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-15T21:25:46.197109Z",
-  "count": 63,
+  "updated_at": "2026-12-16T13:20:23.013885Z",
+  "count": 66,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -3554,6 +3554,177 @@
         }
       ],
       "created_at": "2026-12-15T21:25:46.195345Z"
+    },
+    {
+      "slug": "discipline-emotion-diagnostic",
+      "title": "Discipline & Emotional Control Diagnostic",
+      "target_query": "emotional control test",
+      "meta_description": "Evaluate your discipline and emotional regulation for solo execution.",
+      "archetype": "sovereignty_diagnostic",
+      "direct_answer": "Your emotional control rating is 62%, indicating moderate reactivity under stress.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Complete a 15‑minute emotional triggers questionnaire.",
+          "Log moments of high emotional arousal for a week.",
+          "Rate each incident on a 1‑10 intensity scale."
+        ],
+        "mid": [
+          "Practice a 5‑minute breath reset when intensity exceeds 6.",
+          "Implement a ‘pause‑then‑act’ rule for decisions.",
+          "Review logs weekly to spot patterns."
+        ],
+        "high": [
+          "Integrate the Compression System’s discipline sprint framework.",
+          "Engage a personal accountability mentor via the Sovereignty Framework.",
+          "Scale with a biofeedback device to monitor stress in real time."
+        ]
+      },
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "created_at": "2026-12-16T13:20:23.011552Z"
+    },
+    {
+      "slug": "digital-product-price-analyzer",
+      "title": "Digital Product Price Analyzer",
+      "target_query": "digital product pricing strategy",
+      "meta_description": "Analyze optimal price points for solo‑creator digital products.",
+      "archetype": "revenue_calculator",
+      "direct_answer": "For a knowledge‑product with 30‑minute creation time, $27–$47 maximizes perceived value and profit margin.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "List comparable products and their prices.",
+          "Calculate your creation cost per unit.",
+          "Set a price 3‑5× your cost."
+        ],
+        "mid": [
+          "Test three price tiers with a small audience.",
+          "Measure conversion and revenue per tier.",
+          "Select the tier with highest revenue per visitor."
+        ],
+        "high": [
+          "Implement dynamic pricing via the Compression System.",
+          "Bundle with premium coaching from the Sovereignty Framework.",
+          "Automate price‑optimization based on buyer behavior."
+        ]
+      },
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-16T13:20:23.011552Z"
+    },
+    {
+      "slug": "wealth-building-techniques-through-business-analyzer",
+      "title": "Wealth Building Techniques Through Business: Runway & Margin Analyzer",
+      "target_query": "wealth building techniques through business",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth building techniques through business.",
+      "archetype": "financial_runway",
+      "bridge_offer": "sovereignty",
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
+          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
+          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
+        ],
+        "mid": [
+          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
+          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
+          "Cap fixed lifestyle overhead while scaling independent income streams."
+        ],
+        "high": [
+          "Your runway gives you high strategic leverage—deploy excess capital into cash-flowing assets.",
+          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
+          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building techniques through business', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-16T13:20:23.011552Z"
     }
   ]
 }
