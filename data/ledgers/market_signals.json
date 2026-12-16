@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-16T15:11:38+11:00",
-  "total_signals": 5,
+  "updated_at_aedt": "2026-12-17T06:21:03+11:00",
+  "total_signals": 6,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
@@ -312,10 +312,10 @@
     "feeling-stuck-in-career-low-agency": {
       "slug": "feeling-stuck-in-career-low-agency",
       "topic": "feeling stuck in career low agency",
-      "last_verified_aedt": "2026-12-16T15:11:38+11:00",
+      "last_verified_aedt": "2026-12-17T06:21:03+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
-      "web_result_count": 0,
+      "web_result_count": 5,
       "forum_result_count": 5,
       "marketplace_proof_count": 5,
       "observed_prices": [],
@@ -325,51 +325,132 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Feeling stuck and lacking direction",
-          "Overwhelmed by endless choices and new responsibilities",
-          "Fear of failure and perceived lack of agency"
+          "Feeling stuck and lacking career direction",
+          "Overwhelmed by new roles and processes",
+          "Fear of losing agency and missing opportunities"
         ],
         "exact_buyer_language": [
-          "Feeling lost and overwhelmed",
-          "I have a hard time finding anything interesting or accessible to me",
-          "I reflected and realized I was overwhelmed because everything is brand new"
+          "feeling stuck in a low-agency role",
+          "overwhelmed",
+          "burnt out"
         ],
         "competitor_flaws_and_gaps": [
-          "Guided journals demand 20+ minutes daily, too time‑intensive for busy professionals",
-          "Existing resources lack personalized, actionable steps to quickly regain agency"
+          "Requires daily time commitment",
+          "Lacks actionable, personalized guidance"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 50.0,
-          "rationale": "Typical digital career‑coaching tools range $30–$70 AUD; $50 balances affordability with perceived value."
+          "suggested_anchor_aud": 47.0,
+          "rationale": "Affordable yet premium price point for digital career coaching tools"
         },
         "suggested_angles": [
-          "AI‑driven career path decision assistant that maps skills, interests, and market demand into a 30‑minute action plan",
-          "Microlearning skill‑boost modules bundled with instant feedback and progress tracking to accelerate agency"
+          "Interactive career agency workbook with daily micro-steps",
+          "AI-powered career path recommender that adapts to user progress"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
-        "web": [],
+        "web": [
+          "/go/v1/AdQ1-bTIS4ISayLkYAEuHg76SpvuT6D7Pk_VxgB8gPLT6eJz-8UAkMi6TZTLrID-LRmLkWUCTxW6nmf-cWrqbn8mmDybHd-_E7dIWtCq-jPcy_307PS1xwekU1csujmNlt0DyGN7BzppCNTQdMxpwwcS5mVJBKsZVJBgXPuBODPAYS0tIwc461p3qQppsppd9fzLq_ik2qOINVqlAwc",
+          "/go/v1/AdQ1-bTIS4ISayLkYAEuHg76SpvuT6D7Pk_VxgB8gYAtozz2t2MbAaYrmIFaVjONtwrGZYQ3XjpCYq6mR5h0j9UvKROzchugvwmYvK9LktPbWgppFChfoGDbREqrmcQrL3DNa6-XrVqBzkpI8RBdBFKqOakDJVaYxy49qaFdVtVTdMHZKNabdno2j3zdiV_Bym6EMo5FNa1vVkisPIMtnAET7brJYR9oHUZmpG9iY2nU-x7hBH3MrtUMTcjtRU9Obqu_KBwtvcPnZIgCTOFss6lnYHJb0sPcXPxpQN5UAA",
+          "/go/v1/AdQ1-bTIS4ISayLkYAEuHg76SpvuT6D7Pk_VxgB8g_vlvJYbP2kj5yeiKIqG8s5Cr0NkFKoZRz4sEYsSghKQv3F8_HXciX2n8UKawmwOhlspOrgSq5Z2xCMa6jT3Lc9pHPsck-ph-6CBI2Wjn31bORepf_Abcz-L3Yguv01hLqLJ6t0yM5j8v-JjUFogVSG6O0URQLBDrU3WxmkUsJZuFOsKD__5Y1Wtw-Su-r9k1ATBBw5ytFPkTpuallBaBQxrBw"
+        ],
         "reddit": [
           "https://www.reddit.com/r/careeradvice/comments/17q02an/feeling_lost_and_overwhelmed_how_do_i_choose_a/",
           "https://www.reddit.com/r/DecidingToBeBetter/comments/163azxm/feeling_lost_and_overwhelmed_regarding_career/",
-          "https://www.reddit.com/r/Career/comments/15oifgj/been_at_job_3_months_and_feeling_so_overwhelmed/"
+          "https://www.reddit.com/r/careerguidance/comments/bag06e/feeling_overwhelmed_at_work_and_actually_broke/"
         ],
         "marketplace": [
           "https://angelabo.gumroad.com/l/journalebook",
-          "https://uk.linkedin.com/in/gemmarogerstherapy",
-          "https://www.reddit.com/r/graphic_design/comments/10sevns/feeling_lost_in_design_im_bombing_at_my_new_job/"
+          "https://www.reddit.com/r/graphic_design/comments/10sevns/feeling_lost_in_design_im_bombing_at_my_new_job/",
+          "https://uk.linkedin.com/in/gemmarogerstherapy"
         ]
       },
       "first_seen_aedt": "2026-12-16T15:11:38+11:00",
-      "observation_count": 1,
+      "observation_count": 2,
       "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-16T15:11:38+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-17T06:21:03+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        }
+      ]
+    },
+    "overthinking-project-launch-perfectionism": {
+      "slug": "overthinking-project-launch-perfectionism",
+      "topic": "overthinking project launch perfectionism",
+      "last_verified_aedt": "2026-12-17T06:20:57+11:00",
+      "autocomplete_count": 0,
+      "autocomplete_queries": [],
+      "web_result_count": 5,
+      "forum_result_count": 5,
+      "marketplace_proof_count": 5,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
+      "signal_epistemic_tier": "ESTIMATE",
+      "buyer_intelligence": {
+        "core_human_desire": "PAIN_ESCAPE",
+        "buyer_pain_triggers": [
+          "Overthinking stalls action",
+          "Perfectionism turns into procrastination",
+          "Fear of judgment freezes progress"
+        ],
+        "exact_buyer_language": [
+          "stop thinking about launching an entire tea company",
+          "Waiting for the “perfect” moment",
+          "Overthinking and perfectionism are slowing me down"
+        ],
+        "competitor_flaws_and_gaps": [
+          "Lack of actionable steps to break perfectionism",
+          "No iterative launch framework to reduce paralysis"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Typical digital course price that signals value while remaining accessible for self‑help and productivity tools."
+        },
+        "suggested_angles": [
+          "Rapid Launch Playbook: 30‑day micro‑launch framework to beat perfectionism",
+          "Perfectionism Breakthrough Course: 5 modules to stop overthinking and start launching"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "sample_sources": {
+        "web": [
+          "/go/v1/AVpZBZvzeFx_ayLkYAHzIvMLst4W8jc7ZWZZSHXXgQ3Ca-8_pFTQvlCexg_ZIFgQE4tRuoVrEsAxlzEqyseVk-aNbFgkBj1nQXXXueSDOnDdzjHPVYj5NDEPQhycD-m1BDcKPNTpAknGHy13gKsNtHeFjgVx_UuVnf-e1gSK5S5uf-XPywnyE5aZXs0n3dyr0LoJ65ZkMb9I9RZiUuC09m6RnRXgNMvc9Qi39ZpP4vb4MFKf_nfSOws",
+          "/go/v1/AVpZBZvzeFx_ayLkYAHzIvMLst4W8jc7ZWZZSHXXgjaH-2VbxOjVq2JiTguktfQj2vTNbgcvy7OyZ0NXk7B586k-zBt7NNqoZa3c-_6g8Ud37oWLQqSIJUAPhMkI17wR4ZN9jp4ewfswdiRFKooRM0-7vo7-RjsLf21dAyFXluY8_n2YJQiPDQ0P204vRvVkL_Suv54x-YdCh00oywFQjNq-zhFXYTnKCsDUELN5EN0MXod3G7rnHyv1SA6bXUITaBZk3bgN",
+          "/go/v1/AVpZBZvzeFx_ayLkYAHzIvMLst4W8jc7ZWZZSHXXhMpyuPy8mQiE7DiNE1iQeqOdYkCQP7YvPHJNuNzthJkXA2LRD8sgf76n525_MdDg1oLITEGGCWgQ3tb5HMdjpRxHkrHOgh8t4Wirjm5sbhxggrtwR7teLphUILmkfuuCE9B0MV0pfeddKlKop-hm8EPtKGCL2dWsRRnnMM7BVmKocRE3v_FIytweLxj_-RjkVtKPgMqkIod9akanGbpar94yg-oN"
+        ],
+        "reddit": [
+          "/go/v1/AevRz0_20pnhayLkYAFxVTU5WdhIlle-jgjN4066jbkjKWkEwUQyWw2y5n0EMqdIqzwrjNykOKLj1J0Lqavn0zmey682gcDQHZ-T2Uvip4iG2vt4P0_HxYSZiJb5_t6yuj9qZKPtmOYkV9t39dXCNtSWLStN0x3FkYgwMttEpobj_0l3c7kC9T1l9UG0VQYLsIqW4YmWTiI6Azo982dhCIlL_-q0B-vbK-ANI_mGvKusYWljyFurQhW-u9xb74iwC4ZuhlmwSl-r6pFyvjCPJbk115QzAA",
+          "/go/v1/AevRz0_20pnhayLkYAFxVTU5WdhIlle-jgjN4066kFNVHYlWmTsayjw5CeXy72aohywa0Il1vah6XL0Wba08UkdaZH8CUSbDaIq0p6GyvSb15zCM5d9QkYx4LU6UzHO3quvm7UVo8wIXzsxwJ2z0OIHqDWU65Qo4vCvpDOv9uUCm9P2v8RooGx_ZHzqui6Po5nQ7WTpisqFqp9Qaej8CdqLigNX3JPzX6LuPV2_ThyC6zLCKCzno5Zyz4betg0N-Q_Zbx9sD",
+          "/go/v1/AevRz0_20pnhayLkYAFxVTU5WdhIlle-jgjN4066gB2xL03UzeK7f58FsDCN3KmR6bLTFvDnvc0pm7Q1YFGWlW2TDpPROrHD2m5NgTH4y9kSERb-iHmXw6zKVZv4GiR8UpZDBIUb0S3g1ufJScttszF3CLBp22sPFun7n4qqDH-bXk5rUaw0h_4OLbXhQrhO6B07cLbiUOBnCuyuAnKey7Tx4MAI7AUEKqqxdEGeDV2NKWpBc84dfDUIi1QOKAuA6955ikr9j9QdL_Y2LzEmfZU3BA"
+        ],
+        "marketplace": [
+          "/go/v1/AWw1EKedx_ZaayLkYAFTyA_gU1fSy7iExuMLrjjGgQu49IUGjUsCGKhdc9KS7hgzZ8KXcWb5tRi7iKsxz3biPQcK7FYGHWU3IQzyl_Nk0-Q-tB9Hc-l8EsQTaWgsSswdc5aaKmxDHsxszxyALDhXULkUVHHmReopk_tQoQysVbHJW5s7B3kO3fu5QaOZ8gJJbGXVPe5fJEKpmaUJbQI",
+          "/go/v1/AWw1EKedx_ZaayLkYAFTyA_gU1fSy7iExuMLrjjGhEeH0DJbo6yhZoeq4nYO2sC0CKX-RGqipU27gPElfBWHU6NsYTys7ZXLnDy1PCJJQqcbrOCSHwNVdb10cbO8N4_gGnEdCLmYO2VxjsbJU_8qloMX_GQFdBKlw5N0y130AqSjg51dIjuLbl6u1qSsrua4eg-OI4wqBQ",
+          "/go/v1/AWw1EKedx_ZaayLkYAFTyA_gU1fSy7iExuMLrjjGhtzpuAdJNHEgmRRpsm1qioGEPT11zlg1JbtSavNghtGxAkj1HWtTfjwk5Ld3fwETPZLf7-jrBGxtdoECN8XMDdJeHte_7JJ3o7QppkTlUHlYhKSwIt_Y-Zl_XQJ6gQPuO1REB4TWzmSWPf-R8_zR06XtKZh7BGiRCw"
+        ]
+      },
+      "first_seen_aedt": "2026-12-17T06:20:57+11:00",
+      "observation_count": 1,
+      "momentum_delta": 0.0,
+      "history": [
+        {
+          "timestamp_aedt": "2026-12-17T06:20:57+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
