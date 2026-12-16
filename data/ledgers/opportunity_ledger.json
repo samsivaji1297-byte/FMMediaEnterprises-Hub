@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "generated_at_aedt": "2026-12-15T23:15:56+11:00",
+  "generated_at_aedt": "2026-12-16T18:42:28+11:00",
   "llm_enriched": true,
   "criteria_weights": {
     "demonstrated_demand": 18,
@@ -18,129 +18,17 @@
     "ownership_potential": 3
   },
   "summary": {
-    "total_evaluated": 19,
-    "top_opportunity_score": 74.28,
-    "top_opportunity_title": "Savings Leverage Planner",
+    "total_evaluated": 20,
+    "top_opportunity_score": 77.76,
+    "top_opportunity_title": "Income Control Side Hustle Friction",
     "routing_counts": {
-      "AUTO_BUILD_UTILITY": 5,
-      "HUMAN_REVIEW_PRODUCT": 0,
-      "WATCHLIST": 14,
+      "AUTO_BUILD_UTILITY": 3,
+      "HUMAN_REVIEW_PRODUCT": 1,
+      "WATCHLIST": 16,
       "REJECT": 0
     }
   },
   "opportunities": [
-    {
-      "slug": "savings-leverage-planner",
-      "title": "Savings Leverage Planner",
-      "category": "financial_runway",
-      "bridge_offer": "sovereignty",
-      "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 74.28,
-      "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 74.28
-        }
-      ],
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "epistemic_tier": "ESTIMATE",
-      "telemetry": {
-        "gsc_impressions_28d": 0,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 0.0,
-        "autocomplete_hits": 1,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "ESTIMATE"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 3.6,
-          "weighted_points": 6.48,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 7.8,
-          "weighted_points": 10.92,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 8.2,
-          "weighted_points": 11.48,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 6.5,
-          "weighted_points": 5.2,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 8.5,
-          "weighted_points": 6.8,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 9.0,
-          "weighted_points": 7.2,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 7.2,
-          "weighted_points": 3.6,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 8.5,
-          "weighted_points": 3.4,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 8.8,
-          "weighted_points": 2.64,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "User hesitation around financial data input without established trust",
-          "Sensitivity to macro economic shifts in solo entrepreneurship rates"
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 450.0,
-          "base_monthly_aud": 2100.0,
-          "bull_monthly_aud": 7800.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Build a client-side calculator utility targeting bootstrapped founder communities and financial independence hubs.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
     {
       "slug": "income-control-side-hustle-friction",
       "title": "Income Control Side Hustle Friction",
@@ -148,10 +36,10 @@
       "bridge_offer": "",
       "source": "market_signals.json",
       "fit_classification": "utility",
-      "opportunity_score": 74.15,
-      "score_delta": 2.98,
+      "opportunity_score": 77.76,
+      "score_delta": 3.61,
       "first_seen_aedt": "2026-12-13T13:25:34+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
           "scored_at_aedt": "2026-12-13T13:25:34+11:00",
@@ -180,9 +68,13 @@
         {
           "scored_at_aedt": "2026-12-15T23:15:56+11:00",
           "opportunity_score": 74.15
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 77.76
         }
       ],
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "routing_recommendation": "HUMAN_REVIEW_PRODUCT",
       "epistemic_tier": "AI_HYPOTHESIS",
       "telemetry": {
         "gsc_impressions_28d": 0,
@@ -231,256 +123,8 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 6.8,
-          "weighted_points": 9.52,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 8.4,
-          "weighted_points": 11.76,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 5.2,
-          "weighted_points": 4.16,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 8.1,
-          "weighted_points": 6.48,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 7.4,
-          "weighted_points": 5.92,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 6.1,
-          "weighted_points": 3.05,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 8.6,
-          "weighted_points": 3.44,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 7.0,
-          "weighted_points": 2.1,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "Users may abandon the funnel if initial ROI projections show negative unit economics.",
-          "Difficulty in converting one-off side hustle planning into recurring subscription revenue."
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 300.0,
-          "base_monthly_aud": 1800.0,
-          "bull_monthly_aud": 6500.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Develop an interactive side hustle ROI and breakeven calculator to pre-qualify micro-business founders.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "community-wealth-building-consultation-analyzer",
-      "title": "Community Wealth Building Consultation: Runway & Margin Analyzer",
-      "category": "financial_runway",
-      "bridge_offer": "sovereignty",
-      "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 73.93,
-      "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 73.93
-        }
-      ],
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "epistemic_tier": "ESTIMATE",
-      "telemetry": {
-        "gsc_impressions_28d": 0,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 0.0,
-        "autocomplete_hits": 1,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "ESTIMATE"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 3.6,
-          "weighted_points": 6.48,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 8.6,
-          "weighted_points": 12.04,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
           "score": 7.8,
           "weighted_points": 10.92,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 7.5,
-          "weighted_points": 6.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 6.5,
-          "weighted_points": 5.2,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 8.9,
-          "weighted_points": 7.12,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 7.8,
-          "weighted_points": 3.9,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 7.9,
-          "weighted_points": 3.16,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 8.5,
-          "weighted_points": 2.55,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "Requires precise financial logic validation to maintain credibility with high-value consulting clients.",
-          "Longer development cycle due to multi-variable dynamic modeling and action protocol logic."
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 800.0,
-          "base_monthly_aud": 4500.0,
-          "bull_monthly_aud": 14200.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Build and deploy the web-based interactive runway and margin analyzer with gated PDF report export functionality.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "gumroad-price-optimizer",
-      "title": "Gumroad Price Optimizer",
-      "category": "GSC Indexed Tool",
-      "bridge_offer": "",
-      "source": "validated_demand.json:gsc_page_metrics",
-      "fit_classification": "utility",
-      "opportunity_score": 73.46,
-      "score_delta": -0.58,
-      "first_seen_aedt": "2026-12-13T13:25:34+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-13T13:25:34+11:00",
-          "opportunity_score": 74.63
-        },
-        {
-          "scored_at_aedt": "2026-12-13T13:39:24+11:00",
-          "opportunity_score": 72.34
-        },
-        {
-          "scored_at_aedt": "2026-12-14T10:44:53+11:00",
-          "opportunity_score": 72.6
-        },
-        {
-          "scored_at_aedt": "2026-12-14T12:50:24+11:00",
-          "opportunity_score": 71.37
-        },
-        {
-          "scored_at_aedt": "2026-12-14T13:04:17+11:00",
-          "opportunity_score": 72.82
-        },
-        {
-          "scored_at_aedt": "2026-12-14T16:51:51+11:00",
-          "opportunity_score": 74.04
-        },
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 73.46
-        }
-      ],
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "epistemic_tier": "VERIFIED_API",
-      "telemetry": {
-        "gsc_impressions_28d": 2,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 13.0,
-        "autocomplete_hits": 0,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "VERIFIED_API"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 5.2,
-          "weighted_points": 9.36,
-          "epistemic_tier": "VERIFIED_API"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 6.8,
-          "weighted_points": 9.52,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
@@ -509,65 +153,65 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 7.6,
-          "weighted_points": 6.08,
+          "score": 8.0,
+          "weighted_points": 6.4,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 8.1,
-          "weighted_points": 6.48,
+          "score": 8.9,
+          "weighted_points": 7.12,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 6.7,
-          "weighted_points": 3.35,
+          "score": 6.2,
+          "weighted_points": 3.1,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 8.3,
-          "weighted_points": 3.32,
+          "score": 8.6,
+          "weighted_points": 3.44,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 7.5,
-          "weighted_points": 2.25,
+          "score": 8.4,
+          "weighted_points": 2.52,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Platform dependency on Gumroad API changes and ecosystem shifts",
-          "Relatively small total addressable market restricted to Gumroad-centric creators"
+          "High price sensitivity among prospects already experiencing upfront capital constraints",
+          "Rapid churn if side hustles do not generate measurable ROI within 30 days of implementation"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 120.0,
-          "base_monthly_aud": 750.0,
-          "bull_monthly_aud": 3200.0,
+          "bear_monthly_aud": 600.0,
+          "base_monthly_aud": 3100.0,
+          "bull_monthly_aud": 9500.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Deploy an interactive price-elasticity calculator for digital downloads to capture creator emails for a tiered monetization toolkit.",
+        "recommended_next_action": "Prototype a lightweight unit economics and runway calculator specifically tailored for validating low-capital ventures.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "gumroad-fee-analyzer",
-      "title": "Gumroad Fee Analyzer",
-      "category": "revenue_calculator",
-      "bridge_offer": "compression",
+      "slug": "leverage-asset-runway-calculator",
+      "title": "Leverage Asset Runway Calculator",
+      "category": "financial_runway",
+      "bridge_offer": "sovereignty",
       "source": "validated_demand.json",
       "fit_classification": "utility",
-      "opportunity_score": 73.23,
+      "opportunity_score": 74.47,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 73.23
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 74.47
         }
       ],
       "routing_recommendation": "AUTO_BUILD_UTILITY",
@@ -591,14 +235,14 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 6.8,
-          "weighted_points": 9.52,
+          "score": 7.2,
+          "weighted_points": 10.08,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 9.5,
-          "weighted_points": 13.3,
+          "score": 9.0,
+          "weighted_points": 12.6,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -609,8 +253,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 4.5,
-          "weighted_points": 3.6,
+          "score": 6.4,
+          "weighted_points": 5.12,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -621,26 +265,278 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 9.5,
-          "weighted_points": 7.6,
+          "score": 8.2,
+          "weighted_points": 6.56,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 8.5,
-          "weighted_points": 6.8,
+          "score": 9.2,
+          "weighted_points": 7.36,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 7.2,
-          "weighted_points": 3.6,
+          "score": 7.5,
+          "weighted_points": 3.75,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 8.8,
-          "weighted_points": 3.52,
+          "score": 8.9,
+          "weighted_points": 3.56,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 8.0,
+          "weighted_points": 2.4,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Model complexity in calculating liquidity haircuts across heterogeneous digital assets",
+          "Required financial disclaimer disclosures to avoid regulatory friction regarding advisory boundaries"
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 500.0,
+          "base_monthly_aud": 2400.0,
+          "bull_monthly_aud": 8500.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Prototype a single-page interactive runway engine applying conservative liquidation discounts to solo digital assets.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "discipline-shift-diagnostic",
+      "title": "Discipline Shift Diagnostic",
+      "category": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "product",
+      "opportunity_score": 73.23,
+      "score_delta": 0.0,
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 73.23
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "ESTIMATE",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 3.6,
+          "weighted_points": 6.48,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 7.1,
+          "weighted_points": 9.94,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 9.1,
+          "weighted_points": 12.74,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 5.6,
+          "weighted_points": 4.48,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 7.8,
+          "weighted_points": 6.24,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 6.7,
+          "weighted_points": 3.35,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 8.9,
+          "weighted_points": 3.56,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 8.4,
+          "weighted_points": 2.52,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Subjective evaluation model demands high founder authority to maintain perceived value.",
+          "Conversion drops if diagnostic results feel uncalibrated to advanced solo operators."
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 250.0,
+          "base_monthly_aud": 2100.0,
+          "bull_monthly_aud": 7500.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Calibrate scoring algorithm against established sovereignty benchmarks and launch as a gated diagnostic.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "gumroad-price-optimizer",
+      "title": "Gumroad Price Optimizer",
+      "category": "revenue_calculator",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "utility",
+      "opportunity_score": 72.57,
+      "score_delta": -0.89,
+      "first_seen_aedt": "2026-12-13T13:25:34+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-13T13:25:34+11:00",
+          "opportunity_score": 74.63
+        },
+        {
+          "scored_at_aedt": "2026-12-13T13:39:24+11:00",
+          "opportunity_score": 72.34
+        },
+        {
+          "scored_at_aedt": "2026-12-14T10:44:53+11:00",
+          "opportunity_score": 72.6
+        },
+        {
+          "scored_at_aedt": "2026-12-14T12:50:24+11:00",
+          "opportunity_score": 71.37
+        },
+        {
+          "scored_at_aedt": "2026-12-14T13:04:17+11:00",
+          "opportunity_score": 72.82
+        },
+        {
+          "scored_at_aedt": "2026-12-14T16:51:51+11:00",
+          "opportunity_score": 74.04
+        },
+        {
+          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+          "opportunity_score": 73.46
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 72.57
+        }
+      ],
+      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "epistemic_tier": "VERIFIED_API",
+      "telemetry": {
+        "gsc_impressions_28d": 2,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 13.0,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "VERIFIED_API"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 5.2,
+          "weighted_points": 9.36,
+          "epistemic_tier": "VERIFIED_API"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 6.4,
+          "weighted_points": 8.96,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 9.1,
+          "weighted_points": 12.74,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 4.2,
+          "weighted_points": 3.36,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 8.0,
+          "weighted_points": 6.4,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 8.2,
+          "weighted_points": 6.56,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 5.8,
+          "weighted_points": 2.9,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 8.7,
+          "weighted_points": 3.48,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
@@ -652,93 +548,65 @@
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Platform dependency risk if Gumroad alters fee structures or dashboard tools",
-          "Low organic search volume requiring proactive creator community distribution"
+          "Narrow addressable audience constrained exclusively to active Gumroad digital creators",
+          "Reliance on third-party platform trust to accept pricing elasticity recommendations"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 350.0,
-          "base_monthly_aud": 1800.0,
-          "bull_monthly_aud": 6200.0,
+          "bear_monthly_aud": 15.0,
+          "base_monthly_aud": 320.0,
+          "bull_monthly_aud": 1850.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Ship a real-time calculator comparing Gumroad net payouts against alternative merchant platforms.",
+        "recommended_next_action": "Build a client-side calculator bridging directly to a paid product-pricing cheat sheet and upsell bundle.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "overwhelmed-by-too-many-productivity-systems",
-      "title": "Overwhelmed By Too Many Productivity Systems",
-      "category": "PAIN_ESCAPE",
-      "bridge_offer": "",
-      "source": "market_signals.json",
+      "slug": "independent-income-runway-scorecard",
+      "title": "Independent Income Runway Scorecard",
+      "category": "financial_runway",
+      "bridge_offer": "sovereignty",
+      "source": "validated_demand.json",
       "fit_classification": "utility",
-      "opportunity_score": 71.42,
+      "opportunity_score": 72.38,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 71.42
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 72.38
         }
       ],
-      "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "AI_HYPOTHESIS",
+      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "epistemic_tier": "ESTIMATE",
       "telemetry": {
         "gsc_impressions_28d": 0,
         "gsc_clicks_28d": 0,
         "gsc_position": 0.0,
-        "autocomplete_hits": 0,
-        "marketplace_proof_count": 5,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
         "momentum_delta": 0.0,
         "epistemic_tier": "ESTIMATE"
       },
-      "buyer_intelligence": {
-        "core_human_desire": "PAIN_ESCAPE",
-        "buyer_pain_triggers": [
-          "overwhelmed by tool overload",
-          "confusion disrupts workflow",
-          "time spent managing tools instead of doing"
-        ],
-        "exact_buyer_language": [
-          "overwhelmed by productivity advice",
-          "too many systems just shift the work into deciding",
-          "my anxiety is down because I'm not constantly trying to maintain a perfect productivity setup"
-        ],
-        "competitor_flaws_and_gaps": [
-          "too many options causing decision fatigue",
-          "lack of integration leading to fragmented workflow"
-        ],
-        "price_band": {
-          "min_observed": null,
-          "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical price point for a digital productivity system that consolidates tools and offers a streamlined experience."
-        },
-        "suggested_angles": [
-          "One-Stop Productivity Hub that consolidates essential tools into a single interface",
-          "Decision-Making Framework that limits to 3 core productivity rules"
-        ],
-        "epistemic_tier": "AI_HYPOTHESIS",
-        "extractor_provider": "groq"
-      },
+      "buyer_intelligence": null,
       "criteria_breakdown": {
         "demonstrated_demand": {
           "weight_pct": 18,
-          "score": 6.2,
-          "weighted_points": 11.16,
+          "score": 3.6,
+          "weighted_points": 6.48,
           "epistemic_tier": "ESTIMATE"
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 5.5,
-          "weighted_points": 7.7,
+          "score": 6.9,
+          "weighted_points": 9.66,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 8.9,
-          "weighted_points": 12.46,
+          "score": 8.5,
+          "weighted_points": 11.9,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -749,8 +617,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 4.5,
-          "weighted_points": 3.6,
+          "score": 5.8,
+          "weighted_points": 4.64,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -761,65 +629,65 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 8.8,
-          "weighted_points": 7.04,
+          "score": 8.7,
+          "weighted_points": 6.96,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 6.2,
-          "weighted_points": 4.96,
+          "score": 8.9,
+          "weighted_points": 7.12,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 5.0,
-          "weighted_points": 2.5,
+          "score": 6.8,
+          "weighted_points": 3.4,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 9.1,
-          "weighted_points": 3.64,
+          "score": 8.6,
+          "weighted_points": 3.44,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 6.0,
-          "weighted_points": 1.8,
+          "score": 7.4,
+          "weighted_points": 2.22,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "High churn rate as users frequently cycle through productivity tools without committing to solutions.",
-          "Fierce competition from established tech stack audit utilities and workflow consultants."
+          "User drop-off driven by privacy sensitivity when inputting unaggregated income streams",
+          "Niche ambiguity between basic freelancer budgeting and sophisticated equity runway planning"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 200.0,
-          "base_monthly_aud": 1200.0,
-          "bull_monthly_aud": 4800.0,
+          "bear_monthly_aud": 400.0,
+          "base_monthly_aud": 1850.0,
+          "bull_monthly_aud": 6200.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Deploy a 3-minute tech stack audit quiz that generates a simplified minimal viable workflow recommendation.",
+        "recommended_next_action": "Build a multi-variable scoring model that compares variable cashflows against solo fixed overhead and offers benchmark PDF exports.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "wealth-building-techniques-through-investing-analyzer",
-      "title": "Wealth Building Techniques Through Investing: Runway & Margin Analyzer",
-      "category": "financial_runway",
-      "bridge_offer": "sovereignty",
+      "slug": "product-bundle-pricing-analyzer",
+      "title": "Product Bundle Pricing Analyzer",
+      "category": "revenue_calculator",
+      "bridge_offer": "compression",
       "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 69.74,
+      "fit_classification": "product",
+      "opportunity_score": 72.22,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 69.74
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 72.22
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -849,8 +717,8 @@
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 7.5,
-          "weighted_points": 10.5,
+          "score": 8.2,
+          "weighted_points": 11.48,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -861,308 +729,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 5.2,
-          "weighted_points": 4.16,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 6.8,
-          "weighted_points": 5.44,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 8.9,
-          "weighted_points": 7.12,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 4.2,
-          "weighted_points": 2.1,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 8.5,
-          "weighted_points": 3.4,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 8.8,
-          "weighted_points": 2.64,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "Regulatory compliance sensitivity regarding investment advice disclaimers.",
-          "Elevated acquisition costs in broad personal finance and wealth niches."
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 300.0,
-          "base_monthly_aud": 2400.0,
-          "bull_monthly_aud": 11000.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Validate traffic response using a high-converting runway diagnostic lead magnet targeting retail investors.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "fear-of-failure-business-launch-2026",
-      "title": "Fear Of Failure Business Launch 2026",
-      "category": "PAIN_ESCAPE",
-      "bridge_offer": "",
-      "source": "market_signals.json",
-      "fit_classification": "product",
-      "opportunity_score": 69.67,
-      "score_delta": -0.32,
-      "first_seen_aedt": "2026-12-13T13:25:34+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-13T13:25:34+11:00",
-          "opportunity_score": 76.73
-        },
-        {
-          "scored_at_aedt": "2026-12-13T13:39:24+11:00",
-          "opportunity_score": 69.09
-        },
-        {
-          "scored_at_aedt": "2026-12-14T10:44:53+11:00",
-          "opportunity_score": 68.46
-        },
-        {
-          "scored_at_aedt": "2026-12-14T12:50:24+11:00",
-          "opportunity_score": 67.17
-        },
-        {
-          "scored_at_aedt": "2026-12-14T13:04:17+11:00",
-          "opportunity_score": 70.56
-        },
-        {
-          "scored_at_aedt": "2026-12-14T16:51:51+11:00",
-          "opportunity_score": 69.99
-        },
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 69.67
-        }
-      ],
-      "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "AI_HYPOTHESIS",
-      "telemetry": {
-        "gsc_impressions_28d": 0,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 0.0,
-        "autocomplete_hits": 0,
-        "marketplace_proof_count": 5,
-        "momentum_delta": -1.0,
-        "epistemic_tier": "ESTIMATE"
-      },
-      "buyer_intelligence": {
-        "core_human_desire": "PAIN_ESCAPE",
-        "buyer_pain_triggers": [
-          "Fear that failure will damage future credibility with investors",
-          "Self-doubt at product launch",
-          "Fear of failure stops them from starting"
-        ],
-        "exact_buyer_language": [
-          "fear of failure",
-          "self-doubt at product launch",
-          "future credibility with investors"
-        ],
-        "competitor_flaws_and_gaps": [
-          "Lack of tailored strategies to mitigate fear of failure",
-          "Insufficient actionable frameworks for confidence building"
-        ],
-        "price_band": {
-          "min_observed": null,
-          "max_observed": null,
-          "suggested_anchor_aud": 197.0,
-          "rationale": "Digital courses addressing fear of failure typically anchor around AUD 197 to balance perceived value and affordability."
-        },
-        "suggested_angles": [
-          "Interactive Fear‑Management Blueprint: a step‑by‑step digital workbook with coaching prompts",
-          "Live Mastermind Program: weekly live sessions to tackle self‑doubt and build investor confidence"
-        ],
-        "epistemic_tier": "AI_HYPOTHESIS",
-        "extractor_provider": "groq"
-      },
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 6.2,
-          "weighted_points": 11.16,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 6.2,
-          "weighted_points": 8.68,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 6.5,
-          "weighted_points": 9.1,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 4.9,
-          "weighted_points": 3.92,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 7.0,
-          "weighted_points": 5.6,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 7.8,
-          "weighted_points": 6.24,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 6.4,
-          "weighted_points": 3.2,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 7.1,
-          "weighted_points": 2.84,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 7.9,
-          "weighted_points": 2.37,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "Temporal fragility of year-stamped query reducing evergreen traffic lifespan",
-          "Subjective psychological positioning requiring strong authority to convert skeptical founders"
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 50.0,
-          "base_monthly_aud": 580.0,
-          "bull_monthly_aud": 2400.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Create an investor-readiness de-risking checklist addressing downside mitigation for first-time founders.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "mindset-discipline-diagnostic",
-      "title": "Mindset Discipline Diagnostic",
-      "category": "GSC Indexed Tool",
-      "bridge_offer": "",
-      "source": "validated_demand.json:gsc_page_metrics",
-      "fit_classification": "utility",
-      "opportunity_score": 69.34,
-      "score_delta": 3.02,
-      "first_seen_aedt": "2026-12-13T13:25:34+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-13T13:25:34+11:00",
-          "opportunity_score": 74.63
-        },
-        {
-          "scored_at_aedt": "2026-12-13T13:39:24+11:00",
-          "opportunity_score": 66.16
-        },
-        {
-          "scored_at_aedt": "2026-12-14T10:44:53+11:00",
-          "opportunity_score": 68.48
-        },
-        {
-          "scored_at_aedt": "2026-12-14T12:50:24+11:00",
-          "opportunity_score": 66.22
-        },
-        {
-          "scored_at_aedt": "2026-12-14T13:04:17+11:00",
-          "opportunity_score": 66.51
-        },
-        {
-          "scored_at_aedt": "2026-12-14T16:51:51+11:00",
-          "opportunity_score": 66.32
-        },
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 69.34
-        }
-      ],
-      "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "VERIFIED_API",
-      "telemetry": {
-        "gsc_impressions_28d": 3,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 42.0,
-        "autocomplete_hits": 0,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "VERIFIED_API"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 5.2,
-          "weighted_points": 9.36,
-          "epistemic_tier": "VERIFIED_API"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 5.4,
-          "weighted_points": 7.56,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 8.8,
-          "weighted_points": 12.32,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 4.1,
-          "weighted_points": 3.28,
+          "score": 5.1,
+          "weighted_points": 4.08,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -1179,92 +747,120 @@
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 7.2,
-          "weighted_points": 5.76,
+          "score": 8.0,
+          "weighted_points": 6.4,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 5.0,
-          "weighted_points": 2.5,
+          "score": 6.2,
+          "weighted_points": 3.1,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 7.9,
-          "weighted_points": 3.16,
+          "score": 9.1,
+          "weighted_points": 3.64,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 6.8,
-          "weighted_points": 2.04,
+          "score": 7.8,
+          "weighted_points": 2.34,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Low immediate commercial intent from self-assessment search queries",
-          "High quiz fatigue leading to poor funnel conversion into paid coaching or products"
+          "Sellers relying on heuristic rule-of-thumb discounting over quantitative elasticity calculations",
+          "Lack of direct API integrations into e-commerce checkout platforms reducing daily operational retention"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 80.0,
-          "base_monthly_aud": 450.0,
-          "bull_monthly_aud": 1850.0,
+          "bear_monthly_aud": 600.0,
+          "base_monthly_aud": 2900.0,
+          "bull_monthly_aud": 9800.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Build a lightweight 10-question lead capture scorecard linking directly to high-ticket founder performance frameworks.",
+        "recommended_next_action": "Ship a bundle discount elasticity simulator that calculates optimal margin preservation and average order value uplift.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "youtube-creator-income-calculator",
-      "title": "Youtube Creator Income Calculator: Revenue Calculator",
-      "category": "revenue_calculator",
-      "bridge_offer": "compression",
-      "source": "validated_demand.json",
+      "slug": "feeling-stuck-in-career-low-agency",
+      "title": "Feeling Stuck In Career Low Agency",
+      "category": "CONTROL_AGENCY",
+      "bridge_offer": "",
+      "source": "market_signals.json",
       "fit_classification": "utility",
-      "opportunity_score": 68.06,
+      "opportunity_score": 70.42,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 68.06
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 70.42
         }
       ],
       "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "ESTIMATE",
+      "epistemic_tier": "AI_HYPOTHESIS",
       "telemetry": {
         "gsc_impressions_28d": 0,
         "gsc_clicks_28d": 0,
         "gsc_position": 0.0,
-        "autocomplete_hits": 1,
-        "marketplace_proof_count": 0,
+        "autocomplete_hits": 0,
+        "marketplace_proof_count": 5,
         "momentum_delta": 0.0,
         "epistemic_tier": "ESTIMATE"
       },
-      "buyer_intelligence": null,
+      "buyer_intelligence": {
+        "core_human_desire": "CONTROL_AGENCY",
+        "buyer_pain_triggers": [
+          "Feeling stuck and lacking direction",
+          "Overwhelmed by endless choices and new responsibilities",
+          "Fear of failure and perceived lack of agency"
+        ],
+        "exact_buyer_language": [
+          "Feeling lost and overwhelmed",
+          "I have a hard time finding anything interesting or accessible to me",
+          "I reflected and realized I was overwhelmed because everything is brand new"
+        ],
+        "competitor_flaws_and_gaps": [
+          "Guided journals demand 20+ minutes daily, too time‑intensive for busy professionals",
+          "Existing resources lack personalized, actionable steps to quickly regain agency"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 50.0,
+          "rationale": "Typical digital career‑coaching tools range $30–$70 AUD; $50 balances affordability with perceived value."
+        },
+        "suggested_angles": [
+          "AI‑driven career path decision assistant that maps skills, interests, and market demand into a 30‑minute action plan",
+          "Microlearning skill‑boost modules bundled with instant feedback and progress tracking to accelerate agency"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
       "criteria_breakdown": {
         "demonstrated_demand": {
           "weight_pct": 18,
-          "score": 3.6,
-          "weighted_points": 6.48,
+          "score": 6.2,
+          "weighted_points": 11.16,
           "epistemic_tier": "ESTIMATE"
         },
         "revenue_potential": {
+          "weight_pct": 14,
+          "score": 6.9,
+          "weighted_points": 9.66,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
           "weight_pct": 14,
           "score": 7.0,
           "weighted_points": 9.8,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 9.2,
-          "weighted_points": 12.88,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
         "operating_cost_efficiency": {
           "weight_pct": 10,
           "score": 9.2,
@@ -1273,8 +869,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 2.8,
-          "weighted_points": 2.24,
+          "score": 4.2,
+          "weighted_points": 3.36,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -1284,272 +880,48 @@
           "epistemic_tier": "ESTIMATE"
         },
         "time_to_market": {
-          "weight_pct": 8,
-          "score": 9.5,
-          "weighted_points": 7.6,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 6.8,
-          "weighted_points": 5.44,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 3.1,
-          "weighted_points": 1.55,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 8.9,
-          "weighted_points": 3.56,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 6.5,
-          "weighted_points": 1.95,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "Heavy competition from established free YouTube CPM estimation tools.",
-          "Low intent-to-buy conversion rate among novice content creators."
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 100.0,
-          "base_monthly_aud": 850.0,
-          "bull_monthly_aud": 4200.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Incorporate real-time niche CPM benchmarks to clearly differentiate from standard static calculators.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "solo-revenue-forecast-analyzer",
-      "title": "Solo Revenue Forecast Analyzer",
-      "category": "revenue_calculator",
-      "bridge_offer": "compression",
-      "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 67.99,
-      "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 67.99
-        }
-      ],
-      "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "ESTIMATE",
-      "telemetry": {
-        "gsc_impressions_28d": 0,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 0.0,
-        "autocomplete_hits": 1,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "ESTIMATE"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 3.6,
-          "weighted_points": 6.48,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 6.2,
-          "weighted_points": 8.68,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 8.8,
-          "weighted_points": 12.32,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 3.5,
-          "weighted_points": 2.8,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 9.1,
-          "weighted_points": 7.28,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 7.4,
-          "weighted_points": 5.92,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 5.0,
-          "weighted_points": 2.5,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 8.0,
-          "weighted_points": 3.2,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 7.5,
-          "weighted_points": 2.25,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "High commoditization of basic financial and revenue modeling tools.",
-          "Low organic search traffic without targeted long-tail content strategy."
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 150.0,
-          "base_monthly_aud": 1200.0,
-          "bull_monthly_aud": 5500.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Deploy a minimal interactive calculator landing page paired with an opt-in for a paid digital product playbook.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "deep-work-90min-audit",
-      "title": "90‑Minute Deep Work Execution Audit",
-      "category": "execution_audit",
-      "bridge_offer": "compression",
-      "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 65.66,
-      "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 65.66
-        }
-      ],
-      "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "ESTIMATE",
-      "telemetry": {
-        "gsc_impressions_28d": 0,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 0.0,
-        "autocomplete_hits": 1,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "ESTIMATE"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 3.6,
-          "weighted_points": 6.48,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
-          "score": 5.2,
-          "weighted_points": 7.28,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 8.0,
-          "weighted_points": 11.2,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 3.8,
-          "weighted_points": 3.04,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
           "weight_pct": 8,
           "score": 7.8,
           "weighted_points": 6.24,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 7.5,
+          "weighted_points": 6.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 5.5,
-          "weighted_points": 2.75,
+          "score": 5.1,
+          "weighted_points": 2.55,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 7.0,
-          "weighted_points": 2.8,
+          "score": 7.4,
+          "weighted_points": 2.96,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 6.5,
-          "weighted_points": 1.95,
+          "score": 7.1,
+          "weighted_points": 2.13,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "High competition from generic productivity timers and trackers",
-          "Monetization friction without a strong integrated digital product bridge"
+          "Extended customer deliberation cycles caused by the high perceived gravity of career transitions",
+          "Pressure to provide high-touch consultative coaching rather than pure programmatic utilities"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 200.0,
-          "base_monthly_aud": 1100.0,
-          "bull_monthly_aud": 4500.0,
+          "bear_monthly_aud": 400.0,
+          "base_monthly_aud": 2200.0,
+          "bull_monthly_aud": 6800.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Deploy interactive 90-minute block diagnostic leading directly to a focused time-block strategy pack.",
+        "recommended_next_action": "Build a career leverage decision-matrix utility that calculates opportunity costs of remaining in current roles.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
@@ -1560,10 +932,10 @@
       "bridge_offer": "",
       "source": "market_signals.json",
       "fit_classification": "utility",
-      "opportunity_score": 64.96,
-      "score_delta": 0.31,
+      "opportunity_score": 69.87,
+      "score_delta": 4.91,
       "first_seen_aedt": "2026-12-14T12:50:24+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
           "scored_at_aedt": "2026-12-14T12:50:24+11:00",
@@ -1580,6 +952,10 @@
         {
           "scored_at_aedt": "2026-12-15T23:15:56+11:00",
           "opportunity_score": 64.96
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 69.87
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -1631,14 +1007,14 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 4.2,
-          "weighted_points": 5.88,
+          "score": 5.8,
+          "weighted_points": 8.12,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 7.5,
-          "weighted_points": 10.5,
+          "score": 8.2,
+          "weighted_points": 11.48,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -1649,8 +1025,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 3.1,
-          "weighted_points": 2.48,
+          "score": 3.5,
+          "weighted_points": 2.8,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -1661,14 +1037,14 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 9.0,
-          "weighted_points": 7.2,
+          "score": 8.5,
+          "weighted_points": 6.8,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 5.5,
-          "weighted_points": 4.4,
+          "score": 7.2,
+          "weighted_points": 5.76,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
@@ -1679,47 +1055,191 @@
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 8.2,
-          "weighted_points": 3.28,
+          "score": 7.8,
+          "weighted_points": 3.12,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 5.0,
-          "weighted_points": 1.5,
+          "score": 6.9,
+          "weighted_points": 2.07,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Low transactional intent from searchers seeking psychological reassurance rather than software tools.",
-          "Saturated content landscape making organic search acquisition difficult without unique positioning."
+          "High churn and low LTV driven by addressing emotional anxiety rather than structural monetization bottlenecks",
+          "Severe competition from established lifestyle business coaches and generic motivational content"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 150.0,
-          "base_monthly_aud": 750.0,
-          "bull_monthly_aud": 3200.0,
+          "bear_monthly_aud": 250.0,
+          "base_monthly_aud": 1400.0,
+          "bull_monthly_aud": 4800.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Launch an automated risk-mitigation diagnostic tool to capture top-of-funnel leads for premium mindset coaching.",
+        "recommended_next_action": "Deploy an interactive micro-assessment that objectively quantifies financial downside limits to de-risk execution.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "context-switch-bottleneck-analyzer",
-      "title": "Context Switching Bottleneck Analyzer",
+      "slug": "overwhelmed-by-too-many-productivity-systems",
+      "title": "Overwhelmed By Too Many Productivity Systems",
+      "category": "PAIN_ESCAPE",
+      "bridge_offer": "",
+      "source": "market_signals.json",
+      "fit_classification": "utility",
+      "opportunity_score": 69.74,
+      "score_delta": -1.68,
+      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+          "opportunity_score": 71.42
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 69.74
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "AI_HYPOTHESIS",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 0,
+        "marketplace_proof_count": 5,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": {
+        "core_human_desire": "PAIN_ESCAPE",
+        "buyer_pain_triggers": [
+          "overwhelmed by tool overload",
+          "confusion disrupts workflow",
+          "time spent managing tools instead of doing"
+        ],
+        "exact_buyer_language": [
+          "overwhelmed by productivity advice",
+          "too many systems just shift the work into deciding",
+          "my anxiety is down because I'm not constantly trying to maintain a perfect productivity setup"
+        ],
+        "competitor_flaws_and_gaps": [
+          "too many options causing decision fatigue",
+          "lack of integration leading to fragmented workflow"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Typical price point for a digital productivity system that consolidates tools and offers a streamlined experience."
+        },
+        "suggested_angles": [
+          "One-Stop Productivity Hub that consolidates essential tools into a single interface",
+          "Decision-Making Framework that limits to 3 core productivity rules"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 6.2,
+          "weighted_points": 11.16,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 5.2,
+          "weighted_points": 7.28,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 9.0,
+          "weighted_points": 12.6,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 3.0,
+          "weighted_points": 2.4,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 6.4,
+          "weighted_points": 5.12,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 4.5,
+          "weighted_points": 2.25,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 8.1,
+          "weighted_points": 3.24,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 5.9,
+          "weighted_points": 1.77,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Low willingness to pay driven by widespread proliferation of free community templates and guides",
+          "Tool fatigue causing users to abandon the diagnostic utility during setup"
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 150.0,
+          "base_monthly_aud": 950.0,
+          "bull_monthly_aud": 3200.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Launch a one-page tech stack audit script that identifies redundant subscription software and exports a minimal workflow.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "context-switch-cost-analyzer",
+      "title": "Context Switching Cost Analyzer",
       "category": "execution_audit",
       "bridge_offer": "compression",
       "source": "validated_demand.json",
       "fit_classification": "utility",
-      "opportunity_score": 64.93,
+      "opportunity_score": 69.1,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 64.93
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 69.1
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -1743,14 +1263,14 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 4.5,
-          "weighted_points": 6.3,
+          "score": 6.4,
+          "weighted_points": 8.96,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 8.5,
-          "weighted_points": 11.9,
+          "score": 8.8,
+          "weighted_points": 12.32,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -1761,8 +1281,344 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 3.2,
-          "weighted_points": 2.56,
+          "score": 4.2,
+          "weighted_points": 3.36,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 8.5,
+          "weighted_points": 6.8,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 7.9,
+          "weighted_points": 6.32,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 5.8,
+          "weighted_points": 2.9,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 8.1,
+          "weighted_points": 3.24,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 7.2,
+          "weighted_points": 2.16,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "High susceptibility to free generic calculator parity by productivity blogs.",
+          "Low willingness to pay unless translated directly to corporate billable losses."
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 150.0,
+          "base_monthly_aud": 1200.0,
+          "bull_monthly_aud": 4800.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Deploy a client-side lost-revenue calculator that outputs directly into a high-ticket audit funnel.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "self-improvement-build-system-diagnostic",
+      "title": "Self Improvement Build System: Self-Recognition & Sovereignty Diagnostic",
+      "category": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "product",
+      "opportunity_score": 68.2,
+      "score_delta": 0.0,
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 68.2
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "ESTIMATE",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 3.6,
+          "weighted_points": 6.48,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 6.4,
+          "weighted_points": 8.96,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 7.5,
+          "weighted_points": 10.5,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 5.8,
+          "weighted_points": 4.64,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 6.8,
+          "weighted_points": 5.44,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 8.4,
+          "weighted_points": 6.72,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 6.2,
+          "weighted_points": 3.1,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 7.9,
+          "weighted_points": 3.16,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 8.8,
+          "weighted_points": 2.64,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Abstract semantic positioning may yield poor organic search query intent match.",
+          "High abandonment rates during comprehensive interactive diagnostic assessment phases."
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 50.0,
+          "base_monthly_aud": 450.0,
+          "bull_monthly_aud": 2200.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Package the diagnostic into a 5-minute scored workflow gating personalized compression consulting bridge offers.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "solo-launch-revenue-calculator",
+      "title": "Solo Launch Revenue Calculator",
+      "category": "revenue_calculator",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "utility",
+      "opportunity_score": 68.08,
+      "score_delta": 0.0,
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 68.08
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "ESTIMATE",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 3.6,
+          "weighted_points": 6.48,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 5.8,
+          "weighted_points": 8.12,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 9.1,
+          "weighted_points": 12.74,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 3.1,
+          "weighted_points": 2.48,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 8.1,
+          "weighted_points": 6.48,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 3.8,
+          "weighted_points": 1.9,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 8.6,
+          "weighted_points": 3.44,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 8.4,
+          "weighted_points": 2.52,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Heavy proliferation of open-source indie hacker revenue simulation templates.",
+          "Low repeat utility frequency once a founder completes their immediate launch projection."
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 0.0,
+          "base_monthly_aud": 350.0,
+          "bull_monthly_aud": 1800.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Publish as an interactive acquisition tool routing high-intent traffic directly into paid digital product launch playbooks.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "deep-work-block-audit",
+      "title": "90‑Minute Deep Work Block Audit",
+      "category": "execution_audit",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "utility",
+      "opportunity_score": 67.07,
+      "score_delta": 0.0,
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 67.07
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "ESTIMATE",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 3.6,
+          "weighted_points": 6.48,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 5.7,
+          "weighted_points": 7.98,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 8.2,
+          "weighted_points": 11.48,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 3.8,
+          "weighted_points": 3.04,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -1779,14 +1635,14 @@
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 7.2,
-          "weighted_points": 5.76,
+          "score": 8.4,
+          "weighted_points": 6.72,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 6.5,
-          "weighted_points": 3.25,
+          "score": 4.9,
+          "weighted_points": 2.45,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
@@ -1797,41 +1653,41 @@
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 6.0,
-          "weighted_points": 1.8,
+          "score": 6.8,
+          "weighted_points": 2.04,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Low search volume for niche context-switching audit keywords",
-          "User drop-off during manual logging of daily task switches"
+          "Oversaturation of commoditized time-blocking templates across productivity creators.",
+          "Low user retention once initial 90-minute block leak assessment is completed."
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 150.0,
+          "bear_monthly_aud": 100.0,
           "base_monthly_aud": 850.0,
-          "bull_monthly_aud": 3200.0,
+          "bull_monthly_aud": 3400.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Build a lightweight web-based questionnaire with immediate visual context-loss scoring.",
+        "recommended_next_action": "Release as an automated lead-capture scoring sheet linked to the compression bridge offer.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "self-improvement-jim-rohn-diagnostic",
-      "title": "Self Improvement Jim Rohn: Self-Recognition & Sovereignty Diagnostic",
-      "category": "sovereignty_diagnostic",
-      "bridge_offer": "compression",
+      "slug": "runway-savings-analyzer",
+      "title": "Runway Savings Analyzer",
+      "category": "financial_runway",
+      "bridge_offer": "sovereignty",
       "source": "validated_demand.json",
       "fit_classification": "utility",
-      "opportunity_score": 64.83,
+      "opportunity_score": 66.8,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 64.83
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 66.8
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -1861,8 +1717,8 @@
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 8.5,
-          "weighted_points": 11.9,
+          "score": 8.8,
+          "weighted_points": 12.32,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -1873,8 +1729,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 4.1,
-          "weighted_points": 3.28,
+          "score": 3.4,
+          "weighted_points": 2.72,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -1885,81 +1741,233 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 9.3,
-          "weighted_points": 7.44,
+          "score": 8.9,
+          "weighted_points": 7.12,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 5.8,
-          "weighted_points": 4.64,
+          "score": 7.8,
+          "weighted_points": 6.24,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 5.5,
-          "weighted_points": 2.75,
+          "score": 4.5,
+          "weighted_points": 2.25,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 7.5,
-          "weighted_points": 3.0,
+          "score": 8.2,
+          "weighted_points": 3.28,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 5.0,
-          "weighted_points": 1.5,
+          "score": 8.5,
+          "weighted_points": 2.55,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Potential trademark concerns using personal brand keyphrase",
-          "Limited audience ceiling restricted to Jim Rohn philosophy seekers"
+          "Low direct consumer willingness to pay for standalone basic arithmetic calculation.",
+          "High saturation from free browser-based personal finance and startup burn calculators."
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 80.0,
-          "base_monthly_aud": 420.0,
-          "bull_monthly_aud": 1800.0,
+          "bear_monthly_aud": 0.0,
+          "base_monthly_aud": 250.0,
+          "bull_monthly_aud": 1400.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Frame as a classic success-principles assessment to mitigate brand IP friction while testing conversion.",
+        "recommended_next_action": "Deploy as a zero-friction client-side embed that captures email leads via downloadable runway expansion checklists.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "plan-self-improvement-system-diagnostic",
-      "title": "Plan Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
-      "category": "sovereignty_diagnostic",
-      "bridge_offer": "compression",
-      "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 64.08,
-      "score_delta": -3.26,
-      "first_seen_aedt": "2026-12-14T10:44:53+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "slug": "fear-of-failure-business-launch-2026",
+      "title": "Fear Of Failure Business Launch 2026",
+      "category": "PAIN_ESCAPE",
+      "bridge_offer": "",
+      "source": "market_signals.json",
+      "fit_classification": "product",
+      "opportunity_score": 64.92,
+      "score_delta": -4.75,
+      "first_seen_aedt": "2026-12-13T13:25:34+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
+          "scored_at_aedt": "2026-12-13T13:25:34+11:00",
+          "opportunity_score": 76.73
+        },
+        {
+          "scored_at_aedt": "2026-12-13T13:39:24+11:00",
+          "opportunity_score": 69.09
+        },
+        {
           "scored_at_aedt": "2026-12-14T10:44:53+11:00",
-          "opportunity_score": 64.58
+          "opportunity_score": 68.46
         },
         {
           "scored_at_aedt": "2026-12-14T12:50:24+11:00",
-          "opportunity_score": 68.4
+          "opportunity_score": 67.17
         },
         {
           "scored_at_aedt": "2026-12-14T13:04:17+11:00",
-          "opportunity_score": 63.42
+          "opportunity_score": 70.56
         },
         {
           "scored_at_aedt": "2026-12-14T16:51:51+11:00",
-          "opportunity_score": 67.34
+          "opportunity_score": 69.99
         },
         {
           "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 64.08
+          "opportunity_score": 69.67
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 64.92
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "ESTIMATE",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 0,
+        "marketplace_proof_count": 5,
+        "momentum_delta": 1.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": {
+        "core_human_desire": "PAIN_ESCAPE",
+        "buyer_pain_triggers": [
+          "Fear of failure stalling launch",
+          "Overwhelm from too many unknowns",
+          "Lack of traction hindering funding"
+        ],
+        "exact_buyer_language": [
+          "fear of failure",
+          "overwhelmed",
+          "lack of traction"
+        ],
+        "competitor_flaws_and_gaps": [
+          "No actionable, step‑by‑step launch playbooks",
+          "Limited real‑time validation and risk‑mitigation tools"
+        ],
+        "price_band": {
+          "min_observed": 1.0,
+          "max_observed": 1.0,
+          "suggested_anchor_aud": 10.0,
+          "rationale": "Observed price is minimal; anchor at AUD10 to signal value while remaining affordable for early‑stage founders."
+        },
+        "suggested_angles": [
+          "Interactive Startup Launch Blueprint with real‑time risk assessment",
+          "Mentorship & Validation Platform for early‑stage founders"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 6.2,
+          "weighted_points": 11.16,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 4.9,
+          "weighted_points": 6.86,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 6.8,
+          "weighted_points": 9.52,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 3.5,
+          "weighted_points": 2.8,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 6.2,
+          "weighted_points": 4.96,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 6.9,
+          "weighted_points": 5.52,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 5.2,
+          "weighted_points": 2.6,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 7.1,
+          "weighted_points": 2.84,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 7.0,
+          "weighted_points": 2.1,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Low willingness-to-pay among paralyzed early-stage founders leading to high refund rates",
+          "High customer acquisition costs across emotional pain-point search and social channels"
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 0.0,
+          "base_monthly_aud": 180.0,
+          "bull_monthly_aud": 920.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Package into an actionable digital workbook with launch checklists priced at a low-friction entry tier.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "focus-sprint-scorecard",
+      "title": "Focus Sprint Scorecard",
+      "category": "execution_audit",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "utility",
+      "opportunity_score": 64.34,
+      "score_delta": 0.0,
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 64.34
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -1983,8 +1991,120 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
+          "score": 5.2,
+          "weighted_points": 7.28,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 7.9,
+          "weighted_points": 11.06,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 3.4,
+          "weighted_points": 2.72,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 7.3,
+          "weighted_points": 5.84,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
           "score": 4.5,
-          "weighted_points": 6.3,
+          "weighted_points": 2.25,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 7.4,
+          "weighted_points": 2.96,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 6.1,
+          "weighted_points": 1.83,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Severe user tracking fatigue leading to rapid drop-off after 7 to 14 days.",
+          "Substitutability via off-the-shelf Notion sprint trackers and habit apps."
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 80.0,
+          "base_monthly_aud": 600.0,
+          "bull_monthly_aud": 2600.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Package as a zero-friction micro-tool offering immediate visual sprint efficiency scoring.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "habit-bottleneck-diagnostic",
+      "title": "Habit Bottleneck Diagnostic",
+      "category": "execution_audit",
+      "bridge_offer": "compression",
+      "source": "validated_demand.json",
+      "fit_classification": "utility",
+      "opportunity_score": 64.13,
+      "score_delta": 0.0,
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 64.13
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "ESTIMATE",
+      "telemetry": {
+        "gsc_impressions_28d": 0,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 0.0,
+        "autocomplete_hits": 1,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "ESTIMATE"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 3.6,
+          "weighted_points": 6.48,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 4.8,
+          "weighted_points": 6.72,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
@@ -2031,47 +2151,187 @@
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 8.2,
-          "weighted_points": 3.28,
+          "score": 8.4,
+          "weighted_points": 3.36,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 7.0,
-          "weighted_points": 2.1,
+          "score": 5.5,
+          "weighted_points": 1.65,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "High organic competition in general self-improvement queries",
-          "Low immediate commercial intent without targeted lead magnates"
+          "High churn and low willingness-to-pay within commoditized consumer productivity niches",
+          "Heavy dependence on outbound marketing due to absent search acquisition intent"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 120.0,
-          "base_monthly_aud": 650.0,
-          "bull_monthly_aud": 2400.0,
+          "bear_monthly_aud": 150.0,
+          "base_monthly_aud": 750.0,
+          "bull_monthly_aud": 2800.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Deploy as an automated lead capture diagnostic embedded in broad self-improvement traffic funnels.",
+        "recommended_next_action": "Deploy an interactive 10-question audit form that gates personalized bottleneck remediation reports behind lead capture.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
     {
-      "slug": "simple-self-improvement-guide-diagnostic",
-      "title": "Simple Self Improvement Guide: Self-Recognition & Sovereignty Diagnostic",
+      "slug": "mindset-discipline-diagnostic",
+      "title": "Mindset Discipline Diagnostic",
+      "category": "GSC Indexed Tool",
+      "bridge_offer": "",
+      "source": "validated_demand.json:gsc_page_metrics",
+      "fit_classification": "utility",
+      "opportunity_score": 63.61,
+      "score_delta": -5.73,
+      "first_seen_aedt": "2026-12-13T13:25:34+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+      "score_history": [
+        {
+          "scored_at_aedt": "2026-12-13T13:25:34+11:00",
+          "opportunity_score": 74.63
+        },
+        {
+          "scored_at_aedt": "2026-12-13T13:39:24+11:00",
+          "opportunity_score": 66.16
+        },
+        {
+          "scored_at_aedt": "2026-12-14T10:44:53+11:00",
+          "opportunity_score": 68.48
+        },
+        {
+          "scored_at_aedt": "2026-12-14T12:50:24+11:00",
+          "opportunity_score": 66.22
+        },
+        {
+          "scored_at_aedt": "2026-12-14T13:04:17+11:00",
+          "opportunity_score": 66.51
+        },
+        {
+          "scored_at_aedt": "2026-12-14T16:51:51+11:00",
+          "opportunity_score": 66.32
+        },
+        {
+          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+          "opportunity_score": 69.34
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 63.61
+        }
+      ],
+      "routing_recommendation": "WATCHLIST",
+      "epistemic_tier": "VERIFIED_API",
+      "telemetry": {
+        "gsc_impressions_28d": 3,
+        "gsc_clicks_28d": 0,
+        "gsc_position": 42.0,
+        "autocomplete_hits": 0,
+        "marketplace_proof_count": 0,
+        "momentum_delta": 0.0,
+        "epistemic_tier": "VERIFIED_API"
+      },
+      "buyer_intelligence": null,
+      "criteria_breakdown": {
+        "demonstrated_demand": {
+          "weight_pct": 18,
+          "score": 5.2,
+          "weighted_points": 9.36,
+          "epistemic_tier": "VERIFIED_API"
+        },
+        "revenue_potential": {
+          "weight_pct": 14,
+          "score": 3.8,
+          "weighted_points": 5.32,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "automation_potential": {
+          "weight_pct": 14,
+          "score": 8.5,
+          "weighted_points": 11.9,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "operating_cost_efficiency": {
+          "weight_pct": 10,
+          "score": 9.2,
+          "weighted_points": 9.2,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "entry_barriers_advantage": {
+          "weight_pct": 8,
+          "score": 2.4,
+          "weighted_points": 1.92,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "initial_capital_efficiency": {
+          "weight_pct": 8,
+          "score": 9.2,
+          "weighted_points": 7.36,
+          "epistemic_tier": "ESTIMATE"
+        },
+        "time_to_market": {
+          "weight_pct": 8,
+          "score": 8.9,
+          "weighted_points": 7.12,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "strategic_fit": {
+          "weight_pct": 8,
+          "score": 5.5,
+          "weighted_points": 4.4,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "competition_headroom": {
+          "weight_pct": 5,
+          "score": 4.1,
+          "weighted_points": 2.05,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "scalability": {
+          "weight_pct": 4,
+          "score": 7.8,
+          "weighted_points": 3.12,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "ownership_potential": {
+          "weight_pct": 3,
+          "score": 6.2,
+          "weighted_points": 1.86,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        }
+      },
+      "qualitative_analysis": {
+        "principal_risks": [
+          "Low intent-to-purchase traffic from broad self-help diagnostic queries",
+          "Commoditized online quiz formats offering little defensible intellectual property"
+        ],
+        "revenue_scenarios": {
+          "bear_monthly_aud": 0.0,
+          "base_monthly_aud": 95.0,
+          "bull_monthly_aud": 450.0,
+          "epistemic_tier": "AI_HYPOTHESIS"
+        },
+        "recommended_next_action": "Deploy as an automated lead magnet capture form gating a paid accountability cohort or guide.",
+        "epistemic_tier": "AI_HYPOTHESIS"
+      }
+    },
+    {
+      "slug": "self-improvement-review-overview-diagnostic",
+      "title": "Self Improvement Review Overview: Self-Recognition & Sovereignty Diagnostic",
       "category": "sovereignty_diagnostic",
       "bridge_offer": "compression",
       "source": "validated_demand.json",
       "fit_classification": "utility",
-      "opportunity_score": 62.73,
+      "opportunity_score": 63.14,
       "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "first_seen_aedt": "2026-12-16T18:42:28+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 62.73
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 63.14
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -2095,14 +2355,14 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 4.0,
-          "weighted_points": 5.6,
+          "score": 4.8,
+          "weighted_points": 6.72,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
           "weight_pct": 14,
-          "score": 9.0,
-          "weighted_points": 12.6,
+          "score": 7.6,
+          "weighted_points": 10.64,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "operating_cost_efficiency": {
@@ -2113,8 +2373,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 2.5,
-          "weighted_points": 2.0,
+          "score": 4.5,
+          "weighted_points": 3.6,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -2125,47 +2385,47 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 9.5,
-          "weighted_points": 7.6,
+          "score": 7.2,
+          "weighted_points": 5.76,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 6.0,
-          "weighted_points": 4.8,
+          "score": 6.9,
+          "weighted_points": 5.52,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 3.5,
-          "weighted_points": 1.75,
+          "score": 5.0,
+          "weighted_points": 2.5,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
           "weight_pct": 4,
-          "score": 8.7,
-          "weighted_points": 3.48,
+          "score": 7.4,
+          "weighted_points": 2.96,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 6.2,
-          "weighted_points": 1.86,
+          "score": 8.0,
+          "weighted_points": 2.4,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Low willingness-to-pay for generic simple guides",
-          "High reliance on organic search volume acquisition"
+          "Brand dilution and keyword cannibalization against the build-system diagnostic sibling asset.",
+          "Unclear unique value proposition between review overview versus actionable diagnostic output."
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 50.0,
-          "base_monthly_aud": 350.0,
-          "bull_monthly_aud": 1500.0,
+          "bear_monthly_aud": 0.0,
+          "base_monthly_aud": 180.0,
+          "bull_monthly_aud": 950.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Bundle this light diagnostic as an entry point utility into premium sovereignty toolkits.",
+        "recommended_next_action": "Consolidate this questionnaire into the build-system diagnostic to prevent fragmented domain authority.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     },
@@ -2176,10 +2436,10 @@
       "bridge_offer": "",
       "source": "validated_demand.json:gsc_page_metrics",
       "fit_classification": "utility",
-      "opportunity_score": 61.63,
-      "score_delta": 1.58,
+      "opportunity_score": 58.63,
+      "score_delta": -3.0,
       "first_seen_aedt": "2026-12-13T13:25:34+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
+      "scored_at_aedt": "2026-12-16T18:42:28+11:00",
       "score_history": [
         {
           "scored_at_aedt": "2026-12-13T13:25:34+11:00",
@@ -2208,6 +2468,10 @@
         {
           "scored_at_aedt": "2026-12-15T23:15:56+11:00",
           "opportunity_score": 61.63
+        },
+        {
+          "scored_at_aedt": "2026-12-16T18:42:28+11:00",
+          "opportunity_score": 58.63
         }
       ],
       "routing_recommendation": "WATCHLIST",
@@ -2231,8 +2495,8 @@
         },
         "revenue_potential": {
           "weight_pct": 14,
-          "score": 3.2,
-          "weighted_points": 4.48,
+          "score": 2.1,
+          "weighted_points": 2.94,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "automation_potential": {
@@ -2249,8 +2513,8 @@
         },
         "entry_barriers_advantage": {
           "weight_pct": 8,
-          "score": 1.8,
-          "weighted_points": 1.44,
+          "score": 1.2,
+          "weighted_points": 0.96,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "initial_capital_efficiency": {
@@ -2261,132 +2525,20 @@
         },
         "time_to_market": {
           "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
+          "score": 9.5,
+          "weighted_points": 7.6,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "strategic_fit": {
           "weight_pct": 8,
-          "score": 5.5,
-          "weighted_points": 4.4,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "competition_headroom": {
-          "weight_pct": 5,
-          "score": 2.1,
-          "weighted_points": 1.05,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "scalability": {
-          "weight_pct": 4,
-          "score": 6.4,
-          "weighted_points": 2.56,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "ownership_potential": {
-          "weight_pct": 3,
-          "score": 4.2,
-          "weighted_points": 1.26,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        }
-      },
-      "qualitative_analysis": {
-        "principal_risks": [
-          "Extreme market saturation from commoditized free timer browser extensions and apps",
-          "Very low willingness to pay for standalone productivity timing utilities"
-        ],
-        "revenue_scenarios": {
-          "bear_monthly_aud": 15.0,
-          "base_monthly_aud": 120.0,
-          "bull_monthly_aud": 550.0,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "recommended_next_action": "Deprioritize standalone development unless bundled as a utility hook within a broader productivity system.",
-        "epistemic_tier": "AI_HYPOTHESIS"
-      }
-    },
-    {
-      "slug": "habit-stack-execution-scorecard",
-      "title": "Habit‑Stack Execution Scorecard",
-      "category": "execution_audit",
-      "bridge_offer": "compression",
-      "source": "validated_demand.json",
-      "fit_classification": "utility",
-      "opportunity_score": 61.49,
-      "score_delta": 0.0,
-      "first_seen_aedt": "2026-12-15T23:15:56+11:00",
-      "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-      "score_history": [
-        {
-          "scored_at_aedt": "2026-12-15T23:15:56+11:00",
-          "opportunity_score": 61.49
-        }
-      ],
-      "routing_recommendation": "WATCHLIST",
-      "epistemic_tier": "ESTIMATE",
-      "telemetry": {
-        "gsc_impressions_28d": 0,
-        "gsc_clicks_28d": 0,
-        "gsc_position": 0.0,
-        "autocomplete_hits": 1,
-        "marketplace_proof_count": 0,
-        "momentum_delta": 0.0,
-        "epistemic_tier": "ESTIMATE"
-      },
-      "buyer_intelligence": null,
-      "criteria_breakdown": {
-        "demonstrated_demand": {
-          "weight_pct": 18,
-          "score": 3.6,
-          "weighted_points": 6.48,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "revenue_potential": {
-          "weight_pct": 14,
           "score": 4.0,
-          "weighted_points": 5.6,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "automation_potential": {
-          "weight_pct": 14,
-          "score": 8.2,
-          "weighted_points": 11.48,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "operating_cost_efficiency": {
-          "weight_pct": 10,
-          "score": 9.2,
-          "weighted_points": 9.2,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "entry_barriers_advantage": {
-          "weight_pct": 8,
-          "score": 2.8,
-          "weighted_points": 2.24,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "initial_capital_efficiency": {
-          "weight_pct": 8,
-          "score": 9.2,
-          "weighted_points": 7.36,
-          "epistemic_tier": "ESTIMATE"
-        },
-        "time_to_market": {
-          "weight_pct": 8,
-          "score": 9.1,
-          "weighted_points": 7.28,
-          "epistemic_tier": "AI_HYPOTHESIS"
-        },
-        "strategic_fit": {
-          "weight_pct": 8,
-          "score": 6.5,
-          "weighted_points": 5.2,
+          "weighted_points": 3.2,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "competition_headroom": {
           "weight_pct": 5,
-          "score": 4.8,
-          "weighted_points": 2.4,
+          "score": 1.8,
+          "weighted_points": 0.9,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
         "scalability": {
@@ -2397,23 +2549,23 @@
         },
         "ownership_potential": {
           "weight_pct": 3,
-          "score": 5.5,
-          "weighted_points": 1.65,
+          "score": 4.5,
+          "weighted_points": 1.35,
           "epistemic_tier": "AI_HYPOTHESIS"
         }
       },
       "qualitative_analysis": {
         "principal_risks": [
-          "Saturated productivity scorecard market with low buyer purchase intent",
-          "Difficulty converting one-off scorecard takers into recurring revenue"
+          "Extreme market saturation from thousands of established ad-free Pomodoro and timer web applications",
+          "Virtually non-existent direct monetization pathway without massive organic search volume"
         ],
         "revenue_scenarios": {
-          "bear_monthly_aud": 100.0,
-          "base_monthly_aud": 600.0,
-          "bull_monthly_aud": 2500.0,
+          "bear_monthly_aud": 0.0,
+          "base_monthly_aud": 20.0,
+          "bull_monthly_aud": 150.0,
           "epistemic_tier": "AI_HYPOTHESIS"
         },
-        "recommended_next_action": "Embed habit-scorecard lead capture into founder communities to test initial email conversion.",
+        "recommended_next_action": "Deprioritize active feature investment and leave as a programmatic static page to passively harvest organic impressions.",
         "epistemic_tier": "AI_HYPOTHESIS"
       }
     }
