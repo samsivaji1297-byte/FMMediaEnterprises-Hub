@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-16T15:44:59.677937+00:00",
+  "generated_at_utc": "2026-12-16T22:50:26.654112+00:00",
   "product": "The Compression System",
-  "product_focus": "Replacing bloated courses with a sharp 90-minute solution.",
+  "product_focus": "Turning weeks of over-researching into one focused 90-minute product sprint.",
   "theme": "compression",
-  "design_id": "split_verdict",
-  "cta_mode": "comment_fm",
-  "angle_id": "comp_course_myth",
-  "hook_style": "contrarian_truth",
+  "design_id": "studio_blueprint",
+  "cta_mode": "bio",
+  "angle_id": "comp_overresearch_sprint",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 21.05,
-  "duration": 21.05,
+  "duration_sec": 19.69,
+  "duration": 19.69,
   "fps": 30,
   "script": {
-    "hookText": "Think you need hours of content? Think again.",
-    "lockInText": "Customers want quick fixes, not endless tutorials that waste time.",
-    "point1": "Turn your core skill into a single, sharp 90\u2011minute session.",
-    "point2": "Package the session as a concise, step\u2011by\u2011step guide.",
-    "point3": "Launch fast and tweak with real user feedback.",
-    "takeawayText": "Share this with anyone drowning in fluff\u2014short, sharp offers win.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Stop spending weeks chasing perfect product ideas.",
+    "lockInText": "Over-researching keeps you locked in drafts and losing clients.",
+    "point1": "Choose one clear problem, set a 90-minute sprint.",
+    "point2": "Map fix into three simple, actionable steps.",
+    "point3": "Package and launch with a live checkout tonight.",
+    "takeawayText": "Send this to anyone stuck in drafts: a 90-minute sprint beats endless research.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
