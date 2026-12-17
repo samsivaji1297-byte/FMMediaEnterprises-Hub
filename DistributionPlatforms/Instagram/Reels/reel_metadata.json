@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-17T03:36:16.728600+00:00",
+  "generated_at_utc": "2026-12-17T10:33:16.925749+00:00",
   "product": "The Compression System",
   "product_focus": "Turning weeks of over-researching into one focused 90-minute product sprint.",
   "theme": "compression",
-  "design_id": "obsidian_kinetic",
-  "cta_mode": "comment_fm",
+  "design_id": "split_verdict",
+  "cta_mode": "bio",
   "angle_id": "comp_overresearch_sprint",
   "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 21.2,
-  "duration": 21.2,
+  "duration_sec": 18.38,
+  "duration": 18.38,
   "fps": 30,
   "script": {
-    "hookText": "Stop spending three weeks researching one digital product.",
-    "lockInText": "Over-researching feels productive, yet it keeps your offer stuck in drafts.",
-    "point1": "Pick one concrete problem and lock a 90-minute build sprint.",
-    "point2": "Map the fix into three clear steps instead of endless tweaking.",
-    "point3": "Package it simply and publish a live checkout link tonight.",
-    "takeawayText": "Send this to someone stuck in drafts: a shipped 90-minute offer beats perfection.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Stop wasting weeks chasing product ideas.",
+    "lockInText": "Every day you wait, your perfect idea stays stuck.",
+    "point1": "Choose one core pain and set a 90-minute sprint.",
+    "point2": "Draft a single solution in three straight steps.",
+    "point3": "Launch a simple product with a live checkout tonight.",
+    "takeawayText": "Send this to anyone stuck in drafts: a 90-minute launch beats perfection.",
+    "footerLabel": "Link in bio for The Compression System."
   }
 }
