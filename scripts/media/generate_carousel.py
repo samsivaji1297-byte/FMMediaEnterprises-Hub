@@ -351,12 +351,12 @@ CAPTION RULES (CRITICAL — READ CAREFULLY):
 - Write the ENTIRE caption in natural sentence case (NEVER ALL-CAPS, NEVER broken fragments).
 - Follow this exact 4-part structure separated by blank lines:
   1) Line 1: One punchy sentence under 90 characters that sparks curiosity before the "...more" cutoff.
-  2) 2-3 short, complete, grammatical sentences (or clean full-sentence bullets) unpacking why this matters in real life.
+  2) 2-3 short, complete, grammatical sentences unpacking why this matters in real life.
   3) Closing line: "Save this for tomorrow morning — free 90-Minute Diagnostic at the link in bio."
 - Do NOT include hashtags (we append rotated hashtags separately).
 
 SLIDE ARCHITECTURE (EXACTLY 6 SLIDES, numbered 1 to 6):
-- Slide 1 (Cover Hook): ≤10-word hook hitting the human tension + 4-6 word teaser subText.
+- Slide 1 (Cover Hook): <=10-word hook hitting the human tension + 4-6 word teaser subText.
 - Slide 2 (The Hidden Cost): What staying stuck in the old habit costs over months/years.
 - Slide 3 (The Contrarian Shift): Why conventional advice fails and what actually works.
 - Slide 4 (Tactical Rule #1): Concrete behavior or contrast with real numbers (90 minutes, 30 days, $0 cost).
@@ -391,12 +391,53 @@ Return ONLY valid JSON matching this exact tone and schema:
     def groq_builder(model_name: str):
         def execute():
             client = get_groq_client()
+            messages = [
+                {
+                    "role": "system",
+                    "content": "You are a JSON API. Return ONLY one valid JSON object with no markdown fences or extra commentary.",
+                },
+                {"role": "user", "content": prompt},
+            ]
+
+            try:
+                response = client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                    response_format={"type": "json_object"},
+                )
+                content = (response.choices[0].message.content or "").strip()
+                if content:
+                    extract_json_object(content)
+                    return content
+            except Exception as exc:
+                err_str = str(exc)
+                if "json_validate_failed" not in err_str and "400" not in err_str and not isinstance(exc, (ValueError, json.JSONDecodeError)):
+                    raise
+                print(f"[GROQ] Strict json_object failed on {model_name}; retrying without strict mode...")
+
+            # Retry same model without strict json_object validation
+            try:
+                response = client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                )
+                content = (response.choices[0].message.content or "").strip()
+                if content:
+                    extract_json_object(content)
+                    return content
+            except Exception as exc2:
+                err_str2 = str(exc2)
+                if "json_validate_failed" not in err_str2 and "400" not in err_str2 and not isinstance(exc2, (ValueError, json.JSONDecodeError)):
+                    raise
+                print(f"[GROQ] {model_name} failed without strict mode; falling back to llama-3.3-70b-versatile...")
+
+            fallback_model = "llama-3.3-70b-versatile" if model_name != "llama-3.3-70b-versatile" else "openai/gpt-oss-120b"
             response = client.chat.completions.create(
-                model=model_name,
-                messages=[{"role": "user", "content": prompt}],
+                model=fallback_model,
+                messages=messages,
                 response_format={"type": "json_object"},
             )
-            return response.choices[0].message.content
+            return response.choices[0].message.content or ""
         return execute
 
     raw_response = call_with_fallback(
