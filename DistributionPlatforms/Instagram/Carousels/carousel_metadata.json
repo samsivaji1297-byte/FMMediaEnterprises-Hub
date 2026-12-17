@@ -1,47 +1,34 @@
 {
-  "topic_id": "workspace-switching-avoidance",
-  "pillar": "EXECUTION & SHIPPING",
+  "topic_id": "busywork-comfort-trap",
+  "pillar": "GETTING AHEAD",
   "archetype": "Diagnostic Callout",
-  "generated_at": "2026-12-17T13:33:15.575186+00:00",
+  "generated_at": "2026-12-17T23:46:04.137642+00:00",
   "slides": [
     {
       "slideNumber": 1,
-      "kicker": "EXECUTION & SHIPPING",
-      "mainText": "REBUILDING TWICE A MONTH<br>FEELS DISCIPLINED<br>HIDES REAL FEAR",
-      "subText": "It hides a bigger fear."
+      "kicker": "GETTING AHEAD",
+      "mainText": "STOP DRIFTING IN 10‑HOUR DAYS<br>TIME IS YOUR ONLY INVESTMENT<br>WILL YOU KEEP WASTING IT",
+      "subText": "Reclaim 90 minutes daily"
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE COST",
-      "mainText": "YOU KEEP BUILDING IN LAYERS<br>YOU LOSE 10% OF TIME EVERY WEEK",
-      "subText": "Staying stuck costs you $X a month."
+      "mainText": "10 HOURS A DAY, ZERO GROWTH<br>RESULTS ARE TUNNEL VIEWING<br>YOU’RE RUNNING ON EMPTY",
+      "subText": "Every minute you spend on endless tasks is a dollar you never earned. Your future self will thank you for the change."
     },
     {
       "slideNumber": 3,
       "kicker": "02 // THE SHIFT",
-      "mainText": "CONVENTION TELL YOU TO REPEAT<br>THE REAL RULE IS TO STOP REPEATING",
-      "subText": "Most advice pushes more work, not results."
+      "mainText": "CONVENTION SAYS KEEP HUSTLING<br>THE REAL KEY IS FOCUS<br>LESS IS MORE IN MONEY",
+      "subText": "Instead of chasing volume, chase impact. Shift from busywork to high‑value actions that grow your assets."
     },
     {
       "slideNumber": 4,
       "kicker": "03 // THE PROTOCOL",
-      "mainText": "SPEND 90 MINUTES DAILY ON EXECUTION<br>YOU GAIN 5 HOURS PER WEEK",
-      "subText": "If you can’t do 90 minutes, you’re already behind."
-    },
-    {
-      "slideNumber": 5,
-      "kicker": "04 // SAVE THIS RULE",
-      "mainText": "KEEP 30 MINUTES OF FOCUS<br>DON’T CHECK EMAIL IN THAT TIME",
-      "subText": "That single block builds momentum faster."
-    },
-    {
-      "slideNumber": 6,
-      "kicker": "NEXT STEP",
-      "mainText": "TAKE THE FREE<br>90-MINUTE<br>DIAGNOSTIC",
-      "subText": "Find your #1 execution bottleneck in 60 seconds and deploy the fix.",
-      "ctaLabel": "LINK IN BIO • SAVE THIS POST"
+      "mainText": "RULE ONE: 90‑MINUTE BLOCK<br>FIRST THIRTY MINUTES <br>BUILD YOUR NEXT BIG MOVE",
+      "subText": "Dedicate the first 90 minutes of your day to a single, high‑impact task. No multitasking. No meetings. Just progress."
     }
   ],
-  "caption": "Rebuilding Notion, apps, or planners twice a month feels disciplined while hiding fear of publishing real work.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#WealthBuilding #SoloOperator #FocusProtocol #HighAgency #Discipline",
+  "caption": "Feeling exhausted for 10 hours a day while moving zero personal needles means low-risk busywork replaced real leverage.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#ProductivityMindset #FinancialFreedom #DigitalProducts #NoExcuses #CompoundDaily",
   "first_comment": "Which slide hit closest to where you're stalling right now?"
 }
