@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-17T06:21:03+11:00",
+  "updated_at_aedt": "2026-12-18T02:40:14+11:00",
   "total_signals": 6,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
       "topic": "income control side hustle friction",
-      "last_verified_aedt": "2026-12-13T13:21:33+11:00",
+      "last_verified_aedt": "2026-12-18T02:40:14+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -21,55 +21,61 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "High upfront and ongoing costs before proving demand",
-          "Excessive time commitment that outweighs income",
-          "Tax and accounting friction that erodes net earnings"
+          "operational friction outweighs reward",
+          "financial insecurity from side‑hustle income",
+          "tax and bookkeeping friction"
         ],
         "exact_buyer_language": [
-          "startup friction",
-          "psychological friction",
-          "side hustle won’t fix your finances"
+          "operational friction",
+          "side‑hustle security",
+          "financial insecurity"
         ],
         "competitor_flaws_and_gaps": [
-          "Templates lack real‑time income forecasting and tax optimization",
-          "Existing tools are fragmented and require manual data entry"
+          "no real‑time income analytics",
+          "lack of automated expense & tax sync"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Digital side‑hustle dashboards typically retail between AUD 30–60; 49 AUD balances affordability with perceived value."
+          "suggested_anchor_aud": 40.0,
+          "rationale": "Typical Notion/Sheets side‑hustle templates range $30–$50; $40 anchors value while remaining competitive"
         },
         "suggested_angles": [
-          "Frictionless Side Hustle Dashboard – automated income/expense tracking with tax‑optimization and real‑time forecasting",
-          "Psychological Friction Analyzer – AI tool that evaluates side‑hustle viability, time commitment, and potential income before launch"
+          "Automated real‑time income dashboard with tax‑optimization alerts",
+          "AI‑driven workflow automation that syncs tasks, income, and expenses across platforms"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AWxNEeR7MF8fax4BDAEa63VpUFd-Ts8AlLziFZtZgB_wh40kMtfZ8ExuXK8rAX5Mu8CozBVj-iA61ND3JfDfCvuYAYVu9QinDdXRnrlyXEmlugaOQvJHp8Ttb49_4MAgWha3BS0y7tBZR7_rSeTWh8c58MVCtECcFDlY-7IhCRF2sUUuEdtxWNIRbvj656OPN7HuEdwJuJfWYM9EGBzZI5eJJCwqO73BLxkO",
-          "/go/v1/AWxNEeR7MF8fax4BDAEa63VpUFd-Ts8AlLziFZtZgTaO_CDeS1JlaBhgIqLApgGV2qTSJt_DDcgcrGZEAv3K8I2fbtP1VaS-tq6XtU5-hFQ0ouvo-xykAUCFyorxwxZZmP5W-P5agGZgT6KDo2NyBiLmY9ZK9I41hQl0qtHoFNgqX6aJIgCWObF3NRcjzbI4J8On-AE6GtUub8vejXi0wKMyLxwpVi-H1wfgu0rmKENIosvs26JoTyi5O7vz_2o8IeNIWolXxNFT3fj9loUAHDAfGyxaROCcokap9Ce-2Er5DA",
-          "/go/v1/AWxNEeR7MF8fax4BDAEa63VpUFd-Ts8AlLziFZtZgvJTL97M1Ya62DOguz5KWYTl4nMZ0naSRrU-YM0V9KSxfClBH56OCToczhG4lDdq6rOb0V0O1pC32seS7JQ7eD_UeYwdXsyGmeUxEQaPjTERtBgdGKcXM4q6N-3F9F9oLscK7-2Y_0I2X70uGt-mbFAan1J2CJm4BEJma4FmzabZmuRbJHhPrn__Q96nq88bJrhWrrN32wI"
+          "https://link.springer.com/article/10.1007/s10869-025-10046-3",
+          "https://sloanreview.mit.edu/article/how-to-manage-an-employee-who-has-a-side-hustle/",
+          "https://hostadvice.com/blog/how-to-make-money-online/business-ideas/side-hustles-from-home/"
         ],
         "reddit": [
-          "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/",
           "https://www.reddit.com/r/startups/comments/bwzirs/should_i_learn_to_develop_my_own_app_or_not/",
-          "https://www.reddit.com/r/debtfree/comments/1caxrgu/25m_im_in_alot_of_debt_please_help_me/"
+          "https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/",
+          "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/"
         ],
         "marketplace": [
-          "/go/v1/AWJJVkWeXKCxax4BDAFp5qXbM2xdiASzr6v0Rqfbgv1NZJLJXdpcEglvHkmr-fNYm1BN9T9vBMe7kLnQieXYncyGedt07zHjiQbmuVzsiW-_-OA8d2cyd9DjcEeHHEEa-TFa0PtBoBs-Iwc7YeE4NIz_E2Q79YBbV2qxZzr1bkLv0_XqjXPDLTTvqJvw6N1cUddI-W8aaNDhRFHeZwo",
-          "/go/v1/AWJJVkWeXKCxax4BDAFp5qXbM2xdiASzr6v0Rqfbg_99jr6DclocEKFLtdjCqS1NveF5yNgQPhAUJpTjuecBU44zwtIIBrWyE2po6X6D-v778jlznuPlN1gsHZ7nfCkK8iGlpVmE8hlCzANzjtcui6WIlEUzYhwNK5tg9Fp5uVZokWpywLmX4wEPlSd5zYsPmQG1stn0NrOXe3BYR3U2J_8zswrHGiOp-Q8",
-          "/go/v1/AWJJVkWeXKCxax4BDAFp5qXbM2xdiASzr6v0Rqfbhbshzg4w0mb9U4HSGLmq2rCNuOUKZhD2HFzdllGe1tf7CRgCKp4F0zUnx-9rIhX98_LXYlRkR_iu09tTNil20RDwwvRSaQrPx2csjq0Kn3WjGXfbceRuil0C8P9ZziYrlrTYRfTgRlU0_QDnr2tHCDdUOeYNseaAyFOzz9n_LnABUkwR96jGWmR9FVbTcwTG3rYL"
+          "/go/v1/AbJlf1vXXpRNayQCUAHbmL7O6XuSXOsU-MFwHy1Igjw4IeHALz6MizBW7jt5Ukd2kgW3cvdptzpWZNxc13zQuJ0e5SBy9tcrnN3ACpgR0p_2cFnev2N1FZDqlfO8akowe7snQcOqYB_5RLlaG4MySuth3ceuZmPx3l4OM7Mg26n4v9tlTOAmPlrPMxUDUC2Y3OdD7DXydJRWFivL4wQ",
+          "/go/v1/AbJlf1vXXpRNayQCUAHbmL7O6XuSXOsU-MFwHy1Ig27flwzzjN4Q5RyCOkiTkSGRBRpZloKRTbfpcnJiCdjhf0waQfx6byH07qwOLL1nmmNEwq3-aEkwiIzB6aZ5cO21G5xPPftmVRncIng7HnXCzlbfEiNkzHkWjf6TISPMl8_Mv533YNkvnkLOhliM5McvopM9OGkqUzp0_Bwo_8eAedA_UQbXdz_mtQ8",
+          "/go/v1/AbJlf1vXXpRNayQCUAHbmL7O6XuSXOsU-MFwHy1IhRcH_h0tPcHJ3707emMDsiWXvqaEBfCyAXgMeM115Nx8IA_TAwtwAwHSQM721mF90ys2WEV76xGQfJvIfN0PJj3GpbtPiDp2W2Y5YabkcQmosAFp51jineyGzDmM0znFk5fO4mlmt09Gn5fHeOVNq6WUFSmT3Bq6ZtBMWjehAUbBtDLZ60xjuQeHsXkSb7MKw5IC"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:33+11:00",
-      "observation_count": 1,
+      "observation_count": 2,
       "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-13T13:21:33+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-18T02:40:14+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
@@ -79,67 +85,65 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-16T15:11:21+11:00",
+      "last_verified_aedt": "2026-12-18T02:40:07+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
       "forum_result_count": 5,
       "marketplace_proof_count": 5,
-      "observed_prices": [
-        1.0
-      ],
-      "pricing_epistemic_tier": "SELLER_CLAIM",
-      "signal_strength": 7.0,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure stalling launch",
-          "Overwhelm from too many unknowns",
-          "Lack of traction hindering funding"
+          "Fear of failure stops them from starting",
+          "Fear that failure will harm future credibility with investors",
+          "Overwhelm from starting an online business"
         ],
         "exact_buyer_language": [
-          "fear of failure",
-          "overwhelmed",
-          "lack of traction"
+          "fear of failure stops them from starting",
+          "fear that their failure will harm their future credibility with investors",
+          "overwhelmed with the idea of starting an online business"
         ],
         "competitor_flaws_and_gaps": [
-          "No actionable, step‑by‑step launch playbooks",
-          "Limited real‑time validation and risk‑mitigation tools"
+          "Existing tools lack personalized coaching for fear management",
+          "Current solutions do not integrate AI-driven scenario simulation"
         ],
         "price_band": {
-          "min_observed": 1.0,
-          "max_observed": 1.0,
-          "suggested_anchor_aud": 10.0,
-          "rationale": "Observed price is minimal; anchor at AUD10 to signal value while remaining affordable for early‑stage founders."
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 500.0,
+          "rationale": "Digital coaching platforms typically range 300-800 AUD; 500 AUD anchors value while remaining affordable."
         },
         "suggested_angles": [
-          "Interactive Startup Launch Blueprint with real‑time risk assessment",
-          "Mentorship & Validation Platform for early‑stage founders"
+          "AI-driven Fear-Management Coaching Platform that simulates failure scenarios and provides coping strategies",
+          "Interactive Startup Launch Blueprint with real-time risk assessment and confidence-building modules"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026",
-          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business",
-          "https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911"
+          "/go/v1/Ad5TFZfv4VwNayQCUAF1TC0hWfVphxuGhFPjJD-ngP3r48X1m8jn2TKtXGGM7VXwl0xpFuHB554Q6c73kYG25Wtx9PRGiv1rarMzoPhkIh9qzWIWpXJgMVjSEfQCUkf5uGBH4xGU2zsyWTe3oIMSun7Xg056IuvQ-iefY7pPtqmjjbBD0b1m5AkKdsOjuCra7M6NWW6AMo79RgU7Y9OQN5qL8O9iYeUOgvuZOC2rO1jmoefJs7tI8Gn9D_jOUu5gY3EI",
+          "/go/v1/Ad5TFZfv4VwNayQCUAF1TC0hWfVphxuGhFPjJD-ngSSqa_BQ44H5jd6AjwZFNICbENnkyVlQMXiKSiY0zdV3SL0jBnviSbV5Okv-TM92B3ZYuihdD_Ra4uVncSKiycDcjuGCOedo3WdidqyB4lKWtGnKjKXuIb_E_Q3rU6KdYudLJPVbaNzNwQi5onqQutTXbu1cmlKthWnPQ5rCe2eMu2XGcBrW6qZgmytlJ8QeLEggpKumwxJZHrkM",
+          "/go/v1/Ad5TFZfv4VwNayQCUAF1TC0hWfVphxuGhFPjJD-nglQKTfWiojRmYogoJXpq4u7venKKq_aTWYEg8ERBUzVqwKtw5bG0pSnKjy7RTutjh03cuYjp-jjymlWhjUScL0U9RrR3OCKqciDckdBvEKpGFS3PwvQkiUhjII0Zhu4W-IBH7UDJZ01NKRp7jdXt28jMyRpiZOchg2vy_t7bJpUnxc4R2gnijEJ_WGdGKSNHkMlsXH3i5oMZydg98Rg-St87CA"
         ],
         "reddit": [
           "https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/",
           "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/",
-          "https://www.reddit.com/r/roastmystartup/"
+          "https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/"
         ],
         "marketplace": [
-          "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf",
           "https://www.gemconsortium.org/file/open?fileId=51858",
-          "https://www2.gemconsortium.org/reports/latest-global-report"
+          "https://www.mckinsey.com/~/media/mckinsey/Featured+Insights/2026+Year+in+Review/pdfs/For+CEOs+compendium.pdf",
+          "https://www.gemconsortium.org/file/open?fileId=51885"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 3,
-      "momentum_delta": 1.0,
+      "observation_count": 4,
+      "momentum_delta": -1.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-13T13:21:39+11:00",
@@ -156,6 +160,12 @@
         {
           "timestamp_aedt": "2026-12-16T15:11:21+11:00",
           "signal_strength": 7.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-18T02:40:07+11:00",
+          "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
         }
