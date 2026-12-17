@@ -1,38 +1,38 @@
 {
-  "topic_id": "quiet-proof-vs-loud-talk",
-  "pillar": "STATUS & AUTHORITY",
-  "archetype": "Asymmetric Contrast",
-  "generated_at": "2026-12-17T06:18:19.198028+00:00",
+  "topic_id": "workspace-switching-avoidance",
+  "pillar": "EXECUTION & SHIPPING",
+  "archetype": "Diagnostic Callout",
+  "generated_at": "2026-12-17T13:33:15.575186+00:00",
   "slides": [
     {
       "slideNumber": 1,
-      "kicker": "STATUS & AUTHORITY",
-      "mainText": "ANNOUNCE BIG GOALS<br>GET APPLAUSE NOW<br>FACE EMBARRASSMENT LATER",
-      "subText": "Short teaser for the hook"
+      "kicker": "EXECUTION & SHIPPING",
+      "mainText": "REBUILDING TWICE A MONTH<br>FEELS DISCIPLINED<br>HIDES REAL FEAR",
+      "subText": "It hides a bigger fear."
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE COST",
-      "mainText": "SILENT LOSS<br>MONTHS TO YEARS<br>GROWTH DRIFT",
-      "subText": "Every day you chase praise instead of progress, your bank balance shrinks faster than you can notice."
+      "mainText": "YOU KEEP BUILDING IN LAYERS<br>YOU LOSE 10% OF TIME EVERY WEEK",
+      "subText": "Staying stuck costs you $X a month."
     },
     {
       "slideNumber": 3,
       "kicker": "02 // THE SHIFT",
-      "mainText": "CONVENTION FAILS<br>FAME IS SHORT<br>REAL POWER IS STEADY",
-      "subText": "Most gurus sell hype; the only way to stay ahead is to ship quietly day after day, building real influence."
+      "mainText": "CONVENTION TELL YOU TO REPEAT<br>THE REAL RULE IS TO STOP REPEATING",
+      "subText": "Most advice pushes more work, not results."
     },
     {
       "slideNumber": 4,
       "kicker": "03 // THE PROTOCOL",
-      "mainText": "90‑MINUTE BLOCK<br>NO MIDDLE‑CHANCE<br>GROWTH GUARANTEED",
-      "subText": "Lock 90 minutes before the world wakes; in that window, you move 30 days of progress and avoid $500 wasted."
+      "mainText": "SPEND 90 MINUTES DAILY ON EXECUTION<br>YOU GAIN 5 HOURS PER WEEK",
+      "subText": "If you can’t do 90 minutes, you’re already behind."
     },
     {
       "slideNumber": 5,
       "kicker": "04 // SAVE THIS RULE",
-      "mainText": "PROTOCOL 2: CONSISTENT SHIP<br>STAY QUIET<br>BE AUTHORITY",
-      "subText": "Never chase applause; consistently deliver value, and the market will recognize you before the buzz reaches you."
+      "mainText": "KEEP 30 MINUTES OF FOCUS<br>DON’T CHECK EMAIL IN THAT TIME",
+      "subText": "That single block builds momentum faster."
     },
     {
       "slideNumber": 6,
@@ -42,6 +42,6 @@
       "ctaLabel": "LINK IN BIO • SAVE THIS POST"
     }
   ],
-  "caption": "Shouting your big goals gets applause, but the real payoff comes from quiet shipping.\n\nIf you let the noise dictate your mornings, you hand your future to others. By carving out a single 90‑minute block, you protect the time that truly builds wealth.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#ProductivityMindset #FinancialFreedom #DigitalProducts #NoExcuses #CompoundDaily",
-  "first_comment": "What is the #1 distraction stealing your first 90 minutes each morning?"
+  "caption": "Rebuilding Notion, apps, or planners twice a month feels disciplined while hiding fear of publishing real work.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#WealthBuilding #SoloOperator #FocusProtocol #HighAgency #Discipline",
+  "first_comment": "Which slide hit closest to where you're stalling right now?"
 }
