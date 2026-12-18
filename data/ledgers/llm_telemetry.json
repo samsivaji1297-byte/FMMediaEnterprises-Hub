@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-19T02:39:15+11:00",
+  "updated_at_aedt": "2026-12-19T07:05:29+11:00",
   "current_date_aedt": "2026-12-19",
   "safety_guards": {
     "openrouter_daily_limit": 20,
@@ -11,13 +11,13 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 0,
-      "success": 0,
-      "errors": 0
+      "calls": 6,
+      "success": 4,
+      "errors": 2
     },
     "groq": {
-      "calls": 2,
-      "success": 2,
+      "calls": 4,
+      "success": 4,
       "errors": 0
     },
     "openrouter": {
@@ -28,13 +28,13 @@
   },
   "lifetime_counts": {
     "gemini": {
-      "calls": 48,
-      "success": 47,
-      "errors": 1
+      "calls": 54,
+      "success": 51,
+      "errors": 3
     },
     "groq": {
-      "calls": 15,
-      "success": 15,
+      "calls": 17,
+      "success": 17,
       "errors": 0
     },
     "openrouter": {
@@ -733,6 +733,82 @@
       "model": "openai/gpt-oss-20b",
       "status": "success",
       "latency_ms": 1139,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T06:57:11+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini",
+      "status": "error",
+      "latency_ms": 3846,
+      "epistemic_tier": "VERIFIED_API",
+      "error": "Gemini tier exhausted: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improv"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T06:57:12+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 1727,
+      "epistemic_tier": "AI_HYPOTHESIS",
+      "fallback_from": "gemini"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T06:57:55+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 42714,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T07:00:26+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.6-flash",
+      "status": "success",
+      "latency_ms": 151157,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T07:04:17+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 230529,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T07:04:33+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini",
+      "status": "error",
+      "latency_ms": 16373,
+      "epistemic_tier": "VERIFIED_API",
+      "error": "Gemini tier exhausted: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improv"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T07:04:35+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 1884,
+      "epistemic_tier": "AI_HYPOTHESIS",
+      "fallback_from": "gemini"
+    },
+    {
+      "timestamp_aedt": "2026-12-19T07:05:29+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 53506,
       "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]
