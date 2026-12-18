@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-17
+Last Updated: 2026-12-18
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -79,6 +79,9 @@ Last Updated: 2026-12-17
 - [Self Improvement In Modern Agentic: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-improvement-in-modern-agentic-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self-improvement in modern agentic system a survey.
 - [Gumroad Profit Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/gumroad-profit-analyzer/): Calculate net profit after Gumroad fees for any digital product price point.
 - [Wealth Building Cornerstones: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-cornerstones-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for wealth building cornerstones.
+- [Masculinity Context Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/masculinity-context-diagnostic/): Assess how cultural masculinity influences your performance and leadership.
+- [Creator Income Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/creator-income-analyzer/): Analyze potential monthly income from digital product sales and subscriptions.
+- [90‑Minute Deep Work Timer Audit](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-timer-audit/): Audit your deep‑work timer setup to maximize focus in 90‑minute blocks.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
