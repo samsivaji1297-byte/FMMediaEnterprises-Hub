@@ -1,3 +1,12 @@
+- The Autonomous IG Reel pipeline needs to be top tier, but also adaptable
+- Get the Threads pipeline, output to display, write keywords, longtail stuff for AI summary hijacking
+- Setup cross posting to Facebook page
+- Real-time Market Data / Trending Stats etc (replicate ChatGPT live search capbabilities, can be built with GROQ and DuckDuckGoTavily pipeline, essentially reverse engineer the weekly creator intelligence ChatGPT schedule)
+- Building a demand database / dashboard / company of what people are buying, how uch they pay, keywords, intent etc
+- Internet distribution engines and database and company
+- Start building or upgrading the current workflow (of digital products) into a real-estae stack layer of: businesses to buy, assets to acquire, opportunities to capitlise on
+- Autonomous softoware pipeline (to company)
+- the 10x-1000x upgrade engine, workflow batshit crazy moves workflow engine (we have a bot to examine the repo and tell me what small yet crazy moves can be made to yield us monstrous returns and outputs etc)
 - Canva Reel Design Update and Upgrade (Get faceless reels developed), Get AE (After effects) type reels developed
 - Setup Gemini API Calls inside of GitHub - Voice transcribe (both ways) inputs and outputs
 - Gemini API call is able to digest / ingest the Substack growth stuff and then output / send me content to output to substack
