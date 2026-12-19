@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-19T14:43:02.652399+00:00",
+  "generated_at_utc": "2026-12-19T18:54:52.867929+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "product_focus": "Why one daily 90-minute execution block outperforms 10 hours of busywork.",
+  "product_focus": "Tracking 30-day visual proof so routines don't collapse by day four.",
   "theme": "protocol",
-  "design_id": "split_verdict",
-  "cta_mode": "comment_fm",
-  "angle_id": "proto_busywork_math",
-  "hook_style": "contrarian_truth",
+  "design_id": "terminal_monolith",
+  "cta_mode": "bio",
+  "angle_id": "proto_streak_break",
+  "hook_style": "diagnostic_pain",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 22.35,
-  "duration": 22.35,
+  "duration_sec": 21.83,
+  "duration": 21.83,
   "fps": 30,
   "script": {
-    "hookText": "Ninety focused minutes beats ten hours of scattered busywork.",
-    "lockInText": "Checking messages all day feels busy, yet moves nothing important forward.",
-    "point1": "Block 90 uninterrupted minutes on your calendar every single morning.",
-    "point2": "Stay locked on one priority until the 90-minute timer ends.",
-    "point3": "Track each completed block across 30 days for compounding output.",
-    "takeawayText": "Save the protocol, and send it to a friend: win the first 90 minutes.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "Most routines fail on day four without visible proof.",
+    "lockInText": "When effort stays invisible, your brain defaults straight back to busywork.",
+    "point1": "Set one clear daily target for your 90-minute execution block.",
+    "point2": "Skip scattered half-hours and finish deep work in one sitting.",
+    "point3": "Check off all 30 days to rebuild your identity.",
+    "takeawayText": "Send this to someone restarting Monday: 30 days of proof rewires your identity.",
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
