@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-19T07:05:29+11:00",
-  "current_date_aedt": "2026-12-19",
+  "updated_at_aedt": "2026-12-20T01:54:55+11:00",
+  "current_date_aedt": "2026-12-20",
   "safety_guards": {
     "openrouter_daily_limit": 20,
     "openrouter_hard_ceiling": 50,
@@ -11,13 +11,13 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 6,
-      "success": 4,
-      "errors": 2
+      "calls": 0,
+      "success": 0,
+      "errors": 0
     },
     "groq": {
-      "calls": 4,
-      "success": 4,
+      "calls": 2,
+      "success": 2,
       "errors": 0
     },
     "openrouter": {
@@ -33,8 +33,8 @@
       "errors": 3
     },
     "groq": {
-      "calls": 17,
-      "success": 17,
+      "calls": 19,
+      "success": 19,
       "errors": 0
     },
     "openrouter": {
@@ -155,6 +155,26 @@
         "groq": {
           "calls": 2,
           "success": 2,
+          "errors": 0
+        },
+        "openrouter": {
+          "calls": 0,
+          "success": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "date_aedt": "2026-12-19",
+      "counts": {
+        "gemini": {
+          "calls": 6,
+          "success": 4,
+          "errors": 2
+        },
+        "groq": {
+          "calls": 4,
+          "success": 4,
           "errors": 0
         },
         "openrouter": {
@@ -809,6 +829,24 @@
       "model": "gemini-3.8-flash",
       "status": "success",
       "latency_ms": 53506,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-20T01:54:51+11:00",
+      "task_name": "research_live_query_extract",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 931,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-20T01:54:55+11:00",
+      "task_name": "research_live_query_extract",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 1102,
       "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]

@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-19T02:39:15+11:00",
+  "updated_at_aedt": "2026-12-20T01:54:55+11:00",
   "total_signals": 6,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -334,7 +334,7 @@
     "feeling-stuck-in-career-low-agency": {
       "slug": "feeling-stuck-in-career-low-agency",
       "topic": "feeling stuck in career low agency",
-      "last_verified_aedt": "2026-12-17T06:21:03+11:00",
+      "last_verified_aedt": "2026-12-20T01:54:55+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -347,51 +347,51 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Feeling stuck and lacking career direction",
-          "Overwhelmed by new roles and processes",
-          "Fear of losing agency and missing opportunities"
+          "Feeling stuck in current role",
+          "Lack of career progression",
+          "Uncertainty about next steps"
         ],
         "exact_buyer_language": [
-          "feeling stuck in a low-agency role",
-          "overwhelmed",
-          "burnt out"
+          "Feeling stuck in your career",
+          "Stuck in a low agency mindset",
+          "Feeling hopeless after wasting years"
         ],
         "competitor_flaws_and_gaps": [
-          "Requires daily time commitment",
-          "Lacks actionable, personalized guidance"
+          "Generic templates lack tailored career guidance",
+          "No real-time mentorship or accountability"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 47.0,
-          "rationale": "Affordable yet premium price point for digital career coaching tools"
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Typical price for digital career tools and templates, balances value and affordability"
         },
         "suggested_angles": [
-          "Interactive career agency workbook with daily micro-steps",
-          "AI-powered career path recommender that adapts to user progress"
+          "Interactive AI-powered career roadmap generator",
+          "Community mentorship platform with skill mapping and accountability"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AdQ1-bTIS4ISayLkYAEuHg76SpvuT6D7Pk_VxgB8gPLT6eJz-8UAkMi6TZTLrID-LRmLkWUCTxW6nmf-cWrqbn8mmDybHd-_E7dIWtCq-jPcy_307PS1xwekU1csujmNlt0DyGN7BzppCNTQdMxpwwcS5mVJBKsZVJBgXPuBODPAYS0tIwc461p3qQppsppd9fzLq_ik2qOINVqlAwc",
-          "/go/v1/AdQ1-bTIS4ISayLkYAEuHg76SpvuT6D7Pk_VxgB8gYAtozz2t2MbAaYrmIFaVjONtwrGZYQ3XjpCYq6mR5h0j9UvKROzchugvwmYvK9LktPbWgppFChfoGDbREqrmcQrL3DNa6-XrVqBzkpI8RBdBFKqOakDJVaYxy49qaFdVtVTdMHZKNabdno2j3zdiV_Bym6EMo5FNa1vVkisPIMtnAET7brJYR9oHUZmpG9iY2nU-x7hBH3MrtUMTcjtRU9Obqu_KBwtvcPnZIgCTOFss6lnYHJb0sPcXPxpQN5UAA",
-          "/go/v1/AdQ1-bTIS4ISayLkYAEuHg76SpvuT6D7Pk_VxgB8g_vlvJYbP2kj5yeiKIqG8s5Cr0NkFKoZRz4sEYsSghKQv3F8_HXciX2n8UKawmwOhlspOrgSq5Z2xCMa6jT3Lc9pHPsck-ph-6CBI2Wjn31bORepf_Abcz-L3Yguv01hLqLJ6t0yM5j8v-JjUFogVSG6O0URQLBDrU3WxmkUsJZuFOsKD__5Y1Wtw-Su-r9k1ATBBw5ytFPkTpuallBaBQxrBw"
+          "https://nickwignall.com/low-agency-mindset/",
+          "https://www.indeed.com/career-advice/career-development/career-stuck",
+          "https://www.forbes.com/sites/shodewan/2025/02/25/3-signs-youre-stuck-in-your-career-and-how-to-fix-it/"
         ],
         "reddit": [
-          "https://www.reddit.com/r/careeradvice/comments/17q02an/feeling_lost_and_overwhelmed_how_do_i_choose_a/",
-          "https://www.reddit.com/r/DecidingToBeBetter/comments/163azxm/feeling_lost_and_overwhelmed_regarding_career/",
-          "https://www.reddit.com/r/careerguidance/comments/bag06e/feeling_overwhelmed_at_work_and_actually_broke/"
+          "/go/v1/AXBryrtSDUAEayaaiAFYqQV41YcBLAfYNqOMGax6gFrbUdJQLh-wP73xNq8WbUJsywvgY4tn79UpVbCfL3Y05YQa3uMijieGwk-E9q2VOXP5swy3RIGKhmh0JZr8P8wTijHIW3O5hM7MJZtUepS0klRqFT0ZQLgKh_1VoxRHvVsGGF1AzF-hQMJ1-o-2MxKJsF4ghQ2jAkxQIAmFtS8KyfK2ElV44SVHtXWE4MVS7t0xMfYibuRLI0ZutpRyfcmRQKHlW97PQXwE5wS0fBhh_x1KRJBBzBXczgE",
+          "/go/v1/AXBryrtSDUAEayaaiAFYqQV41YcBLAfYNqOMGax6gW4E2JYv8O5n6l2Xa5DVKXrhFY3ncl_Bgi-jKC4ZqaSRZwWogICHqVVbbTirqeW21a5YfsxwCrKU3Jygav5__uauw32itsCoA4_gKJtcaVDMFqIWBNJK3N1L_jDs0qRD4KRyOseuIVUx5tSkk_r8ufagQeorq0cmBmucKQLzUERh4dA6zJ2dbZccTvbjwihU44acAebV1gaLYfHamGzRM3xsv-C_CBeSzdsss4RrjntpI9ki_xMR3gFsG3eSdIIM",
+          "/go/v1/AXBryrtSDUAEayaaiAFYqQV41YcBLAfYNqOMGax6goqRRq_fRpvrv4EwZc_TSltb7uabr7RirWOrtkLK6-YgxdzB3pIalI6F9SKtdqVZjtUZVujEqrLbX0gqK7BBHFfq5j8bv2A4lzNXym4Uz-9izuy9IxYyZAAsqi20M_JzMDcyy7el0zj1jSB6e6qUuig8vZ7mopdMwFY4h32fMzfUyIxNVwAc9XtvqssWpoVPqIGtXS1YURY8FUE4w62hVfaaw88hABBmBtdRvv6fzXnVL_dQjGwi3-mcZs5TDA"
         ],
         "marketplace": [
-          "https://angelabo.gumroad.com/l/journalebook",
-          "https://www.reddit.com/r/graphic_design/comments/10sevns/feeling_lost_in_design_im_bombing_at_my_new_job/",
-          "https://uk.linkedin.com/in/gemmarogerstherapy"
+          "/go/v1/Af2Ez302eRzrayaaiAF_3uv4pN9w7gSrl70crp85gGw6EH3LMJbRu5-Xm5lsrOYcZssYpcRbplSzcqwCTTzdDgIEYS4NkKOeClY7NG6MYmjBbRIxGsH9hxe5ae_EGbviKrbSodfM-K4UjEp1nNqZBqR5AJ1cJ_R_13mQD-qe1TBFrPsPWjxfFdYpn6IJSKCNjqxlMpC2ysz5VjcVCA",
+          "/go/v1/Af2Ez302eRzrayaaiAF_3uv4pN9w7gSrl70crp85gv0QyvUl7WLOw90m5V1Pub5VWM2dBOTBwIxltpziuwk5aDPRS7ksziksCbORr8OgwFn78WS_7JVNAtleNnh7eVPkNrcXmYkrufzGgAN5zry2Xg6vTErdGZ4bxyNJgyLZBGmWjg4_fq_hQMemuaV7XfUQFWMM",
+          "/go/v1/Af2Ez302eRzrayaaiAF_3uv4pN9w7gSrl70crp85hB1ELZbf_qaMa7Vm4wxJu1EV_31lD_wXbYbzHPkh5_22xE1IO21SN5CBYBMJmsyICEdXVP2ewazeKPZpOCPmAd0LtrwCNU3wjfxeGW-DQUvCXtG8zEosCthIGqv1N3IAPlIh2zDRWEzZsEDe9Br3yqvMFiItAEuwapAS265pBPtrAw"
         ]
       },
       "first_seen_aedt": "2026-12-16T15:11:38+11:00",
-      "observation_count": 2,
+      "observation_count": 4,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -402,6 +402,18 @@
         },
         {
           "timestamp_aedt": "2026-12-17T06:21:03+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-20T01:54:51+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-20T01:54:55+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
