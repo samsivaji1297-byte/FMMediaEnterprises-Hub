@@ -166,12 +166,14 @@
 ### `sitemap.xml` (this sits at base of the repo)
 * **Origin:** [Gemini Chat - Digital Assets, SEO, GH Funnel, Google Search Console](https://gemini.google.com/app/a5c0bd228d029ede)
 
-
 ### `assets/js/trojan-embed.js`
 * **Origin:** [Gemini Chat - Digital Assets, SEO, GH Funnel, Google Search Console](https://gemini.google.com/app/a5c0bd228d029ede)
 
 ### `partners/index.html`
 * **Origin:** [Gemini Chat - Digital Assets, SEO, GH Funnel, Google Search Console](https://gemini.google.com/app/a5c0bd228d029ede)
+
+### `go/compression/index.html` (this sits at base of the repo)
+* **Origin:** [Gemini Chat - Gumroad Enhancementsl(https://gemini.google.com/app/2a41716589703ffc)
 
 ---
 
