@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-20T01:54:55+11:00",
+  "updated_at_aedt": "2026-12-21T02:07:20+11:00",
   "total_signals": 6,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
       "topic": "income control side hustle friction",
-      "last_verified_aedt": "2026-12-18T02:40:14+11:00",
+      "last_verified_aedt": "2026-12-21T02:07:20+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -21,51 +21,51 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "operational friction outweighs reward",
-          "financial insecurity from side‑hustle income",
-          "tax and bookkeeping friction"
+          "Upfront inventory or equipment costs before market validation",
+          "Complex tax tracking and hidden expense bleed",
+          "Side‑hustle budgeting traps that erode net income"
         ],
         "exact_buyer_language": [
-          "operational friction",
-          "side‑hustle security",
-          "financial insecurity"
+          "psychological friction",
+          "creates friction before spending",
+          "low taxable income"
         ],
         "competitor_flaws_and_gaps": [
-          "no real‑time income analytics",
-          "lack of automated expense & tax sync"
+          "Budget apps don’t validate ideas before you spend money",
+          "Tax tools aren’t integrated with real‑time side‑hustle cashflow"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 40.0,
-          "rationale": "Typical Notion/Sheets side‑hustle templates range $30–$50; $40 anchors value while remaining competitive"
+          "suggested_anchor_aud": 49.0,
+          "rationale": "A modest one‑time price removes entry barrier while covering development of validation & tax‑automation features."
         },
         "suggested_angles": [
-          "Automated real‑time income dashboard with tax‑optimization alerts",
-          "AI‑driven workflow automation that syncs tasks, income, and expenses across platforms"
+          "Zero‑cost side‑hustle validator that lets users prototype, track spend, and see break‑even in minutes",
+          "All‑in‑one gig‑income dashboard that auto‑allocates tax reserves (30%) and flags hidden costs"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "https://link.springer.com/article/10.1007/s10869-025-10046-3",
-          "https://sloanreview.mit.edu/article/how-to-manage-an-employee-who-has-a-side-hustle/",
-          "https://hostadvice.com/blog/how-to-make-money-online/business-ideas/side-hustles-from-home/"
+          "/go/v1/ASCHvRWcipj4ayfvFAEcYggF916nfUDuGd8ZIJzWgEIZwVhZFhN9HNVBrch6mzrFfXUb_zRiA1s3JCGp_et_ZSqC46fG_HpZ5RpWJl72jMSkQWSA0LvaxDlXtbjASUo7xbtEbAFfi4bZfJe_Ufa1ubuCCeiHCaGfRXu5OwXZYPTz89bT4btnSYvirsSdIWeeKSx8TPKgr130I9BiJJ-ap2EFu7FyH3ZrJasD",
+          "/go/v1/ASCHvRWcipj4ayfvFAEcYggF916nfUDuGd8ZIJzWgVC7jJ897vAffTw1u5V2dHw98jSsPXGOyiZsT23sLF33VXxRjlqLktjJgSyTD72uQjUia6tNECqCYKT-rvK2oz5ZWwYP7yf2zwBtph5gUH2nCWxg9gKa4VlZLf5fq-GNzCXiqPE0yegLtKl8dD4Vl1nJxnE5vy_qbn_8kYY2NGwD0HcuH-T1aaxZ9n4Z5fYIgKAv3ZqB0Qw",
+          "/go/v1/ASCHvRWcipj4ayfvFAEcYggF916nfUDuGd8ZIJzWgmBBq7rbV4Sid359SI1VWnoZY57BhdeYya9aU6KyjeRtIDxYoWKkT1MvB3aPHP0soYXSSTg2Sx-WmuXhtQyJDl8Z6VKVm4eys_uzgurun_Cfq0EWPJO38d2h5S4Cr0QJYJDKMFzK2eTEktoHuQG-PYfRHa6RcTXzDDbEKnjX-sK2PDxnMN0D"
         ],
         "reddit": [
-          "https://www.reddit.com/r/startups/comments/bwzirs/should_i_learn_to_develop_my_own_app_or_not/",
           "https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/",
-          "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/"
+          "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/",
+          "https://www.reddit.com/r/debtfree/comments/1caxrgu/25m_im_in_alot_of_debt_please_help_me/"
         ],
         "marketplace": [
-          "/go/v1/AbJlf1vXXpRNayQCUAHbmL7O6XuSXOsU-MFwHy1Igjw4IeHALz6MizBW7jt5Ukd2kgW3cvdptzpWZNxc13zQuJ0e5SBy9tcrnN3ACpgR0p_2cFnev2N1FZDqlfO8akowe7snQcOqYB_5RLlaG4MySuth3ceuZmPx3l4OM7Mg26n4v9tlTOAmPlrPMxUDUC2Y3OdD7DXydJRWFivL4wQ",
-          "/go/v1/AbJlf1vXXpRNayQCUAHbmL7O6XuSXOsU-MFwHy1Ig27flwzzjN4Q5RyCOkiTkSGRBRpZloKRTbfpcnJiCdjhf0waQfx6byH07qwOLL1nmmNEwq3-aEkwiIzB6aZ5cO21G5xPPftmVRncIng7HnXCzlbfEiNkzHkWjf6TISPMl8_Mv533YNkvnkLOhliM5McvopM9OGkqUzp0_Bwo_8eAedA_UQbXdz_mtQ8",
-          "/go/v1/AbJlf1vXXpRNayQCUAHbmL7O6XuSXOsU-MFwHy1IhRcH_h0tPcHJ3707emMDsiWXvqaEBfCyAXgMeM115Nx8IA_TAwtwAwHSQM721mF90ys2WEV76xGQfJvIfN0PJj3GpbtPiDp2W2Y5YabkcQmosAFp51jineyGzDmM0znFk5fO4mlmt09Gn5fHeOVNq6WUFSmT3Bq6ZtBMWjehAUbBtDLZ60xjuQeHsXkSb7MKw5IC"
+          "https://en.wikipedia.org/wiki/East_Potomac_Park_Golf_Course",
+          "https://learn.microsoft.com/en-us/dotnet/communitytoolkit/maui/",
+          "https://learn.microsoft.com/en-us/surface/surface-it-toolkit"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:33+11:00",
-      "observation_count": 2,
+      "observation_count": 4,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -76,6 +76,18 @@
         },
         {
           "timestamp_aedt": "2026-12-18T02:40:14+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-21T02:07:07+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-21T02:07:20+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
