@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "division": "04_ASSET_OWNERSHIP",
   "timezone": "AEDT (UTC+11)",
-  "generated_at_aedt": "2026-12-20T06:26:34+11:00",
+  "generated_at_aedt": "2026-12-21T06:35:56+11:00",
   "base_url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub",
   "summary": {
-    "total_assets": 96,
-    "utilities_count": 84,
+    "total_assets": 99,
+    "utilities_count": 87,
     "wiki_count": 5,
     "gumroad_count": 7,
     "total_28d_impressions": 3,
@@ -30,7 +30,7 @@
       "path": "/tools/90-minute-block-yield-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T00:58:37.291437Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -46,7 +46,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:change-mindset-for-success-diagnostic",
@@ -59,7 +59,7 @@
       "path": "/tools/change-mindset-for-success-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-08T02:44:23.587697Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -75,65 +75,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:community-wealth-building-consultation-analyzer",
-      "asset_type": "utility",
-      "slug": "community-wealth-building-consultation-analyzer",
-      "title": "Community Wealth Building Consultation: Runway & Margin Analyzer",
-      "category": "financial_runway",
-      "bridge_offer": "sovereignty",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/community-wealth-building-consultation-analyzer/",
-      "path": "/tools/community-wealth-building-consultation-analyzer/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:context-switching-productivity-scorecard",
-      "asset_type": "utility",
-      "slug": "context-switching-productivity-scorecard",
-      "title": "Context Switching Productivity Scorecard",
-      "category": "execution_audit",
-      "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/context-switching-productivity-scorecard/",
-      "path": "/tools/context-switching-productivity-scorecard/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:cook-self-improvement-system-diagnostic",
@@ -146,7 +88,7 @@
       "path": "/tools/cook-self-improvement-system-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-11T17:51:55.167404Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -162,36 +104,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:core-idea-deep-work-audit",
-      "asset_type": "utility",
-      "slug": "core-idea-deep-work-audit",
-      "title": "Core Idea Deep Work: Execution Bandwidth Audit",
-      "category": "execution_audit",
-      "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/core-idea-deep-work-audit/",
-      "path": "/tools/core-idea-deep-work-audit/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:creator-income-analyzer",
@@ -204,7 +117,7 @@
       "path": "/tools/creator-income-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-18T07:56:07.593881Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -220,7 +133,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:deep-work-90min-audit",
@@ -233,7 +146,7 @@
       "path": "/tools/deep-work-90min-audit/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-14T17:03:11.518977Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -249,7 +162,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:deep-work-block-audit",
@@ -262,7 +175,7 @@
       "path": "/tools/deep-work-block-audit/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-15T21:25:46.195345Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -278,7 +191,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:deep-work-flow-analyzer",
@@ -291,7 +204,7 @@
       "path": "/tools/deep-work-flow-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T02:59:22.866028Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -307,7 +220,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:deep-work-space-audit",
@@ -320,7 +233,7 @@
       "path": "/tools/deep-work-space-audit/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-05T10:24:59.904652Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -336,7 +249,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:deep-work-timer-audit",
@@ -349,7 +262,7 @@
       "path": "/tools/deep-work-timer-audit/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-18T07:56:07.593881Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -365,7 +278,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:digital-product-automation-analyzer",
@@ -378,7 +291,7 @@
       "path": "/tools/digital-product-automation-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-11T17:51:55.167404Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -394,7 +307,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:digital-product-launch-scorecard",
@@ -407,7 +320,7 @@
       "path": "/tools/digital-product-launch-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-10T16:37:32.087748Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -423,7 +336,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:digital-product-price-analyzer",
@@ -436,7 +349,7 @@
       "path": "/tools/digital-product-price-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-16T13:20:23.011552Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -452,7 +365,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:digital-product-pricing-analyzer",
@@ -465,7 +378,7 @@
       "path": "/tools/digital-product-pricing-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T00:58:37.291437Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -481,7 +394,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:digital-product-profit-analyzer",
@@ -494,7 +407,7 @@
       "path": "/tools/digital-product-profit-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-08T02:44:23.587697Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -510,7 +423,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:digital-product-revenue-calculator",
@@ -523,7 +436,7 @@
       "path": "/tools/digital-product-revenue-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -545,65 +458,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:digital-product-service-systems-calculator",
-      "asset_type": "utility",
-      "slug": "digital-product-service-systems-calculator",
-      "title": "Digital Product Service Systems: Revenue Calculator",
-      "category": "revenue_calculator",
-      "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-service-systems-calculator/",
-      "path": "/tools/digital-product-service-systems-calculator/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:digital-products-books-calculator",
-      "asset_type": "utility",
-      "slug": "digital-products-books-calculator",
-      "title": "Digital Products Books: Revenue Calculator",
-      "category": "revenue_calculator",
-      "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-products-books-calculator/",
-      "path": "/tools/digital-products-books-calculator/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:discipline-emotion-diagnostic",
@@ -616,7 +471,7 @@
       "path": "/tools/discipline-emotion-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-16T13:20:23.011552Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -632,7 +487,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:discipline-exam-scorecard",
@@ -645,7 +500,7 @@
       "path": "/tools/discipline-exam-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T10:04:55.912840Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -661,7 +516,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:discipline-shift-diagnostic",
@@ -674,7 +529,7 @@
       "path": "/tools/discipline-shift-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-15T21:25:46.195345Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -690,7 +545,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:dopamine-detox-efficiency-planner",
@@ -703,7 +558,7 @@
       "path": "/tools/dopamine-detox-efficiency-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -719,7 +574,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:dopamine-detox-full-book-pdf-audit",
+      "asset_type": "utility",
+      "slug": "dopamine-detox-full-book-pdf-audit",
+      "title": "Dopamine Detox Full Book Pdf: Execution Bandwidth Audit",
+      "category": "execution_audit",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/dopamine-detox-full-book-pdf-audit/",
+      "path": "/tools/dopamine-detox-full-book-pdf-audit/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:emotional-control-analyzer",
@@ -732,7 +616,7 @@
       "path": "/tools/emotional-control-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T23:36:29.169992Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -748,20 +632,20 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
-      "asset_id": "utility:execution-bottleneck-analyzer",
+      "asset_id": "utility:execution-bottleneck-scorecard",
       "asset_type": "utility",
-      "slug": "execution-bottleneck-analyzer",
-      "title": "Execution Bottleneck Analyzer",
+      "slug": "execution-bottleneck-scorecard",
+      "title": "Execution Bottleneck Scorecard",
       "category": "execution_audit",
       "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/execution-bottleneck-analyzer/",
-      "path": "/tools/execution-bottleneck-analyzer/",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/execution-bottleneck-scorecard/",
+      "path": "/tools/execution-bottleneck-scorecard/",
       "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -777,7 +661,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:financial-leverage-diagnostic",
@@ -790,7 +674,7 @@
       "path": "/tools/financial-leverage-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-11T23:19:17.475082Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -806,7 +690,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:financial-runway-calculator",
@@ -819,7 +703,7 @@
       "path": "/tools/financial-runway-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-09T14:30:56.539653Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -835,7 +719,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:focus-waste-execution-audit",
@@ -848,7 +732,7 @@
       "path": "/tools/focus-waste-execution-audit/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -870,7 +754,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:gumroad-fee-analyzer",
@@ -883,7 +767,7 @@
       "path": "/tools/gumroad-fee-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-14T17:03:11.518977Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -899,7 +783,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:gumroad-launch-scorecard",
@@ -912,7 +796,7 @@
       "path": "/tools/gumroad-launch-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -928,7 +812,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:gumroad-profit-analyzer",
@@ -941,7 +825,7 @@
       "path": "/tools/gumroad-profit-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-17T09:02:49.110970Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -957,7 +841,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:gumroad-revenue-planner",
@@ -970,7 +854,7 @@
       "path": "/tools/gumroad-revenue-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-08T12:59:28.681240Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -986,7 +870,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:habit-consistency-analyzer",
+      "asset_type": "utility",
+      "slug": "habit-consistency-analyzer",
+      "title": "Habit Consistency Analyzer",
+      "category": "execution_audit",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/habit-consistency-analyzer/",
+      "path": "/tools/habit-consistency-analyzer/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:how-does-gumroad-digital-product-calculator",
@@ -999,7 +912,7 @@
       "path": "/tools/how-does-gumroad-digital-product-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T10:04:55.912840Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1015,7 +928,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:how-many-sales-calls-to-calculator",
+      "asset_type": "utility",
+      "slug": "how-many-sales-calls-to-calculator",
+      "title": "How Many Sales Calls To: Revenue Calculator",
+      "category": "revenue_calculator",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/how-many-sales-calls-to-calculator/",
+      "path": "/tools/how-many-sales-calls-to-calculator/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:how-many-sales-make-book-calculator",
@@ -1028,7 +970,7 @@
       "path": "/tools/how-many-sales-make-book-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-09T14:30:56.539653Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1044,7 +986,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:independent-wealth-buffer-analyzer",
+      "asset_type": "utility",
+      "slug": "independent-wealth-buffer-analyzer",
+      "title": "Independent Wealth Buffer Analyzer",
+      "category": "financial_runway",
+      "bridge_offer": "sovereignty",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/independent-wealth-buffer-analyzer/",
+      "path": "/tools/independent-wealth-buffer-analyzer/",
+      "status": "LIVE",
+      "created_at_aedt": "2026-12-20T07:46:57.884308Z",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:launch-profit-calculator",
@@ -1057,7 +1028,7 @@
       "path": "/tools/launch-profit-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-07T11:12:53.318194Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1073,7 +1044,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:leverage-leap-planner",
@@ -1086,7 +1057,7 @@
       "path": "/tools/leverage-leap-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-08T12:59:28.681240Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1102,7 +1073,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:masculine-identity-diagnostic",
@@ -1115,7 +1086,7 @@
       "path": "/tools/masculine-identity-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T02:59:22.866028Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1131,7 +1102,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:masculinity-and-femininity-pdf-diagnostic",
@@ -1144,7 +1115,7 @@
       "path": "/tools/masculinity-and-femininity-pdf-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-10T16:37:32.087748Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1160,7 +1131,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:masculinity-context-diagnostic",
@@ -1173,7 +1144,7 @@
       "path": "/tools/masculinity-context-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-18T07:56:07.593881Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1189,7 +1160,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:masculinity-identity-scorecard",
@@ -1202,7 +1173,7 @@
       "path": "/tools/masculinity-identity-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1218,7 +1189,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:mindset-discipline-diagnostic",
@@ -1231,7 +1202,7 @@
       "path": "/tools/mindset-discipline-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 3,
       "gsc_position": 42.0,
@@ -1253,7 +1224,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:mindset-dr-carol-dweck-audiobook-diagnostic",
+      "asset_type": "utility",
+      "slug": "mindset-dr-carol-dweck-audiobook-diagnostic",
+      "title": "Mindset Dr Carol Dweck Audiobook: Self-Recognition & Sovereignty Diagnostic",
+      "category": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/mindset-dr-carol-dweck-audiobook-diagnostic/",
+      "path": "/tools/mindset-dr-carol-dweck-audiobook-diagnostic/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:mindset-resilience-diagnostic",
@@ -1266,7 +1266,7 @@
       "path": "/tools/mindset-resilience-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-05T10:24:59.904652Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1282,7 +1282,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:mindset-shift-planner",
@@ -1295,7 +1295,7 @@
       "path": "/tools/mindset-shift-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1311,7 +1311,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:mindset-shifts-for-leaders-diagnostic",
@@ -1324,7 +1324,7 @@
       "path": "/tools/mindset-shifts-for-leaders-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-11T23:19:17.475082Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1340,7 +1340,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:personal-finance-calculator-sab",
@@ -1353,7 +1353,7 @@
       "path": "/tools/personal-finance-calculator-sab/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-07T11:12:53.318194Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1369,7 +1369,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:personal-finance-question-paper-analyzer",
@@ -1382,7 +1382,7 @@
       "path": "/tools/personal-finance-question-paper-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T10:04:55.912840Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1398,7 +1398,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:personal-finance-runway-calculator",
@@ -1411,7 +1411,7 @@
       "path": "/tools/personal-finance-runway-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1433,7 +1433,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:pricing-strategy-analyzer",
@@ -1446,7 +1446,7 @@
       "path": "/tools/pricing-strategy-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1462,7 +1462,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:professional-self-improvement-system-diagnostic",
+      "asset_type": "utility",
+      "slug": "professional-self-improvement-system-diagnostic",
+      "title": "Professional Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
+      "category": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/professional-self-improvement-system-diagnostic/",
+      "path": "/tools/professional-self-improvement-system-diagnostic/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:runway-savings-analyzer",
@@ -1475,7 +1504,7 @@
       "path": "/tools/runway-savings-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-15T21:25:46.195345Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1491,7 +1520,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:savings-burn-rate-analyzer",
@@ -1504,7 +1533,7 @@
       "path": "/tools/savings-burn-rate-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T23:36:29.169992Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1520,7 +1549,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:savings-leverage-planner",
@@ -1533,7 +1562,7 @@
       "path": "/tools/savings-leverage-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-14T17:03:11.518977Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1549,7 +1578,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-care-vs-self-improvement-diagnostic",
@@ -1562,7 +1591,7 @@
       "path": "/tools/self-care-vs-self-improvement-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-09T14:30:56.539653Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1578,7 +1607,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-improvement-design-system-diagnostic",
@@ -1591,7 +1620,7 @@
       "path": "/tools/self-improvement-design-system-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-19T07:38:02.106978Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1607,7 +1636,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-improvement-in-modern-agentic-diagnostic",
@@ -1620,7 +1649,7 @@
       "path": "/tools/self-improvement-in-modern-agentic-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-17T09:02:49.110970Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1636,7 +1665,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:self-improvement-record-plan-diagnostic",
+      "asset_type": "utility",
+      "slug": "self-improvement-record-plan-diagnostic",
+      "title": "Self Improvement Record Plan: Self-Recognition & Sovereignty Diagnostic",
+      "category": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-improvement-record-plan-diagnostic/",
+      "path": "/tools/self-improvement-record-plan-diagnostic/",
+      "status": "LIVE",
+      "created_at_aedt": "2026-12-20T07:46:57.884308Z",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-improvement-rules-diagnostic",
@@ -1649,7 +1707,7 @@
       "path": "/tools/self-improvement-rules-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-12T16:43:34.780911Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1665,7 +1723,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-improvement-seminars-diagnostic",
@@ -1678,7 +1736,7 @@
       "path": "/tools/self-improvement-seminars-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-08T12:59:28.681240Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1694,7 +1752,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-improvement-talks-diagnostic",
@@ -1707,7 +1765,7 @@
       "path": "/tools/self-improvement-talks-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T00:58:37.291437Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1723,7 +1781,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-improvement-tips-diagnostic",
@@ -1736,7 +1794,7 @@
       "path": "/tools/self-improvement-tips-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-07T11:12:53.318194Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1752,7 +1810,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:self-recognition-audit",
@@ -1765,7 +1823,7 @@
       "path": "/tools/self-recognition-audit/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1781,7 +1839,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:sell-downloadable-products-with-gumroad-calculator",
@@ -1794,7 +1852,7 @@
       "path": "/tools/sell-downloadable-products-with-gumroad-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-13T15:46:32.627808Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1810,7 +1868,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:siege-best-solo-operator-calculator",
@@ -1823,7 +1881,7 @@
       "path": "/tools/siege-best-solo-operator-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-19T07:38:02.106978Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1839,36 +1897,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:simple-self-improvement-guide-diagnostic",
-      "asset_type": "utility",
-      "slug": "simple-self-improvement-guide-diagnostic",
-      "title": "Simple Self Improvement Guide: Self-Recognition & Sovereignty Diagnostic",
-      "category": "sovereignty_diagnostic",
-      "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/simple-self-improvement-guide-diagnostic/",
-      "path": "/tools/simple-self-improvement-guide-diagnostic/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-business-idea-scorecard",
@@ -1881,7 +1910,7 @@
       "path": "/tools/solo-business-idea-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-11T23:19:17.475082Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1897,7 +1926,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:solo-business-starten-calculator",
+      "asset_type": "utility",
+      "slug": "solo-business-starten-calculator",
+      "title": "Solo Business Starten: Revenue Calculator",
+      "category": "revenue_calculator",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/solo-business-starten-calculator/",
+      "path": "/tools/solo-business-starten-calculator/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-founder-runway-planner",
@@ -1910,7 +1968,7 @@
       "path": "/tools/solo-founder-runway-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-08T02:44:23.587697Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1926,7 +1984,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-leveling-self-improvement-system-diagnostic",
@@ -1939,7 +1997,7 @@
       "path": "/tools/solo-leveling-self-improvement-system-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-13T15:46:32.627808Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1955,7 +2013,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-operator-leverage-planner",
@@ -1968,7 +2026,7 @@
       "path": "/tools/solo-operator-leverage-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-12T16:43:34.780911Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -1984,7 +2042,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-operator-revenue-planner",
@@ -1997,7 +2055,7 @@
       "path": "/tools/solo-operator-revenue-planner/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2013,7 +2071,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-product-launch-scorecard",
@@ -2026,7 +2084,7 @@
       "path": "/tools/solo-product-launch-scorecard/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-12T16:43:34.780911Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2042,7 +2100,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:solo-revenue-funnel-planner",
+      "asset_type": "utility",
+      "slug": "solo-revenue-funnel-planner",
+      "title": "Solo Revenue Funnel Planner",
+      "category": "revenue_calculator",
+      "bridge_offer": "compression",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/solo-revenue-funnel-planner/",
+      "path": "/tools/solo-revenue-funnel-planner/",
+      "status": "LIVE",
+      "created_at_aedt": "2026-12-20T07:46:57.884308Z",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:solo-runway-burn-rate-analyzer",
@@ -2055,7 +2142,7 @@
       "path": "/tools/solo-runway-burn-rate-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-13T15:46:32.627808Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2071,7 +2158,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:start-solo-business-calculator",
@@ -2084,7 +2171,7 @@
       "path": "/tools/start-solo-business-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T23:36:29.169992Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2100,36 +2187,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:system-self-improvement-app-diagnostic",
-      "asset_type": "utility",
-      "slug": "system-self-improvement-app-diagnostic",
-      "title": "System Self Improvement App: Self-Recognition & Sovereignty Diagnostic",
-      "category": "sovereignty_diagnostic",
-      "bridge_offer": "compression",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/system-self-improvement-app-diagnostic/",
-      "path": "/tools/system-self-improvement-app-diagnostic/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:systematic-wealth-building-analyzer",
@@ -2142,7 +2200,7 @@
       "path": "/tools/systematic-wealth-building-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-10T16:37:32.087748Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2158,7 +2216,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-buffer-runway-calculator",
@@ -2171,7 +2229,7 @@
       "path": "/tools/wealth-buffer-runway-calculator/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T02:59:22.866028Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2187,7 +2245,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-builder-potential-analyzer",
@@ -2200,7 +2258,7 @@
       "path": "/tools/wealth-builder-potential-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-06T00:58:37.291437Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2216,36 +2274,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
-    },
-    {
-      "asset_id": "utility:wealth-building-101-analyzer",
-      "asset_type": "utility",
-      "slug": "wealth-building-101-analyzer",
-      "title": "Wealth Building 101: Runway & Margin Analyzer",
-      "category": "financial_runway",
-      "bridge_offer": "sovereignty",
-      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-101-analyzer/",
-      "path": "/tools/wealth-building-101-analyzer/",
-      "status": "REGISTERED_NO_HTML",
-      "created_at_aedt": "2026-12-20T06:26:33+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:33+11:00",
-      "clicks_28d": 0,
-      "impressions_28d": 0,
-      "gsc_position": 0.0,
-      "traffic_epistemic_tier": "ESTIMATE",
-      "revenue_aud": 0.0,
-      "operating_cost_aud": 0.0,
-      "noi_aud": 0.0,
-      "financial_epistemic_tier": "ESTIMATE",
-      "cluster_links": [],
-      "verified_revenue_aud": "0.00",
-      "verified_gross_revenue_aud": "0.00",
-      "verified_sales_count": 0,
-      "refund_rate_pct": "0.00",
-      "net_operating_contribution_aud": "0.00",
-      "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-building-audiobook-analyzer",
@@ -2258,7 +2287,7 @@
       "path": "/tools/wealth-building-audiobook-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-11T17:51:55.167404Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2274,7 +2303,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-building-cornerstones-analyzer",
@@ -2287,7 +2316,7 @@
       "path": "/tools/wealth-building-cornerstones-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-17T09:02:49.110970Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2303,7 +2332,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-building-potential-analyzer",
@@ -2316,7 +2345,7 @@
       "path": "/tools/wealth-building-potential-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2332,7 +2361,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:wealth-building-program-free-analyzer",
+      "asset_type": "utility",
+      "slug": "wealth-building-program-free-analyzer",
+      "title": "Wealth Building Program Free: Runway & Margin Analyzer",
+      "category": "financial_runway",
+      "bridge_offer": "sovereignty",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-program-free-analyzer/",
+      "path": "/tools/wealth-building-program-free-analyzer/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-building-quick-start-analyzer",
@@ -2345,7 +2403,7 @@
       "path": "/tools/wealth-building-quick-start-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2361,7 +2419,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-building-runway-analyzer",
@@ -2374,7 +2432,7 @@
       "path": "/tools/wealth-building-runway-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-19T07:38:02.106978Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2390,7 +2448,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-building-techniques-through-business-analyzer",
@@ -2403,7 +2461,7 @@
       "path": "/tools/wealth-building-techniques-through-business-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-16T13:20:23.011552Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2419,7 +2477,36 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
+    },
+    {
+      "asset_id": "utility:wealth-building-uk-analyzer",
+      "asset_type": "utility",
+      "slug": "wealth-building-uk-analyzer",
+      "title": "Wealth Building Uk: Runway & Margin Analyzer",
+      "category": "financial_runway",
+      "bridge_offer": "sovereignty",
+      "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-uk-analyzer/",
+      "path": "/tools/wealth-building-uk-analyzer/",
+      "status": "REGISTERED_NO_HTML",
+      "created_at_aedt": "2026-12-21T06:35:55+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:55+11:00",
+      "clicks_28d": 0,
+      "impressions_28d": 0,
+      "gsc_position": 0.0,
+      "traffic_epistemic_tier": "ESTIMATE",
+      "revenue_aud": 0.0,
+      "operating_cost_aud": 0.0,
+      "noi_aud": 0.0,
+      "financial_epistemic_tier": "ESTIMATE",
+      "cluster_links": [],
+      "verified_revenue_aud": "0.00",
+      "verified_gross_revenue_aud": "0.00",
+      "verified_sales_count": 0,
+      "refund_rate_pct": "0.00",
+      "net_operating_contribution_aud": "0.00",
+      "economic_classification": "DORMANT",
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:wealth-leverage-analyzer",
@@ -2432,7 +2519,7 @@
       "path": "/tools/wealth-leverage-analyzer/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-05T10:24:59.904652Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2448,7 +2535,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "utility:workflow-bottleneck-diagnostic",
@@ -2461,7 +2548,7 @@
       "path": "/tools/workflow-bottleneck-diagnostic/",
       "status": "LIVE",
       "created_at_aedt": "2026-12-04T01:53:31.352944Z",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2477,7 +2564,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "wiki:90-minute-execution-compression",
@@ -2489,8 +2576,8 @@
       "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/",
       "path": "/wiki/90-minute-execution-compression/",
       "status": "LIVE",
-      "created_at_aedt": "2026-12-20T06:13:48+11:00",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "created_at_aedt": "2026-12-21T06:27:33+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2511,7 +2598,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "wiki:compression-velocity-ratio",
@@ -2523,8 +2610,8 @@
       "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/compression-velocity-ratio/",
       "path": "/wiki/compression-velocity-ratio/",
       "status": "LIVE",
-      "created_at_aedt": "2026-12-20T06:13:48+11:00",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "created_at_aedt": "2026-12-21T06:27:33+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2545,7 +2632,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "wiki:intent-first-micro-utility",
@@ -2557,8 +2644,8 @@
       "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/intent-first-micro-utility/",
       "path": "/wiki/intent-first-micro-utility/",
       "status": "LIVE",
-      "created_at_aedt": "2026-12-20T06:13:48+11:00",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "created_at_aedt": "2026-12-21T06:27:33+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2579,7 +2666,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "wiki:sovereign-operator-loop",
@@ -2591,8 +2678,8 @@
       "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/sovereign-operator-loop/",
       "path": "/wiki/sovereign-operator-loop/",
       "status": "LIVE",
-      "created_at_aedt": "2026-12-20T06:13:48+11:00",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "created_at_aedt": "2026-12-21T06:27:33+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2613,7 +2700,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "wiki:zero-cac-syndicate-distribution",
@@ -2625,8 +2712,8 @@
       "url": "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/zero-cac-syndicate-distribution/",
       "path": "/wiki/zero-cac-syndicate-distribution/",
       "status": "LIVE",
-      "created_at_aedt": "2026-12-20T06:13:48+11:00",
-      "modified_at_aedt": "2026-12-20T06:13:48+11:00",
+      "created_at_aedt": "2026-12-21T06:27:33+11:00",
+      "modified_at_aedt": "2026-12-21T06:27:33+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2647,7 +2734,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:g-M8b5raPOzoQ435L02JzQ==",
@@ -2663,7 +2750,7 @@
       "price_aud": 0.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-16T18:42:30+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2674,15 +2761,12 @@
       "financial_epistemic_tier": "VERIFIED_API",
       "cluster_links": [
         "90-minute-block-yield-scorecard",
-        "context-switching-productivity-scorecard",
         "digital-product-automation-analyzer",
         "digital-product-launch-scorecard",
         "digital-product-price-analyzer",
         "digital-product-pricing-analyzer",
         "digital-product-profit-analyzer",
         "digital-product-revenue-calculator",
-        "digital-product-service-systems-calculator",
-        "digital-products-books-calculator",
         "how-does-gumroad-digital-product-calculator",
         "sell-downloadable-products-with-gumroad-calculator",
         "solo-product-launch-scorecard"
@@ -2693,7 +2777,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:MrSNr3_IfjIGQ2Hh7mMoPw==",
@@ -2709,7 +2793,7 @@
       "price_aud": 27.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-14T13:04:18+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2719,12 +2803,12 @@
       "noi_aud": 0.0,
       "financial_epistemic_tier": "VERIFIED_API",
       "cluster_links": [
-        "community-wealth-building-consultation-analyzer",
         "cook-self-improvement-system-diagnostic",
         "discipline-exam-scorecard",
         "emotional-control-analyzer",
         "financial-leverage-diagnostic",
         "financial-runway-calculator",
+        "independent-wealth-buffer-analyzer",
         "leverage-leap-planner",
         "masculine-identity-diagnostic",
         "masculinity-identity-scorecard",
@@ -2734,33 +2818,34 @@
         "personal-finance-calculator-sab",
         "personal-finance-question-paper-analyzer",
         "personal-finance-runway-calculator",
+        "professional-self-improvement-system-diagnostic",
         "runway-savings-analyzer",
         "savings-burn-rate-analyzer",
         "savings-leverage-planner",
         "self-care-vs-self-improvement-diagnostic",
         "self-improvement-design-system-diagnostic",
         "self-improvement-in-modern-agentic-diagnostic",
+        "self-improvement-record-plan-diagnostic",
         "self-improvement-rules-diagnostic",
         "self-improvement-seminars-diagnostic",
         "self-improvement-talks-diagnostic",
         "self-improvement-tips-diagnostic",
         "self-recognition-audit",
-        "simple-self-improvement-guide-diagnostic",
         "solo-founder-runway-planner",
         "solo-leveling-self-improvement-system-diagnostic",
         "solo-operator-leverage-planner",
         "solo-runway-burn-rate-analyzer",
-        "system-self-improvement-app-diagnostic",
         "systematic-wealth-building-analyzer",
         "wealth-buffer-runway-calculator",
         "wealth-builder-potential-analyzer",
-        "wealth-building-101-analyzer",
         "wealth-building-audiobook-analyzer",
         "wealth-building-cornerstones-analyzer",
         "wealth-building-potential-analyzer",
+        "wealth-building-program-free-analyzer",
         "wealth-building-quick-start-analyzer",
         "wealth-building-runway-analyzer",
         "wealth-building-techniques-through-business-analyzer",
+        "wealth-building-uk-analyzer",
         "wealth-leverage-analyzer"
       ],
       "verified_revenue_aud": "0.00",
@@ -2769,7 +2854,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:eH8nxckrfN8q4IJIF-tVVQ==",
@@ -2785,7 +2870,7 @@
       "price_aud": 197.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-14T13:04:18+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2797,10 +2882,7 @@
       "cluster_links": [
         "90-minute-block-yield-scorecard",
         "change-mindset-for-success-diagnostic",
-        "community-wealth-building-consultation-analyzer",
-        "context-switching-productivity-scorecard",
         "cook-self-improvement-system-diagnostic",
-        "core-idea-deep-work-audit",
         "creator-income-analyzer",
         "deep-work-90min-audit",
         "deep-work-block-audit",
@@ -2813,47 +2895,52 @@
         "digital-product-pricing-analyzer",
         "digital-product-profit-analyzer",
         "digital-product-revenue-calculator",
-        "digital-product-service-systems-calculator",
-        "digital-products-books-calculator",
         "discipline-emotion-diagnostic",
         "discipline-shift-diagnostic",
         "dopamine-detox-efficiency-planner",
-        "execution-bottleneck-analyzer",
+        "dopamine-detox-full-book-pdf-audit",
+        "execution-bottleneck-scorecard",
         "focus-waste-execution-audit",
         "gumroad-fee-analyzer",
         "gumroad-launch-scorecard",
         "gumroad-profit-analyzer",
         "gumroad-revenue-planner",
+        "habit-consistency-analyzer",
         "how-does-gumroad-digital-product-calculator",
+        "how-many-sales-calls-to-calculator",
         "how-many-sales-make-book-calculator",
         "launch-profit-calculator",
         "masculinity-and-femininity-pdf-diagnostic",
         "masculinity-context-diagnostic",
+        "mindset-dr-carol-dweck-audiobook-diagnostic",
         "mindset-shifts-for-leaders-diagnostic",
         "pricing-strategy-analyzer",
+        "professional-self-improvement-system-diagnostic",
         "self-care-vs-self-improvement-diagnostic",
         "self-improvement-design-system-diagnostic",
         "self-improvement-in-modern-agentic-diagnostic",
+        "self-improvement-record-plan-diagnostic",
         "self-improvement-rules-diagnostic",
         "self-improvement-seminars-diagnostic",
         "sell-downloadable-products-with-gumroad-calculator",
         "siege-best-solo-operator-calculator",
-        "simple-self-improvement-guide-diagnostic",
         "solo-business-idea-scorecard",
+        "solo-business-starten-calculator",
         "solo-leveling-self-improvement-system-diagnostic",
         "solo-operator-revenue-planner",
         "solo-product-launch-scorecard",
+        "solo-revenue-funnel-planner",
         "start-solo-business-calculator",
-        "system-self-improvement-app-diagnostic",
         "systematic-wealth-building-analyzer",
         "wealth-builder-potential-analyzer",
-        "wealth-building-101-analyzer",
         "wealth-building-audiobook-analyzer",
         "wealth-building-cornerstones-analyzer",
         "wealth-building-potential-analyzer",
+        "wealth-building-program-free-analyzer",
         "wealth-building-quick-start-analyzer",
         "wealth-building-runway-analyzer",
         "wealth-building-techniques-through-business-analyzer",
+        "wealth-building-uk-analyzer",
         "workflow-bottleneck-diagnostic"
       ],
       "verified_revenue_aud": "0.00",
@@ -2862,7 +2949,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:yTFNQ2k-zn_8nrAF6PwkhQ==",
@@ -2878,7 +2965,7 @@
       "price_aud": 197.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-13T13:25:35+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2890,10 +2977,7 @@
       "cluster_links": [
         "90-minute-block-yield-scorecard",
         "change-mindset-for-success-diagnostic",
-        "community-wealth-building-consultation-analyzer",
-        "context-switching-productivity-scorecard",
         "cook-self-improvement-system-diagnostic",
-        "core-idea-deep-work-audit",
         "creator-income-analyzer",
         "deep-work-90min-audit",
         "deep-work-block-audit",
@@ -2906,47 +2990,52 @@
         "digital-product-pricing-analyzer",
         "digital-product-profit-analyzer",
         "digital-product-revenue-calculator",
-        "digital-product-service-systems-calculator",
-        "digital-products-books-calculator",
         "discipline-emotion-diagnostic",
         "discipline-shift-diagnostic",
         "dopamine-detox-efficiency-planner",
-        "execution-bottleneck-analyzer",
+        "dopamine-detox-full-book-pdf-audit",
+        "execution-bottleneck-scorecard",
         "focus-waste-execution-audit",
         "gumroad-fee-analyzer",
         "gumroad-launch-scorecard",
         "gumroad-profit-analyzer",
         "gumroad-revenue-planner",
+        "habit-consistency-analyzer",
         "how-does-gumroad-digital-product-calculator",
+        "how-many-sales-calls-to-calculator",
         "how-many-sales-make-book-calculator",
         "launch-profit-calculator",
         "masculinity-and-femininity-pdf-diagnostic",
         "masculinity-context-diagnostic",
+        "mindset-dr-carol-dweck-audiobook-diagnostic",
         "mindset-shifts-for-leaders-diagnostic",
         "pricing-strategy-analyzer",
+        "professional-self-improvement-system-diagnostic",
         "self-care-vs-self-improvement-diagnostic",
         "self-improvement-design-system-diagnostic",
         "self-improvement-in-modern-agentic-diagnostic",
+        "self-improvement-record-plan-diagnostic",
         "self-improvement-rules-diagnostic",
         "self-improvement-seminars-diagnostic",
         "sell-downloadable-products-with-gumroad-calculator",
         "siege-best-solo-operator-calculator",
-        "simple-self-improvement-guide-diagnostic",
         "solo-business-idea-scorecard",
+        "solo-business-starten-calculator",
         "solo-leveling-self-improvement-system-diagnostic",
         "solo-operator-revenue-planner",
         "solo-product-launch-scorecard",
+        "solo-revenue-funnel-planner",
         "start-solo-business-calculator",
-        "system-self-improvement-app-diagnostic",
         "systematic-wealth-building-analyzer",
         "wealth-builder-potential-analyzer",
-        "wealth-building-101-analyzer",
         "wealth-building-audiobook-analyzer",
         "wealth-building-cornerstones-analyzer",
         "wealth-building-potential-analyzer",
+        "wealth-building-program-free-analyzer",
         "wealth-building-quick-start-analyzer",
         "wealth-building-runway-analyzer",
         "wealth-building-techniques-through-business-analyzer",
+        "wealth-building-uk-analyzer",
         "workflow-bottleneck-diagnostic"
       ],
       "verified_revenue_aud": "0.00",
@@ -2955,7 +3044,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:1j8X1rQ1VqHjjXtlkycSpw==",
@@ -2971,7 +3060,7 @@
       "price_aud": 47.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-13T13:25:35+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -2991,7 +3080,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:XmaIAJQk09uvouH3RHX_Aw==",
@@ -3007,7 +3096,7 @@
       "price_aud": 27.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-14T13:04:18+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -3027,7 +3116,7 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     },
     {
       "asset_id": "gumroad:A3gqxkzitHt5J4IaF3vO9Q==",
@@ -3043,7 +3132,7 @@
       "price_aud": 17.0,
       "sales_count": 0,
       "created_at_aedt": "2026-12-14T13:04:18+11:00",
-      "modified_at_aedt": "2026-12-20T06:26:34+11:00",
+      "modified_at_aedt": "2026-12-21T06:35:56+11:00",
       "clicks_28d": 0,
       "impressions_28d": 0,
       "gsc_position": 0.0,
@@ -3053,15 +3142,12 @@
       "noi_aud": 0.0,
       "financial_epistemic_tier": "VERIFIED_API",
       "cluster_links": [
-        "context-switching-productivity-scorecard",
         "digital-product-automation-analyzer",
         "digital-product-launch-scorecard",
         "digital-product-price-analyzer",
         "digital-product-pricing-analyzer",
         "digital-product-profit-analyzer",
         "digital-product-revenue-calculator",
-        "digital-product-service-systems-calculator",
-        "digital-products-books-calculator",
         "how-does-gumroad-digital-product-calculator",
         "sell-downloadable-products-with-gumroad-calculator",
         "solo-product-launch-scorecard"
@@ -3072,8 +3158,8 @@
       "refund_rate_pct": "0.00",
       "net_operating_contribution_aud": "0.00",
       "economic_classification": "DORMANT",
-      "economics_updated_aedt": "2026-12-20T06:26:34+11:00"
+      "economics_updated_aedt": "2026-12-21T06:35:56+11:00"
     }
   ],
-  "economics_reconciled_aedt": "2026-12-20T06:26:34+11:00"
+  "economics_reconciled_aedt": "2026-12-21T06:35:56+11:00"
 }
