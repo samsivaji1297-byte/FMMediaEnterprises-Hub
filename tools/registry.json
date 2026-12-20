@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-19T07:38:02.108433Z",
-  "count": 75,
+  "updated_at": "2026-12-20T07:46:57.886732Z",
+  "count": 78,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -4238,6 +4238,177 @@
         }
       ],
       "created_at": "2026-12-19T07:38:02.106978Z"
+    },
+    {
+      "slug": "self-improvement-record-plan-diagnostic",
+      "title": "Self Improvement Record Plan: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "self improvement record plan",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement record plan.",
+      "archetype": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in—channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'self improvement record plan', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-20T07:46:57.884308Z"
+    },
+    {
+      "slug": "solo-revenue-funnel-planner",
+      "title": "Solo Revenue Funnel Planner",
+      "target_query": "digital product sales funnel",
+      "meta_description": "Plan a high‑converting sales funnel for a solo digital product from lead to purchase.",
+      "archetype": "revenue_calculator",
+      "direct_answer": "A three‑step funnel—lead magnet, webinar, and limited‑time offer—yields ~12% conversion for solo creators.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Create a free lead magnet aligned with your product.",
+          "Set up an email capture form.",
+          "Send a welcome sequence introducing the product."
+        ],
+        "mid": [
+          "Host a 30‑minute live webinar delivering value.",
+          "Present a limited‑time discount at the end.",
+          "Track attendee‑to‑buyer conversion."
+        ],
+        "high": [
+          "Automate follow‑up sequences with behavior‑based triggers.",
+          "Add a mid‑funnel upsell for advanced content.",
+          "Scale funnel traffic using paid ads and the Compression System."
+        ]
+      },
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-20T07:46:57.884308Z"
+    },
+    {
+      "slug": "independent-wealth-buffer-analyzer",
+      "title": "Independent Wealth Buffer Analyzer",
+      "target_query": "wealth building calculator",
+      "meta_description": "Analyze how much capital you need to achieve financial independence as a solo operator.",
+      "archetype": "financial_runway",
+      "direct_answer": "To replace a $60k annual salary, you need roughly $1.2M invested at a 5% withdrawal rate.",
+      "bridge_offer": "sovereignty",
+      "protocols": {
+        "low": [
+          "Determine desired annual passive income.",
+          "Select a safe withdrawal rate (4‑5%).",
+          "Calculate required capital (income ÷ rate)."
+        ],
+        "mid": [
+          "Map current assets and projected growth rates.",
+          "Identify gaps between current capital and target.",
+          "Create a savings plan to close the gap in 5 years."
+        ],
+        "high": [
+          "Invest in diversified income‑generating assets.",
+          "Automate reinvestment of profits.",
+          "Apply the Sovereignty Framework to maintain discipline and avoid lifestyle inflation."
+        ]
+      },
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-20T07:46:57.884308Z"
     }
   ]
 }
