@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-20
+Last Updated: 2026-12-21
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -88,6 +88,9 @@ Last Updated: 2026-12-20
 - [Self Improvement Record Plan: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-improvement-record-plan-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement record plan.
 - [Solo Revenue Funnel Planner](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/solo-revenue-funnel-planner/): Plan a high‑converting sales funnel for a solo digital product from lead to purchase.
 - [Independent Wealth Buffer Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/independent-wealth-buffer-analyzer/): Analyze how much capital you need to achieve financial independence as a solo operator.
+- [Simple Self Improvement Overview: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/simple-self-improvement-overview-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for simple self improvement overview.
+- [Gumroad Fees: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/gumroad-fees-calculator/): Interactive revenue calculator and dynamic action protocol for gumroad fees.
+- [Wealth Building Assets: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-assets-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for wealth building assets.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
