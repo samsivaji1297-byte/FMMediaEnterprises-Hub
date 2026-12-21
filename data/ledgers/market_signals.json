@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-21T02:07:20+11:00",
+  "updated_at_aedt": "2026-12-22T05:43:07+11:00",
   "total_signals": 6,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -192,7 +192,7 @@
     "fear-of-failure-starting-side-business": {
       "slug": "fear-of-failure-starting-side-business",
       "topic": "fear of failure starting side business",
-      "last_verified_aedt": "2026-12-19T02:39:15+11:00",
+      "last_verified_aedt": "2026-12-22T05:43:03+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -205,37 +205,37 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure and anxiety about not meeting goals",
-          "Overwhelm from juggling multiple tasks and lack of clear roadmap",
-          "Self-doubt and lack of confidence in business skills"
+          "Fear of failure deters action",
+          "Overwhelm from lack of clear steps",
+          "Uncertainty about success prospects"
         ],
         "exact_buyer_language": [
+          "Starting anything new is innately scary",
           "fear of failure",
-          "overwhelmed",
-          "self-doubt"
+          "overwhelmed with the idea of starting an online business"
         ],
         "competitor_flaws_and_gaps": [
-          "Templates lack personalized coaching or accountability",
-          "Existing tools don't address anxiety and fear management"
+          "No personalized mentorship or coaching",
+          "Lack of integrated risk‑mitigation framework"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 45.0,
-          "rationale": "Typical digital side‑hustle templates range $30‑$60 AUD; 45 AUD balances value and affordability."
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Typical digital side‑hustle tools range $30‑$99; $49 balances affordability with perceived value."
         },
         "suggested_angles": [
-          "An anxiety‑reduction side‑hustle launch workbook with daily micro‑tasks and confidence boosters",
-          "A guided video series that breaks down the first 90 days into realistic milestones with peer accountability"
+          "Fear‑Resilience Blueprint: guided workbook + video series to build confidence and mitigate failure risk",
+          "Side Hustle Launch Planner: interactive Notion template with risk assessment, milestone tracker, and community integration"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AbWM3gNjV8WhayVTlAEk8VIQQaAL8dbsdWaQ2fY1gf5KD0wVqCvGhYOLUsT6wvp2yRgp5se1SaIACSQZYLPx_3asquNGFOEMMd0zEZNtmZSMHWpbBiwEOC01nEOWigUpwpj_TnTdunA69s_Pyw_eREaE6itzUPUtxn2VXfPar5VS92pQ3BNzRYGFxdaAtYyHQJb57Pz-mXMoTgsm7ggjyRGUY9NOyyq5r0ebn1iKT64ZqfvkOKDtCTseE3zu9znFca6IMvtCjEFaSavYrl_JA9ExBhhEHgUdu8dTlGSlFxZCaww",
-          "/go/v1/AbWM3gNjV8WhayVTlAEk8VIQQaAL8dbsdWaQ2fY1grJG6sUEAg7J_70DuczqMLOx36rdOwzcNcPXv6T869EeK1J9DPzcfYxdxQrbEzHyUGPKCL4In-yJgnWteriIcCo3plbt93j6895UbAs34euJGWXysRaiH-KStUFazDVMYmtbfzH4qRd21XQfyq5-5JVqmlnMFou8uXhBpbMu-7NSBadbOtl7z7X_GuVORpISavM5RyIG",
-          "/go/v1/AbWM3gNjV8WhayVTlAEk8VIQQaAL8dbsdWaQ2fY1g6fj3Mfg_lX75UkYRXj99f3X-Q1N-1OlNKhMQ05lWHJyZ3aUUsiaGIDh9db7GVrh8nkhUR1UPyM87Za9-C07UPT_d8uEfaa4rjjjeVsG8VlgMfzVQoUoChi4ouzeNVGL6lrIb9Ub9q7Y8YWw0qBxCeIWi35GWf2bFhPqRpOzSn957227JPLIQgs-7uB-IeLNPxVgVLUIaqGWo2xxUwQN"
+          "https://www.entrepreneur.com/starting-a-business/8-tips-for-overcoming-the-anxiety-and-stress-of-starting/374102",
+          "https://blog.hubspot.com/sales/fear-of-failure",
+          "https://www.entrepreneur.com/starting-a-business/how-to-conquer-your-fear-of-starting-a-business/302154"
         ],
         "reddit": [
           "https://www.reddit.com/r/Entrepreneur/comments/1crboa2/to_all_the_successful_entrepreneurs_how_did_you/",
@@ -243,13 +243,13 @@
           "https://www.reddit.com/r/Entrepreneur/comments/3iyzsl/how_did_you_come_up_with_your_business/"
         ],
         "marketplace": [
-          "/go/v1/AShDm4MIWSllayVTlAFTUO_Q8O2PasYcJth_uk0ngfIUoylzI5ZP2nBbQ285sI9Ai-C4S13yiztjTVUstjljR2Eiu_C3v4qMrGJVOnGqx1IXJ8NmqU95YNqg-7wbc-vKNy5AdwR8YwtmHZUD-E8OYpa0GC76KIIxQTVTXgXq9iYkxFCloBTaOHtxQc85dbPVfgU",
-          "/go/v1/AShDm4MIWSllayVTlAFTUO_Q8O2PasYcJth_uk0ngqJSg6YfabZjWkIygoZ4GtDPBpOQ5RbfmyKmIeLuTTiC6v1LxoKSDuclRqXtPoIRD5F1tnRiU7ZI_uxLADxXnMyKd89CP0f1mYdwaCqgArzJ6bpyUVpTiSyNiqkyRY3condw7FG8vcHbk8jVxnxsZRoCT0betJtOGPHmbQ6iJ-1qwjDg4a_Oo9UpDAw",
-          "/go/v1/AShDm4MIWSllayVTlAFTUO_Q8O2PasYcJth_uk0nhgM3OU6Q7QgoGw6F1IVMOeCSPLImqOBjdZEbigYRKlf-yMH9HGbQg-GsIjRiIGbHJuDohT_kv5a6vi1QdTvLrcuaXbtaku8htZL2dpQQLhRgBtOY1cqk6CYQQzIPdsT8upJzFjUXpLbnzSCWR7Z7wkD4rHRPuJbbd_DSZDsbANeA3V7K8bRKPbc-uuMs8GXHrRA6nE7WtscPBg"
+          "/go/v1/AQVNIhVdpq3iaylzNAF4UbK4-quGjXyHFE1GffL2gUXM57CyUGVUrglbmRpJQUc553iY05tHBKhqTyOtG9VeZqePCKQXlDkzPpeiOPkkf4OAxSxyNvYbaWns8J8XxrO67uznCMfx1LwN2EUyOuFvHS3O9qVAuvj8VS6iyD5ICUvxY6rmqlVzPHvlM1yIyKilRcaniTwccr3KvaY5t_83AZsPxfNYIFyn_rGt0yKVngQ",
+          "/go/v1/AQVNIhVdpq3iaylzNAF4UbK4-quGjXyHFE1GffL2gujRXC77fZqIaZiTbma4MfNhA7Q895d0VoCMnaCXza_B6HlwvVtwgjWISnU5FCOKY8vbtHXoriXuAP6TZ0f7MzK3j7ritEgyXX49gPudTWs_WAZnkunMVwV9h87pXrv_w8GqwznccXGCaF4J9eo8vH7U-As",
+          "/go/v1/AQVNIhVdpq3iaylzNAF4UbK4-quGjXyHFE1GffL2g0zCJ3nBw6tzZRAYLkaUDQrDgofqE39PJ5pdJ2hnOE7O57YY5G2OF5H0zlGGfD38nFgtriRoqLojoLr7b_rQxLhNnCE4Lzjv9vTS-Md9Ll2Yy0lfWeufjCPPfovLarxIaE40o7LFTeot6C6OF9ytxARk5qJWZm1J1dCrJvDASEAA-tXYcSjqvJFWCgk"
         ]
       },
       "first_seen_aedt": "2026-12-14T11:39:20+11:00",
-      "observation_count": 3,
+      "observation_count": 4,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -269,13 +269,19 @@
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-22T05:43:03+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
         }
       ]
     },
     "overwhelmed-by-too-many-productivity-systems": {
       "slug": "overwhelmed-by-too-many-productivity-systems",
       "topic": "overwhelmed by too many productivity systems",
-      "last_verified_aedt": "2026-12-15T17:17:45+11:00",
+      "last_verified_aedt": "2026-12-22T05:43:07+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -288,55 +294,61 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "overwhelmed by tool overload",
-          "confusion disrupts workflow",
-          "time spent managing tools instead of doing"
+          "Overwhelmed by too many productivity systems",
+          "Mental overload from juggling multiple apps",
+          "Difficulty choosing or sticking to a single method"
         ],
         "exact_buyer_language": [
-          "overwhelmed by productivity advice",
-          "too many systems just shift the work into deciding",
-          "my anxiety is down because I'm not constantly trying to maintain a perfect productivity setup"
+          "overwhelmed by too many productivity systems",
+          "too overwhelmed to know where to start",
+          "tasks just floating around my head"
         ],
         "competitor_flaws_and_gaps": [
-          "too many options causing decision fatigue",
-          "lack of integration leading to fragmented workflow"
+          "Systems often abandoned after a few days",
+          "Lack of a single, cohesive framework"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical price point for a digital productivity system that consolidates tools and offers a streamlined experience."
+          "suggested_anchor_aud": 49.99,
+          "rationale": "Typical price point for a digital productivity toolkit that offers a unified, customizable workflow and AI support."
         },
         "suggested_angles": [
-          "One-Stop Productivity Hub that consolidates essential tools into a single interface",
-          "Decision-Making Framework that limits to 3 core productivity rules"
+          "One-Click Productivity System: a single, customizable workflow that integrates with existing tools",
+          "AI-Powered Mental Load Reducer: a dashboard that consolidates tasks and suggests prioritization"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AU6w5USbReOLayDbXAH2bwYqNu4M1fX-r5oDaZeGgCaW5di7grHFjlrSCxFGPgAJzZuz6j4pjQQ2kz-oVN7aeEaY9QWani9vyU9t11OeUBx1w0ZEOyv5KTo2BrKL_J_VcrmS9936n3EgzCQcyUpB9PEbQiCTMe_CvjziE0CCHD1TqUKPKATgxkHOZyWXPHff9qgzIObMlgW_zDW_pn7VV-Uv6w0IGQOdbo_9BEc3VYsk7a5e8SH4gOAvGgI",
-          "/go/v1/AU6w5USbReOLayDbXAH2bwYqNu4M1fX-r5oDaZeGheyHgYUAzdeYxVBxsdrpA4K7NK13OYBM6GDBEA32SSWQZafcMGnkuGjy5hM0eTblgD5J5OQaJKKI1Jk9OS1QlShNhW9IbWhpUltwoG2TTzxM8KIJhAUdG4NVBru6sfyQnfAr759SmeUSwJIQwacD6WukM2TEhjS06r1uIjaEOXDayhDzxj0yV9eUQyqkchvnjbM6kqUzZgGYZeJQstFyxY5d6QJ7LD3lJi0nZQE",
-          "/go/v1/AU6w5USbReOLayDbXAH2bwYqNu4M1fX-r5oDaZeGh9yfDP5phIFlVQmkPuJHW1SL0_NhGBviOoazvldopVuurFORxtp6DqNtVCby3yNp--BXpycZ_UZ5brJn6_zdUo3LdGwZhq11l6y9mO6QZqB8l2Ey3vQzR-A-UYSc89GpyWF9Mmp2p7aRy5Pxz28xOvnp5wwaxm7gyGU3bUN9UB0tP8jvUiIuOJFGyAvR7LscpgIaTnzSMbd59twVNanyBoHBj9ITPEHNTUGorOVccJ7619Hf75lZCA"
+          "https://medium.com/illumination/i-wasnt-lazy-i-was-overwhelmed-by-too-many-productivity-systems-1ee0667f6702",
+          "https://monday.com/blog/productivity/overwhelmed-at-work/",
+          "https://clickup.com/blog/productivity-systems/"
         ],
         "reddit": [
-          "/go/v1/AaVV9ilv1Lo2ayDbXAHMCyE_abqquUPFLAkyRl2VhhAwWKNRBSNsL0pZx508v_WjLeTlqUuI6u91cVQjK50dgsZNgODiSFfcFCWfaU4emarXyzQhCnCKYvgX3t_XygJ-yyi5MFfWGJZ90MnJU1BzDQR8wuzc_QroGj8EiRx1ABsQWO3hpLjQOBV8NPrmHDnBDLspUO8VNP3UBnYqiif1Txkm3lCGX40kPe8_Lx5GyTPgKv8MF-I-yW293yOjyX_CsyuqF3jWRXB8NBi9DBkXu1gxmw4ckwE",
-          "/go/v1/AaVV9ilv1Lo2ayDbXAHMCyE_abqquUPFLAkyRl2VgHNKjqDoZ4wH3189FoIzU2sXbFDfwsJKWfA-apHzTBDiFKMBYPiOXNuTzRPhulwFGovvft-q1iEGKNAHvZAxxyKEJhSOSxtrCGFiIrNa-T9xMJLiJu7I_NcdvznYo3mL2AkNNEmi-la_N5SJn1xWScca5ipBeRjzWYcTqeB_r2p9XuRBNyW8GEbYZQggxv7zYEcQiOe2wSyhwxV8ftEfqKGpIWp_GWWD4wMo9LmweqqZ9UcD",
-          "/go/v1/AaVV9ilv1Lo2ayDbXAHMCyE_abqquUPFLAkyRl2VgYzpekcLR8wnMr3d46IRUkOJDpbaWRiwuNLrEF4codAYBc3Ye4rOO70nXy1V7xQ-4ebBbqwfeJYyT_ZshoBnHAjPyemjCUloY44QIUk2YShZRsSzQG0E3gqWdb_fkYo1iwIBvfuI28OHNFaD23m-Reu7ZYNq9KwNxJROYEQKa8S9omOst0B6aWGx0mo4OYNyD4h8jKiOO94dgkLDYnSSlarBiAq2WTcHT_uqOeeF_uqMykcXEK7s6AQ"
+          "https://www.reddit.com/r/ADHD/comments/r2zi3r/i_spent_over_500_days_trying_productivity_apps_so/",
+          "https://www.reddit.com/r/productivity/comments/aujg3v/i_often_find_myself_so_overwhelmed_with_my_daily/",
+          "https://www.reddit.com/r/productivity/comments/hhzfyk/how_to_deal_with_infinite_workload/"
         ],
         "marketplace": [
           "https://dizees.gumroad.com/l/productivity",
-          "https://www.reddit.com/r/ADHD/comments/r2zi3r/i_spent_over_500_days_trying_productivity_apps_so/",
-          "https://netstorage.ringcentral.com/documents/connected_workplace.pdf"
+          "https://netstorage.ringcentral.com/documents/connected_workplace.pdf",
+          "https://clickup.com/blog/productivity-templates/"
         ]
       },
       "first_seen_aedt": "2026-12-15T17:17:45+11:00",
-      "observation_count": 1,
+      "observation_count": 2,
       "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-15T17:17:45+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-22T05:43:07+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
