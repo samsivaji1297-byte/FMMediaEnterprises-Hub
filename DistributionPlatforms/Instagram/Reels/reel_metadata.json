@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-22T09:38:23.884426+00:00",
+  "generated_at_utc": "2026-12-22T22:35:01.056343+00:00",
   "product": "The Compression System",
-  "product_focus": "Shifting from passive planner collecting drafts to an execution-first shipper.",
+  "product_focus": "Contrasting three weeks of planning against shipping a live product in 90 minutes.",
   "theme": "compression",
-  "design_id": "studio_blueprint",
-  "cta_mode": "bio",
-  "angle_id": "comp_planner_to_shipper",
-  "hook_style": "identity_shift",
+  "design_id": "sprint_receipt",
+  "cta_mode": "comment_fm",
+  "angle_id": "comp_weeks_vs_ninety",
+  "hook_style": "time_cost_contrast",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 18.7,
-  "duration": 18.7,
+  "duration_sec": 19.4,
+  "duration": 19.4,
   "fps": 30,
   "script": {
-    "hookText": "Stop waiting, start shipping with a 30-day plan.",
-    "lockInText": "Planners hoard drafts, shippers chase real checkout alerts every day.",
-    "point1": "Lock your 30-day tracker and run one sprint.",
-    "point2": "Turn notes into a simple, paid guide.",
-    "point3": "Publish today, let buyers fuel momentum.",
-    "takeawayText": "Save these steps and send this to anyone still stuck in planning mode.",
-    "footerLabel": "Link in bio for The Compression System."
+    "hookText": "Three weeks of planning vs ninety minutes of shipping.",
+    "lockInText": "Most builders burn a month tweaking ideas that should've shipped tonight.",
+    "point1": "Pick one painful problem people already pay to fix.",
+    "point2": "Compress the solution into a clean three-step digital guide.",
+    "point3": "Publish a live checkout link before midnight hits.",
+    "takeawayText": "Send this to someone stuck planning: ship in 90 minutes, polish later.",
+    "footerLabel": "Comment FM for The Compression System."
   }
 }
