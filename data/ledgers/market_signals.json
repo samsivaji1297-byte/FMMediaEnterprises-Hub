@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-22T05:43:07+11:00",
+  "updated_at_aedt": "2026-12-23T03:32:18+11:00",
   "total_signals": 6,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -97,65 +97,48 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-19T02:39:10+11:00",
+      "last_verified_aedt": "2026-12-23T03:32:18+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
-      "web_result_count": 5,
-      "forum_result_count": 5,
-      "marketplace_proof_count": 5,
+      "web_result_count": 0,
+      "forum_result_count": 0,
+      "marketplace_proof_count": 0,
       "observed_prices": [],
       "pricing_epistemic_tier": "ESTIMATE",
-      "signal_strength": 6.0,
-      "signal_epistemic_tier": "ESTIMATE",
+      "signal_strength": 2.5,
+      "signal_epistemic_tier": "AI_HYPOTHESIS",
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of public failure and shame",
-          "Uncertainty about market viability",
-          "Overwhelm from complex launch steps"
+          "Friction and decision paralysis around fear of failure business launch 2026"
         ],
         "exact_buyer_language": [
-          "fear of failure",
-          "overcome the fear of failure",
-          "frozen before they begin"
+          "fear of failure business launch 2026"
         ],
         "competitor_flaws_and_gaps": [
-          "Lack of actionable, step‑by‑step frameworks",
-          "No personalized coaching or real‑time feedback"
+          "Existing tools add complexity instead of a 1-step operational protocol."
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 199.0,
-          "rationale": "Digital launch‑prep tools typically range $99‑$299; $199 anchors value while remaining accessible."
+          "suggested_anchor_aud": 29.0,
+          "rationale": "Baseline micro-product anchor (no live price tag extracted)"
         },
         "suggested_angles": [
-          "AI‑powered Fear‑Management Blueprint",
-          "Interactive Launch Readiness Simulator"
+          "Fear Of Failure Business Launch 2026 Interactive Diagnostic",
+          "Fear Of Failure Business Launch 2026 Execution Protocol"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
-        "extractor_provider": "groq"
+        "extractor_provider": "deterministic_fallback"
       },
       "sample_sources": {
-        "web": [
-          "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026",
-          "https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911",
-          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business"
-        ],
-        "reddit": [
-          "/go/v1/AWdbkUG1VckaayVTlAHn0g1AGERE4ALoPEkgSo9UgIk8CpcbKQw3Xbq9Y-UCma-R0PEjJyTxhjNyx8TKtRPUYp0ONzunUTkFE4cWt_OfuxJKJ8GPbMWQazTjkFr4w1t8xgEJwVRGOmDRfI12o_TnhceDH7hzYB7vu_E8LzINB-SqWggge6yjMvspt1VoSC0IyR7c-vcE6ZgUXPtjltTkTJkv7epJxqjF-2FeUsCS_hEkmb3cj9CC0T1YWYPOcwcBiN0llm4eOsTXaMyo4W2iGuSKlvTsazxQOjYxBQ",
-          "/go/v1/AWdbkUG1VckaayVTlAHn0g1AGERE4ALoPEkgSo9UgWjYhOaIq2lT1rCzeTwuT5XZ09Xuuoyo97Tpzj9kxP6AQgqYb9XNyX2-G3bYClySdNv5FZ4ZUyCOufy8XpgTjVPw9RQpvWwu0mB-XNWakvD6lEgoGshXdEcqIOlBrwvwlMVWwXvqcODmU5ax582BgNgXJZR-YiZzOlHBVswf6ucLiWMlvXTwzh4MpT9IDf3g7rHfPhIRORoBCLsMH8x3qWJtamfPyvKyqG2Ll1OV3O2vHuLCjpzXDQ",
-          "/go/v1/AWdbkUG1VckaayVTlAHn0g1AGERE4ALoPEkgSo9UgtOWL-B7vym_btBmg1RY30SG74zBfjpOq8pdm73IcyHXrybCMtskwk_Mu-RHD08t0oJWG-x9qebxfgFZn3WPt7N3jku762LvWelAPDeTP4q_grd1tkzy6g3D1iTZQy6CTCa7poOLdnzRSpgVaO7XKGTiV2LdYfvJ2Btbsl88j67LdO8hj1oEpZ3GKb7sqLCX31tCKuRjUwP2uFyt8lnL1CxLOGWeblD1CKbbjQP9sh83ltleAd4oWzqR3gv3oaAE"
-        ],
-        "marketplace": [
-          "https://www.gemconsortium.org/file/open?fileId=51858",
-          "https://www.gemconsortium.org/file/open?fileId=51885",
-          "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf"
-        ]
+        "web": [],
+        "reddit": [],
+        "marketplace": []
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 5,
-      "momentum_delta": 0.0,
+      "observation_count": 6,
+      "momentum_delta": -3.5,
       "history": [
         {
           "timestamp_aedt": "2026-12-13T13:21:39+11:00",
@@ -186,71 +169,73 @@
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-23T03:32:18+11:00",
+          "signal_strength": 2.5,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 0
         }
       ]
     },
     "fear-of-failure-starting-side-business": {
       "slug": "fear-of-failure-starting-side-business",
       "topic": "fear of failure starting side business",
-      "last_verified_aedt": "2026-12-22T05:43:03+11:00",
+      "last_verified_aedt": "2026-12-23T03:31:41+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
-      "forum_result_count": 5,
+      "forum_result_count": 0,
       "marketplace_proof_count": 5,
       "observed_prices": [],
       "pricing_epistemic_tier": "ESTIMATE",
-      "signal_strength": 6.0,
+      "signal_strength": 4.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure deters action",
-          "Overwhelm from lack of clear steps",
-          "Uncertainty about success prospects"
+          "Fear of failure stalling launch",
+          "Anxiety over meeting big goals",
+          "Limited resources and market uncertainty"
         ],
         "exact_buyer_language": [
-          "Starting anything new is innately scary",
           "fear of failure",
-          "overwhelmed with the idea of starting an online business"
+          "anxiety and stress",
+          "break it down into smaller, realistic"
         ],
         "competitor_flaws_and_gaps": [
-          "No personalized mentorship or coaching",
-          "Lack of integrated risk‑mitigation framework"
+          "Templates lack step-by-step launch guidance",
+          "No integrated progress tracking"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
           "suggested_anchor_aud": 49.0,
-          "rationale": "Typical digital side‑hustle tools range $30‑$99; $49 balances affordability with perceived value."
+          "rationale": "Typical price for digital side-hustle templates ranges $30-$70; $49 aligns with mid-range and perceived value"
         },
         "suggested_angles": [
-          "Fear‑Resilience Blueprint: guided workbook + video series to build confidence and mitigate failure risk",
-          "Side Hustle Launch Planner: interactive Notion template with risk assessment, milestone tracker, and community integration"
+          "Interactive side-hustle launch planner with AI prompts",
+          "Community-driven accountability platform with progress dashboards"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "https://www.entrepreneur.com/starting-a-business/8-tips-for-overcoming-the-anxiety-and-stress-of-starting/374102",
-          "https://blog.hubspot.com/sales/fear-of-failure",
-          "https://www.entrepreneur.com/starting-a-business/how-to-conquer-your-fear-of-starting-a-business/302154"
+          "/go/v1/AQUIht-tGMj5ayqlxAHqKNLYVQ-R-CuyPISostnVgeET_BRoXfYzj_RPeU8KW1T6c0TKi4uHp2mqW2M5qgrfCpIRaDY-zijXwkv61_GsIfNDJOKNaj_nfUTOumaFk_VbhRD_SlGOkPjiM0JUxIQMJGSbnqDBNgbWcLplapcFmCTshoYu2bw0naYEO4viUBrMQnfNXCvLrg0hMlt3tvqbvhz8wSMjs14uC5Ya3yZGHHWfuOg8prxfnZH-m5KIA9yaHu7U24A6DrsZpTCs1-xRAFfDs3a76Qj4EbR7vx4GXoBpNgM",
+          "/go/v1/AQUIht-tGMj5ayqlxAHqKNLYVQ-R-CuyPISostnVgtMisqS3i8EbpLe9dn7R59JC_aWdXGx4yv0EcmnSh_cFYLTYPXNprbS5WLBDhfz22jpTG2qSm9h40LMxKugzLao-3Ara3sqPaKIuGsETyWXbLo1Z_JwbwcYEwhKHbDmKR5suhwStjCBZX6A2vfffnl2fVLKFG76XaAcsSkiwR2aLxpNd7knht8MpOLo-3DAMkbalf9sN",
+          "/go/v1/AQUIht-tGMj5ayqlxAHqKNLYVQ-R-CuyPISostnVg1huP13B6SxwRA896_jExtZjq9Rbl3CkODn3kRNdu51kWigdcf5xV4MwNFHeces3boF0dnh3_6P0aba5jvrP-1hBi2JuzJCHue_IzQqnqAL9S2n-Gy_zh77LTLqrWIuqhmsoiU5mPnMAvYI8z8xnTdwZ2f6QVrykdcM3C6pz51WCCkN3kB4OQ6w9Js4cDZSDxFD3ETP-iBUf8-NRPdwE"
         ],
-        "reddit": [
-          "https://www.reddit.com/r/Entrepreneur/comments/1crboa2/to_all_the_successful_entrepreneurs_how_did_you/",
-          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/",
-          "https://www.reddit.com/r/Entrepreneur/comments/3iyzsl/how_did_you_come_up_with_your_business/"
-        ],
+        "reddit": [],
         "marketplace": [
-          "/go/v1/AQVNIhVdpq3iaylzNAF4UbK4-quGjXyHFE1GffL2gUXM57CyUGVUrglbmRpJQUc553iY05tHBKhqTyOtG9VeZqePCKQXlDkzPpeiOPkkf4OAxSxyNvYbaWns8J8XxrO67uznCMfx1LwN2EUyOuFvHS3O9qVAuvj8VS6iyD5ICUvxY6rmqlVzPHvlM1yIyKilRcaniTwccr3KvaY5t_83AZsPxfNYIFyn_rGt0yKVngQ",
-          "/go/v1/AQVNIhVdpq3iaylzNAF4UbK4-quGjXyHFE1GffL2gujRXC77fZqIaZiTbma4MfNhA7Q895d0VoCMnaCXza_B6HlwvVtwgjWISnU5FCOKY8vbtHXoriXuAP6TZ0f7MzK3j7ritEgyXX49gPudTWs_WAZnkunMVwV9h87pXrv_w8GqwznccXGCaF4J9eo8vH7U-As",
-          "/go/v1/AQVNIhVdpq3iaylzNAF4UbK4-quGjXyHFE1GffL2g0zCJ3nBw6tzZRAYLkaUDQrDgofqE39PJ5pdJ2hnOE7O57YY5G2OF5H0zlGGfD38nFgtriRoqLojoLr7b_rQxLhNnCE4Lzjv9vTS-Md9Ll2Yy0lfWeufjCPPfovLarxIaE40o7LFTeot6C6OF9ytxARk5qJWZm1J1dCrJvDASEAA-tXYcSjqvJFWCgk"
+          "/go/v1/AYSgvZkdXOh1ayqlxAEOEcTqICP90pgH2L4QGV3ngZ2ZiXlSaP9hZCoV_PiwvMz6OC1lstCAMm-Z93ufDOHXIHypBri8VaKH0WqLfX3KYd9iJHhvZPECxqwaRYbL29HstKeovR4_4QVvWeSLHic1zi9Jl3SI-W0l_1eThrE0g2eQlhswmi-F54kVX8W-Y6lE9WwPrhjBTwKgCJLJD10kilSDYxHDc1KYlgI",
+          "/go/v1/AYSgvZkdXOh1ayqlxAEOEcTqICP90pgH2L4QGV3ngtJ-iG9Ei5Q3nDKeMbdyh4j3Zv3zhCUdieq5loeK-G7fjI4wPTfGCQTJCkYYlLHpyldI25qySZFQzzqGuBzcy-ZDwggWaQk3YxsJsX3TqYhnl75CehNaYUQITV1nPTAtAhAB038IneqDe840QporHK_nmAI",
+          "/go/v1/AYSgvZkdXOh1ayqlxAEOEcTqICP90pgH2L4QGV3nhfZ5OppxsH7u-CPec_l4ov_9jwNzmGiVIZ2zSIisIzxhUbmFYMUhlorqv1vmiAhiAxS1lOGangEbnLQK04brwnm0UPuPMMP1dcPPTklBh9jKaCK_XZXfibj_zCgUAc9gbV5tGbZhPkBvMPvf_UCMg35ux44mlyyjnuiqAVxIHGuiuxRnfv3-dkaJ7e8b9vGeHw0"
         ]
       },
       "first_seen_aedt": "2026-12-14T11:39:20+11:00",
-      "observation_count": 4,
-      "momentum_delta": 0.0,
+      "observation_count": 5,
+      "momentum_delta": -2.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-14T11:39:20+11:00",
@@ -273,6 +258,12 @@
         {
           "timestamp_aedt": "2026-12-22T05:43:03+11:00",
           "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-23T03:31:41+11:00",
+          "signal_strength": 4.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
         }
