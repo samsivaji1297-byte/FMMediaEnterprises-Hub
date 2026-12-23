@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-22T22:35:01.056343+00:00",
-  "product": "The Compression System",
-  "product_focus": "Contrasting three weeks of planning against shipping a live product in 90 minutes.",
-  "theme": "compression",
+  "generated_at_utc": "2026-12-23T03:01:16.335456+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "product_focus": "Exposing chronic distraction and inbox checking as focus avoidance.",
+  "theme": "protocol",
   "design_id": "sprint_receipt",
   "cta_mode": "comment_fm",
-  "angle_id": "comp_weeks_vs_ninety",
-  "hook_style": "time_cost_contrast",
+  "angle_id": "proto_dodging_focus_truth",
+  "hook_style": "uncomfortable_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.4,
-  "duration": 19.4,
+  "duration_sec": 21.5,
+  "duration": 21.5,
   "fps": 30,
   "script": {
-    "hookText": "Three weeks of planning vs ninety minutes of shipping.",
-    "lockInText": "Most builders burn a month tweaking ideas that should've shipped tonight.",
-    "point1": "Pick one painful problem people already pay to fix.",
-    "point2": "Compress the solution into a clean three-step digital guide.",
-    "point3": "Publish a live checkout link before midnight hits.",
-    "takeawayText": "Send this to someone stuck planning: ship in 90 minutes, polish later.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "You\u2019re wasting hours scrolling instead of creating.",
+    "lockInText": "Every ping, every email, erases half your focus today.",
+    "point1": "Put your phone on airplane mode for 90 minutes.",
+    "point2": "Start each day with one clear, no-nonsense goal.",
+    "point3": "Log each 90-minute block, watch excuses disappear.",
+    "takeawayText": "Send this to the person who keeps dodging deadlines\u201430 days of focus proves real change.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
