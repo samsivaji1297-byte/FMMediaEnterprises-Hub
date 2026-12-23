@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T08:39:27.174600Z",
-  "raw_signal_count": 322,
+  "updated_at": "2026-12-23T08:31:53.443639Z",
+  "raw_signal_count": 329,
   "gsc_opportunities": [],
   "gsc_page_metrics": {
     "https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/deep-work-timer-tool/index.html": {
@@ -26,10 +26,10 @@
   },
   "utilities": [
     {
-      "slug": "review-self-improvement-system-diagnostic",
-      "title": "Review Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "review self improvement system",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for review self improvement system.",
+      "slug": "traditional-views-on-masculinity-diagnostic",
+      "title": "Traditional Views On Masculinity: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "traditional views on masculinity",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for traditional views on masculinity.",
       "archetype": "sovereignty_diagnostic",
       "bridge_offer": "compression",
       "formula_mode": "readiness_score",
@@ -79,13 +79,13 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'review self improvement system', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'traditional views on masculinity', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "how-much-does-gumroad-take-calculator",
-      "title": "How Much Does Gumroad Take: Revenue Calculator",
-      "target_query": "how much does gumroad take",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for how much does gumroad take.",
+      "slug": "you-create-digital-product-calculator",
+      "title": "You Create Digital Product: Revenue Calculator",
+      "target_query": "how do you create a digital product",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for how do you create a digital product.",
       "archetype": "revenue_calculator",
       "bridge_offer": "compression",
       "formula_mode": "revenue_projection",
@@ -135,231 +135,7 @@
           "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how much does gumroad take', spot your primary bottleneck, and generate a calibrated action protocol."
-    },
-    {
-      "slug": "wealth-building-techniques-by-robert-analyzer",
-      "title": "Wealth Building Techniques By Robert: Runway & Margin Analyzer",
-      "target_query": "wealth building techniques by robert kiyosaki",
-      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth building techniques by robert kiyosaki.",
-      "archetype": "financial_runway",
-      "bridge_offer": "sovereignty",
-      "formula_mode": "wealth_ratio",
-      "inputs": [
-        {
-          "id": "inp1",
-          "label": "Monthly Core Burn ($)",
-          "min": 500,
-          "max": 15000,
-          "default": 3200,
-          "unit": "$",
-          "weight": 1.0
-        },
-        {
-          "id": "inp2",
-          "label": "Liquid Reserve Buffer ($)",
-          "min": 500,
-          "max": 100000,
-          "default": 15000,
-          "unit": "$",
-          "weight": 1.0
-        },
-        {
-          "id": "inp3",
-          "label": "Monthly Savings / Surplus Rate (%)",
-          "min": 0,
-          "max": 80,
-          "default": 22,
-          "unit": "%",
-          "weight": 1.0
-        }
-      ],
-      "protocols": {
-        "low": [
-          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
-          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
-          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
-        ],
-        "mid": [
-          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
-          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
-          "Cap fixed lifestyle overhead while scaling independent income streams."
-        ],
-        "high": [
-          "Your runway gives you high strategic leverage\u2014deploy excess capital into cash-flowing assets.",
-          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
-          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building techniques by robert kiyosaki', spot your primary bottleneck, and generate a calibrated action protocol."
-    },
-    {
-      "slug": "context-switching-diagnostic",
-      "title": "Context Switching Efficiency Diagnostic",
-      "target_query": "impact of context switching",
-      "meta_description": "Measure how context switching drains your focus and learn precise steps to minimize its cost.",
-      "archetype": "execution_audit",
-      "direct_answer": "Each unnecessary context switch adds roughly 23 minutes of lost productive time per hour.",
-      "bridge_offer": "compression",
-      "protocols": {
-        "low": [
-          "Track all task switches for a single workday.",
-          "Count the number of switches and note their triggers.",
-          "Calculate total lost minutes (switches \u00d7 23)."
-        ],
-        "mid": [
-          "Group similar tasks into batches of at least 45 minutes.",
-          "Use a single\u2011task timer to enforce batch boundaries.",
-          "Eliminate non\u2011essential notifications during each batch."
-        ],
-        "high": [
-          "Implement a weekly theme to limit the variety of tasks.",
-          "Adopt the Compression System to automate low\u2011value task pipelines.",
-          "Review batch performance monthly and refine batch lengths."
-        ]
-      },
-      "formula_mode": "time_saved",
-      "inputs": [
-        {
-          "id": "inp1",
-          "label": "Weekly Hours Lost to Low-Leverage Tasks",
-          "min": 1,
-          "max": 40,
-          "default": 14,
-          "unit": "hrs",
-          "weight": 1.0
-        },
-        {
-          "id": "inp2",
-          "label": "Daily Context Switches / Distractions",
-          "min": 1,
-          "max": 30,
-          "default": 10,
-          "unit": "x",
-          "weight": 1.0
-        },
-        {
-          "id": "inp3",
-          "label": "Deep Work Blocks Completed / Week",
-          "min": 0,
-          "max": 14,
-          "default": 4,
-          "unit": "blocks",
-          "weight": 1.0
-        }
-      ]
-    },
-    {
-      "slug": "psychology-of-men-and-masculinity-diagnostic",
-      "title": "Psychology Of Men And Masculinity: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "psychology of men and masculinity",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for psychology of men and masculinity.",
-      "archetype": "sovereignty_diagnostic",
-      "bridge_offer": "compression",
-      "formula_mode": "readiness_score",
-      "inputs": [
-        {
-          "id": "inp1",
-          "label": "Self-Directed Standards vs External Validation (1-100)",
-          "min": 1,
-          "max": 100,
-          "default": 58,
-          "unit": "/100",
-          "weight": 1.25
-        },
-        {
-          "id": "inp2",
-          "label": "Impulse & Dopamine Control Under Stress (1-100)",
-          "min": 1,
-          "max": 100,
-          "default": 52,
-          "unit": "/100",
-          "weight": 1.15
-        },
-        {
-          "id": "inp3",
-          "label": "Daily Follow-Through Without Motivation (1-100)",
-          "min": 1,
-          "max": 100,
-          "default": 60,
-          "unit": "/100",
-          "weight": 1.2
-        }
-      ],
-      "protocols": {
-        "low": [
-          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
-          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
-          "Replace reactive scrolling with deliberate physical resets and written self-audits."
-        ],
-        "mid": [
-          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
-          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
-          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
-        ],
-        "high": [
-          "Your internal frame is locked in\u2014channel this stability into high-stakes creative or financial execution.",
-          "Codify your personal operating principles so decisions require zero emotional deliberation.",
-          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'psychology of men and masculinity', spot your primary bottleneck, and generate a calibrated action protocol."
-    },
-    {
-      "slug": "how-many-sales-calls-to-calculator",
-      "title": "How Many Sales Calls To: Revenue Calculator",
-      "target_query": "how many sales calls to make a sale",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for how many sales calls to make a sale.",
-      "archetype": "revenue_calculator",
-      "bridge_offer": "compression",
-      "formula_mode": "revenue_projection",
-      "inputs": [
-        {
-          "id": "inp1",
-          "label": "Offer Price Point ($)",
-          "min": 10,
-          "max": 500,
-          "default": 47,
-          "unit": "$",
-          "weight": 1.0
-        },
-        {
-          "id": "inp2",
-          "label": "Target Weekly Buyers",
-          "min": 1,
-          "max": 100,
-          "default": 12,
-          "unit": "sales",
-          "weight": 1.0
-        },
-        {
-          "id": "inp3",
-          "label": "Distribution Consistency (%)",
-          "min": 10,
-          "max": 100,
-          "default": 60,
-          "unit": "%",
-          "weight": 1.0
-        }
-      ],
-      "protocols": {
-        "low": [
-          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
-          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
-          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
-        ],
-        "mid": [
-          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
-          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
-          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
-        ],
-        "high": [
-          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
-          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
-          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
-        ]
-      },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how many sales calls to make a sale', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'how do you create a digital product', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
       "slug": "wealth-building-advice-analyzer",
@@ -418,28 +194,28 @@
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building advice', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "habit-bottleneck-analyzer",
-      "title": "Execution Bottleneck Analyzer",
-      "target_query": "how many sales calls to make a sale",
-      "meta_description": "Identify the habit or process bottleneck that limits your conversion rate and unlock higher sales throughput.",
+      "slug": "context-switch-bottleneck-audit",
+      "title": "Context Switching Bottleneck Audit",
+      "target_query": "context switching at work",
+      "meta_description": "Identify how frequent context switches are draining your productivity and how to fix them.",
       "archetype": "execution_audit",
-      "direct_answer": "On average, converting a prospect requires 5\u20137 qualified calls when bottlenecks are removed.",
+      "direct_answer": "Each context switch adds roughly 15\u201125 minutes of lost focus, so minimizing them can boost output by up to 30%.",
       "bridge_offer": "compression",
       "protocols": {
         "low": [
-          "Log each sales call outcome for one week.",
-          "Calculate conversion rate per call stage.",
-          "Spot the stage with the lowest success ratio."
+          "Log every task change for one day.",
+          "Count the number of switches.",
+          "Note the time lost per switch."
         ],
         "mid": [
-          "Create a script tweak for the weak stage.",
-          "Practice the new script in role\u2011play sessions.",
-          "Retest conversion rates for another week."
+          "Group similar tasks into dedicated batches.",
+          "Use a \u201cdo not disturb\u201d window for deep work.",
+          "Implement a single\u2011task checklist."
         ],
         "high": [
-          "Integrate a CRM automation that triggers follow\u2011ups after the weak stage.",
-          "Use the Compression System to script and batch outreach.",
-          "Scale calls by delegating prep work to a virtual assistant."
+          "Automate routine interruptions with scripts or tools.",
+          "Redesign workflows to eliminate unnecessary handoffs.",
+          "Hire a virtual assistant to filter inbound requests."
         ]
       },
       "formula_mode": "time_saved",
@@ -474,10 +250,10 @@
       ]
     },
     {
-      "slug": "professional-self-improvement-system-diagnostic",
-      "title": "Professional Self Improvement System: Self-Recognition & Sovereignty Diagnostic",
-      "target_query": "professional self improvement system",
-      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for professional self improvement system.",
+      "slug": "systems-thinking-requires-shift-in-diagnostic",
+      "title": "Systems Thinking Requires Shift In: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "systems thinking requires a shift in mindset",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for systems thinking requires a shift in mindset.",
       "archetype": "sovereignty_diagnostic",
       "bridge_offer": "compression",
       "formula_mode": "readiness_score",
@@ -527,13 +303,13 @@
           "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'professional self improvement system', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'systems thinking requires a shift in mindset', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "digital-production-system-calculator",
-      "title": "Digital Production System: Revenue Calculator",
-      "target_query": "digital production system",
-      "meta_description": "Interactive revenue calculator and dynamic action protocol for digital production system.",
+      "slug": "aca-digital-product-verification-system-calculator",
+      "title": "Aca Digital Product Verification System: Revenue Calculator",
+      "target_query": "aca digital product verification system",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for aca digital product verification system.",
       "archetype": "revenue_calculator",
       "bridge_offer": "compression",
       "formula_mode": "revenue_projection",
@@ -583,13 +359,13 @@
           "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'digital production system', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'aca digital product verification system', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "chicago-community-wealth-building-initiative-analyzer",
-      "title": "Chicago Community Wealth Building Initiative: Runway & Margin Analyzer",
-      "target_query": "chicago community wealth building initiative",
-      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for chicago community wealth building initiative.",
+      "slug": "wealth-building-program-online-analyzer",
+      "title": "Wealth Building Program Online: Runway & Margin Analyzer",
+      "target_query": "wealth building program online",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth building program online.",
       "archetype": "financial_runway",
       "bridge_offer": "sovereignty",
       "formula_mode": "wealth_ratio",
@@ -639,15 +415,33 @@
           "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'chicago community wealth building initiative', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building program online', spot your primary bottleneck, and generate a calibrated action protocol."
     },
     {
-      "slug": "auditor-in-90-minutes-audit",
-      "title": "Auditor In 90 Minutes: Execution Bandwidth Audit",
-      "target_query": "auditor in 90 minutes",
-      "meta_description": "Interactive execution bandwidth audit and dynamic action protocol for auditor in 90 minutes.",
+      "slug": "focus-score-assessor",
+      "title": "Focus Score Assessor",
+      "target_query": "focus score calculation",
+      "meta_description": "Calculate a daily focus score based on work intervals, interruptions, and task completion.",
       "archetype": "execution_audit",
+      "direct_answer": "Your focus score is the product of deep\u2011work minutes divided by total interruptions, expressed as a percentage.",
       "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Track total minutes worked each day.",
+          "Count each interruption.",
+          "Divide minutes by interruptions to get a raw score."
+        ],
+        "mid": [
+          "Weight deep\u2011work minutes higher than shallow tasks.",
+          "Normalize the score to a 0\u2011100 scale.",
+          "Set a baseline target of 70+."
+        ],
+        "high": [
+          "Integrate the assessor with a time\u2011tracking app.",
+          "Create weekly trend reports.",
+          "Adjust work habits until the score consistently exceeds 85."
+        ]
+      },
       "formula_mode": "time_saved",
       "inputs": [
         {
@@ -677,25 +471,231 @@
           "unit": "blocks",
           "weight": 1.0
         }
+      ]
+    },
+    {
+      "slug": "pdf-migration-management-sovereignty-diagnostic",
+      "title": "Pdf Migration Management Sovereignty: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "pdf migration management sovereignty",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for pdf migration management sovereignty.",
+      "archetype": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
       ],
       "protocols": {
         "low": [
-          "Eliminate non-essential notifications and batch communications into two 20-minute windows daily.",
-          "Protect one uninterrupted 90-minute execution block every morning before opening feeds.",
-          "Cut or automate the single repetitive task consuming the most weekly hours."
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
         ],
         "mid": [
-          "Standardize your top recurring workflow into a repeatable checklist or script to remove friction.",
-          "Stack deep-work blocks on your highest-energy days and push admin to low-energy hours.",
-          "Measure output by shipped assets per week rather than hours spent at the screen."
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
         ],
         "high": [
-          "Your execution cadence is tight\u2014delegate or script remaining maintenance steps to free 10+ hrs/wk.",
-          "Compress multi-week projects into single-sprint launches using repeatable templates.",
-          "Protect your recovered bandwidth strictly for high-leverage strategic moves."
+          "Your internal frame is locked in\u2014channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
         ]
       },
-      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'auditor in 90 minutes', spot your primary bottleneck, and generate a calibrated action protocol."
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'pdf migration management sovereignty', spot your primary bottleneck, and generate a calibrated action protocol."
+    },
+    {
+      "slug": "starting-solo-business-calculator",
+      "title": "Starting Solo Business: Revenue Calculator",
+      "target_query": "starting a solo business",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for starting a solo business.",
+      "archetype": "revenue_calculator",
+      "bridge_offer": "compression",
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'starting a solo business', spot your primary bottleneck, and generate a calibrated action protocol."
+    },
+    {
+      "slug": "wealth-building-uk-analyzer",
+      "title": "Wealth Building Uk: Runway & Margin Analyzer",
+      "target_query": "wealth building uk",
+      "meta_description": "Interactive runway & margin analyzer and dynamic action protocol for wealth building uk.",
+      "archetype": "financial_runway",
+      "bridge_offer": "sovereignty",
+      "formula_mode": "wealth_ratio",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Monthly Core Burn ($)",
+          "min": 500,
+          "max": 15000,
+          "default": 3200,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Liquid Reserve Buffer ($)",
+          "min": 500,
+          "max": 100000,
+          "default": 15000,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Monthly Savings / Surplus Rate (%)",
+          "min": 0,
+          "max": 80,
+          "default": 22,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Audit recurring subscriptions and low-ROI spending within 24 hours to cut monthly burn by 15%.",
+          "Build an immediate 3-month liquid floor before taking on volatile risks or lifestyle upgrades.",
+          "Ring-fence a fixed percentage of every incoming dollar into an untouched reserve account."
+        ],
+        "mid": [
+          "Push your liquid buffer past 6 months of core expenses to eliminate defensive decision-making.",
+          "Separate operating cash from compounding capital so surplus automatically builds asymmetric upside.",
+          "Cap fixed lifestyle overhead while scaling independent income streams."
+        ],
+        "high": [
+          "Your runway gives you high strategic leverage\u2014deploy excess capital into cash-flowing assets.",
+          "Shift focus from defensive budgeting to asymmetric skill and ownership bets.",
+          "Review asset allocation quarterly to prevent idle cash drag while preserving your core floor."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building uk', spot your primary bottleneck, and generate a calibrated action protocol."
+    },
+    {
+      "slug": "time-block-planner",
+      "title": "Strategic Time\u2011Block Planner",
+      "target_query": "deep work time blocking",
+      "meta_description": "Plan daily 90\u2011minute deep\u2011work blocks aligned with your highest\u2011impact goals.",
+      "archetype": "execution_audit",
+      "direct_answer": "Schedule three 90\u2011minute blocks each day around your peak energy windows for maximum output.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Identify your personal energy peaks.",
+          "Reserve three 90\u2011minute slots on your calendar.",
+          "Assign one high\u2011impact task per slot."
+        ],
+        "mid": [
+          "Add buffer periods for transition.",
+          "Use a timer and a distraction\u2011blocking app.",
+          "Review completed blocks each evening."
+        ],
+        "high": [
+          "Layer blocks with weekly theme focus.",
+          "Delegate low\u2011value tasks to free more block time.",
+          "Iterate the schedule based on performance analytics."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ]
     }
   ]
 }
