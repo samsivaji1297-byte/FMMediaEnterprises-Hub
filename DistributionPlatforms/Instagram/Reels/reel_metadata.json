@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-23T10:56:49.913285+00:00",
+  "generated_at_utc": "2026-12-23T18:16:00.900994+00:00",
   "product": "The Compression System",
-  "product_focus": "Turning weeks of over-researching into one focused 90-minute product sprint.",
+  "product_focus": "Shifting from passive planner collecting drafts to an execution-first shipper.",
   "theme": "compression",
   "design_id": "sprint_receipt",
-  "cta_mode": "bio",
-  "angle_id": "comp_overresearch_sprint",
-  "hook_style": "bottleneck_callout",
+  "cta_mode": "comment_fm",
+  "angle_id": "comp_planner_to_shipper",
+  "hook_style": "identity_shift",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 20.53,
-  "duration": 20.53,
+  "duration_sec": 19.53,
+  "duration": 19.53,
   "fps": 30,
   "script": {
-    "hookText": "Why three weeks of research stalls your launch.",
-    "lockInText": "Over-researching feels productive, yet it keeps your offer stuck in drafts.",
-    "point1": "Pick one core problem and sprint on a 90-minute build.",
-    "point2": "Map the fix into three straight steps, ditch endless tweaks.",
-    "point3": "Package simply and post a live checkout link tonight.",
-    "takeawayText": "Send this to a teammate stuck in drafts: 90 minutes beats endless perfection.",
-    "footerLabel": "Link in bio for The Compression System."
+    "hookText": "Stop waiting for ideas. Start shipping like a pro.",
+    "lockInText": "Planners hoard drafts; shippers launch products that sell every day.",
+    "point1": "Lock a 30-day launch tracker and stick to it.",
+    "point2": "Convert raw notes into a repeatable launch playbook.",
+    "point3": "Publish a teaser now so buyers can\u2019t wait.",
+    "takeawayText": "Don't just plan; ship. Share with a friend who still drafts.",
+    "footerLabel": "Comment FM for The Compression System."
   }
 }
