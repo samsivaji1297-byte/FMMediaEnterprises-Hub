@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-24T03:22:57+11:00",
-  "total_signals": 7,
+  "updated_at_aedt": "2026-12-25T03:13:00+11:00",
+  "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
       "topic": "income control side hustle friction",
-      "last_verified_aedt": "2026-12-21T02:07:20+11:00",
+      "last_verified_aedt": "2026-12-25T03:12:54+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -19,39 +19,39 @@
       "signal_strength": 6.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
-        "core_human_desire": "CONTROL_AGENCY",
+        "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Upfront inventory or equipment costs before market validation",
-          "Complex tax tracking and hidden expense bleed",
-          "Side‑hustle budgeting traps that erode net income"
+          "Financial insecurity from juggling multiple income streams",
+          "Uncertainty about tax obligations and cash flow",
+          "Time wasted reconciling inconsistent payment schedules"
         ],
         "exact_buyer_language": [
-          "psychological friction",
-          "creates friction before spending",
-          "low taxable income"
+          "financial insecurity",
+          "side hustle income matters",
+          "juggling multiple income streams"
         ],
         "competitor_flaws_and_gaps": [
-          "Budget apps don’t validate ideas before you spend money",
-          "Tax tools aren’t integrated with real‑time side‑hustle cashflow"
+          "Existing tools lack real‑time tax estimation and quarterly payment reminders",
+          "They do not provide a unified view of multiple side‑hustle cash flows"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "A modest one‑time price removes entry barrier while covering development of validation & tax‑automation features."
+          "suggested_anchor_aud": 55.0,
+          "rationale": "Typical side‑hustle trackers range from $30–$70 USD; $55 AUD aligns with mid‑tier pricing while offering advanced features."
         },
         "suggested_angles": [
-          "Zero‑cost side‑hustle validator that lets users prototype, track spend, and see break‑even in minutes",
-          "All‑in‑one gig‑income dashboard that auto‑allocates tax reserves (30%) and flags hidden costs"
+          "AI‑powered multi‑hustle dashboard with automated tax estimation, cash‑flow forecasting, and quarterly payment alerts",
+          "Subscription coaching platform that pairs side‑hustlers with financial planners for personalized budgeting and growth strategy"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/ASCHvRWcipj4ayfvFAEcYggF916nfUDuGd8ZIJzWgEIZwVhZFhN9HNVBrch6mzrFfXUb_zRiA1s3JCGp_et_ZSqC46fG_HpZ5RpWJl72jMSkQWSA0LvaxDlXtbjASUo7xbtEbAFfi4bZfJe_Ufa1ubuCCeiHCaGfRXu5OwXZYPTz89bT4btnSYvirsSdIWeeKSx8TPKgr130I9BiJJ-ap2EFu7FyH3ZrJasD",
-          "/go/v1/ASCHvRWcipj4ayfvFAEcYggF916nfUDuGd8ZIJzWgVC7jJ897vAffTw1u5V2dHw98jSsPXGOyiZsT23sLF33VXxRjlqLktjJgSyTD72uQjUia6tNECqCYKT-rvK2oz5ZWwYP7yf2zwBtph5gUH2nCWxg9gKa4VlZLf5fq-GNzCXiqPE0yegLtKl8dD4Vl1nJxnE5vy_qbn_8kYY2NGwD0HcuH-T1aaxZ9n4Z5fYIgKAv3ZqB0Qw",
-          "/go/v1/ASCHvRWcipj4ayfvFAEcYggF916nfUDuGd8ZIJzWgmBBq7rbV4Sid359SI1VWnoZY57BhdeYya9aU6KyjeRtIDxYoWKkT1MvB3aPHP0soYXSSTg2Sx-WmuXhtQyJDl8Z6VKVm4eys_uzgurun_Cfq0EWPJO38d2h5S4Cr0QJYJDKMFzK2eTEktoHuQG-PYfRHa6RcTXzDDbEKnjX-sK2PDxnMN0D"
+          "https://link.springer.com/article/10.1007/s10869-025-10046-3",
+          "https://www.sofi.com/learn/content/why-side-hustles-are-bad/",
+          "https://sloanreview.mit.edu/article/how-to-manage-an-employee-who-has-a-side-hustle/"
         ],
         "reddit": [
           "https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/",
@@ -59,13 +59,13 @@
           "https://www.reddit.com/r/debtfree/comments/1caxrgu/25m_im_in_alot_of_debt_please_help_me/"
         ],
         "marketplace": [
-          "https://en.wikipedia.org/wiki/East_Potomac_Park_Golf_Course",
-          "https://learn.microsoft.com/en-us/dotnet/communitytoolkit/maui/",
-          "https://learn.microsoft.com/en-us/surface/surface-it-toolkit"
+          "https://pattybun.gumroad.com/l/tdmuz",
+          "https://sheetpro.gumroad.com/l/side-hustle-income-tracker",
+          "https://hustlesheet.gumroad.com/l/side-hustle-tracker"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:33+11:00",
-      "observation_count": 4,
+      "observation_count": 5,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -88,6 +88,12 @@
         },
         {
           "timestamp_aedt": "2026-12-21T02:07:20+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-25T03:12:54+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
@@ -594,6 +600,77 @@
       "history": [
         {
           "timestamp_aedt": "2026-12-24T03:22:52+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        }
+      ]
+    },
+    "income-control-vs-effort-disconnect": {
+      "slug": "income-control-vs-effort-disconnect",
+      "topic": "income control vs effort disconnect",
+      "last_verified_aedt": "2026-12-25T03:13:00+11:00",
+      "autocomplete_count": 0,
+      "autocomplete_queries": [],
+      "web_result_count": 5,
+      "forum_result_count": 5,
+      "marketplace_proof_count": 5,
+      "observed_prices": [],
+      "pricing_epistemic_tier": "ESTIMATE",
+      "signal_strength": 6.0,
+      "signal_epistemic_tier": "ESTIMATE",
+      "buyer_intelligence": {
+        "core_human_desire": "CONTROL_AGENCY",
+        "buyer_pain_triggers": [
+          "Income not under personal control",
+          "High effort not translating to higher reward",
+          "Financial burden due to rising living costs"
+        ],
+        "exact_buyer_language": [
+          "income based repayment",
+          "rising expenses of housing, healthcare, and education",
+          "disconnect between universities and corporations"
+        ],
+        "competitor_flaws_and_gaps": [
+          "No automatic bank account sync",
+          "Lacks predictive budgeting and forecasting"
+        ],
+        "price_band": {
+          "min_observed": null,
+          "max_observed": null,
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Mid‑range price for a digital finance tool that offers advanced features beyond basic templates, positioned to attract users seeking more control and insight."
+        },
+        "suggested_angles": [
+          "AI‑powered income tracker with bank integration and effort‑to‑reward analysis dashboard",
+          "Subscription‑based financial health platform offering real‑time budgeting, forecasting, and personalized insights"
+        ],
+        "epistemic_tier": "AI_HYPOTHESIS",
+        "extractor_provider": "groq"
+      },
+      "sample_sources": {
+        "web": [
+          "https://en.wikipedia.org/wiki/Principal–agent_problem",
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536",
+          "https://onlinelibrary.wiley.com/doi/10.1111/psyp.14451"
+        ],
+        "reddit": [
+          "https://www.reddit.com/r/careerguidance/comments/16mxn5j/what_makes_you_consider_a_startup_over_a_high/",
+          "https://www.reddit.com/r/MillennialWoes/",
+          "https://www.reddit.com/r/Brokeonomics/"
+        ],
+        "marketplace": [
+          "/go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckngADSCacpAZUS5LO_RX2k6cFhYW6oHpWoSxgvkm1RNeHyB9ZZAUszj6TmOK_u38JfiCRJ12s8hkrAF7gbZ6n3TYuwKX8dNy5A_zBDSfxTG_Qr2f1XeX6Him-fZMmZwkGS63MwomXfaAwn7jge4Wek2VammCsuGmDd3VKgV-9NxqS9qP0IaK0N",
+          "/go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckngU2offvdLThDOMJzK1RF4jqpyzUfy9tD7hGX3rOsd9GG16bJKgkTvB4jeQDTofnJ2s_FVnDNsnvpA_gxVYDnxXcDF0LaD0iBYpCuKUJ6vlGB8KsiWLIxb6ys0fnik3K4_nMYBISAbgXw5UnTjTWfRwTKPrjC5dw1EPEtUiNFophd_6jCnfC6weded3sFbUIF",
+          "/go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckng7hwgoj56Jmp9xpz0KhfSZbsjkqYCJaY8Xy4ilyo1_dpbzEWM23nvjB8FdNRWB6Bqul1R4lFENR68A5Z8KDwzj4lyQFoDe3l70g1aT4qQTEWY9y3LHhwOAgzZk7txGUmF_3lSz_sQ3dlWQ29hY8Al3gplMQxQEjSQaVCm0hpzJjq8jWh2xOw6lIIpsjrHqZlXnUA"
+        ]
+      },
+      "first_seen_aedt": "2026-12-25T03:13:00+11:00",
+      "observation_count": 1,
+      "momentum_delta": 0.0,
+      "history": [
+        {
+          "timestamp_aedt": "2026-12-25T03:13:00+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5

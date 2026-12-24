@@ -1,83 +1,83 @@
-# SEO & Market Intelligence Signal: fear of failure business launch 2026
-**Generated:** 2026-12-24 03:22:57 AEDT (16:22:57 UTC)
+# SEO & Market Intelligence Signal: income control vs effort disconnect
+**Generated:** 2026-12-25 03:13:00 AEDT (16:13:00 UTC)
 **Engine:** Project Sovereign Live-Query Collector (Web + Autocomplete + Reddit Pain + Marketplace)
-**Core Human Desire:** PAIN_ESCAPE
-**Signal Strength:** 6.0/10 (Obs #7, Delta +3.50)
+**Core Human Desire:** CONTROL_AGENCY
+**Signal Strength:** 6.0/10 (Obs #1, Delta +0.00)
 ---
 
 ## 0. Structured Buyer Intelligence (Schema-on-Read)
-- **Pain Triggers:** Fear of failure deters launch; Shame over potential failure; Overwhelm and burnout anxiety
-- **Exact Buyer Language:** fear of failure; start something in 2026; delay a startup
-- **Competitor Gaps:** Lack of actionable, personalized guidance; No real-time support or coaching
+- **Pain Triggers:** Income not under personal control; High effort not translating to higher reward; Financial burden due to rising living costs
+- **Exact Buyer Language:** income based repayment; rising expenses of housing, healthcare, and education; disconnect between universities and corporations
+- **Competitor Gaps:** No automatic bank account sync; Lacks predictive budgeting and forecasting
 - **Observed Prices:** None extracted | **Anchor:** $49.0 AUD
 
 ## 1. Web SERP Articles & Insights
 
-### 1. Fear of Failure in Entrepreneurship: An Executive Strategy ...
-- **URL:** https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026
-- **Snippet:** Overcome the fear of failure in entrepreneurship with a 2026 executive strategy. Learn to reframe anxiety and leverage proven systems for a secure transition.
+### 1. Principal–agent problem - Wikipedia
+- **URL:** https://en.wikipedia.org/wiki/Principal–agent_problem
+- **Snippet:** By removing some exogenous sources of randomness in the agent's income, a greater proportion of the fluctuation in the agent's income falls under their control, increasing their ability to bear risk.
 
-### 2. The Real Reason Entrepreneurs Fear Failure—and How to Let It Go
-- **URL:** https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911
-- **Snippet:** Jun 7, 2026 · Founders are eager to share their startup success stories, but few want to talk about their failures. Many entrepreneurs feel shame if the company they built is forced to shut down or doesn’t...
+### 2. Does effort increase or decrease reward valuation ...
+- **URL:** https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536
+- **Snippet:** Feb 7, 2024 · This test was conducted in an attempt to integrate two research literatures with opposite findings: Effort justification occurs when high effort leads to high reward valuation, whereas effort discounting occurs when high effort leads to low reward valuation.
 
-### 3. Overcoming the Fear of Failure in Business - Marc D. Alexander
-- **URL:** https://marcdalexander.com/insights/overcoming-fear-of-failure-business
-- **Snippet:** Jul 29, 2026 · More people want to start something in 2026 than in years, and just as many are frozen before they begin. The economy feels foggy, the headlines are loud, and every dollar you would put at risk is a dollar you might not get back.
+### 3. Effort discounts reward‐based control allocation: A ...
+- **URL:** https://onlinelibrary.wiley.com/doi/10.1111/psyp.14451
+- **Snippet:** Oct 3, 2023 · Critically, the neural facilitation was discounted by effort expenditure during both the control-preparation and control-engagement stages instead of the cue-evaluation stage.
 
-### 4. Why Entrepreneurs Delay Starting Businesses: Fear of Failure ...
-- **URL:** https://www.careerandcompany.com/entrepreneurship/reasons-entrepreneurs-delay-starting-businesses
-- **Snippet:** May 7, 2026 · A staggering 60% of aspiring entrepreneurs cite fear of failure as their top reason for delaying a startup, far outweighing concerns about funding or market viability, according to Global Entrepreneurship Monitor. This struggle often paralyzes potential founders, preventing the crucial first step.
+### 4. Effort discounts reward‐based control allocation: A ...
+- **URL:** https://www.researchgate.net/publication/374457562_Effort_discounts_reward-based_control_allocation_A_neurodynamic_perspective
+- **Snippet:** Oct 3, 2023 · Overall, this study provides neurodynamic evidence that control allocation is determined by reward and effort via a cost–benefit analysis.
 
-### 5. How Do You Handle the Fear of Failure as a First-Time Fou...
-- **URL:** https://relaxstart.com/blog/how-do-you-handle-the-fear-of-failure-as-a-first-time-founder
-- **Snippet:** Aug 21, 2026 · Fear of failure is one of the most common challenges first-time founders face, yet very few talk about it openly. This post breaks down where that fear comes from, why it can actually work in your favor, and how to build the founder mindset that keeps you moving forward even when doubt creeps in. August 21, 2026
+### 5. A systematic review of effort discounting research in humans ...
+- **URL:** https://www.cambridge.org/core/journals/judgment-and-decision-making/article/systematic-review-of-effort-discounting-research-in-humans-current-knowledge-recommendations-and-future-directions/F2E2339CB6115F92558ED543012932F2
+- **Snippet:** Aug 26, 2025 · Many of these studies have adopted the term effort discounting and explored whether the mathematical functions used to describe changes in indifference points are a function of effort requirements.
 
 ---
 ## 2. Reddit Community Friction Signals
 
-### 1. r/smallbusiness on Reddit: Starting my business in 2026 - Worst possible time?
-- **URL:** /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgI0rOkK2q_3CjzSbE_qlLEzqspUXfIXiYlV3rPHswFVd6iaG8wktOXX2iE8tbYVLqBhSwQg0pZBBEzerlY7EMVCdjCIPcNLRVf2HWy_OafmNUg8ZndkU6FKcTPnY5JYOQkPfPWyPVtMzS1Dl5aNXUPdwck5jLx1XX8TbcV03CeQbUoQKjCF9k2xkNMvUsLxiW-hpNNo02WJ2BJ5mlOKrXUaEzZK9OXCk0G93T868v7-ge4zzY-vuetZgoHkuCw
-- **Snippet:** 
+### 1. What makes you consider a startup over a high paying ... - Reddit
+- **URL:** https://www.reddit.com/r/careerguidance/comments/16mxn5j/what_makes_you_consider_a_startup_over_a_high/
+- **Snippet:** A subreddit for those who want to end work, are curious about ending work, want to get the most out of a work-free life, want more information on anti-work ideas and want personal help with their own jobs/work-related struggles.
 
-### 2. r/Entrepreneur on Reddit: How do you overcome the fear of failure when thinking of starting a business?
-- **URL:** /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgVw04ZpGP-hrwDX37iPKfj8CvTwMSZ7JnnuBwCcdO8tdwEkxHWDcdWXiaoNnOhU3FRqurBPeTTubd9GOZ7S0RdJBa59LyGrqNAXVcbMwmSxNnHqI67yNfsRDE83VCxyFBvTEUPCa712WxsN5ZoioKdIqNKvUidnFM5p7xu5FZolCaqBwzLNbMq6rYG5X_UhoLTw9Ho_z3iqRsAbl20tHEQwlb5bEVe-3-EhHRlLlGn3UWGUQiga-BA
-- **Snippet:** 
+### 2. Millennial Woes - Reddit
+- **URL:** https://www.reddit.com/r/MillennialWoes/
+- **Snippet:** Because I am on income based repayment I don't even know if that will lower my monthly payment. And at this rate it would only let me pay it off a couple years before I get the 25 year loan forgiveness. I have asked if they could help with medical bills instead because that will help me now, but they think they know best. I have no clue what to do.
 
-### 3. r/smallbusiness on Reddit: What's stopping you from starting your own business?
-- **URL:** /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgi7n7Mf9zZfW-GwcSrKaFU8OVR7abpJBjUAe8ssVPSHWpPX8f947O8_8EtN-Ct75ngbAOghmWnJdExGBp3PxeIHXvtOBjj5FI8iP8WqjqsgT5IRtEdWCE4gf7mRelWis5VMT9PlkdHO_6CHZeUAEH0noY7OMMHyirV6q9AxbvxWSBnNPDbqKKdXQ8ytiAilkJA7nYpQx1CwZzDcvZrDZriBCNp4wXy7esbuHmF40d8TFO64wWTZxwMOLzLh1UAoO
-- **Snippet:** 
+### 3. Brokeonomics - Reddit
+- **URL:** https://www.reddit.com/r/Brokeonomics/
+- **Snippet:** The rising expenses of housing, healthcare, and education outpace the average income this generation earns, leading to increased financial burdens. This disparity forces many into less stable living situations and increases reliance on credit, further exacerbating their financial woes.
 
-### 4. r/startups - Fear of Launching (or more specifically, Fear of Being Overwhelmed/Burning Out)
-- **URL:** /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzg-0jdzE1BJZ_HI-butQ3RwAJmiqXgai4A8noZ3H2x04IGuPXVNh8QG7B3S2dy-tUA0ASNaLEtH6DwGw8dub4MczGs4b5q9F_nRTu3nzEQR6ZfkpOXrQ-eGxPjJS1u8x_aWoB8HDVSsT8AznaBYr04VBPqni9OWsls0SSYxGsZfO2thsewmv6gx8NZoF6ryNdMMM1TFltTjbCSeMJVBeBXx0Tq3dFy1nlYvVfq0EoJnsc-FUY8Ak
-- **Snippet:** 
+### 4. How Age of Money Actually Works (and why it's a "bad" metric)
+- **URL:** https://www.reddit.com/r/ynab/comments/192geem/how_age_of_money_actually_works_and_why_its_a_bad/
+- **Snippet:** What causes AOM to decrease is when your spending switches from a further income event to a more recent event. But once you reach the most recent income event and there is no new income, you get further away from that income event every time you spend money, so AOM will go up.
 
-### 5. r/Entrepreneurship on Reddit: How did you get out of your head about starting a business?
-- **URL:** /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzhKdRxAD9IjI0yEg2eEh6hsgwD0ix704n67xDL7YdKkfQXc_4XbIEupbql9K8lfMKASWeDlQTRBXUJr5zbOlvMdXN3UhccXkM_aciCX0dVKuYYSwLcPnN4Z2et_wBsaeOvkyKLzMtbvgfDLNh91YQeDHyz3NWka-wdmwC5h57eXEo5WQuLJYe4AHoIle9jF962huOOD3vQfFhLgFCmH_2eGxwRcFZ_9lIa5dSv-NBEyjouymC33fEJhW4zSwSBxLXygo
-- **Snippet:** 
+### 5. Do companies not train Entry Level Engineers : r ... - Reddit
+- **URL:** https://www.reddit.com/r/ElectricalEngineering/comments/1cdmzki/do_companies_not_train_entry_level_engineers/
+- **Snippet:** Also, there's a big disconnect between universities and corporations. Universities feel justified in charging an exorbitant amounts of money for engineering/tech programs because they're under the assumption the job market will take care of it.
 
 ---
 ## 3. Commercial & Marketplace Signals
 
-### 1. GEM 2025/2026 Global Report: From Uncertainty To Opportunity
-- **URL:** https://www.gemconsortium.org/file/open?fileId=51858
-- **Snippet:** Specifically, it examines whether individuals perceive starting a business in their country as easy, and whether they personally intend to launch a business within the next three years.
+### 1. Finance Tracker
+- **URL:** /go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckngADSCacpAZUS5LO_RX2k6cFhYW6oHpWoSxgvkm1RNeHyB9ZZAUszj6TmOK_u38JfiCRJ12s8hkrAF7gbZ6n3TYuwKX8dNy5A_zBDSfxTG_Qr2f1XeX6Him-fZMmZwkGS63MwomXfaAwn7jge4Wek2VammCsuGmDd3VKgV-9NxqS9qP0IaK0N
+- **Snippet:** Simplify your finances and take control of your money with Notion Finance Tracker.
 
-### 2. Harvard Business Review - Ideas and Advice for Leaders
-- **URL:** https://hbr.org/
-- **Snippet:** Find new ideas and classic advice on strategy, innovation and leadership, for global leaders from the world's best business and management experts.
+### 2. 💰 Money Matters Master - Take Control of Your Finances with Ease - Income & Expense Tracker
+- **URL:** /go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckngU2offvdLThDOMJzK1RF4jqpyzUfy9tD7hGX3rOsd9GG16bJKgkTvB4jeQDTofnJ2s_FVnDNsnvpA_gxVYDnxXcDF0LaD0iBYpCuKUJ6vlGB8KsiWLIxb6ys0fnik3K4_nMYBISAbgXw5UnTjTWfRwTKPrjC5dw1EPEtUiNFophd_6jCnfC6weded3sFbUIF
+- **Snippet:** Looking for a way to organize your income and expenses? Our Income & Expense Tracker | Notion Template is the perfect solution!
 
-### 3. The Deep Tech Index 2026 - cambridgeconsultants.com
-- **URL:** https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf
-- **Snippet:** This is the Deep Tech Index 2026, created by Cambridge Consultants, part of Capgemini, in collaboration with The Editorial Institute. It is a benchmark for the corporate mavericks determined to shape tomorrow.
+### 3. Complete Finance Tracker | Notion Template
+- **URL:** /go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckng7hwgoj56Jmp9xpz0KhfSZbsjkqYCJaY8Xy4ilyo1_dpbzEWM23nvjB8FdNRWB6Bqul1R4lFENR68A5Z8KDwzj4lyQFoDe3l70g1aT4qQTEWY9y3LHhwOAgzZk7txGUmF_3lSz_sQ3dlWQ29hY8Al3gplMQxQEjSQaVCm0hpzJjq8jWh2xOw6lIIpsjrHqZlXnUA
+- **Snippet:** Income and Expense Tracking: Effortlessly record your sources of income and track your expenses in a clean and intuitive interface.
 
-### 4. GLOBAL ENTREPRENEURSHIP MONITOR 2025/2026 United States Report
-- **URL:** https://www.gemconsortium.org/file/open?fileId=51885
-- **Snippet:** Dec 4, 2025 · business declined slightly. The majority of entrepreneurs and established business owners expected the current administration’s tariff policies to affect their businesses, with far more anticipating negative impacts (e.g., higher costs, supply disruptions) than benefits.
+### 4. Finance Tracker
+- **URL:** /go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckniU5AtIgx7XJF3PrMcQ4qHjw3RWjVYgszyKKeNmNB21OTEAc9_y9GulYtTjGc3eoq6vAWKFkoZLRgSoyXZskqypAmtDJUH2VHlEBo9DXnF3F_18QkRYggGyfFAWbkUR2Cl2UciF2ZXQIGBvz7uK9ixdqvvm27xZA-b0Z-0Zecpxqu72Ytx1AnSfEHCg
+- **Snippet:** This feature-packed (and fully customizable) Finance Tracker is the perfect solution for personal and solopreneur financial management.
 
-### 5. GEM Global Entrepreneurship Monitor
-- **URL:** https://www2.gemconsortium.org/reports/latest-global-report
-- **Snippet:** The GEM 2025/2026 Global Report finds that entrepreneurial activity remains strong across the globe — but structural weaknesses threaten long-term sustainability. Drawing on data the report shows that startup rates are at record levels in many regions.
+### 5. Income & Expense Tracker Notion Template - Pinkey Studio
+- **URL:** /go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckni_suh8vs9F3UXEo8xMmW2n_vr9at99s3wGas_stvxW9N9b_2i_5Aib2LC2OZwro8r-VJ5AK0Hbj7EMeT29DHmUeNcYkuA81_GMkcTNSfin5Ts7mgjk5Yd_Lka9g4vLkzQooHKRgBGlvm620L2Uki5dmRje8I3GT9GTdvFCVU_J0o0ys3vgscBv3xJdSGeRmo-Gmq4MOFQBfSNQI
+- **Snippet:** Take control of your finances with the Income & Expense Tracker Notion Template.
 
 ---
 ## Raw Intelligence Context
@@ -86,45 +86,45 @@
 (none)
 
 === GENERAL WEB CONTEXT ===
-Title: Fear of Failure in Entrepreneurship: An Executive Strategy ...
-URL: https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026
-Body: Overcome the fear of failure in entrepreneurship with a 2026 executive strategy. Learn to reframe anxiety and leverage proven systems for a secure transition.
+Title: Principal–agent problem - Wikipedia
+URL: https://en.wikipedia.org/wiki/Principal–agent_problem
+Body: By removing some exogenous sources of randomness in the agent's income, a greater proportion of the fluctuation in the agent's income falls under their control, increasing their ability to bear risk.
 
-Title: The Real Reason Entrepreneurs Fear Failure—and How to Let It Go
-URL: https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911
-Body: Jun 7, 2026 · Founders are eager to share their startup success stories, but few want to talk about their failures. Many entrepreneurs feel shame if the company they built is forced to shut down or doesn’t...
+Title: Does effort increase or decrease reward valuation ...
+URL: https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536
+Body: Feb 7, 2024 · This test was conducted in an attempt to integrate two research literatures with opposite findings: Effort justification occurs when high effort leads to high reward valuation, whereas effort discounting occurs when high effort leads to low reward valuation.
 
-Title: Overcoming the Fear of Failure in Business - Marc D. Alexander
-URL: https://marcdalexander.com/insights/overcoming-fear-of-failure-business
-Body: Jul 29, 2026 · More people want to start something in 2026 than in years, and just as many are frozen before they begin. The economy feels foggy, the headlines are loud, and every dollar you would put at risk is a dollar you might not get back.
+Title: Effort discounts reward‐based control allocation: A ...
+URL: https://onlinelibrary.wiley.com/doi/10.1111/psyp.14451
+Body: Oct 3, 2023 · Critically, the neural facilitation was discounted by effort expenditure during both the control-preparation and control-engagement stages instead of the cue-evaluation stage.
 
-Title: Why Entrepreneurs Delay Starting Businesses: Fear of Failure ...
-URL: https://www.careerandcompany.com/entrepreneurship/reasons-entrepreneurs-delay-starting-businesses
-Body: May 7, 2026 · A staggering 60% of aspiring entrepreneurs cite fear of failure as their top reason for delaying a startup, far outweighing concerns about funding or market viability, according to Global Entrepreneurship Monitor. This struggle often paralyzes potential founders, preventing the crucial first step.
+Title: Effort discounts reward‐based control allocation: A ...
+URL: https://www.researchgate.net/publication/374457562_Effort_discounts_reward-based_control_allocation_A_neurodynamic_perspective
+Body: Oct 3, 2023 · Overall, this study provides neurodynamic evidence that control allocation is determined by reward and effort via a cost–benefit analysis.
 
-Title: How Do You Handle the Fear of Failure as a First-Time Fou...
-URL: https://relaxstart.com/blog/how-do-you-handle-the-fear-of-failure-as-a-first-time-founder
-Body: Aug 21, 2026 · Fear of failure is one of the most common challenges first-time founders face, yet very few talk about it openly. This post breaks down where that fear comes from, why it can actually work in your favor, and how to build the founder mindset that keeps you moving forward even when doubt creeps in. August 21, 2026
+Title: A systematic review of effort discounting research in humans ...
+URL: https://www.cambridge.org/core/journals/judgment-and-decision-making/article/systematic-review-of-effort-discounting-research-in-humans-current-knowledge-recommendations-and-future-directions/F2E2339CB6115F92558ED543012932F2
+Body: Aug 26, 2025 · Many of these studies have adopted the term effort discounting and explored whether the mathematical functions used to describe changes in indifference points are a function of effort requirements.
 
 === REDDIT FRICTION CONTEXT ===
-Title: r/smallbusiness on Reddit: Starting my business in 2026 - Worst possible time?
-URL: /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgI0rOkK2q_3CjzSbE_qlLEzqspUXfIXiYlV3rPHswFVd6iaG8wktOXX2iE8tbYVLqBhSwQg0pZBBEzerlY7EMVCdjCIPcNLRVf2HWy_OafmNUg8ZndkU6FKcTPnY5JYOQkPfPWyPVtMzS1Dl5aNXUPdwck5jLx1XX8TbcV03CeQbUoQKjCF9k2xkNMvUsLxiW-hpNNo02WJ2BJ5mlOKrXUaEzZK9OXCk0G93T868v7-ge4zzY-vuetZgoHkuCw
-Body: 
+Title: What makes you consider a startup over a high paying ... - Reddit
+URL: https://www.reddit.com/r/careerguidance/comments/16mxn5j/what_makes_you_consider_a_startup_over_a_high/
+Body: A subreddit for those who want to end work, are curious about ending work, want to get the most out of a work-free life, want more information on anti-work ideas and want personal help with their own jobs/work-related struggles.
 
-Title: r/Entrepreneur on Reddit: How do you overcome the fear of failure when thinking of starting a business?
-URL: /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgVw04ZpGP-hrwDX37iPKfj8CvTwMSZ7JnnuBwCcdO8tdwEkxHWDcdWXiaoNnOhU3FRqurBPeTTubd9GOZ7S0RdJBa59LyGrqNAXVcbMwmSxNnHqI67yNfsRDE83VCxyFBvTEUPCa712WxsN5ZoioKdIqNKvUidnFM5p7xu5FZolCaqBwzLNbMq6rYG5X_UhoLTw9Ho_z3iqRsAbl20tHEQwlb5bEVe-3-EhHRlLlGn3UWGUQiga-BA
-Body: 
+Title: Millennial Woes - Reddit
+URL: https://www.reddit.com/r/MillennialWoes/
+Body: Because I am on income based repayment I don't even know if that will lower my monthly payment. And at this rate it would only let me pay it off a couple years before I get the 25 year loan forgiveness. I have asked if they could help with medical bills instead because that will help me now, but they think they know best. I have no clue what to do.
 
-Title: r/smallbusiness on Reddit: What's stopping you from starting your own business?
-URL: /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgi7n7Mf9zZfW-GwcSrKaFU8OVR7abpJBjUAe8ssVPSHWpPX8f947O8_8EtN-Ct75ngbAOghmWnJdExGBp3PxeIHXvtOBjj5FI8iP8WqjqsgT5IRtEdWCE4gf7mRelWis5VMT9PlkdHO_6CHZeUAEH0noY7OMMHyirV6q9AxbvxWSBnNPDbqKKdXQ8ytiAilkJA7nYpQx1CwZzDcvZrDZriBCNp4wXy7esbuHmF40d8TFO64wWTZxwMOLzLh1UAoO
-Body: 
+Title: Brokeonomics - Reddit
+URL: https://www.reddit.com/r/Brokeonomics/
+Body: The rising expenses of housing, healthcare, and education outpace the average income this generation earns, leading to increased financial burdens. This disparity forces many into less stable living situations and increases reliance on credit, further exacerbating their financial woes.
 
-Title: r/startups - Fear of Launching (or more specifically, Fear of Being Overwhelmed/Burning Out)
-URL: /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzg-0jdzE1BJZ_HI-butQ3RwAJmiqXgai4A8noZ3H2x04IGuPXVNh8QG7B3S2dy-tUA0ASNaLEtH6DwGw8dub4MczGs4b5q9F_nRTu3nzEQR6ZfkpOXrQ-eGxPjJS1u8x_aWoB8HDVSsT8AznaBYr04VBPqni9OWsls0SSYxGsZfO2thsewmv6gx8NZoF6ryNdMMM1TFltTjbCSeMJVBeBXx0Tq3dFy1nlYvVfq0EoJnsc-FUY8Ak
-Body: 
+Title: How Age of Money Actually Works (and why it's a "bad" metric)
+URL: https://www.reddit.com/r/ynab/comments/192geem/how_age_of_money_actually_works_and_why_its_a_bad/
+Body: What causes AOM to decrease is when your spending switches from a further income event to a more recent event. But once you reach the most recent income event and there is no new income, you get further away from that income event every time you spend money, so AOM will go up.
 
-Title: r/Entrepreneurship on Reddit: How did you get out of your head about starting a business?
-URL: /go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzhKdRxAD9IjI0yEg2eEh6hsgwD0ix704n67xDL7YdKkfQXc_4XbIEupbql9K8lfMKASWeDlQTRBXUJr5zbOlvMdXN3UhccXkM_aciCX0dVKuYYSwLcPnN4Z2et_wBsaeOvkyKLzMtbvgfDLNh91YQeDHyz3NWka-wdmwC5h57eXEo5WQuLJYe4AHoIle9jF962huOOD3vQfFhLgFCmH_2eGxwRcFZ_9lIa5dSv-NBEyjouymC33fEJhW4zSwSBxLXygo
-Body: 
+Title: Do companies not train Entry Level Engineers : r ... - Reddit
+URL: https://www.reddit.com/r/ElectricalEngineering/comments/1cdmzki/do_companies_not_train_entry_level_engineers/
+Body: Also, there's a big disconnect between universities and corporations. Universities feel justified in charging an exorbitant amounts of money for engineering/tech programs because they're under the assumption the job market will take care of it.
 
 ```
