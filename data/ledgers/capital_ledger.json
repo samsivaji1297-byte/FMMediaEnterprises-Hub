@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "timezone": "AEDT (UTC+11)",
-  "last_updated_aedt": "2026-12-24T07:58:12+11:00",
+  "last_updated_aedt": "2026-12-25T07:54:08+11:00",
   "reserve_target_pct": "30.00",
   "max_single_asset_concentration_pct": "50.00",
   "allocations": [],
@@ -167,12 +167,23 @@
     {
       "slug": "income-control-side-hustle-friction",
       "title": "Income Control Side Hustle Friction",
-      "category": "CONTROL_AGENCY",
-      "opportunity_score": "76.46",
-      "routing_recommendation": "AUTO_BUILD_UTILITY",
-      "projected_base_monthly_aud": "3800.00",
+      "category": "PAIN_ESCAPE",
+      "opportunity_score": "76.74",
+      "routing_recommendation": "HUMAN_REVIEW_PRODUCT",
+      "projected_base_monthly_aud": "5800.00",
       "deployable_headroom_aud": "0.00",
       "epistemic_tier": "AI_HYPOTHESIS",
+      "requires_human_approval": true
+    },
+    {
+      "slug": "context-switch-cost-analyzer",
+      "title": "Context Switching Cost Analyzer",
+      "category": "execution_audit",
+      "opportunity_score": "74.02",
+      "routing_recommendation": "AUTO_BUILD_UTILITY",
+      "projected_base_monthly_aud": "2400.00",
+      "deployable_headroom_aud": "0.00",
+      "epistemic_tier": "ESTIMATE",
       "requires_human_approval": true
     }
   ],
