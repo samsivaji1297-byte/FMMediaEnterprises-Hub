@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-24T11:00:42.368869+00:00",
-  "product": "The Compression System",
-  "product_focus": "Replacing bloated courses with a sharp 90-minute solution.",
-  "theme": "compression",
+  "generated_at_utc": "2026-12-24T18:02:44.822964+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "product_focus": "Contrasting six months of fragmented fake hustle against 30 logged days.",
+  "theme": "protocol",
   "design_id": "studio_blueprint",
   "cta_mode": "comment_fm",
-  "angle_id": "comp_course_myth",
-  "hook_style": "contrarian_truth",
+  "angle_id": "proto_fake_hustle_contrast",
+  "hook_style": "time_cost_contrast",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 21.21,
-  "duration": 21.21,
+  "duration_sec": 20.48,
+  "duration": 20.48,
   "fps": 30,
   "script": {
-    "hookText": "Whoever says you need hours to sell is wrong.",
-    "lockInText": "Fast, focused solutions win; lengthy fluff just kills momentum.",
-    "point1": "Condense your expertise into a single 90-minute sprint.",
-    "point2": "Create a step-by-step digital guide from that sprint.",
-    "point3": "Launch now, tweak with real buyer feedback.",
-    "takeawayText": "Tell anyone who overcomplicates launches - short, sharp offers sell faster, no fluff.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Six months wasted, one 90-minute sprint.",
+    "lockInText": "All those scattered hours don't stack against a single focused 90-minute sprint.",
+    "point1": "Start with a 90-minute block before checking mail.",
+    "point2": "Finish a key task before opening another app.",
+    "point3": "Mark each sprint on the 30-day identity tracker.",
+    "takeawayText": "Send this to anyone chasing hustle\u201430 days of real effort beats wasted months.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
