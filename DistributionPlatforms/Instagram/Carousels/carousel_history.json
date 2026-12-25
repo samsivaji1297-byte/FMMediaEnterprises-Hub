@@ -1,5 +1,4 @@
 [
-  "salary-ceiling-trap",
   "owned-asset-vs-overtime",
   "ninety-day-135-hours",
   "six-week-launch-lie",
@@ -13,5 +12,6 @@
   "credentials-vs-proof",
   "workspace-switching-avoidance",
   "ninety-day-135-hours",
-  "ninety-min-ship-or-kill"
+  "ninety-min-ship-or-kill",
+  "zero-overhead-vs-bloat"
 ]

@@ -1,47 +1,34 @@
 {
-  "topic_id": "ninety-min-ship-or-kill",
-  "pillar": "EXECUTION & SHIPPING",
-  "archetype": "Binary Ultimatum",
-  "generated_at": "2026-12-25T15:54:59.205028+00:00",
+  "topic_id": "zero-overhead-vs-bloat",
+  "pillar": "WEALTH & OWNERSHIP",
+  "archetype": "Asymmetric Contrast",
+  "generated_at": "2026-12-25T21:26:51.795849+00:00",
   "slides": [
     {
       "slideNumber": 1,
-      "kicker": "EXECUTION & SHIPPING",
-      "mainText": "HALF-FINISHED IDEAS<br>CHARGE MENTAL RENT<br>OR GET ARCHIVED",
-      "subText": "Live today or never"
+      "kicker": "WEALTH & OWNERSHIP",
+      "mainText": "PAYING RENT, NOT PROSPECTS<br>YOU'RE IN THE RED<br>WHEN YOU'RE IN THE GREEN",
+      "subText": "ZERO COST, PURE UPWARDS"
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE COST",
-      "mainText": "YOU LOSE $2K PER DAY<br>OF FUTURE POTENTIAL",
-      "subText": "The mental rent keeps rising"
+      "mainText": "Renting software for a month before making a dollar traps you in debt.",
+      "subText": "Long-term it drains cash and confidence."
     },
     {
       "slideNumber": 3,
       "kicker": "02 // THE SHIFT",
-      "mainText": "Everyone says 'start small', but small never scales.<br>Live it in 90 minutes or ditch it.",
-      "subText": "Conventional advice stalls progress"
+      "mainText": "The advice to 'hire tools' ignores that you pay before you earn.",
+      "subText": "True owners buy tools only after the money comes in."
     },
     {
       "slideNumber": 4,
       "kicker": "03 // THE PROTOCOL",
-      "mainText": "Set a 90‑minute timer.<br>If the idea ends, publish. If not, archive.",
-      "subText": "Zero cost, full focus"
-    },
-    {
-      "slideNumber": 5,
-      "kicker": "04 // SAVE THIS RULE",
-      "mainText": "Rule #1: Archive if idle after 90 minutes.<br>Rule #2: Repeat every day.",
-      "subText": "Save this rule"
-    },
-    {
-      "slideNumber": 6,
-      "kicker": "NEXT STEP",
-      "mainText": "TAKE THE FREE<br>90-MINUTE<br>DIAGNOSTIC",
-      "subText": "Find your #1 execution bottleneck in 60 seconds and deploy the fix.",
-      "ctaLabel": "LINK IN BIO • SAVE THIS POST"
+      "mainText": "Spend 90 minutes a day on zero-overhead execution.",
+      "subText": "That’s 135 hours a quarter—pure upside, no rent."
     }
   ],
-  "caption": "Half-finished ideas keep you stuck ...\n\nStaying idle costs you thousands each month. Every hour of doubt is money lost.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#WealthBuilding #SoloOperator #FocusProtocol #HighAgency #Discipline",
-  "first_comment": "What is the #1 distraction stealing your first 90 minutes each morning?"
+  "caption": "Paying monthly software rent before making $1 puts you in the red. Zero-overhead execution makes sale #1 pure upside.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#DeepWork #PersonalLeverage #DigitalAssets #SelfMastery #Execution",
+  "first_comment": "Which slide hit closest to where you're stalling right now?"
 }
