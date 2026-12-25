@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-24
+Last Updated: 2026-12-25
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -100,6 +100,9 @@ Last Updated: 2026-12-24
 - [Self Improvement Calculator Australia: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/self-improvement-calculator-australia/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for self improvement calculator australia.
 - [Future Of Digital Products: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/future-of-digital-products-calculator/): Interactive revenue calculator and dynamic action protocol for future of digital products.
 - [Wealth Building Uk: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-uk-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for wealth building uk.
+- [Is Self Improvement Worth It: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/is-self-improvement-worth-it-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for is self improvement worth it.
+- [Digital Product Sales: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-sales-calculator/): Interactive revenue calculator and dynamic action protocol for digital product sales.
+- [Wealth Building Program Pdf: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/wealth-building-program-pdf-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for wealth building program pdf.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
