@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-25T03:13:00+11:00",
+  "updated_at_aedt": "2026-12-26T03:20:04+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
       "topic": "income control side hustle friction",
-      "last_verified_aedt": "2026-12-25T03:12:54+11:00",
+      "last_verified_aedt": "2026-12-26T03:20:04+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -19,30 +19,30 @@
       "signal_strength": 6.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
-        "core_human_desire": "PAIN_ESCAPE",
+        "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Financial insecurity from juggling multiple income streams",
-          "Uncertainty about tax obligations and cash flow",
-          "Time wasted reconciling inconsistent payment schedules"
+          "Lack of visibility into earnings across multiple streams",
+          "Time-consuming manual tracking and tax calculations",
+          "Feeling powerless over income stability"
         ],
         "exact_buyer_language": [
-          "financial insecurity",
-          "side hustle income matters",
-          "juggling multiple income streams"
+          "sense of control",
+          "side-hustle security",
+          "stop guessing how much your side hustle is actually making"
         ],
         "competitor_flaws_and_gaps": [
-          "Existing tools lack real‑time tax estimation and quarterly payment reminders",
-          "They do not provide a unified view of multiple side‑hustle cash flows"
+          "No automated tax estimation",
+          "No real-time multi-stream dashboard"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 55.0,
-          "rationale": "Typical side‑hustle trackers range from $30–$70 USD; $55 AUD aligns with mid‑tier pricing while offering advanced features."
+          "suggested_anchor_aud": 59.0,
+          "rationale": "Typical price for productivity/financial tracking tools in the market, balancing affordability with premium features."
         },
         "suggested_angles": [
-          "AI‑powered multi‑hustle dashboard with automated tax estimation, cash‑flow forecasting, and quarterly payment alerts",
-          "Subscription coaching platform that pairs side‑hustlers with financial planners for personalized budgeting and growth strategy"
+          "Automated tax and quarterly payment calculator integrated with income tracker",
+          "AI-powered dashboard that aggregates income from multiple platforms and visualizes cash flow in real-time"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -51,21 +51,21 @@
         "web": [
           "https://link.springer.com/article/10.1007/s10869-025-10046-3",
           "https://www.sofi.com/learn/content/why-side-hustles-are-bad/",
-          "https://sloanreview.mit.edu/article/how-to-manage-an-employee-who-has-a-side-hustle/"
+          "https://thecollegeinvestor.com/23078/best-side-hustles/"
         ],
         "reddit": [
-          "https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/",
           "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/",
-          "https://www.reddit.com/r/debtfree/comments/1caxrgu/25m_im_in_alot_of_debt_please_help_me/"
+          "https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/",
+          "https://www.reddit.com/r/Entrepreneur/comments/11chag0/business_just_turned_8_and_on_our_way_to/"
         ],
         "marketplace": [
-          "https://pattybun.gumroad.com/l/tdmuz",
-          "https://sheetpro.gumroad.com/l/side-hustle-income-tracker",
-          "https://hustlesheet.gumroad.com/l/side-hustle-tracker"
+          "https://amiicwealth.gumroad.com/l/SideHustleIncomeTracker",
+          "https://hustlesheet.gumroad.com/l/side-hustle-tracker",
+          "https://sheetpro.gumroad.com/l/side-hustle-income-tracker"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:33+11:00",
-      "observation_count": 5,
+      "observation_count": 6,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -94,6 +94,12 @@
         },
         {
           "timestamp_aedt": "2026-12-25T03:12:54+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-26T03:20:04+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
@@ -378,7 +384,7 @@
     "feeling-stuck-in-career-low-agency": {
       "slug": "feeling-stuck-in-career-low-agency",
       "topic": "feeling stuck in career low agency",
-      "last_verified_aedt": "2026-12-20T01:54:55+11:00",
+      "last_verified_aedt": "2026-12-26T03:19:59+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -391,51 +397,51 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Feeling stuck in current role",
-          "Lack of career progression",
-          "Uncertainty about next steps"
+          "Feeling stuck in a low‑agency role",
+          "Overwhelmed by career choices and information overload",
+          "Fear of losing agency due to short‑term constraints"
         ],
         "exact_buyer_language": [
-          "Feeling stuck in your career",
-          "Stuck in a low agency mindset",
-          "Feeling hopeless after wasting years"
+          "feeling stuck",
+          "overwhelmed",
+          "lost"
         ],
         "competitor_flaws_and_gaps": [
-          "Generic templates lack tailored career guidance",
-          "No real-time mentorship or accountability"
+          "Templates lack personalized career guidance",
+          "No real‑time coaching or feedback"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical price for digital career tools and templates, balances value and affordability"
+          "suggested_anchor_aud": 99.0,
+          "rationale": "Typical digital career coaching tools in the market range from $50–$150 AUD; $99 is a psychologically strong anchor that signals value while remaining affordable."
         },
         "suggested_angles": [
-          "Interactive AI-powered career roadmap generator",
-          "Community mentorship platform with skill mapping and accountability"
+          "Interactive career agency assessment + action plan",
+          "AI‑powered career path recommendation engine"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "https://nickwignall.com/low-agency-mindset/",
-          "https://www.indeed.com/career-advice/career-development/career-stuck",
-          "https://www.forbes.com/sites/shodewan/2025/02/25/3-signs-youre-stuck-in-your-career-and-how-to-fix-it/"
+          "/go/v1/AYxxw3Pn3NcCay6XdAGhDMFa41bpQ0Z3dMzbaBBNgKplZBxCLeabL50jrEUu_LB0L4pEpaMr5gZKnvOAZ7lQuABN45cMTfAI5d22qFn5ve4EaOVAdiPfcQUl7Wzxel5aE0XPPudkczWUsOUuEnKeXgjXPOl8nO4lVAFZMVABJcXVU8G5eFBMERgO1iGyvrJ6MQNUg0_B_jgT5SmxDQI",
+          "/go/v1/AYxxw3Pn3NcCay6XdAGhDMFa41bpQ0Z3dMzbaBBNgbR2DUkmhZyxFr0H-1BdEcShkzptYxYHFm3Ay4Egaz54xPp-CSSBiEop7SzHVm4_cdIpp1qmnaK_9MSIuYMPYKyKsmJk2KflpD2ias564d7uifpaZGoVjRUlqSblVteWwuO49WX7M2MfkMx1dWRvFWiqn8HCzDe0yUibOvltcKUZ4WOgXf2BPixlM_EfJtl3kS1nomCPkq602Rz8zwN3ZhvYdOBDqD1J0jqfg7p-AIvbuSbBAxuzAeYXuo3xnoK0Cw",
+          "/go/v1/AYxxw3Pn3NcCay6XdAGhDMFa41bpQ0Z3dMzbaBBNg-KxL3YYodJNRWFCXMEC0KJD0GVK_PV8xRC7uvRvPJ2XXX4RsgEwiSHNouPN9TdQ9J42ePyMQEdDsXfnHtz_I6qT0OmufuCkaLANZV-brUvi5FXKUIfbmc-rzLbirrvy3oY1FzRrASDisuD_r1mH_RNxqXRUJb-xvoFIGkbESLQKF7pQ-Cue-lJhNE3mh3GCHG98QKYGKW7wmTlGIgfPtaT84hKYAQ"
         ],
         "reddit": [
-          "/go/v1/AXBryrtSDUAEayaaiAFYqQV41YcBLAfYNqOMGax6gFrbUdJQLh-wP73xNq8WbUJsywvgY4tn79UpVbCfL3Y05YQa3uMijieGwk-E9q2VOXP5swy3RIGKhmh0JZr8P8wTijHIW3O5hM7MJZtUepS0klRqFT0ZQLgKh_1VoxRHvVsGGF1AzF-hQMJ1-o-2MxKJsF4ghQ2jAkxQIAmFtS8KyfK2ElV44SVHtXWE4MVS7t0xMfYibuRLI0ZutpRyfcmRQKHlW97PQXwE5wS0fBhh_x1KRJBBzBXczgE",
-          "/go/v1/AXBryrtSDUAEayaaiAFYqQV41YcBLAfYNqOMGax6gW4E2JYv8O5n6l2Xa5DVKXrhFY3ncl_Bgi-jKC4ZqaSRZwWogICHqVVbbTirqeW21a5YfsxwCrKU3Jygav5__uauw32itsCoA4_gKJtcaVDMFqIWBNJK3N1L_jDs0qRD4KRyOseuIVUx5tSkk_r8ufagQeorq0cmBmucKQLzUERh4dA6zJ2dbZccTvbjwihU44acAebV1gaLYfHamGzRM3xsv-C_CBeSzdsss4RrjntpI9ki_xMR3gFsG3eSdIIM",
-          "/go/v1/AXBryrtSDUAEayaaiAFYqQV41YcBLAfYNqOMGax6goqRRq_fRpvrv4EwZc_TSltb7uabr7RirWOrtkLK6-YgxdzB3pIalI6F9SKtdqVZjtUZVujEqrLbX0gqK7BBHFfq5j8bv2A4lzNXym4Uz-9izuy9IxYyZAAsqi20M_JzMDcyy7el0zj1jSB6e6qUuig8vZ7mopdMwFY4h32fMzfUyIxNVwAc9XtvqssWpoVPqIGtXS1YURY8FUE4w62hVfaaw88hABBmBtdRvv6fzXnVL_dQjGwi3-mcZs5TDA"
+          "https://www.reddit.com/r/DecidingToBeBetter/comments/163azxm/feeling_lost_and_overwhelmed_regarding_career/",
+          "https://www.reddit.com/r/Career/comments/15oifgj/been_at_job_3_months_and_feeling_so_overwhelmed/",
+          "https://www.reddit.com/r/careerguidance/comments/bag06e/feeling_overwhelmed_at_work_and_actually_broke/"
         ],
         "marketplace": [
-          "/go/v1/Af2Ez302eRzrayaaiAF_3uv4pN9w7gSrl70crp85gGw6EH3LMJbRu5-Xm5lsrOYcZssYpcRbplSzcqwCTTzdDgIEYS4NkKOeClY7NG6MYmjBbRIxGsH9hxe5ae_EGbviKrbSodfM-K4UjEp1nNqZBqR5AJ1cJ_R_13mQD-qe1TBFrPsPWjxfFdYpn6IJSKCNjqxlMpC2ysz5VjcVCA",
-          "/go/v1/Af2Ez302eRzrayaaiAF_3uv4pN9w7gSrl70crp85gv0QyvUl7WLOw90m5V1Pub5VWM2dBOTBwIxltpziuwk5aDPRS7ksziksCbORr8OgwFn78WS_7JVNAtleNnh7eVPkNrcXmYkrufzGgAN5zry2Xg6vTErdGZ4bxyNJgyLZBGmWjg4_fq_hQMemuaV7XfUQFWMM",
-          "/go/v1/Af2Ez302eRzrayaaiAF_3uv4pN9w7gSrl70crp85hB1ELZbf_qaMa7Vm4wxJu1EV_31lD_wXbYbzHPkh5_22xE1IO21SN5CBYBMJmsyICEdXVP2ewazeKPZpOCPmAd0LtrwCNU3wjfxeGW-DQUvCXtG8zEosCthIGqv1N3IAPlIh2zDRWEzZsEDe9Br3yqvMFiItAEuwapAS265pBPtrAw"
+          "/go/v1/AWV89kK_PSJGay6XdAFBJ0AKZfx4OHjKPvBi6_9ggAOZQEFBo3gTgVgMXfi19CwlFNj8udBBHlF9Wxu5rBKfV_mVyIn0XoQ1DnpnY0hY1vgnJBdPXSNhG5tx7JccOziRPN7cWIZzFmCNBFU9wP9Jv5NrxqVdCKwpJJKAK_c873THgACG_6rgG_tJdz2W61L4CDDPnPJ_-0rGarrgDg",
+          "/go/v1/AWV89kK_PSJGay6XdAFBJ0AKZfx4OHjKPvBi6_9gghmXin6qEBadKfSBW6LYQUNz_6T-VxOK__THhzGQtFJHuJRPtnwR5psauem5pewmhpoaYDLPDVPBtHqmO-9NVktH5NyG6UUkWdAb5w2gRrvU-w0gpUS6W9KcWTeET6H_h1gfGqq4J1otcih5u-o5fC4KSyoB",
+          "/go/v1/AWV89kK_PSJGay6XdAFBJ0AKZfx4OHjKPvBi6_9ghXNRUjii0z0TlKaFZjInTwG_GiTXQJr5s0XrXXuZdF3hq_nMAqrwOfJ_diXIPMwwyH6TGuzJsNwHBcDnahIs07DmU2HVIV5pUqz5pJCHf7WLm57t0cMtkSU4mYhfbdd64qLsN4RlCibGkaz3oi4khbX7rz7ZrwsXo_nRAgjBdhxYDw"
         ]
       },
       "first_seen_aedt": "2026-12-16T15:11:38+11:00",
-      "observation_count": 4,
+      "observation_count": 5,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -458,6 +464,12 @@
         },
         {
           "timestamp_aedt": "2026-12-20T01:54:55+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-26T03:19:59+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
