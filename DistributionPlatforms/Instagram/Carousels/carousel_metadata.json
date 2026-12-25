@@ -1,47 +1,34 @@
 {
-  "topic_id": "workspace-switching-avoidance",
-  "pillar": "EXECUTION & SHIPPING",
-  "archetype": "Diagnostic Callout",
-  "generated_at": "2026-12-24T23:11:51.218988+00:00",
+  "topic_id": "ninety-day-135-hours",
+  "pillar": "GETTING AHEAD",
+  "archetype": "Asymmetric Contrast",
+  "generated_at": "2026-12-25T06:34:58.489564+00:00",
   "slides": [
     {
       "slideNumber": 1,
-      "kicker": "EXECUTION & SHIPPING",
-      "mainText": "DOING IT TWICE A MONTH<br>FEELS LIKE A VITAL HABIT<br>BUT IS A HIDEOUT",
-      "subText": "Missing real progress daily."
+      "kicker": "GETTING AHEAD",
+      "mainText": "THAT 90-MINUTE SHIFT<br>IS YOUR WELCOME<br>TO PROGRESS",
+      "subText": "build assets, break routines, win"
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE COST",
-      "mainText": "SLOWING YOUR OWN MONEY<br>STAKES IN EVERY DAY<br>AND EVERY DECADE",
-      "subText": "Every hour you spend reconfiguring loses you an hour of value, adding up to a year's worth of missed cash flow."
+      "mainText": "Every hour you let distractions win equals another year of stagnation.",
+      "subText": "Time lost is money never earned."
     },
     {
       "slideNumber": 3,
       "kicker": "02 // THE SHIFT",
-      "mainText": "CONVENTIONAL ADVICE SAYS:<br>BUILD & REBUILD<br>ITSELF IS KEY",
-      "subText": "But the real shift is stopping the cycle and committing to one version that works, then scaling it with real results."
+      "mainText": "Conventional advice tells you to work harder, but that’s a trap.",
+      "subText": "Real progress comes from focused, short bursts of deep work."
     },
     {
       "slideNumber": 4,
       "kicker": "03 // THE PROTOCOL",
-      "mainText": "RULE ONE:<br>90‑MINUTES EVERY MORNING<br>GET IN TOUCH WITH YOUR GOAL",
-      "subText": "Use the first 90 minutes of the day to set a clear goal and outline the exact steps to achieve it—no distractions."
-    },
-    {
-      "slideNumber": 5,
-      "kicker": "04 // SAVE THIS RULE",
-      "mainText": "RULE TWO:<br>KEEP ONE VERSION<br>EVERY WEEK",
-      "subText": "Stick to a single, proven version of your toolset for at least a week before tweaking; habit beats constant change."
-    },
-    {
-      "slideNumber": 6,
-      "kicker": "NEXT STEP",
-      "mainText": "TAKE THE FREE<br>90-MINUTE<br>DIAGNOSTIC",
-      "subText": "Find your #1 execution bottleneck in 60 seconds and deploy the fix.",
-      "ctaLabel": "LINK IN BIO • SAVE THIS POST"
+      "mainText": "90 minutes a day, 90 days, 135 hours of pure building—no budget required.",
+      "subText": "Commit to just 30 days of 90-minute blocks and see the difference."
     }
   ],
-  "caption": "Why fixing your planner twice a month keeps you stuck—until you break the habit.\n\nWhen you waste hours reconfiguring, you lose hours of income. The real cost is the money you never earn.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#WealthBuilding #SoloOperator #FocusProtocol #HighAgency #Discipline",
-  "first_comment": "What is the #1 distraction stealing your first 90 minutes each morning?"
+  "caption": "90 focused minutes every morning for 90 days = 135 hours of deep asset building—more than most distracted adults do in 3 years.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#BuildInPublic #OnePersonBusiness #MentalClarity #AssetOwnership #90MinuteRule",
+  "first_comment": "Which slide hit closest to where you're stalling right now?"
 }
