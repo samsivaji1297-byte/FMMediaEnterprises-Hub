@@ -1,34 +1,47 @@
 {
-  "topic_id": "ninety-day-135-hours",
-  "pillar": "GETTING AHEAD",
-  "archetype": "Asymmetric Contrast",
-  "generated_at": "2026-12-25T06:34:58.489564+00:00",
+  "topic_id": "ninety-min-ship-or-kill",
+  "pillar": "EXECUTION & SHIPPING",
+  "archetype": "Binary Ultimatum",
+  "generated_at": "2026-12-25T15:54:59.205028+00:00",
   "slides": [
     {
       "slideNumber": 1,
-      "kicker": "GETTING AHEAD",
-      "mainText": "THAT 90-MINUTE SHIFT<br>IS YOUR WELCOME<br>TO PROGRESS",
-      "subText": "build assets, break routines, win"
+      "kicker": "EXECUTION & SHIPPING",
+      "mainText": "HALF-FINISHED IDEAS<br>CHARGE MENTAL RENT<br>OR GET ARCHIVED",
+      "subText": "Live today or never"
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE COST",
-      "mainText": "Every hour you let distractions win equals another year of stagnation.",
-      "subText": "Time lost is money never earned."
+      "mainText": "YOU LOSE $2K PER DAY<br>OF FUTURE POTENTIAL",
+      "subText": "The mental rent keeps rising"
     },
     {
       "slideNumber": 3,
       "kicker": "02 // THE SHIFT",
-      "mainText": "Conventional advice tells you to work harder, but that’s a trap.",
-      "subText": "Real progress comes from focused, short bursts of deep work."
+      "mainText": "Everyone says 'start small', but small never scales.<br>Live it in 90 minutes or ditch it.",
+      "subText": "Conventional advice stalls progress"
     },
     {
       "slideNumber": 4,
       "kicker": "03 // THE PROTOCOL",
-      "mainText": "90 minutes a day, 90 days, 135 hours of pure building—no budget required.",
-      "subText": "Commit to just 30 days of 90-minute blocks and see the difference."
+      "mainText": "Set a 90‑minute timer.<br>If the idea ends, publish. If not, archive.",
+      "subText": "Zero cost, full focus"
+    },
+    {
+      "slideNumber": 5,
+      "kicker": "04 // SAVE THIS RULE",
+      "mainText": "Rule #1: Archive if idle after 90 minutes.<br>Rule #2: Repeat every day.",
+      "subText": "Save this rule"
+    },
+    {
+      "slideNumber": 6,
+      "kicker": "NEXT STEP",
+      "mainText": "TAKE THE FREE<br>90-MINUTE<br>DIAGNOSTIC",
+      "subText": "Find your #1 execution bottleneck in 60 seconds and deploy the fix.",
+      "ctaLabel": "LINK IN BIO • SAVE THIS POST"
     }
   ],
-  "caption": "90 focused minutes every morning for 90 days = 135 hours of deep asset building—more than most distracted adults do in 3 years.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#BuildInPublic #OnePersonBusiness #MentalClarity #AssetOwnership #90MinuteRule",
-  "first_comment": "Which slide hit closest to where you're stalling right now?"
+  "caption": "Half-finished ideas keep you stuck ...\n\nStaying idle costs you thousands each month. Every hour of doubt is money lost.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#WealthBuilding #SoloOperator #FocusProtocol #HighAgency #Discipline",
+  "first_comment": "What is the #1 distraction stealing your first 90 minutes each morning?"
 }

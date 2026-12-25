@@ -1,5 +1,4 @@
 [
-  "binary-kept-promises",
   "salary-ceiling-trap",
   "owned-asset-vs-overtime",
   "ninety-day-135-hours",
@@ -13,5 +12,6 @@
   "unpaid-expertise-bleed",
   "credentials-vs-proof",
   "workspace-switching-avoidance",
-  "ninety-day-135-hours"
+  "ninety-day-135-hours",
+  "ninety-min-ship-or-kill"
 ]
