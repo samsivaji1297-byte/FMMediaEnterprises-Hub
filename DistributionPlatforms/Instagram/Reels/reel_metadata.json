@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-26T16:45:32.169047+00:00",
+  "generated_at_utc": "2026-12-26T20:30:28.107488+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "product_focus": "Exposing chronic distraction and inbox checking as focus avoidance.",
+  "product_focus": "Operating on a 30-day identity tracker instead of chasing temporary moods.",
   "theme": "protocol",
   "design_id": "sprint_receipt",
-  "cta_mode": "bio",
-  "angle_id": "proto_dodging_focus_truth",
-  "hook_style": "uncomfortable_truth",
+  "cta_mode": "comment_fm",
+  "angle_id": "proto_tracker_identity_shift",
+  "hook_style": "identity_shift",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.97,
-  "duration": 19.97,
+  "duration_sec": 21.88,
+  "duration": 21.88,
   "fps": 30,
   "script": {
-    "hookText": "You over-engineer your day, yet keep checking inbox.",
-    "lockInText": "Every extra check resets your progress and drains your day.",
-    "point1": "Put your phone on airplane mode during the 90 minutes.",
-    "point2": "Start each morning with a single, clear deliverable.",
-    "point3": "Log every block for 30 days, watch excuses fade.",
-    "takeawayText": "Send this to a builder friend: 30 days of logs crush distraction.",
-    "footerLabel": "Link in bio for The 90-Minute Protocol."
+    "hookText": "Stop waiting, start tracking: 30-day identity unlocked.",
+    "lockInText": "When your daily streak shows up, habit turns from wish to guarantee.",
+    "point1": "Choose a single 90-minute focus block, no excuses.",
+    "point2": "Tackle the toughest task first when focus peaks.",
+    "point3": "Mark each day complete, watch identity shift.",
+    "takeawayText": "Send this to the person who thinks moods drive success\u2014proof lies in 30 days.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
