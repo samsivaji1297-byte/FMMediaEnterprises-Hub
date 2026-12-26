@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-25T08:46:49.574296Z",
-  "count": 93,
+  "updated_at": "2026-12-26T08:24:04.561920Z",
+  "count": 96,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -5264,6 +5264,177 @@
       },
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'wealth building program pdf', spot your primary bottleneck, and generate a calibrated action protocol.",
       "created_at": "2026-12-25T08:46:49.571256Z"
+    },
+    {
+      "slug": "production-of-masculinity-and-femininity-diagnostic",
+      "title": "Production Of Masculinity And Femininity: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "production of masculinity and femininity",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for production of masculinity and femininity.",
+      "archetype": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in—channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'production of masculinity and femininity', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-26T08:24:04.559279Z"
+    },
+    {
+      "slug": "solo-business-ideas-calculator",
+      "title": "Solo Business Ideas: Revenue Calculator",
+      "target_query": "solo business ideas",
+      "meta_description": "Interactive revenue calculator and dynamic action protocol for solo business ideas.",
+      "archetype": "revenue_calculator",
+      "bridge_offer": "compression",
+      "formula_mode": "revenue_projection",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Offer Price Point ($)",
+          "min": 10,
+          "max": 500,
+          "default": 47,
+          "unit": "$",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Target Weekly Buyers",
+          "min": 1,
+          "max": 100,
+          "default": 12,
+          "unit": "sales",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Distribution Consistency (%)",
+          "min": 10,
+          "max": 100,
+          "default": 60,
+          "unit": "%",
+          "weight": 1.0
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Validate buyer demand first: list one clear outcome-driven offer before building extra modules.",
+          "Switch from passive posting to daily direct-intent distribution targeting active problem queries.",
+          "Set a 7-day ship deadline to get your checkout link live in front of real traffic."
+        ],
+        "mid": [
+          "Raise your front-end offer anchor or bundle a quick-start template to lift average order value.",
+          "Replace manual posting with scheduled multi-channel distribution pointing to one checkout route.",
+          "Track conversion rate per 100 clicks and rewrite your headline around the #1 buyer objection."
+        ],
+        "high": [
+          "Introduce a high-margin $197+ implementation tier or flagship system alongside your entry offer.",
+          "Automate traffic harvesting across search utilities and evergreen distribution loops.",
+          "Reinvest surplus cashflow into scalable acquisition assets while keeping overhead near zero."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'solo business ideas', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-26T08:24:04.559279Z"
+    },
+    {
+      "slug": "context-switch-cost-analyzer",
+      "title": "Context Switching Cost Analyzer",
+      "target_query": "cost of context switching",
+      "meta_description": "Calculate the hidden time loss from frequent task switching and how to minimize it.",
+      "archetype": "execution_audit",
+      "direct_answer": "Each context switch typically wastes 15‑25 minutes of productive time.",
+      "bridge_offer": "compression",
+      "protocols": {
+        "low": [
+          "Track every task change for one workday.",
+          "Add up minutes lost per switch using a simple spreadsheet.",
+          "Identify the top three switches causing the biggest loss."
+        ],
+        "mid": [
+          "Group related tasks into dedicated blocks.",
+          "Implement a ‘no‑interrupt’ window of at least 60 minutes.",
+          "Use a visual cue (e.g., a sign) to signal deep‑work periods to others."
+        ],
+        "high": [
+          "Adopt the Compression System’s batch‑processing framework.",
+          "Automate task queuing with a digital kanban tool.",
+          "Measure weekly savings and reinvest time into high‑value creation."
+        ]
+      },
+      "formula_mode": "time_saved",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Weekly Hours Lost to Low-Leverage Tasks",
+          "min": 1,
+          "max": 40,
+          "default": 14,
+          "unit": "hrs",
+          "weight": 1.0
+        },
+        {
+          "id": "inp2",
+          "label": "Daily Context Switches / Distractions",
+          "min": 1,
+          "max": 30,
+          "default": 10,
+          "unit": "x",
+          "weight": 1.0
+        },
+        {
+          "id": "inp3",
+          "label": "Deep Work Blocks Completed / Week",
+          "min": 0,
+          "max": 14,
+          "default": 4,
+          "unit": "blocks",
+          "weight": 1.0
+        }
+      ],
+      "created_at": "2026-12-26T08:24:04.559279Z"
     }
   ]
 }
