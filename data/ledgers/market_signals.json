@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-26T03:20:04+11:00",
+  "updated_at_aedt": "2026-12-27T02:34:49+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -307,7 +307,7 @@
     "overwhelmed-by-too-many-productivity-systems": {
       "slug": "overwhelmed-by-too-many-productivity-systems",
       "topic": "overwhelmed by too many productivity systems",
-      "last_verified_aedt": "2026-12-22T05:43:07+11:00",
+      "last_verified_aedt": "2026-12-27T02:34:49+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -321,27 +321,27 @@
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
           "Overwhelmed by too many productivity systems",
-          "Mental overload from juggling multiple apps",
-          "Difficulty choosing or sticking to a single method"
+          "Constantly making daily decisions drains focus",
+          "Complex tools waste more time than they save"
         ],
         "exact_buyer_language": [
           "overwhelmed by too many productivity systems",
-          "too overwhelmed to know where to start",
-          "tasks just floating around my head"
+          "too many decisions",
+          "too many productivity apps"
         ],
         "competitor_flaws_and_gaps": [
-          "Systems often abandoned after a few days",
-          "Lack of a single, cohesive framework"
+          "Systems ask too much of users, creating overload",
+          "Existing solutions focus on daily tasks and ignore weekly planning"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.99,
-          "rationale": "Typical price point for a digital productivity toolkit that offers a unified, customizable workflow and AI support."
+          "suggested_anchor_aud": 49.0,
+          "rationale": "A $49 price point aligns with typical productivity templates and offers a clear value proposition for users seeking simplicity."
         },
         "suggested_angles": [
-          "One-Click Productivity System: a single, customizable workflow that integrates with existing tools",
-          "AI-Powered Mental Load Reducer: a dashboard that consolidates tasks and suggests prioritization"
+          "Lightweight Notion template built around 3 core rules to eliminate daily choices",
+          "Weekly planning framework that bundles tasks into a single, low‑decision structure"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -349,22 +349,22 @@
       "sample_sources": {
         "web": [
           "https://medium.com/illumination/i-wasnt-lazy-i-was-overwhelmed-by-too-many-productivity-systems-1ee0667f6702",
-          "https://monday.com/blog/productivity/overwhelmed-at-work/",
-          "https://clickup.com/blog/productivity-systems/"
+          "https://hbsp.harvard.edu/inspiring-minds/overwhelmed-by-your-workload",
+          "https://lifehackmethod.com/blog/productivity-systems/"
         ],
         "reddit": [
-          "https://www.reddit.com/r/ADHD/comments/r2zi3r/i_spent_over_500_days_trying_productivity_apps_so/",
-          "https://www.reddit.com/r/productivity/comments/aujg3v/i_often_find_myself_so_overwhelmed_with_my_daily/",
-          "https://www.reddit.com/r/productivity/comments/hhzfyk/how_to_deal_with_infinite_workload/"
+          "/go/v1/ASlfaBtTj-j1ay_eaAFSlNS2QSX2hJOL2jjvLQa0hTjXuBkwnaUuzwmS2ypmmsmL9E_DKn0ZcubNqLW6ooiJ2T2i9YSa1ROW0yXNmSJud7WcWMJL6Ip9KATOFstGgUBDJb8dF9ThWZCETHDLy5DM3m6Urj-AoMwyiYRNtajMLGvkEUB3gbTI7d4HpQTuoDXDPk1KywEdj4NeyScYveO1trzroy7KBRQ-FUNYiQw5w5IOWi7hy21wR9_xwTZxcVhz-h6O95mkjz2AiFQuHF9DLDqoAHSFXI8P",
+          "/go/v1/ASlfaBtTj-j1ay_eaAFSlNS2QSX2hJOL2jjvLQa0h-310TzALMTzZA0OGp-HoPw4k3cS0z8kvu-Yc5Xik8JcEj3UHsIR2CTZvWj67V3dFPtzqPUME65mlKbkNhyxNTW6SI93PsbkZ7M0xoIE6LwaU7SdOzLvKWr3sinJNC9CZrSzu7wK7EXE0z-yBpAzq5nPa482j1tcY7CIDVLynPG991x2SUI090ijK537eU72Nt3_yXoJ0aRrLk4auFyaKSIBCSXUFxQhDhDVci7f6qAYOy88iDzI7ww",
+          "/go/v1/ASlfaBtTj-j1ay_eaAFSlNS2QSX2hJOL2jjvLQa0gOQLDDziOUTbuzs-pxM6Esek3x2Q7FAqIFpI1Rx8Hgc_7IHytxXvbs7hiMa44uQImYGyZztyMZAICexlUEh_hlmq1dpxsKGL0q2MUpYxqSpW2dxv1sDHtFUpY8kMSQ2VjNOFqrVHR9_j00c6rM-6YAju1x29xato-ix6y2EGmCzm0z_S40gpiTcrw5cHIiDv5Vys1sYhqpSDW7sDmGWlw6p7BjvHXfXAnsdAhiVCL8ArGzQE"
         ],
         "marketplace": [
           "https://dizees.gumroad.com/l/productivity",
           "https://netstorage.ringcentral.com/documents/connected_workplace.pdf",
-          "https://clickup.com/blog/productivity-templates/"
+          "https://www.reddit.com/r/ADHD/comments/r2zi3r/i_spent_over_500_days_trying_productivity_apps_so/"
         ]
       },
       "first_seen_aedt": "2026-12-15T17:17:45+11:00",
-      "observation_count": 2,
+      "observation_count": 4,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -375,6 +375,18 @@
         },
         {
           "timestamp_aedt": "2026-12-22T05:43:07+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-27T02:34:44+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-27T02:34:49+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
