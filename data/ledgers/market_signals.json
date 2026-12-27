@@ -2,13 +2,13 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-27T02:34:49+11:00",
+  "updated_at_aedt": "2026-12-28T02:56:31+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
       "slug": "income-control-side-hustle-friction",
       "topic": "income control side hustle friction",
-      "last_verified_aedt": "2026-12-26T03:20:04+11:00",
+      "last_verified_aedt": "2026-12-28T02:56:31+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -21,51 +21,51 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Lack of visibility into earnings across multiple streams",
-          "Time-consuming manual tracking and tax calculations",
-          "Feeling powerless over income stability"
+          "confronting uncomfortable financial numbers",
+          "untracked side‑hustle costs and taxes",
+          "difficulty visualizing real‑time cash flow"
         ],
         "exact_buyer_language": [
-          "sense of control",
-          "side-hustle security",
-          "stop guessing how much your side hustle is actually making"
+          "Stop guessing how much your side hustle is actually making",
+          "Track income, expenses by category, and savings goals",
+          "Track up to 8 side hustles in one spreadsheet"
         ],
         "competitor_flaws_and_gaps": [
-          "No automated tax estimation",
-          "No real-time multi-stream dashboard"
+          "no automated tax estimation or quarterly payment reminders",
+          "lack of multi‑hustle consolidation and real‑time cash‑flow visualization"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 59.0,
-          "rationale": "Typical price for productivity/financial tracking tools in the market, balancing affordability with premium features."
+          "suggested_anchor_aud": 49.99,
+          "rationale": "mid‑tier price that reflects added automation and tax features beyond free templates"
         },
         "suggested_angles": [
-          "Automated tax and quarterly payment calculator integrated with income tracker",
-          "AI-powered dashboard that aggregates income from multiple platforms and visualizes cash flow in real-time"
+          "All‑in‑one side‑hustle dashboard that auto‑syncs income, expenses, and tax estimates with live cash‑flow charts",
+          "Subscription coaching platform that provides step‑by‑step budgeting, tax‑saving strategies, and personalized side‑hustle performance reports"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "https://link.springer.com/article/10.1007/s10869-025-10046-3",
-          "https://www.sofi.com/learn/content/why-side-hustles-are-bad/",
-          "https://thecollegeinvestor.com/23078/best-side-hustles/"
+          "/go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgEWvu8EPFmKq1rS4kL13M6UUn_CRgpKR3o8LST_tZJcM0VDDkr9lFUE8UJXgRVEl_TAo60V4koV9aXTFrdRlzPchZ_-DfbK3kNhjyIImyrFVm-apgHFdQbHbk6_LZ8yPCwDRF7ukcJRmSzttVciZy6q5uHi_aOOOsbOzCn0a52n1YsnuhNIww8FBDnowigA",
+          "/go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzga_vhiLNXV8XNzz_M3gIziIspwNKOM0TNUbzGg0P6mXTMs1GW5Vpa5nzDD3ilhZekW-4HdurZM3bWr9dZ-eji8V4bd0f613iIseFZfmGCbl2jwf66Twzdi4VSaLSli_Db3oB3Nivdh6yqtlxcTXIQV1WFQ6CWkxQ2_V6f0w5f2wTUs39RH0I",
+          "/go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgk8yHJtHVFXopLLQ7fXVb9ZE5KtfbT7ntIV2HVnf5IIC_WPW-oinWcHt01YWAn9aycBIYEto8Nu7dsR9ECOGQQW_ihjw4uvxkTCipw7pJexEqMgxXU_wMuQ0L8TjblccI4dPRc4u4_VEoHzd41i2Q4I_o_hY910KEeP-TEJZ9Thlp9D2uQw"
         ],
         "reddit": [
-          "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/",
           "https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/",
+          "https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/",
           "https://www.reddit.com/r/Entrepreneur/comments/11chag0/business_just_turned_8_and_on_our_way_to/"
         ],
         "marketplace": [
-          "https://amiicwealth.gumroad.com/l/SideHustleIncomeTracker",
-          "https://hustlesheet.gumroad.com/l/side-hustle-tracker",
-          "https://sheetpro.gumroad.com/l/side-hustle-income-tracker"
+          "https://www.bing.com/aclick?ld=e8H5dvI07WoWRdySzRDFCr3zVUCUxzFjoWjJHiE8EE_M-f6gmao9Ad1GmUCRmoNEkKyJp8la5hlIHKLz8Ws1b1juLWlE69moemmhh8yhgcC63kxt19L9XdEBTDxsoE5PYHzL6OJDq80wlVejIYFhbC3QHtCJA7voCBsFDoJhq_z7VTyQSfEYqW7evyMxwHj_sNTotZeg&u=aHR0cHMlM2ElMmYlMmZzdXBlcmh1bWFuLmNvbSUyZmRvY3MlMmZ0ZW1wbGF0ZXMlMmZtb250aGx5LWJ1ZGdldC10ZW1wbGF0ZSUzZnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX21lZGl1bSUzZGNwYyUyNnV0bV9jYW1wYWlnbiUzZDU3MjY1Mzg4OCUyNnV0bV9jb250ZW50JTNkNzQwMTEyNTkwMDczMTglMjZ1dG1fdGVybSUzZG1vbmV5JTI1MjB0cmFja2luZyUyNTIwc3ByZWFkc2hlZXQlMjZ1dG1fYnUlM2Rkb2NzJTI2dXRtX3BoYXNlJTNkQUFUQUlUZW1wbGF0ZXNEZWNGWTI3JTI2a2V5d29yZGlkJTNkNzQwMTE5NTE1NTgzNDIlMjZ0YXJnZXRpZCUzZGt3ZC03NDAxMTk1MTU1ODM0MiUzYWxvYy0xOTAlMjZhZGdyb3VwJTNkMTE4NDE3NjUwNzk0NDIzNSUyNmRldmljZSUzZGMlMjZtYXRjaHR5cGUlM2RwJTI2bmV0d29yayUzZG8lMjZleHRlbnNpb24lM2QlMjZjbGlja2lkJTNkNGExNTI4YjhkM2E1MTA5ZWY2NDA0Mzg5ZTY4YjhhOTElMjZnY2xpZCUzZDRhMTUyOGI4ZDNhNTEwOWVmNjQwNDM4OWU2OGI4YTkxJTI2bXNjbGtpZCUzZDRhMTUyOGI4ZDNhNTEwOWVmNjQwNDM4OWU2OGI4YTkx&rlid=4a1528b8d3a5109ef6404389e68b8a91",
+          "https://sheetpro.gumroad.com/l/side-hustle-income-tracker",
+          "https://hustlesheet.gumroad.com/l/side-hustle-tracker"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:33+11:00",
-      "observation_count": 6,
+      "observation_count": 7,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -100,6 +100,12 @@
         },
         {
           "timestamp_aedt": "2026-12-26T03:20:04+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-28T02:56:31+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
@@ -216,61 +222,65 @@
     "fear-of-failure-starting-side-business": {
       "slug": "fear-of-failure-starting-side-business",
       "topic": "fear of failure starting side business",
-      "last_verified_aedt": "2026-12-23T03:31:41+11:00",
+      "last_verified_aedt": "2026-12-28T02:56:20+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
-      "forum_result_count": 0,
+      "forum_result_count": 5,
       "marketplace_proof_count": 5,
       "observed_prices": [],
       "pricing_epistemic_tier": "ESTIMATE",
-      "signal_strength": 4.0,
+      "signal_strength": 6.0,
       "signal_epistemic_tier": "ESTIMATE",
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure stalling launch",
-          "Anxiety over meeting big goals",
-          "Limited resources and market uncertainty"
+          "fear of failure",
+          "feeling overwhelmed by uncertainty",
+          "lack of clear guidance"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "anxiety and stress",
-          "break it down into smaller, realistic"
+          "overwhelmed",
+          "no one cares"
         ],
         "competitor_flaws_and_gaps": [
-          "Templates lack step-by-step launch guidance",
-          "No integrated progress tracking"
+          "generic advice that doesn’t address specific fear of failure",
+          "absence of a supportive community or mentorship"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical price for digital side-hustle templates ranges $30-$70; $49 aligns with mid-range and perceived value"
+          "suggested_anchor_aud": 300.0,
+          "rationale": "Typical price point for online courses or coaching programs that target fear of failure and side‑business launch, offering actionable steps and community support."
         },
         "suggested_angles": [
-          "Interactive side-hustle launch planner with AI prompts",
-          "Community-driven accountability platform with progress dashboards"
+          "Step‑by‑step failure‑proof startup roadmap with real‑world case studies",
+          "Community mentorship platform that pairs new side‑business owners with experienced mentors"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AQUIht-tGMj5ayqlxAHqKNLYVQ-R-CuyPISostnVgeET_BRoXfYzj_RPeU8KW1T6c0TKi4uHp2mqW2M5qgrfCpIRaDY-zijXwkv61_GsIfNDJOKNaj_nfUTOumaFk_VbhRD_SlGOkPjiM0JUxIQMJGSbnqDBNgbWcLplapcFmCTshoYu2bw0naYEO4viUBrMQnfNXCvLrg0hMlt3tvqbvhz8wSMjs14uC5Ya3yZGHHWfuOg8prxfnZH-m5KIA9yaHu7U24A6DrsZpTCs1-xRAFfDs3a76Qj4EbR7vx4GXoBpNgM",
-          "/go/v1/AQUIht-tGMj5ayqlxAHqKNLYVQ-R-CuyPISostnVgtMisqS3i8EbpLe9dn7R59JC_aWdXGx4yv0EcmnSh_cFYLTYPXNprbS5WLBDhfz22jpTG2qSm9h40LMxKugzLao-3Ara3sqPaKIuGsETyWXbLo1Z_JwbwcYEwhKHbDmKR5suhwStjCBZX6A2vfffnl2fVLKFG76XaAcsSkiwR2aLxpNd7knht8MpOLo-3DAMkbalf9sN",
-          "/go/v1/AQUIht-tGMj5ayqlxAHqKNLYVQ-R-CuyPISostnVg1huP13B6SxwRA896_jExtZjq9Rbl3CkODn3kRNdu51kWigdcf5xV4MwNFHeces3boF0dnh3_6P0aba5jvrP-1hBi2JuzJCHue_IzQqnqAL9S2n-Gy_zh77LTLqrWIuqhmsoiU5mPnMAvYI8z8xnTdwZ2f6QVrykdcM3C6pz51WCCkN3kB4OQ6w9Js4cDZSDxFD3ETP-iBUf8-NRPdwE"
+          "https://www.entrepreneur.com/starting-a-business/8-tips-for-overcoming-the-anxiety-and-stress-of-starting/374102",
+          "https://www.liveplan.com/blog/starting/reasons-entrepreneurs-are-afraid-to-start-business",
+          "https://blog.hubspot.com/sales/fear-of-failure"
         ],
-        "reddit": [],
+        "reddit": [
+          "https://www.reddit.com/r/smallbusiness/comments/1buomot/scared_to_start_my_business/",
+          "https://www.reddit.com/r/Entrepreneur/comments/187gbf8/feeling_lostdepressed_after_selling_my_business/",
+          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/"
+        ],
         "marketplace": [
-          "/go/v1/AYSgvZkdXOh1ayqlxAEOEcTqICP90pgH2L4QGV3ngZ2ZiXlSaP9hZCoV_PiwvMz6OC1lstCAMm-Z93ufDOHXIHypBri8VaKH0WqLfX3KYd9iJHhvZPECxqwaRYbL29HstKeovR4_4QVvWeSLHic1zi9Jl3SI-W0l_1eThrE0g2eQlhswmi-F54kVX8W-Y6lE9WwPrhjBTwKgCJLJD10kilSDYxHDc1KYlgI",
-          "/go/v1/AYSgvZkdXOh1ayqlxAEOEcTqICP90pgH2L4QGV3ngtJ-iG9Ei5Q3nDKeMbdyh4j3Zv3zhCUdieq5loeK-G7fjI4wPTfGCQTJCkYYlLHpyldI25qySZFQzzqGuBzcy-ZDwggWaQk3YxsJsX3TqYhnl75CehNaYUQITV1nPTAtAhAB038IneqDe840QporHK_nmAI",
-          "/go/v1/AYSgvZkdXOh1ayqlxAEOEcTqICP90pgH2L4QGV3nhfZ5OppxsH7u-CPec_l4ov_9jwNzmGiVIZ2zSIisIzxhUbmFYMUhlorqv1vmiAhiAxS1lOGangEbnLQK04brwnm0UPuPMMP1dcPPTklBh9jKaCK_XZXfibj_zCgUAc9gbV5tGbZhPkBvMPvf_UCMg35ux44mlyyjnuiqAVxIHGuiuxRnfv3-dkaJ7e8b9vGeHw0"
+          "https://note.com/takareck/n/n4f788cba91df?hl=en",
+          "https://kth.diva-portal.org/smash/get/diva2:1060623/FULLTEXT01.pdf",
+          "https://onlinelibrary.wiley.com/doi/10.1111/1467-8551.12785"
         ]
       },
       "first_seen_aedt": "2026-12-14T11:39:20+11:00",
-      "observation_count": 5,
-      "momentum_delta": -2.0,
+      "observation_count": 6,
+      "momentum_delta": 2.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-14T11:39:20+11:00",
@@ -299,6 +309,12 @@
         {
           "timestamp_aedt": "2026-12-23T03:31:41+11:00",
           "signal_strength": 4.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-28T02:56:20+11:00",
+          "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
         }
