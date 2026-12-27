@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-27T06:32:41.717453+00:00",
-  "product": "The Compression System",
-  "product_focus": "Replacing bloated courses with a sharp 90-minute solution.",
-  "theme": "compression",
-  "design_id": "studio_blueprint",
+  "generated_at_utc": "2026-12-27T14:00:25.901188+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "product_focus": "Why one daily 90-minute execution block outperforms 10 hours of busywork.",
+  "theme": "protocol",
+  "design_id": "split_verdict",
   "cta_mode": "comment_fm",
-  "angle_id": "comp_course_myth",
+  "angle_id": "proto_busywork_math",
   "hook_style": "contrarian_truth",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 21.69,
-  "duration": 21.69,
+  "duration_sec": 22.35,
+  "duration": 22.35,
   "fps": 30,
   "script": {
-    "hookText": "You don't need a massive course to make online sales.",
-    "lockInText": "Buyers pay for fast relief from one problem, not twenty hours of fluff.",
-    "point1": "Compress your best skill into one focused 90-minute build.",
-    "point2": "Turn the solution into a clear, step-by-step digital guide.",
-    "point3": "Launch it today and refine it with real buyer feedback.",
-    "takeawayText": "Send this to a builder overcomplicating launch: small concrete offers sell faster.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Ninety focused minutes beats ten hours of scattered busywork.",
+    "lockInText": "Checking messages all day feels busy, yet moves nothing important forward.",
+    "point1": "Block 90 uninterrupted minutes on your calendar every single morning.",
+    "point2": "Stay locked on one priority until the 90-minute timer ends.",
+    "point3": "Track each completed block across 30 days for compounding output.",
+    "takeawayText": "Save the protocol, and send it to a friend: win the first 90 minutes.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
