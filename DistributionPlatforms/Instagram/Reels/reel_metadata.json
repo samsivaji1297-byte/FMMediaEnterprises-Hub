@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-27T14:00:25.901188+00:00",
+  "generated_at_utc": "2026-12-27T19:11:14.660047+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "product_focus": "Why one daily 90-minute execution block outperforms 10 hours of busywork.",
+  "product_focus": "Replacing unreliable motivation with one protected daily 90-minute block.",
   "theme": "protocol",
   "design_id": "split_verdict",
-  "cta_mode": "comment_fm",
-  "angle_id": "proto_busywork_math",
-  "hook_style": "contrarian_truth",
+  "cta_mode": "bio",
+  "angle_id": "proto_motivation_trap",
+  "hook_style": "bottleneck_callout",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 22.35,
-  "duration": 22.35,
+  "duration_sec": 19.16,
+  "duration": 19.16,
   "fps": 30,
   "script": {
-    "hookText": "Ninety focused minutes beats ten hours of scattered busywork.",
-    "lockInText": "Checking messages all day feels busy, yet moves nothing important forward.",
-    "point1": "Block 90 uninterrupted minutes on your calendar every single morning.",
-    "point2": "Stay locked on one priority until the 90-minute timer ends.",
-    "point3": "Track each completed block across 30 days for compounding output.",
-    "takeawayText": "Save the protocol, and send it to a friend: win the first 90 minutes.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "Waiting for motivation keeps you stuck.",
+    "lockInText": "Motivation vanishes by Wednesday; you need a solid 90\u2011minute block.",
+    "point1": "Reserve a single 90\u2011minute slot before distractions.",
+    "point2": "Close all tabs and focus on one priority.",
+    "point3": "Track each completed 90 minutes in a tracker.",
+    "takeawayText": "Send this to someone who waits for motivation; log 90 minutes daily.",
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
