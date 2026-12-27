@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-26
+Last Updated: 2026-12-27
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -106,6 +106,9 @@ Last Updated: 2026-12-26
 - [Production Of Masculinity And Femininity: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/production-of-masculinity-and-femininity-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for production of masculinity and femininity.
 - [Solo Business Ideas: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/solo-business-ideas-calculator/): Interactive revenue calculator and dynamic action protocol for solo business ideas.
 - [Context Switching Cost Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/context-switch-cost-analyzer/): Calculate the hidden time loss from frequent task switching and how to minimize it.
+- [The Mask Of Masculinity Pdf: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/the-mask-of-masculinity-pdf-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for the mask of masculinity pdf.
+- [Digital Product Workshop: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-workshop-calculator/): Interactive revenue calculator and dynamic action protocol for digital product workshop.
+- [Chicago Community Wealth Building Initiative: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/chicago-community-wealth-building-initiative-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for chicago community wealth building initiative.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.
