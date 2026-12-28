@@ -1,10 +1,10 @@
 {
-  "generated_at_utc": "2026-12-28T12:26:33.984729+00:00",
+  "generated_at_utc": "2026-12-28T23:00:50.821689+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
   "product_focus": "Contrasting six months of fragmented fake hustle against 30 logged days.",
   "theme": "protocol",
-  "design_id": "studio_blueprint",
-  "cta_mode": "comment_fm",
+  "design_id": "split_verdict",
+  "cta_mode": "bio",
   "angle_id": "proto_fake_hustle_contrast",
   "hook_style": "time_cost_contrast",
   "voice": "en-AU-WilliamMultilingualNeural",
@@ -18,6 +18,6 @@
     "point2": "Finish one high-leverage deliverable before opening another app.",
     "point3": "Stamp every completed sprint on a 30-day identity tracker.",
     "takeawayText": "Send this to someone always busy yet stuck: 90 real minutes beats ten fake hours.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
