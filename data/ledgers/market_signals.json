@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-28T02:56:31+11:00",
+  "updated_at_aedt": "2026-12-29T06:52:08+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -115,7 +115,7 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-24T03:22:57+11:00",
+      "last_verified_aedt": "2026-12-29T06:52:08+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -128,28 +128,28 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure deters launch",
-          "Shame over potential failure",
-          "Overwhelm and burnout anxiety"
+          "Fear of failure stalling business launch",
+          "Overwhelm from too many steps and unclear guidance",
+          "Shame and stigma around admitting uncertainty"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "start something in 2026",
-          "delay a startup"
+          "overwhelmed",
+          "cold feet"
         ],
         "competitor_flaws_and_gaps": [
-          "Lack of actionable, personalized guidance",
-          "No real-time support or coaching"
+          "Generic advice lacking actionable frameworks",
+          "No personalized coaching or accountability"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical entry‑level digital coaching product price in AUD, high enough to signal value but low enough to reduce perceived risk"
+          "suggested_anchor_aud": 497.0,
+          "rationale": "Typical high‑value online launch program price in AUD, reflecting comprehensive content, AI tools, and community support."
         },
         "suggested_angles": [
-          "AI‑powered Fear‑Management Coaching Bot",
-          "Interactive Startup Launch Blueprint with real‑time risk assessment"
+          "AI‑driven launch roadmap generator with milestone tracking",
+          "Peer accountability mastermind with live coaching sessions"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -157,23 +157,23 @@
       "sample_sources": {
         "web": [
           "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026",
-          "https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911",
-          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business"
+          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business",
+          "https://www.liveplan.com/blog/starting/reasons-entrepreneurs-are-afraid-to-start-business"
         ],
         "reddit": [
-          "/go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgI0rOkK2q_3CjzSbE_qlLEzqspUXfIXiYlV3rPHswFVd6iaG8wktOXX2iE8tbYVLqBhSwQg0pZBBEzerlY7EMVCdjCIPcNLRVf2HWy_OafmNUg8ZndkU6FKcTPnY5JYOQkPfPWyPVtMzS1Dl5aNXUPdwck5jLx1XX8TbcV03CeQbUoQKjCF9k2xkNMvUsLxiW-hpNNo02WJ2BJ5mlOKrXUaEzZK9OXCk0G93T868v7-ge4zzY-vuetZgoHkuCw",
-          "/go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgVw04ZpGP-hrwDX37iPKfj8CvTwMSZ7JnnuBwCcdO8tdwEkxHWDcdWXiaoNnOhU3FRqurBPeTTubd9GOZ7S0RdJBa59LyGrqNAXVcbMwmSxNnHqI67yNfsRDE83VCxyFBvTEUPCa712WxsN5ZoioKdIqNKvUidnFM5p7xu5FZolCaqBwzLNbMq6rYG5X_UhoLTw9Ho_z3iqRsAbl20tHEQwlb5bEVe-3-EhHRlLlGn3UWGUQiga-BA",
-          "/go/v1/AZuby-lXZWZvayv1KAEBTvKdvS07ERPYA1iWgvNzgi7n7Mf9zZfW-GwcSrKaFU8OVR7abpJBjUAe8ssVPSHWpPX8f947O8_8EtN-Ct75ngbAOghmWnJdExGBp3PxeIHXvtOBjj5FI8iP8WqjqsgT5IRtEdWCE4gf7mRelWis5VMT9PlkdHO_6CHZeUAEH0noY7OMMHyirV6q9AxbvxWSBnNPDbqKKdXQ8ytiAilkJA7nYpQx1CwZzDcvZrDZriBCNp4wXy7esbuHmF40d8TFO64wWTZxwMOLzLh1UAoO"
+          "https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/",
+          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/",
+          "https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/"
         ],
         "marketplace": [
           "https://www.gemconsortium.org/file/open?fileId=51858",
-          "https://hbr.org/",
-          "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf"
+          "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf",
+          "https://www.shopify.com/blog/become-an-entrepreneur"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 7,
-      "momentum_delta": 3.5,
+      "observation_count": 9,
+      "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-13T13:21:39+11:00",
@@ -213,6 +213,18 @@
         },
         {
           "timestamp_aedt": "2026-12-24T03:22:57+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-29T06:52:00+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-29T06:52:08+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5

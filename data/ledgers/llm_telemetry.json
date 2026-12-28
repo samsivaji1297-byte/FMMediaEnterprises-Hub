@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-28T07:10:51+11:00",
-  "current_date_aedt": "2026-12-28",
+  "updated_at_aedt": "2026-12-29T06:52:08+11:00",
+  "current_date_aedt": "2026-12-29",
   "safety_guards": {
     "openrouter_daily_limit": 20,
     "openrouter_hard_ceiling": 50,
@@ -11,8 +11,8 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 6,
-      "success": 6,
+      "calls": 0,
+      "success": 0,
       "errors": 0
     },
     "groq": {
@@ -33,8 +33,8 @@
       "errors": 10
     },
     "groq": {
-      "calls": 42,
-      "success": 42,
+      "calls": 44,
+      "success": 44,
       "errors": 0
     },
     "openrouter": {
@@ -330,6 +330,26 @@
         "gemini": {
           "calls": 0,
           "success": 0,
+          "errors": 0
+        },
+        "groq": {
+          "calls": 2,
+          "success": 2,
+          "errors": 0
+        },
+        "openrouter": {
+          "calls": 0,
+          "success": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "date_aedt": "2026-12-28",
+      "counts": {
+        "gemini": {
+          "calls": 6,
+          "success": 6,
           "errors": 0
         },
         "groq": {
@@ -1660,6 +1680,24 @@
       "model": "gemini-3.8-flash",
       "status": "success",
       "latency_ms": 133176,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-29T06:52:00+11:00",
+      "task_name": "research_live_query_extract",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 1001,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-29T06:52:08+11:00",
+      "task_name": "research_live_query_extract",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 689,
       "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]

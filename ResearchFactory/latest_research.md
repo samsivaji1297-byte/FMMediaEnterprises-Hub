@@ -1,83 +1,83 @@
-# SEO & Market Intelligence Signal: income control side hustle friction
-**Generated:** 2026-12-28 02:56:31 AEDT (15:56:31 UTC)
+# SEO & Market Intelligence Signal: fear of failure business launch 2026
+**Generated:** 2026-12-29 06:52:08 AEDT (19:52:08 UTC)
 **Engine:** Project Sovereign Live-Query Collector (Web + Autocomplete + Reddit Pain + Marketplace)
-**Core Human Desire:** CONTROL_AGENCY
-**Signal Strength:** 6.0/10 (Obs #7, Delta +0.00)
+**Core Human Desire:** PAIN_ESCAPE
+**Signal Strength:** 6.0/10 (Obs #9, Delta +0.00)
 ---
 
 ## 0. Structured Buyer Intelligence (Schema-on-Read)
-- **Pain Triggers:** confronting uncomfortable financial numbers; untracked side‑hustle costs and taxes; difficulty visualizing real‑time cash flow
-- **Exact Buyer Language:** Stop guessing how much your side hustle is actually making; Track income, expenses by category, and savings goals; Track up to 8 side hustles in one spreadsheet
-- **Competitor Gaps:** no automated tax estimation or quarterly payment reminders; lack of multi‑hustle consolidation and real‑time cash‑flow visualization
-- **Observed Prices:** None extracted | **Anchor:** $49.99 AUD
+- **Pain Triggers:** Fear of failure stalling business launch; Overwhelm from too many steps and unclear guidance; Shame and stigma around admitting uncertainty
+- **Exact Buyer Language:** fear of failure; overwhelmed; cold feet
+- **Competitor Gaps:** Generic advice lacking actionable frameworks; No personalized coaching or accountability
+- **Observed Prices:** None extracted | **Anchor:** $497.0 AUD
 
 ## 1. Web SERP Articles & Insights
 
-### 1. The Honest Guide to Side Hustles That Actually Work | Financelimits
-- **URL:** /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgEWvu8EPFmKq1rS4kL13M6UUn_CRgpKR3o8LST_tZJcM0VDDkr9lFUE8UJXgRVEl_TAo60V4koV9aXTFrdRlzPchZ_-DfbK3kNhjyIImyrFVm-apgHFdQbHbk6_LZ8yPCwDRF7ukcJRmSzttVciZy6q5uHi_aOOOsbOzCn0a52n1YsnuhNIww8FBDnowigA
-- **Snippet:** October 13, 2026 - The most common friction points: starting requires confronting numbers that may be uncomfortable.
+### 1. Fear of Failure in Entrepreneurship: An Executive Strategy ...
+- **URL:** https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026
+- **Snippet:** Overcome the fear of failure in entrepreneurship with a 2026 executive strategy. Learn to reframe anxiety and leverage proven systems for a secure transition.
 
-### 2. Side Hustle Boom: The Real Reasons and Money Tradeoffs
-- **URL:** /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzga_vhiLNXV8XNzz_M3gIziIspwNKOM0TNUbzGg0P6mXTMs1GW5Vpa5nzDD3ilhZekW-4HdurZM3bWr9dZ-eji8V4bd0f613iIseFZfmGCbl2jwf66Twzdi4VSaLSli_Db3oB3Nivdh6yqtlxcTXIQV1WFQ6CWkxQ2_V6f0w5f2wTUs39RH0I
-- **Snippet:** May 26, 2026 - But it can also backfire if you use it to justify higher spending or if the hustle adds costs you do not track.
+### 2. Overcoming the Fear of Failure in Business - Marc D. Alexander
+- **URL:** https://marcdalexander.com/insights/overcoming-fear-of-failure-business
+- **Snippet:** Jul 29, 2026 · More people want to start something in 2026 than in years, and just as many are frozen before they begin. The economy feels foggy, the headlines are loud, and every dollar you would put at risk is a dollar you might not get back.
 
-### 3. The Side Hustle Budget Trap: When Extra Income Hurts Your Finances | BUDGT
-- **URL:** /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgk8yHJtHVFXopLLQ7fXVb9ZE5KtfbT7ntIV2HVnf5IIC_WPW-oinWcHt01YWAn9aycBIYEto8Nu7dsR9ECOGQQW_ihjw4uvxkTCipw7pJexEqMgxXU_wMuQ0L8TjblccI4dPRc4u4_VEoHzd41i2Q4I_o_hY910KEeP-TEJZ9Thlp9D2uQw
-- **Snippet:** May 9, 2026 - Why it works: Creates friction before spending · Makes taxes easier (30% stays in account) You can see actual progress · When side hustle…
+### 3. 13 Reasons People Don’t Start Businesses and How to Overcome ...
+- **URL:** https://www.liveplan.com/blog/starting/reasons-entrepreneurs-are-afraid-to-start-business
+- **Snippet:** May 14, 2026 · Are you afraid to start a business? Learn about the most common reasons why people don't start businesses and how to overcome them.
 
-### 4. How to Make Money With a Side Hustle That Actually Pays Off
-- **URL:** /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgzSjNorjheS11vLvOiwXsLQLhfBjHCccKQagl3wNMD967LZasuqwSkMQvkEIRPGcmoQI1a1xZtNGtNEvK7AJSLtSzkDXix9Romu1Dvx-0Dx-i2w8Hm7j0fiMnaPxoxlMn9RWASGVGLAUcXB-ZskxSGWjxEsK-cAW7OUB6_oOPq3NRIyZAY0IkWBcoCgF
-- **Snippet:** September 20, 2026 - Use templates for repetitive communication. Build one simple workflow that cuts friction.
+### 4. The Real Reason Entrepreneurs Fear Failure—and How to Let It Go
+- **URL:** https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911
+- **Snippet:** Jun 7, 2026 · Founders are eager to share their startup success stories, but few want to talk about their failures. Many entrepreneurs feel shame if the company they built is forced to shut down or doesn’t...
 
-### 5. Your Side Hustle Won't Fix Your Finances. A System Will.
-- **URL:** /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzhEzFgRJxM9AEO8npQjtNS3mTYZQcZ70QeL0foo7UL1zWSLn01I1dB-M2EGX_OyU2-cU31BycP-SJLZ3bIdyQLXnweZ3rWDRaRwx6FBN6zzWaaOLHiDHUg5XBMltq0kXc9X4NQZ06F1Kqz7InJGC8cU377EG53i6NDJouJP7OgFMe4Ewt_NuiGGDJKkkI_ZZRGzo8zm3RTlsavgDmKPTBrCOs8VzeuQ8
-- **Snippet:** September 10, 2026 - That friction reduction turns a 10-hour-per-week hustle into something that pays like a 20-hour commitment.
+### 5. Why Entrepreneurs Delay Starting Businesses: Fear of Failure ...
+- **URL:** https://www.careerandcompany.com/entrepreneurship/reasons-entrepreneurs-delay-starting-businesses
+- **Snippet:** May 7, 2026 · A staggering 60% of aspiring entrepreneurs cite fear of failure as their top reason for delaying a startup, far outweighing concerns about funding or market viability, according to Global Entrepreneurship Monitor. This struggle often paralyzes potential founders, preventing the crucial first step.
 
 ---
 ## 2. Reddit Community Friction Signals
 
-### 1. Experience working on successful solo projects while ... - Reddit
-- **URL:** https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/
-- **Snippet:** I have a side project that will help me find a job even if it fails to gain traction, not because I’m going to leverage it in interviews but because it’s literally a job board.
+### 1. People who were struggling and found success, what did you ...
+- **URL:** https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/
+- **Snippet:** As the title states, for the people who were consistently struggling getting their business where they wanted it to be - what did you change to get to where you wanted to be?
 
-### 2. What are some good, enjoyable self-employed jobs you ... - Reddit
-- **URL:** https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/
-- **Snippet:** Paying myself to do the work saves money, eliminates tax friction, and keeps my taxable income low - while any increase in value is free of cap-gains (up to the limit).
+### 2. I want to start an online company but I’m overwhelmed with ...
+- **URL:** https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/
+- **Snippet:** It would help you tremendously, if you still have cold feet, to work for a company that specializes in that field. Learn what you can, and when you feel ready, venture out on your own.
 
-### 3. Business just turned 8 and on our way to $100 ... - Reddit
-- **URL:** https://www.reddit.com/r/Entrepreneur/comments/11chag0/business_just_turned_8_and_on_our_way_to/
-- **Snippet:** This is a $130 billion/year business that I believe we can help simplify and change the way people decide which part to buy and who from. We put that decision in the can of the truck or on a vehicle health platform that is monitoring everything.
+### 3. Struggling to speak up in meetings, nothing goes ... - Reddit
+- **URL:** https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/
+- **Snippet:** There's no shame at all in telling people you're not sure what to add and could use some help. It shows you're engaged and want to work on yourself and your performance! There's only so much help people who aren't in these meetings can give you, the best help will come from people in the same boat.
 
-### 4. 25M I'm in alot of debt, please help me : r/debtfree - Reddit
-- **URL:** https://www.reddit.com/r/debtfree/comments/1caxrgu/25m_im_in_alot_of_debt_please_help_me/
-- **Snippet:** Once your debts are paid off and you can see how much disposable income you have each month, then you can plan your financial future i.e. putting money in an IRA or a money market or something easy to start.
+### 4. Hydrino - Reddit
+- **URL:** https://www.reddit.com/r/hydrino/
+- **Snippet:** This year, we launch a Collection of articles, Physics as a Human Endeavour, to provide a platform for an interdisciplinary conversation on the practice of doing physics, in all its complexity and human-ness. Physicists are no strangers to messiness and failure.
 
-### 5. Those who quit a stable job to pursue a startup, how did it ...
-- **URL:** https://www.reddit.com/r/startups/comments/14gkk6u/those_who_quit_a_stable_job_to_pursue_a_startup/
-- **Snippet:** I'm looking at returning to the workforce next year and will limit myself to running a side hustle until there's enough reason and revenue to leave, but everyone has a different situation so you have to do what's right for you.
+### 5. SanderSo47 (u/SanderSo47) - Reddit
+- **URL:** https://www.reddit.com/user/SanderSo47/
+- **Snippet:** A 25 movies (24.03%) managed to get the grade. A step down from the rare A+, but it still indicates strong word of mouth. These movies averaged a 4.07x multiplier. In comparison, 2022 had 16 movies with a 5.09x average multiplier.
 
 ---
 ## 3. Commercial & Marketplace Signals
 
-### 1. Budget Tracker Template - Free Budget Template
-- **URL:** https://www.bing.com/aclick?ld=e8H5dvI07WoWRdySzRDFCr3zVUCUxzFjoWjJHiE8EE_M-f6gmao9Ad1GmUCRmoNEkKyJp8la5hlIHKLz8Ws1b1juLWlE69moemmhh8yhgcC63kxt19L9XdEBTDxsoE5PYHzL6OJDq80wlVejIYFhbC3QHtCJA7voCBsFDoJhq_z7VTyQSfEYqW7evyMxwHj_sNTotZeg&u=aHR0cHMlM2ElMmYlMmZzdXBlcmh1bWFuLmNvbSUyZmRvY3MlMmZ0ZW1wbGF0ZXMlMmZtb250aGx5LWJ1ZGdldC10ZW1wbGF0ZSUzZnV0bV9zb3VyY2UlM2RiaW5nJTI2dXRtX21lZGl1bSUzZGNwYyUyNnV0bV9jYW1wYWlnbiUzZDU3MjY1Mzg4OCUyNnV0bV9jb250ZW50JTNkNzQwMTEyNTkwMDczMTglMjZ1dG1fdGVybSUzZG1vbmV5JTI1MjB0cmFja2luZyUyNTIwc3ByZWFkc2hlZXQlMjZ1dG1fYnUlM2Rkb2NzJTI2dXRtX3BoYXNlJTNkQUFUQUlUZW1wbGF0ZXNEZWNGWTI3JTI2a2V5d29yZGlkJTNkNzQwMTE5NTE1NTgzNDIlMjZ0YXJnZXRpZCUzZGt3ZC03NDAxMTk1MTU1ODM0MiUzYWxvYy0xOTAlMjZhZGdyb3VwJTNkMTE4NDE3NjUwNzk0NDIzNSUyNmRldmljZSUzZGMlMjZtYXRjaHR5cGUlM2RwJTI2bmV0d29yayUzZG8lMjZleHRlbnNpb24lM2QlMjZjbGlja2lkJTNkNGExNTI4YjhkM2E1MTA5ZWY2NDA0Mzg5ZTY4YjhhOTElMjZnY2xpZCUzZDRhMTUyOGI4ZDNhNTEwOWVmNjQwNDM4OWU2OGI4YTkxJTI2bXNjbGtpZCUzZDRhMTUyOGI4ZDNhNTEwOWVmNjQwNDM4OWU2OGI4YTkx&rlid=4a1528b8d3a5109ef6404389e68b8a91
-- **Snippet:** Stay in control of your money month after month. Start with a free budget template. Track income, expenses by category, and savings goals with a running total in one doc.
+### 1. GEM 2025/2026 Global Report: From Uncertainty To Opportunity
+- **URL:** https://www.gemconsortium.org/file/open?fileId=51858
+- **Snippet:** Specifically, it examines whether individuals perceive starting a business in their country as easy, and whether they personally intend to launch a business within the next three years.
 
-### 2. Side Hustle Income Tracker | Google Sheets + Notion Bundle
-- **URL:** https://sheetpro.gumroad.com/l/side-hustle-income-tracker
-- **Snippet:** Stop guessing how much your side hustle is actually making. This tracker gives you a complete financial picture in minutes — income, expenses, estimated taxes, quarterly payments, and a full client log. Built for freelancers and side hustlers who don't want to spend hours on finances.
+### 2. The Deep Tech Index 2026 - cambridgeconsultants.com
+- **URL:** https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf
+- **Snippet:** This is the Deep Tech Index 2026, created by Cambridge Consultants, part of Capgemini, in collaboration with The Editorial Institute. It is a benchmark for the corporate mavericks determined to shape tomorrow.
 
-### 3. Side Hustle Income & Expense Tracker
-- **URL:** https://hustlesheet.gumroad.com/l/side-hustle-tracker
-- **Snippet:** Track up to 8 side hustles in one spreadsheet - income, expenses and IRS mileage - and see which one actually pays. Excel + Google Sheets. One-time purchase...
+### 3. How To Become an Entrepreneur: 7 Steps (2026) - Shopify
+- **URL:** https://www.shopify.com/blog/become-an-entrepreneur
+- **Snippet:** Nov 30, 2026 · Learn how to become an entrepreneur in seven steps. Find a profitable idea, validate it, fund it, and launch your business with confidence.
 
-### 4. Side Hustle Income Tracker - amiicwealth.gumroad.com
-- **URL:** https://amiicwealth.gumroad.com/l/SideHustleIncomeTracker
-- **Snippet:** Whether you're freelancing, selling products, creating digital templates, or monetizing content, this template helps you track your income, monitor performance, and stay organized — all in one place.
+### 4. GLOBAL ENTREPRENEURSHIP MONITOR 2025/2026 United States Report
+- **URL:** https://www.gemconsortium.org/file/open?fileId=51885
+- **Snippet:** Dec 4, 2025 · business declined slightly. The majority of entrepreneurs and established business owners expected the current administration’s tariff policies to affect their businesses, with far more anticipating negative impacts (e.g., higher costs, supply disruptions) than benefits.
 
-### 5. Side Hustle Income + Expense Tracker — Google Sheets (Up to 8 ...
-- **URL:** https://pattybun.gumroad.com/l/tdmuz
-- **Snippet:** Built for 1–8 income streams in one Google Sheet. You're juggling multiple income streams — and your finances are a mess. One hustle pays weekly. Another pays monthly. You have no idea which one is actually worth your time. And tax season? A nightmare. This tracker fixes all of it.
+### 5. The death of the Killer App Idea guy - Business Insider
+- **URL:** https://www.businessinsider.com/vibe-coding-build-apps-ai-market-flooded-killer-app-guy-2026-5
+- **Snippet:** May 12, 2026 · The fear is that either apps are now so easy to build that 100 competitors are about to pop up, or that OpenAI or Anthropic can launch a similar product that will squash their budding firms...
 
 ---
 ## Raw Intelligence Context
@@ -86,45 +86,45 @@
 (none)
 
 === GENERAL WEB CONTEXT ===
-Title: The Honest Guide to Side Hustles That Actually Work | Financelimits
-URL: /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgEWvu8EPFmKq1rS4kL13M6UUn_CRgpKR3o8LST_tZJcM0VDDkr9lFUE8UJXgRVEl_TAo60V4koV9aXTFrdRlzPchZ_-DfbK3kNhjyIImyrFVm-apgHFdQbHbk6_LZ8yPCwDRF7ukcJRmSzttVciZy6q5uHi_aOOOsbOzCn0a52n1YsnuhNIww8FBDnowigA
-Body: October 13, 2026 - The most common friction points: starting requires confronting numbers that may be uncomfortable.
+Title: Fear of Failure in Entrepreneurship: An Executive Strategy ...
+URL: https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026
+Body: Overcome the fear of failure in entrepreneurship with a 2026 executive strategy. Learn to reframe anxiety and leverage proven systems for a secure transition.
 
-Title: Side Hustle Boom: The Real Reasons and Money Tradeoffs
-URL: /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzga_vhiLNXV8XNzz_M3gIziIspwNKOM0TNUbzGg0P6mXTMs1GW5Vpa5nzDD3ilhZekW-4HdurZM3bWr9dZ-eji8V4bd0f613iIseFZfmGCbl2jwf66Twzdi4VSaLSli_Db3oB3Nivdh6yqtlxcTXIQV1WFQ6CWkxQ2_V6f0w5f2wTUs39RH0I
-Body: May 26, 2026 - But it can also backfire if you use it to justify higher spending or if the hustle adds costs you do not track.
+Title: Overcoming the Fear of Failure in Business - Marc D. Alexander
+URL: https://marcdalexander.com/insights/overcoming-fear-of-failure-business
+Body: Jul 29, 2026 · More people want to start something in 2026 than in years, and just as many are frozen before they begin. The economy feels foggy, the headlines are loud, and every dollar you would put at risk is a dollar you might not get back.
 
-Title: The Side Hustle Budget Trap: When Extra Income Hurts Your Finances | BUDGT
-URL: /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgk8yHJtHVFXopLLQ7fXVb9ZE5KtfbT7ntIV2HVnf5IIC_WPW-oinWcHt01YWAn9aycBIYEto8Nu7dsR9ECOGQQW_ihjw4uvxkTCipw7pJexEqMgxXU_wMuQ0L8TjblccI4dPRc4u4_VEoHzd41i2Q4I_o_hY910KEeP-TEJZ9Thlp9D2uQw
-Body: May 9, 2026 - Why it works: Creates friction before spending · Makes taxes easier (30% stays in account) You can see actual progress · When side hustle…
+Title: 13 Reasons People Don’t Start Businesses and How to Overcome ...
+URL: https://www.liveplan.com/blog/starting/reasons-entrepreneurs-are-afraid-to-start-business
+Body: May 14, 2026 · Are you afraid to start a business? Learn about the most common reasons why people don't start businesses and how to overcome them.
 
-Title: How to Make Money With a Side Hustle That Actually Pays Off
-URL: /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzgzSjNorjheS11vLvOiwXsLQLhfBjHCccKQagl3wNMD967LZasuqwSkMQvkEIRPGcmoQI1a1xZtNGtNEvK7AJSLtSzkDXix9Romu1Dvx-0Dx-i2w8Hm7j0fiMnaPxoxlMn9RWASGVGLAUcXB-ZskxSGWjxEsK-cAW7OUB6_oOPq3NRIyZAY0IkWBcoCgF
-Body: September 20, 2026 - Use templates for repetitive communication. Build one simple workflow that cuts friction.
+Title: The Real Reason Entrepreneurs Fear Failure—and How to Let It Go
+URL: https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911
+Body: Jun 7, 2026 · Founders are eager to share their startup success stories, but few want to talk about their failures. Many entrepreneurs feel shame if the company they built is forced to shut down or doesn’t...
 
-Title: Your Side Hustle Won't Fix Your Finances. A System Will.
-URL: /go/v1/AbzvrooMVnaGazE1EAGQZZ7XEhe7otiQQrceeIGzhEzFgRJxM9AEO8npQjtNS3mTYZQcZ70QeL0foo7UL1zWSLn01I1dB-M2EGX_OyU2-cU31BycP-SJLZ3bIdyQLXnweZ3rWDRaRwx6FBN6zzWaaOLHiDHUg5XBMltq0kXc9X4NQZ06F1Kqz7InJGC8cU377EG53i6NDJouJP7OgFMe4Ewt_NuiGGDJKkkI_ZZRGzo8zm3RTlsavgDmKPTBrCOs8VzeuQ8
-Body: September 10, 2026 - That friction reduction turns a 10-hour-per-week hustle into something that pays like a 20-hour commitment.
+Title: Why Entrepreneurs Delay Starting Businesses: Fear of Failure ...
+URL: https://www.careerandcompany.com/entrepreneurship/reasons-entrepreneurs-delay-starting-businesses
+Body: May 7, 2026 · A staggering 60% of aspiring entrepreneurs cite fear of failure as their top reason for delaying a startup, far outweighing concerns about funding or market viability, according to Global Entrepreneurship Monitor. This struggle often paralyzes potential founders, preventing the crucial first step.
 
 === REDDIT FRICTION CONTEXT ===
-Title: Experience working on successful solo projects while ... - Reddit
-URL: https://www.reddit.com/r/ExperiencedDevs/comments/1blvvs8/experience_working_on_successful_solo_projects/
-Body: I have a side project that will help me find a job even if it fails to gain traction, not because I’m going to leverage it in interviews but because it’s literally a job board.
+Title: People who were struggling and found success, what did you ...
+URL: https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/
+Body: As the title states, for the people who were consistently struggling getting their business where they wanted it to be - what did you change to get to where you wanted to be?
 
-Title: What are some good, enjoyable self-employed jobs you ... - Reddit
-URL: https://www.reddit.com/r/financialindependence/comments/6u9lvz/what_are_some_good_enjoyable_selfemployed_jobs/
-Body: Paying myself to do the work saves money, eliminates tax friction, and keeps my taxable income low - while any increase in value is free of cap-gains (up to the limit).
+Title: I want to start an online company but I’m overwhelmed with ...
+URL: https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/
+Body: It would help you tremendously, if you still have cold feet, to work for a company that specializes in that field. Learn what you can, and when you feel ready, venture out on your own.
 
-Title: Business just turned 8 and on our way to $100 ... - Reddit
-URL: https://www.reddit.com/r/Entrepreneur/comments/11chag0/business_just_turned_8_and_on_our_way_to/
-Body: This is a $130 billion/year business that I believe we can help simplify and change the way people decide which part to buy and who from. We put that decision in the can of the truck or on a vehicle health platform that is monitoring everything.
+Title: Struggling to speak up in meetings, nothing goes ... - Reddit
+URL: https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/
+Body: There's no shame at all in telling people you're not sure what to add and could use some help. It shows you're engaged and want to work on yourself and your performance! There's only so much help people who aren't in these meetings can give you, the best help will come from people in the same boat.
 
-Title: 25M I'm in alot of debt, please help me : r/debtfree - Reddit
-URL: https://www.reddit.com/r/debtfree/comments/1caxrgu/25m_im_in_alot_of_debt_please_help_me/
-Body: Once your debts are paid off and you can see how much disposable income you have each month, then you can plan your financial future i.e. putting money in an IRA or a money market or something easy to start.
+Title: Hydrino - Reddit
+URL: https://www.reddit.com/r/hydrino/
+Body: This year, we launch a Collection of articles, Physics as a Human Endeavour, to provide a platform for an interdisciplinary conversation on the practice of doing physics, in all its complexity and human-ness. Physicists are no strangers to messiness and failure.
 
-Title: Those who quit a stable job to pursue a startup, how did it ...
-URL: https://www.reddit.com/r/startups/comments/14gkk6u/those_who_quit_a_stable_job_to_pursue_a_startup/
-Body: I'm looking at returning to the workforce next year and will limit myself to running a side hustle until there's enough reason and revenue to leave, but everyone has a different situation so you have to do what's right for you.
+Title: SanderSo47 (u/SanderSo47) - Reddit
+URL: https://www.reddit.com/user/SanderSo47/
+Body: A 25 movies (24.03%) managed to get the grade. A step down from the rare A+, but it still indicates strong word of mouth. These movies averaged a 4.07x multiplier. In comparison, 2022 had 16 movies with a 5.09x average multiplier.
 
 ```
