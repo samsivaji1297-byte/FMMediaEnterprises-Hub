@@ -2,7 +2,7 @@
 
 > Canonical operational frameworks, interactive execution calculators, and zero-CAC digital product systems engineered by FM Frameworks.
 
-Last Updated: 2026-12-27
+Last Updated: 2026-12-28
 
 ## Core Systems & Distribution
 - [Hub Home](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/): Central index of interactive utilities, diagnostic tools, and canonical frameworks.
@@ -109,6 +109,7 @@ Last Updated: 2026-12-27
 - [The Mask Of Masculinity Pdf: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/the-mask-of-masculinity-pdf-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for the mask of masculinity pdf.
 - [Digital Product Workshop: Revenue Calculator](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/digital-product-workshop-calculator/): Interactive revenue calculator and dynamic action protocol for digital product workshop.
 - [Chicago Community Wealth Building Initiative: Runway & Margin Analyzer](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/chicago-community-wealth-building-initiative-analyzer/): Interactive runway & margin analyzer and dynamic action protocol for chicago community wealth building initiative.
+- [Sovereignty Meaning And Features: Self-Recognition & Sovereignty Diagnostic](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/tools/sovereignty-meaning-and-features-diagnostic/): Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for sovereignty meaning and features.
 
 ## Canonical Reference Wiki
 - [90-Minute Execution Compression](https://samsivaji1297-byte.github.io/FMMediaEnterprises-Hub/wiki/90-minute-execution-compression/): A time-boxed build protocol that strips scope down to one high-leverage deliverable and ships a complete, sellable or indexable asset within 90 minutes.

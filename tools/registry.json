@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T08:29:33.668372Z",
-  "count": 99,
+  "updated_at": "2026-12-28T09:32:56.131675Z",
+  "count": 100,
   "utilities": [
     {
       "slug": "mindset-discipline-diagnostic",
@@ -5606,6 +5606,63 @@
       },
       "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'chicago community wealth building initiative', spot your primary bottleneck, and generate a calibrated action protocol.",
       "created_at": "2026-12-27T08:29:33.666027Z"
+    },
+    {
+      "slug": "sovereignty-meaning-and-features-diagnostic",
+      "title": "Sovereignty Meaning And Features: Self-Recognition & Sovereignty Diagnostic",
+      "target_query": "sovereignty meaning and features",
+      "meta_description": "Interactive self-recognition & sovereignty diagnostic and dynamic action protocol for sovereignty meaning and features.",
+      "archetype": "sovereignty_diagnostic",
+      "bridge_offer": "compression",
+      "formula_mode": "readiness_score",
+      "inputs": [
+        {
+          "id": "inp1",
+          "label": "Self-Directed Standards vs External Validation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 58,
+          "unit": "/100",
+          "weight": 1.25
+        },
+        {
+          "id": "inp2",
+          "label": "Impulse & Dopamine Control Under Stress (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 52,
+          "unit": "/100",
+          "weight": 1.15
+        },
+        {
+          "id": "inp3",
+          "label": "Daily Follow-Through Without Motivation (1-100)",
+          "min": 1,
+          "max": 100,
+          "default": 60,
+          "unit": "/100",
+          "weight": 1.2
+        }
+      ],
+      "protocols": {
+        "low": [
+          "Strip external noise for 72 hours: audit where social comparison or validation dictates your choices.",
+          "Establish one non-negotiable daily rule you execute regardless of mood or energy.",
+          "Replace reactive scrolling with deliberate physical resets and written self-audits."
+        ],
+        "mid": [
+          "Identify the specific pressure trigger where your standards slip and install a pre-committed rule.",
+          "Shift from sporadic intensity to invariant daily execution tracked objectively each evening.",
+          "Audit your inner circle and information inputs to align with sovereign, self-directed standards."
+        ],
+        "high": [
+          "Your internal frame is locked in—channel this stability into high-stakes creative or financial execution.",
+          "Codify your personal operating principles so decisions require zero emotional deliberation.",
+          "Expand your scope: take on larger asymmetric challenges where composure is the primary edge."
+        ]
+      },
+      "direct_answer": "Use this interactive diagnostic to benchmark your current baseline for 'sovereignty meaning and features', spot your primary bottleneck, and generate a calibrated action protocol.",
+      "created_at": "2026-12-28T09:32:56.129870Z"
     }
   ]
 }
