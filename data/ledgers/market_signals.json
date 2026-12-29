@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-29T06:52:08+11:00",
+  "updated_at_aedt": "2026-12-30T03:59:55+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -234,7 +234,7 @@
     "fear-of-failure-starting-side-business": {
       "slug": "fear-of-failure-starting-side-business",
       "topic": "fear of failure starting side business",
-      "last_verified_aedt": "2026-12-28T02:56:20+11:00",
+      "last_verified_aedt": "2026-12-30T03:59:55+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -247,28 +247,28 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "fear of failure",
-          "feeling overwhelmed by uncertainty",
-          "lack of clear guidance"
+          "Fear of failure and rejection",
+          "Uncertainty about viability of side hustle",
+          "Feeling overwhelmed by lack of guidance"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "overwhelmed",
-          "no one cares"
+          "starting a side hustle",
+          "not being good enough"
         ],
         "competitor_flaws_and_gaps": [
-          "generic advice that doesn’t address specific fear of failure",
-          "absence of a supportive community or mentorship"
+          "Lack of actionable step‑by‑step guidance for beginners",
+          "Insufficient focus on psychological barriers like fear"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 300.0,
-          "rationale": "Typical price point for online courses or coaching programs that target fear of failure and side‑business launch, offering actionable steps and community support."
+          "suggested_anchor_aud": 97.0,
+          "rationale": "Standard price for beginner online courses that address fear and mindset"
         },
         "suggested_angles": [
-          "Step‑by‑step failure‑proof startup roadmap with real‑world case studies",
-          "Community mentorship platform that pairs new side‑business owners with experienced mentors"
+          "Interactive fear‑reduction workbook with daily micro‑actions",
+          "Live coaching program pairing new entrepreneurs with mentors to overcome failure anxiety"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -280,19 +280,19 @@
           "https://blog.hubspot.com/sales/fear-of-failure"
         ],
         "reddit": [
-          "https://www.reddit.com/r/smallbusiness/comments/1buomot/scared_to_start_my_business/",
           "https://www.reddit.com/r/Entrepreneur/comments/187gbf8/feeling_lostdepressed_after_selling_my_business/",
-          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/"
+          "https://www.reddit.com/r/smallbusiness/comments/1buomot/scared_to_start_my_business/",
+          "https://www.reddit.com/r/failuretolaunch/"
         ],
         "marketplace": [
           "https://note.com/takareck/n/n4f788cba91df?hl=en",
-          "https://kth.diva-portal.org/smash/get/diva2:1060623/FULLTEXT01.pdf",
-          "https://onlinelibrary.wiley.com/doi/10.1111/1467-8551.12785"
+          "https://www.mdpi.com/1660-4601/18/13/7021",
+          "https://kth.diva-portal.org/smash/get/diva2:1060623/FULLTEXT01.pdf"
         ]
       },
       "first_seen_aedt": "2026-12-14T11:39:20+11:00",
-      "observation_count": 6,
-      "momentum_delta": 2.0,
+      "observation_count": 7,
+      "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-14T11:39:20+11:00",
@@ -326,6 +326,12 @@
         },
         {
           "timestamp_aedt": "2026-12-28T02:56:20+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-30T03:59:55+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
@@ -661,10 +667,10 @@
     "income-control-vs-effort-disconnect": {
       "slug": "income-control-vs-effort-disconnect",
       "topic": "income control vs effort disconnect",
-      "last_verified_aedt": "2026-12-25T03:13:00+11:00",
+      "last_verified_aedt": "2026-12-30T03:59:50+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
-      "web_result_count": 5,
+      "web_result_count": 0,
       "forum_result_count": 5,
       "marketplace_proof_count": 5,
       "observed_prices": [],
@@ -674,55 +680,57 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Income not under personal control",
-          "High effort not translating to higher reward",
-          "Financial burden due to rising living costs"
+          "Low salaries despite high effort",
+          "High cost of education outpacing income",
+          "Disconnect between effort and income control"
         ],
         "exact_buyer_language": [
-          "income based repayment",
-          "rising expenses of housing, healthcare, and education",
-          "disconnect between universities and corporations"
+          "end work",
+          "low salaries",
+          "financial burdens"
         ],
         "competitor_flaws_and_gaps": [
-          "No automatic bank account sync",
-          "Lacks predictive budgeting and forecasting"
+          "No real-time income forecasting",
+          "Lacks actionable effort‑to‑income mapping"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
           "suggested_anchor_aud": 49.0,
-          "rationale": "Mid‑range price for a digital finance tool that offers advanced features beyond basic templates, positioned to attract users seeking more control and insight."
+          "rationale": "Typical entry price for productivity and income‑optimization tools in the Australian market"
         },
         "suggested_angles": [
-          "AI‑powered income tracker with bank integration and effort‑to‑reward analysis dashboard",
-          "Subscription‑based financial health platform offering real‑time budgeting, forecasting, and personalized insights"
+          "Dynamic Income‑Effort Dashboard that visualizes real‑time income vs effort",
+          "Personalized Income Optimization Coaching App with AI‑driven action plans"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
-        "web": [
-          "https://en.wikipedia.org/wiki/Principal–agent_problem",
-          "https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536",
-          "https://onlinelibrary.wiley.com/doi/10.1111/psyp.14451"
-        ],
+        "web": [],
         "reddit": [
           "https://www.reddit.com/r/careerguidance/comments/16mxn5j/what_makes_you_consider_a_startup_over_a_high/",
-          "https://www.reddit.com/r/MillennialWoes/",
+          "https://www.reddit.com/r/ElectricalEngineering/comments/1cdmzki/do_companies_not_train_entry_level_engineers/",
           "https://www.reddit.com/r/Brokeonomics/"
         ],
         "marketplace": [
-          "/go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckngADSCacpAZUS5LO_RX2k6cFhYW6oHpWoSxgvkm1RNeHyB9ZZAUszj6TmOK_u38JfiCRJ12s8hkrAF7gbZ6n3TYuwKX8dNy5A_zBDSfxTG_Qr2f1XeX6Him-fZMmZwkGS63MwomXfaAwn7jge4Wek2VammCsuGmDd3VKgV-9NxqS9qP0IaK0N",
-          "/go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckngU2offvdLThDOMJzK1RF4jqpyzUfy9tD7hGX3rOsd9GG16bJKgkTvB4jeQDTofnJ2s_FVnDNsnvpA_gxVYDnxXcDF0LaD0iBYpCuKUJ6vlGB8KsiWLIxb6ys0fnik3K4_nMYBISAbgXw5UnTjTWfRwTKPrjC5dw1EPEtUiNFophd_6jCnfC6weded3sFbUIF",
-          "/go/v1/AVDHXW1SVYD0ay1EUAEwbyLemBCy1cc5tQLjxckng7hwgoj56Jmp9xpz0KhfSZbsjkqYCJaY8Xy4ilyo1_dpbzEWM23nvjB8FdNRWB6Bqul1R4lFENR68A5Z8KDwzj4lyQFoDe3l70g1aT4qQTEWY9y3LHhwOAgzZk7txGUmF_3lSz_sQ3dlWQ29hY8Al3gplMQxQEjSQaVCm0hpzJjq8jWh2xOw6lIIpsjrHqZlXnUA"
+          "https://en.wikipedia.org/wiki/Principal–agent_problem",
+          "https://www.learnleansigma.com/template/impact-and-effort-matrix-template/",
+          "https://www.smartsheet.com/content/impact-effort-matrix-template"
         ]
       },
       "first_seen_aedt": "2026-12-25T03:13:00+11:00",
-      "observation_count": 1,
+      "observation_count": 2,
       "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-25T03:13:00+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-30T03:59:50+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
