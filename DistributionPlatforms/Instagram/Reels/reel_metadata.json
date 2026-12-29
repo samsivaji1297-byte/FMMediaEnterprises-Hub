@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-28T23:00:50.821689+00:00",
+  "generated_at_utc": "2026-12-29T04:58:59.074829+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "product_focus": "Contrasting six months of fragmented fake hustle against 30 logged days.",
+  "product_focus": "Operating on a 30-day identity tracker instead of chasing temporary moods.",
   "theme": "protocol",
-  "design_id": "split_verdict",
-  "cta_mode": "bio",
-  "angle_id": "proto_fake_hustle_contrast",
-  "hook_style": "time_cost_contrast",
+  "design_id": "sprint_receipt",
+  "cta_mode": "comment_fm",
+  "angle_id": "proto_tracker_identity_shift",
+  "hook_style": "identity_shift",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 22.54,
-  "duration": 22.54,
+  "duration_sec": 20.92,
+  "duration": 20.92,
   "fps": 30,
   "script": {
-    "hookText": "Six months of fake hustle vs thirty real days.",
-    "lockInText": "Ten scattered hours can't touch one protected 90-minute execution block.",
-    "point1": "Lock your first 90 minutes before checking a single message.",
-    "point2": "Finish one high-leverage deliverable before opening another app.",
-    "point3": "Stamp every completed sprint on a 30-day identity tracker.",
-    "takeawayText": "Send this to someone always busy yet stuck: 90 real minutes beats ten fake hours.",
-    "footerLabel": "Link in bio for The 90-Minute Protocol."
+    "hookText": "Stop waiting, start tracking your 30-day identity.",
+    "lockInText": "Once your tracker shows progress, missing a day feels like a setback.",
+    "point1": "Mark the start: set a single 90-minute rule.",
+    "point2": "Tackle the toughest task when focus peaks.",
+    "point3": "Cross off each box; let consistency rewrite you.",
+    "takeawayText": "Send this to anyone who thinks mood\u2011driven work is easier; 30 days builds identity.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
