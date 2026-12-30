@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-30T03:59:55+11:00",
+  "updated_at_aedt": "2026-12-31T03:53:04+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -115,7 +115,7 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-29T06:52:08+11:00",
+      "last_verified_aedt": "2026-12-31T03:53:04+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -128,28 +128,28 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure stalling business launch",
-          "Overwhelm from too many steps and unclear guidance",
-          "Shame and stigma around admitting uncertainty"
+          "Fear of failure and shame around business setbacks",
+          "Overwhelm from starting a business in uncertain economy",
+          "Lack of clear guidance to transition from idea to launch"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "overwhelmed",
-          "cold feet"
+          "overwhelmed with",
+          "start an online company"
         ],
         "competitor_flaws_and_gaps": [
-          "Generic advice lacking actionable frameworks",
-          "No personalized coaching or accountability"
+          "Generic step-by-step guides lack personalized coaching",
+          "No real-time risk assessment tools for new entrepreneurs"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 497.0,
-          "rationale": "Typical high‑value online launch program price in AUD, reflecting comprehensive content, AI tools, and community support."
+          "suggested_anchor_aud": 99.0,
+          "rationale": "Standard price for online courses and tools in the entrepreneurship niche"
         },
         "suggested_angles": [
-          "AI‑driven launch roadmap generator with milestone tracking",
-          "Peer accountability mastermind with live coaching sessions"
+          "AI-powered startup risk assessment dashboard",
+          "Interactive mentorship platform with live coaching"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -157,8 +157,8 @@
       "sample_sources": {
         "web": [
           "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026",
-          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business",
-          "https://www.liveplan.com/blog/starting/reasons-entrepreneurs-are-afraid-to-start-business"
+          "https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911",
+          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business"
         ],
         "reddit": [
           "https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/",
@@ -172,7 +172,7 @@
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 9,
+      "observation_count": 10,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -228,13 +228,19 @@
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-31T03:53:04+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
         }
       ]
     },
     "fear-of-failure-starting-side-business": {
       "slug": "fear-of-failure-starting-side-business",
       "topic": "fear of failure starting side business",
-      "last_verified_aedt": "2026-12-30T03:59:55+11:00",
+      "last_verified_aedt": "2026-12-31T03:52:48+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -247,28 +253,28 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure and rejection",
-          "Uncertainty about viability of side hustle",
-          "Feeling overwhelmed by lack of guidance"
+          "Fear of failure blocks action",
+          "Lack of confidence in ideas",
+          "Feeling overwhelmed by uncertainty"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "starting a side hustle",
-          "not being good enough"
+          "not being “good enough”",
+          "overwhelmed"
         ],
         "competitor_flaws_and_gaps": [
-          "Lack of actionable step‑by‑step guidance for beginners",
-          "Insufficient focus on psychological barriers like fear"
+          "No actionable step‑by‑step framework",
+          "Limited peer support and community"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 97.0,
-          "rationale": "Standard price for beginner online courses that address fear and mindset"
+          "suggested_anchor_aud": 49.0,
+          "rationale": "Typical price for a focused online course or workbook that addresses fear and provides practical tools."
         },
         "suggested_angles": [
-          "Interactive fear‑reduction workbook with daily micro‑actions",
-          "Live coaching program pairing new entrepreneurs with mentors to overcome failure anxiety"
+          "Interactive Fear‑Management Blueprint: guided workbook with daily micro‑actions",
+          "Community‑driven Startup Launch Accelerator: live coaching + peer accountability"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -281,17 +287,17 @@
         ],
         "reddit": [
           "https://www.reddit.com/r/Entrepreneur/comments/187gbf8/feeling_lostdepressed_after_selling_my_business/",
-          "https://www.reddit.com/r/smallbusiness/comments/1buomot/scared_to_start_my_business/",
-          "https://www.reddit.com/r/failuretolaunch/"
+          "https://www.reddit.com/r/failuretolaunch/",
+          "https://www.reddit.com/r/productivity/comments/11bfqti/if_you_feel_fear_or_unmotivated_overwhelmed_by/"
         ],
         "marketplace": [
           "https://note.com/takareck/n/n4f788cba91df?hl=en",
-          "https://www.mdpi.com/1660-4601/18/13/7021",
+          "https://onlinelibrary.wiley.com/doi/10.1111/1467-8551.12785",
           "https://kth.diva-portal.org/smash/get/diva2:1060623/FULLTEXT01.pdf"
         ]
       },
       "first_seen_aedt": "2026-12-14T11:39:20+11:00",
-      "observation_count": 7,
+      "observation_count": 8,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -332,6 +338,12 @@
         },
         {
           "timestamp_aedt": "2026-12-30T03:59:55+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2026-12-31T03:52:48+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
