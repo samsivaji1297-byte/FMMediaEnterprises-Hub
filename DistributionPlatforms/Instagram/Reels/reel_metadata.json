@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-29T21:44:26.078861+00:00",
+  "generated_at_utc": "2026-12-30T02:17:55.938097+00:00",
   "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
-  "product_focus": "Exposing chronic distraction and inbox checking as focus avoidance.",
+  "product_focus": "Operating on a 30-day identity tracker instead of chasing temporary moods.",
   "theme": "protocol",
   "design_id": "obsidian_kinetic",
-  "cta_mode": "comment_fm",
-  "angle_id": "proto_dodging_focus_truth",
-  "hook_style": "uncomfortable_truth",
+  "cta_mode": "bio",
+  "angle_id": "proto_tracker_identity_shift",
+  "hook_style": "identity_shift",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.71,
-  "duration": 19.71,
+  "duration_sec": 18.93,
+  "duration": 18.93,
   "fps": 30,
   "script": {
-    "hookText": "You over-engineer plans, yet inbox keeps you moving.",
-    "lockInText": "Every inbox ping pulls you away from the work you actually want.",
-    "point1": "Put phone on airplane mode for 90 straight minutes.",
-    "point2": "Start each day with a single, must-do task.",
-    "point3": "Log every block; watch excuses evaporate.",
-    "takeawayText": "Send this to a friend who keeps checking email instead of getting things done.",
-    "footerLabel": "Comment FM for The 90-Minute Protocol."
+    "hookText": "Stop waiting, start tracking 30 days.",
+    "lockInText": "Once your streak shows, missing a day feels like a failure.",
+    "point1": "Set a 90-minute rule for every day.",
+    "point2": "Tackle your toughest task when focus peaks.",
+    "point3": "Mark all 30 boxes; consistency becomes identity.",
+    "takeawayText": "Send this to anyone tired of moods: 30 days prove the path.",
+    "footerLabel": "Link in bio for The 90-Minute Protocol."
   }
 }
