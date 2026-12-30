@@ -1,23 +1,23 @@
 {
-  "generated_at_utc": "2026-12-30T09:55:57.188069+00:00",
-  "product": "The Compression System",
-  "product_focus": "Shifting from passive planner collecting drafts to an execution-first shipper.",
-  "theme": "compression",
-  "design_id": "split_verdict",
+  "generated_at_utc": "2026-12-30T18:03:50.009781+00:00",
+  "product": "The 90-Minute Protocol: 30-Day Identity Tracker",
+  "product_focus": "Operating on a 30-day identity tracker instead of chasing temporary moods.",
+  "theme": "protocol",
+  "design_id": "obsidian_kinetic",
   "cta_mode": "comment_fm",
-  "angle_id": "comp_planner_to_shipper",
+  "angle_id": "proto_tracker_identity_shift",
   "hook_style": "identity_shift",
   "voice": "en-AU-WilliamMultilingualNeural",
-  "duration_sec": 19.16,
-  "duration": 19.16,
+  "duration_sec": 22.17,
+  "duration": 22.17,
   "fps": 30,
   "script": {
-    "hookText": "Stop waiting for plans, start shipping now.",
-    "lockInText": "While you hoard ideas, shippers move products and make sales.",
-    "point1": "Set a 30-day ship schedule and stick.",
-    "point2": "Batch content, automate email, launch with one click.",
-    "point3": "Track results, tweak, ship again tomorrow.",
-    "takeawayText": "Share this with anyone still stuck in drafting mode, ready to ship.",
-    "footerLabel": "Comment FM for The Compression System."
+    "hookText": "Stop chasing moods. Operate on a thirty-day tracker.",
+    "lockInText": "Once your streak sits in front of you, skipping stops feeling normal.",
+    "point1": "Set one daily 90-minute rule you never negotiate.",
+    "point2": "Knock out your hardest work while focus is sharpest.",
+    "point3": "Cross off all 30 boxes until consistency becomes your identity.",
+    "takeawayText": "Send this to someone starting fresh: 30 days of proof turns effort into identity.",
+    "footerLabel": "Comment FM for The 90-Minute Protocol."
   }
 }
