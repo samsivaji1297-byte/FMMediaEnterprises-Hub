@@ -1,17 +1,130 @@
 [
-  "unpaid-expertise-bleed",
-  "credentials-vs-proof",
-  "workspace-switching-avoidance",
-  "ninety-day-135-hours",
-  "ninety-min-ship-or-kill",
-  "zero-overhead-vs-bloat",
-  "six-week-launch-lie",
-  "fifteen-min-fragmentation",
-  "morning-focus-theft",
-  "quiet-proof-vs-loud-talk",
-  "motivation-myth",
-  "eighty-percent-graveyard",
-  "busywork-comfort-trap",
-  "unpaid-expertise-bleed",
-  "salary-ceiling-trap"
+  {
+    "topic_id": "unpaid-expertise-bleed",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "credentials-vs-proof",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "workspace-switching-avoidance",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "ninety-day-135-hours",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "ninety-min-ship-or-kill",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "zero-overhead-vs-bloat",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "six-week-launch-lie",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "fifteen-min-fragmentation",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "morning-focus-theft",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "quiet-proof-vs-loud-talk",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "motivation-myth",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "eighty-percent-graveyard",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "busywork-comfort-trap",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "unpaid-expertise-bleed",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "salary-ceiling-trap",
+    "family": "M",
+    "variant": "",
+    "hook": "",
+    "timestamp": "",
+    "style": ""
+  },
+  {
+    "topic_id": "faceless-a1-6am-scan",
+    "family": "A",
+    "variant": "STEAL MY SYSTEM",
+    "hook": "STEAL MY SYSTEM",
+    "style": "faceless_editorial",
+    "timestamp": "2026-12-30T13:35:30.294854+11:00"
+  }
 ]

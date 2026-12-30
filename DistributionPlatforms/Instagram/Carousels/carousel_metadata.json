@@ -1,47 +1,147 @@
 {
-  "topic_id": "salary-ceiling-trap",
-  "pillar": "WEALTH & OWNERSHIP",
-  "archetype": "Loss Aversion",
-  "generated_at": "2026-12-29T21:27:03.440999+00:00",
+  "topic_id": "faceless-a1-6am-scan",
+  "lane": "faceless",
+  "family": "A",
+  "family_name": "Steal-my-system",
+  "hook_variant": "STEAL MY SYSTEM",
+  "visual_variant": "faceless_editorial",
+  "pillar": "FACELESS SYSTEMS",
+  "archetype": "Steal-my-system",
+  "generated_at": "2026-12-30T13:35:30.294854+11:00",
+  "telemetry_snapshot": {
+    "date_aedt": "2026-12-30",
+    "clock_aedt": "13:35 AEDT",
+    "hook_bank_topics": 60,
+    "faceless_topics": 42,
+    "logged_decks_total": 15,
+    "logged_decks_7d": 0,
+    "queue_rows": 0,
+    "saves_per_1k": 0,
+    "profile_per_1k": 0,
+    "verdict_score": 0,
+    "family_stats": {}
+  },
   "slides": [
     {
       "slideNumber": 1,
-      "kicker": "WEALTH & OWNERSHIP",
-      "mainText": "TRADING ALL MORNING TIME FOR A CAPPED PAYCHECK?<br>YOU OWN NOTHING IN THE END.<br>LEARN THE 90-MINUTE RULE",
-      "subText": "Stop losing your mornings."
+      "pinnedSearch": "HOW TO: how to run a one-person business with AI",
+      "mainText": "Here's the 6AM AI system running this page",
+      "tensionWord": "Curious",
+      "leadIn": "Here's the",
+      "boldCore": "6AM AI system",
+      "serifPunch": "running this page",
+      "subText": "No camera. Just a system"
     },
     {
       "slideNumber": 2,
-      "kicker": "01 // THE COST",
-      "mainText": "EVERY HOUR YOU CHASE SOMEBODY ELSE’S PRIORITIES<br>ERODES YOUR FUTURE BY 9% IN A YEAR",
-      "subText": "Staying in the old habit costs you more than the paycheck you earn—your assets stay at zero."
+      "kicker": "01 // THE FORK",
+      "mainText": "Want clarity, but chaos rules.",
+      "subText": "Shooting in the dark"
     },
     {
       "slideNumber": 3,
-      "kicker": "02 // THE SHIFT",
-      "mainText": "CONVENTIONAL ADVICE TURNS OUT TO BE A TRAP<br>YOU WILL ALWAYS BE DEPENDENT",
-      "subText": "True wealth starts with owning a piece of the day, not just the money that comes in."
+      "kicker": "02 // SYSTEM BEAT 01",
+      "mainText": "06:00 // OUTLIER SCAN",
+      "subText": "Detect anomalies before any work begins.",
+      "receiptHeader": "SYSTEM LOG • 2026-12-30",
+      "receiptRows": [
+        {
+          "hookBank": "60"
+        },
+        {
+          "loggedDecks": "15"
+        },
+        {
+          "verdictScore": "0"
+        }
+      ]
     },
     {
       "slideNumber": 4,
-      "kicker": "03 // THE PROTOCOL",
-      "mainText": "SPEND 90 MINUTES BEFORE THE BUSY DAY<br>BUILD REAL ASSETS, NOT MORE PAYCHECKS",
-      "subText": "Use that 90 minutes to set up a system that turns focus into ownership—zero cost, maximum impact."
+      "kicker": "03 // SYSTEM BEAT 02",
+      "mainText": "07:00 // HONE CHECKPOINT",
+      "subText": "Validate outputs before publishing.",
+      "checkpoints": [
+        "Verify hook relevance",
+        "Confirm content alignment",
+        "Schedule post time"
+      ]
     },
     {
       "slideNumber": 5,
-      "kicker": "04 // SAVE THIS RULE",
-      "mainText": "BECAUSE 90 MINUTES IS A POWERFUL LEVER<br>YOUR DAILY HABIT CAN SHIFT THE BATTLE",
-      "subText": "Bookmark this rule: dedicate 90 minutes each day to asset building, not to external demands."
+      "kicker": "04 // DATED TELEMETRY",
+      "mainText": "Zero traction, but fresh start.",
+      "subText": "Testing starts at 0; results evaluated after 7 days.",
+      "receiptHeader": "FM LEDGER • 2026-12-30",
+      "receiptRows": [
+        {
+          "hookBank": "60"
+        },
+        {
+          "loggedDecks": "15"
+        },
+        {
+          "verdictScore": "0"
+        }
+      ]
     },
     {
       "slideNumber": 6,
-      "kicker": "NEXT STEP",
-      "mainText": "TAKE THE FREE<br>90-MINUTE<br>DIAGNOSTIC",
-      "subText": "Find your #1 execution bottleneck in 60 seconds and deploy the fix.",
-      "ctaLabel": "LINK IN BIO • SAVE THIS POST"
+      "kicker": "NEXT MOVE",
+      "mainText": "ONE PROBLEM.<br>ONE CHECKLIST.<br>ONE DECISION.",
+      "subText": "Save this deck before your next build. Pick your side below.",
+      "ctaLabel": "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"
     }
   ],
-  "caption": "Traded all your morning for a capped paycheck? The secret is only 90 minutes.\n\nWhen you hand over your mornings, you stay stuck earning the same and owning nothing. A 90‑minute habit flips that math and builds real assets.\n\nSave this for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n#DeepWork #PersonalLeverage #DigitalAssets #SelfMastery #Execution",
-  "first_comment": "What is the #1 distraction stealing your first 90 minutes each morning?"
+  "caption": "How to run a one-person business with ai — here is the exact 6-step breakdown.\nI ran this system at 06:00 on 2026-12-30 and logged 60 hooks and 15 decks—zero traction yet, but the data is in.\nDo you want to keep the current hustle or adopt a data‑driven schedule?\nNew system breakdown tested daily and judged in public. Full operating breakdown inside Compression System — IG bio #5 / Threads #1.\n\n#AISystems #Execution #AssetOwnership #90MinuteRule #CreatorSystems",
+  "first_comment": "Check out the Compression System in my IG bio #5 / Threads #1. Do you want to keep the current hustle or adopt a data‑driven schedule?",
+  "validation": {
+    "passed": true,
+    "attempts": 1,
+    "errors": []
+  },
+  "render_qa": [
+    {
+      "passed": true,
+      "overflow": false,
+      "overlap": false,
+      "fit_scale": 1.0,
+      "slide": 1
+    },
+    {
+      "passed": true,
+      "overflow": false,
+      "overlap": false,
+      "fit_scale": 1.0,
+      "slide": 2
+    },
+    {
+      "passed": true,
+      "overflow": false,
+      "overlap": false,
+      "fit_scale": 1.0,
+      "slide": 3
+    },
+    {
+      "passed": true,
+      "overflow": false,
+      "overlap": false,
+      "fit_scale": 1.0,
+      "slide": 4
+    },
+    {
+      "passed": true,
+      "overflow": false,
+      "overlap": false,
+      "fit_scale": 1.0,
+      "slide": 5
+    },
+    {
+      "passed": true,
+      "overflow": false,
+      "overlap": false,
+      "fit_scale": 1.0,
+      "slide": 6
+    }
+  ]
 }
