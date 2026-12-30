@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2026-12-19 13:17 AEDT` | **12** Workflows | **23** Python Scripts (`17,388` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
+> Auto-generated on `2026-12-30 13:27 AEDT` | **12** Workflows | **23** Python Scripts (`18,267` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers (UTC + AEDT), `python` CLI targets, direct & transitive module imports, AST-resolved `Path` & `open()` I/O, HTML `fetch()` bindings, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,11 +7,11 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Delta Since Previous Map
-- **Modified Scripts (1):** `scripts/media/generate_carousel.py` (517→558 lines, +41)
+- **Modified Scripts (2):** `scripts/media/generate_carousel.py` (558→1406 lines, +848), `scripts/media/publish_carousel.py` (169→200 lines, +31)
 
 ## 2. Health & Broken-Reference Audit
 - [!] **Orphaned Python Script:** `scripts/finance/test_financial_integrity.py` is neither executed by a workflow nor imported by an executed engine
-- **Pages Not Linked in Root `index.html` (70):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/creator-income-analyzer/`, `/tools/deep-work-90min-audit/`, `/tools/deep-work-block-audit/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/`, `/tools/deep-work-timer-audit/`, `/tools/digital-product-automation-analyzer/`, `/tools/digital-product-launch-scorecard/` (+60 more)
+- **Pages Not Linked in Root `index.html` (98):** `/tools/change-mindset-for-success-diagnostic/`, `/tools/chicago-community-wealth-building-initiative-analyzer/`, `/tools/context-switch-cost-analyzer/`, `/tools/context-switching-diagnostic/`, `/tools/cook-self-improvement-system-diagnostic/`, `/tools/creator-income-analyzer/`, `/tools/deep-work-90min-audit/`, `/tools/deep-work-block-audit/`, `/tools/deep-work-flow-analyzer/`, `/tools/deep-work-space-audit/` (+88 more)
 
 ## 3. GitHub Actions Workflows (`.github/workflows/`)
 | Workflow | Trigger | Executes | Secrets Used |
@@ -208,28 +208,28 @@ flowchart LR
 ## 6. Data Lineage & Artifact Inventory
 | Artifact | On Disk | Size / Lines | Modified (AEDT) | Writers (Producers) | Readers (Consumers) | Health |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `REPO_MAP.md` | YES | 47.0 KB / 535L | 2026-12-19 13:17 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
-| `ResearchFactory/latest_research.md` | YES | 12.7 KB / 130L | 2026-12-19 13:17 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
-| `data/ledgers/acquisition_pipeline.json` | YES | 800 B / 34L | 2026-12-19 13:17 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/asset_portfolio.json` | YES | 117.0 KB / 2979L | 2026-12-19 13:17 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
-| `data/ledgers/capital_ledger.json` | YES | 8.5 KB / 213L | 2026-12-19 13:17 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2026-12-19 13:17 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/financial_overview.json` | YES | 1.9 KB / 77L | 2026-12-19 13:17 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/llm_telemetry.json` | YES | 22.6 KB / 815L | 2026-12-19 13:17 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/market_signals.json` | YES | 24.8 KB / 483L | 2026-12-19 13:17 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_ledger.json` | YES | 87.0 KB / 2817L | 2026-12-19 13:17 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-19 13:17 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
-| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2026-12-19 13:17 AEDT | — | — | Static / Unreferenced |
-| `dispatches/index.html` | YES | 26.7 KB / 693L | 2026-12-19 13:17 AEDT | `scripts/traffic/dispatches_compiler.py` | — | OK |
-| `dispatches_data.json` | YES | 38.5 KB / 400L | 2026-12-19 13:17 AEDT | — | `scripts/traffic/dispatches_compiler.py` | OK |
-| `llms.txt` | YES | 18.5 KB / 91L | 2026-12-19 13:17 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `robots.txt` | YES | 105 B / 4L | 2026-12-19 13:17 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `sitemap.xml` | YES | 19.5 KB / 483L | 2026-12-19 13:17 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-19 13:17 AEDT | `scripts/publishing/devto_adapter.py` | `scripts/publishing/devto_adapter.py` | OK |
-| `tools/index.html` | YES | 34.5 KB / 538L | 2026-12-19 13:17 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `tools/registry.json` | YES | 146.3 KB / 4072L | 2026-12-19 13:17 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/content_extractor.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `validated_demand.json` | YES | 24.1 KB / 701L | 2026-12-19 13:17 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
-| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-19 13:17 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
+| `REPO_MAP.md` | YES | 46.9 KB / 535L | 2026-12-30 13:27 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
+| `ResearchFactory/latest_research.md` | YES | 14.9 KB / 130L | 2026-12-30 13:27 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
+| `data/ledgers/acquisition_pipeline.json` | YES | 800 B / 34L | 2026-12-30 13:27 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/asset_portfolio.json` | YES | 159.4 KB / 3999L | 2026-12-30 13:27 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
+| `data/ledgers/capital_ledger.json` | YES | 8.6 KB / 213L | 2026-12-30 13:27 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2026-12-30 13:27 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/financial_overview.json` | YES | 1.9 KB / 77L | 2026-12-30 13:27 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/llm_telemetry.json` | YES | 52.0 KB / 1850L | 2026-12-30 13:27 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/market_signals.json` | YES | 34.4 KB / 741L | 2026-12-30 13:27 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_ledger.json` | YES | 104.5 KB / 3349L | 2026-12-30 13:27 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2026-12-30 13:27 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
+| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2026-12-30 13:27 AEDT | — | — | Static / Unreferenced |
+| `dispatches/index.html` | YES | 26.7 KB / 693L | 2026-12-30 13:27 AEDT | `scripts/traffic/dispatches_compiler.py` | — | OK |
+| `dispatches_data.json` | YES | 38.5 KB / 400L | 2026-12-30 13:27 AEDT | — | `scripts/traffic/dispatches_compiler.py` | OK |
+| `llms.txt` | YES | 25.8 KB / 119L | 2026-12-30 13:27 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `robots.txt` | YES | 105 B / 4L | 2026-12-30 13:27 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `sitemap.xml` | YES | 25.4 KB / 623L | 2026-12-30 13:27 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `syndication_log.json` | YES | 1.1 KB / 22L | 2026-12-30 13:27 AEDT | `scripts/publishing/devto_adapter.py` | `scripts/publishing/devto_adapter.py` | OK |
+| `tools/index.html` | YES | 48.1 KB / 734L | 2026-12-30 13:27 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `tools/registry.json` | YES | 211.1 KB / 5668L | 2026-12-30 13:27 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/content_extractor.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `validated_demand.json` | YES | 27.9 KB / 701L | 2026-12-30 13:27 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
+| `wiki/index.html` | YES | 4.7 KB / 72L | 2026-12-30 13:27 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
 
 ## 7. Integration & Dependency Health
 ### LLM Providers & Router Usage
@@ -274,6 +274,7 @@ flowchart LR
 | `DEVTO_PUBLISH_MODE` | — | `scripts/publishing/devto_adapter.py` | WARN (Code env missing from workflow secrets) |
 | `ESTIMATE` | — | `scripts/finance/reconcile_revenue.py` | WARN (Code env missing from workflow secrets) |
 | `GEMINI_API_KEY` | `blogger_pipeline.yml`, `intelligence_and_portfolio.yml`, `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml`, `research_pipeline.yml` | `scripts/config.py`, `scripts/core/llm_router.py` | Configured & Consumed |
+| `GITHUB_REF_NAME` | — | `scripts/media/publish_carousel.py` | Runtime / Optional Env |
 | `GITHUB_REPOSITORY` | — | `scripts/media/publish_carousel.py`, `scripts/media/publish_reel.py` | Runtime / Optional Env |
 | `GITHUB_STEP_SUMMARY` | — | `scripts/media/publish_reel.py` | Runtime / Optional Env |
 | `GROQ_API_KEY` | `blogger_pipeline.yml`, `intelligence_and_portfolio.yml`, `publishinstagramcarouselengine.yml`, `publishinstagramreelengine.yml`, `research_pipeline.yml`, `traffic_harvester.yml` | `scripts/config.py`, `scripts/core/llm_router.py`, `scripts/traffic/demand_harvester.py` | Configured & Consumed |
@@ -316,9 +317,9 @@ flowchart LR
 | `scripts/finance/test_financial_integrity.py` | 2026-12-14 | 2026-12-14 10:23 | 1 | Create test_financial_integrity.py |
 | `scripts/intelligence/opportunity_scorer.py` | 2026-12-13 | 2026-12-13 13:32 | 2 | Update opportunity_scorer.py |
 | `scripts/intelligence/research_engine.py` | 2026-12-13 | 2026-12-13 13:18 | 3 | Update research_engine.py |
-| `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-17 12:43 | 22 | Update generate_carousel.py |
+| `scripts/media/generate_carousel.py` | 2026-11-05 | 2026-12-30 13:26 | 24 | Update generate_carousel.py |
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
-| `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-15 21:35 | 6 | Update publish_carousel.py |
+| `scripts/media/publish_carousel.py` | 2026-11-07 | 2026-12-30 13:17 | 7 | Update publish_carousel.py |
 | `scripts/media/publish_reel.py` | 2026-11-09 | 2026-12-12 21:30 | 14 | Update publish_reel.py |
 | `scripts/portfolio/sync_portfolio.py` | 2026-12-13 | 2026-12-14 12:56 | 2 | Update sync_portfolio.py |
 | `scripts/publishing/content_extractor.py` | 2026-12-15 | 2026-12-15 13:27 | 2 | Update content_extractor.py |
@@ -397,11 +398,11 @@ flowchart LR
 - **Env / Secrets:** `RESEARCH_BATCH_SIZE, RESEARCH_TOPIC`
 - **Signatures:** `now_aedt(), now_aedt_iso(), slugify_topic(topic), hyphen_slug(topic), _clean_str_list(val), _resolve_seed_path(seed_file), get_random_seed(seed_file), fetch_autocomplete_suggestions(query, timeout), _ddgs_text_resilient(query, max_results), _fetch_reddit_json_fallback(query, limit), _fetch_hn_algolia_fallback(query, limit), _extract_price_mentions(items)` ...
 
-### `scripts/media/generate_carousel.py` (558 lines)
+### `scripts/media/generate_carousel.py` (1406 lines)
 - **Purpose (ast):** —
-- **Imports:** `config, datetime, html, json, pathlib, playwright.sync_api, random, re, sys, time`
+- **Imports:** `argparse, config, datetime, html, json, pathlib, playwright.sync_api, random, re, sys, time, zoneinfo`
 - **External APIs:** `fonts.googleapis.com, images.unsplash.com`
-- **Signatures:** `resolve_project_root(), load_history(), save_history(topic_id, history), pick_next_topic(), extract_json_object(raw_text), sanitize_main_text(text), generate_carousel_deck(selected_topic), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), render_carousel(deck)`
+- **Signatures:** `resolve_project_root(), now_aedt(), normalize_hook(text), load_json_safe(path, default), load_history(), save_history(entry, history), collect_real_fm_telemetry(history), get_family_weights(telemetry), pick_visual_style(history, forced_style), pick_next_topic(lane, force_family), resolve_door_spec(topic), extract_json_object(raw_text)` ...
 
 ### `scripts/media/generate_reel.py` (3097 lines)
 - **Purpose (ast):** —
@@ -410,12 +411,12 @@ flowchart LR
 - **Env / Secrets:** `REEL_DESIGN, REEL_HOOK_STYLE, REEL_TTS_VOICE`
 - **Signatures:** `resolve_project_root(), ensure_dependencies(), _choose_design_id(), _enforce_ig_cta(raw_footer, product, theme, cta_mode), generate_modular_reel_content(), gemini_builder(model_name), execute(), groq_builder(model_name), execute(), _normalize_content_payload(content), _prepare_tts_text(text), _probe_audio_duration(audio_path)` ...
 
-### `scripts/media/publish_carousel.py` (169 lines)
+### `scripts/media/publish_carousel.py` (200 lines)
 - **Purpose (ast):** —
-- **Imports:** `json, os, pathlib, requests, time`
+- **Imports:** `json, os, pathlib, re, requests, time`
 - **External APIs:** `graph.facebook.com, raw.githubusercontent.com`
-- **Env / Secrets:** `GITHUB_REPOSITORY, IG_ACCESS_TOKEN, IG_USER_ID`
-- **Signatures:** `resolve_project_root(), load_metadata(), upload_image_to_hosting(image_path), wait_for_container_ready(creation_id, max_attempts, delay_seconds), publish_carousel_to_ig()`
+- **Env / Secrets:** `GITHUB_REF_NAME, GITHUB_REPOSITORY, IG_ACCESS_TOKEN, IG_USER_ID`
+- **Signatures:** `resolve_project_root(), load_metadata(), pre_publish_gate(slide_images, metadata, caption, first_comment), upload_image_to_hosting(image_path), wait_for_container_ready(creation_id, max_attempts, delay_seconds), publish_carousel_to_ig()`
 
 ### `scripts/media/publish_reel.py` (286 lines)
 - **Purpose (ast):** —
