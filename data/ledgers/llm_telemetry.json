@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-31T03:53:04+11:00",
+  "updated_at_aedt": "2026-12-31T08:38:43+11:00",
   "current_date_aedt": "2026-12-31",
   "safety_guards": {
     "openrouter_daily_limit": 20,
@@ -11,8 +11,8 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 0,
-      "success": 0,
+      "calls": 6,
+      "success": 6,
       "errors": 0
     },
     "groq": {
@@ -28,8 +28,8 @@
   },
   "lifetime_counts": {
     "gemini": {
-      "calls": 114,
-      "success": 104,
+      "calls": 120,
+      "success": 110,
       "errors": 10
     },
     "groq": {
@@ -1882,6 +1882,60 @@
       "model": "openai/gpt-oss-20b",
       "status": "success",
       "latency_ms": 1030,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T08:37:44+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 214157,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T08:37:57+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 13086,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T08:38:11+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 13157,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T08:38:23+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 12422,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T08:38:30+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 7033,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T08:38:43+11:00",
+      "task_name": "opportunity_scorer_batch",
+      "provider": "gemini",
+      "model": "gemini-3.8-flash",
+      "status": "success",
+      "latency_ms": 13136,
       "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]
