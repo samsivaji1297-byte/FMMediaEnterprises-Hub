@@ -1,20 +1,20 @@
 {
-  "topic_id": "zero-follower-income",
+  "topic_id": "consumption-dopamine-loop",
   "lane": "mindset",
   "family": "M",
-  "family_name": "Industry Lie",
-  "hook_variant": "Leverage AI, Not Followers",
-  "visual_variant": "harvest",
-  "pillar": "WEALTH & OWNERSHIP",
-  "archetype": "Industry Lie",
-  "generated_at": "2026-12-30T13:53:00.167787+11:00",
+  "family_name": "Audit Callout",
+  "hook_variant": "Binge, ship, repeat: No risk.",
+  "visual_variant": "editorial_chart",
+  "pillar": "SELF-RESPECT",
+  "archetype": "Audit Callout",
+  "generated_at": "2026-12-30T23:04:22.019803+11:00",
   "telemetry_snapshot": {
     "date_aedt": "2026-12-30",
-    "clock_aedt": "13:52 AEDT",
+    "clock_aedt": "23:04 AEDT",
     "hook_bank_topics": 60,
     "faceless_topics": 42,
-    "logged_decks_total": 16,
-    "logged_decks_7d": 1,
+    "logged_decks_total": 17,
+    "logged_decks_7d": 2,
     "queue_rows": 0,
     "saves_per_1k": 0,
     "profile_per_1k": 0,
@@ -25,63 +25,63 @@
     {
       "slideNumber": 1,
       "pinnedSearch": "HOW TO: how to run a one-person business with AI",
-      "mainText": "Leverage AI, Not Followers",
-      "tensionWord": "overlooked",
-      "leadIn": "Just a",
-      "boldCore": "system",
-      "serifPunch": "*work* *smarter*",
-      "subText": "No camera. Just a system."
+      "mainText": "Binge, ship, repeat: No risk.",
+      "tensionWord": "Binge",
+      "leadIn": "Zero risk",
+      "boldCore": "pure progress",
+      "serifPunch": "stop scrolling",
+      "subText": "No camera. Just a system"
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE FORK",
-      "mainText": "I want visibility // I don't have clarity",
-      "subText": "Chasing follower count"
+      "mainText": "Want real progress, but stuck in endless consumption.",
+      "subText": "Binge listening"
     },
     {
       "slideNumber": 3,
       "kicker": "02 // SYSTEM BEAT 01",
-      "mainText": "06:00 // Brainstorm",
-      "subText": "Set the daily focus",
+      "mainText": "06:00 // 90m OUTLIER SCAN",
+      "subText": "Scan your day to find time thieves.",
       "receiptHeader": "SYSTEM LOG • 2026-12-30",
       "receiptRows": [
         {
-          "06:00": "Brainstorm"
+          "Hook slots": "60"
         },
         {
-          "09:00": "Outline"
+          "Decks total": "17"
         },
         {
-          "12:00": "Draft"
+          "Decks last 7d": "2"
         }
       ]
     },
     {
       "slideNumber": 4,
       "kicker": "03 // SYSTEM BEAT 02",
-      "mainText": "Review and Refine",
-      "subText": "Ensure each piece serves a goal",
+      "mainText": "09:30 // ACT: Ship 90min chunk",
+      "subText": "Drop content, ship, no buffer.",
       "checkpoints": [
-        "Align goals",
-        "Validate audience need",
-        "Iterate content"
+        "Set a timer",
+        "Write one paragraph",
+        "Upload instantly"
       ]
     },
     {
       "slideNumber": 5,
       "kicker": "04 // DATED TELEMETRY",
-      "mainText": "Start at zero, build from there",
-      "subText": "Testing starts at 0, results judged at day 7",
+      "mainText": "Testing starts at zero, results in 7 days",
+      "subText": "All counts at 0; start testing today, evaluate in 7 days.",
       "receiptHeader": "FM LEDGER • 2026-12-30",
       "receiptRows": [
         {
-          "Hook slots": 60
+          "Date": "2026-12-30"
         },
         {
-          "Decks logged": 16
+          "Hook slots": "60"
         },
         {
-          "Decks 7d": 1
+          "Decks last 7d": "2"
         }
       ]
     },
@@ -93,8 +93,8 @@
       "ctaLabel": "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"
     }
   ],
-  "caption": "How to run a one-person business with ai — here is the exact 6-step breakdown.\nCuriosity? The next slide reveals why AI can free you from the follower‑driven grind. On Dec 30, we logged 60 potential leads with zero follower count—proof that leverage starts with a system, not a following.\nDo you want to keep chasing numbers or build a lean AI system? Pick your side.\nNew system breakdown tested daily and judged in public. Want the quiet system behind this? Compression System is at IG bio #5 / Threads #1.\n\n#DigitalAssets #SoloOperator #FacelessMarketing #ContentSystems #DeepWork",
-  "first_comment": "Compression System lives at IG bio #5 / Threads #1. Do you want to keep chasing numbers or build a lean AI system?",
+  "caption": "How to run a one-person business with ai — here is the exact 6-step breakdown.\nStop bingeing content and start shipping. The 2026‑12‑30 telemetry shows all counts at zero, so testing begins today and will be judged in 7 days.\nDo you want to keep bingeing for progress, or commit to the 90‑minute shipping rule? New system breakdown tested daily and judged in public. Built to ship without noise — start at Compression System (IG bio #5 / Threads #1).\n\n#AISystems #Execution #AssetOwnership #90MinuteRule #CreatorSystems",
+  "first_comment": "Check out the Compression System (IG bio #5 / Threads #1). Do you want to keep bingeing for progress, or commit to the 90‑minute shipping rule?",
   "validation": {
     "passed": true,
     "attempts": 1,

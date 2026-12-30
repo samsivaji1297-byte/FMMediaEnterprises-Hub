@@ -132,7 +132,15 @@
     "family": "M",
     "variant": "Leverage AI, Not Followers",
     "hook": "Leverage AI, Not Followers",
-    "style": "harvest",
-    "timestamp": "2026-12-30T13:53:00.167787+11:00"
+    "timestamp": "2026-12-30T13:53:00.167787+11:00",
+    "style": "harvest"
+  },
+  {
+    "topic_id": "consumption-dopamine-loop",
+    "family": "M",
+    "variant": "Binge, ship, repeat: No risk.",
+    "hook": "Binge, ship, repeat: No risk.",
+    "style": "editorial_chart",
+    "timestamp": "2026-12-30T23:04:22.019803+11:00"
   }
 ]
