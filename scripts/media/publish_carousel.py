@@ -1,5 +1,6 @@
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -22,11 +23,24 @@ ACCESS_TOKEN = os.getenv("IG_ACCESS_TOKEN")
 IG_USER_ID = os.getenv("IG_USER_ID")
 
 DEFAULT_CAPTION = (
-    "Most people stay stuck because they optimize busywork instead of building assets they own.\n\n"
-    "Save this breakdown for tomorrow morning — free 90-Minute Diagnostic at the link in bio.\n\n"
-    "#DeepWork #PersonalLeverage #DigitalAssets #Discipline"
+    "How to run a one-person faceless system without filming daily.\n\n"
+    "Start with one repeatable door, score it before you post, and judge saves at day 7.\n\n"
+    "Which bottleneck hits you harder: (A) finding proven hooks or (B) shipping consistently?\n\n"
+    "Full operating breakdown inside Compression System — IG bio #5 / Threads #1.\n\n"
+    "#FacelessBusiness #DigitalProducts #OnePersonBusiness #AIWorkflow"
 )
-DEFAULT_COMMENT = "Which slide hit closest to where you're stalling right now?"
+DEFAULT_COMMENT = (
+    "Full system map sits inside Compression System (IG bio #5 / Threads #1). "
+    "Which option fits where you're stalling: (A) hook clarity or (B) daily shipping?"
+)
+
+PRE_PUBLISH_BANNED = [
+    (re.compile(r"\bdiagnostic\b", re.IGNORECASE), "Banned word 'Diagnostic'"),
+    (re.compile(r"\bcomment\s+[\"']?[a-z0-9_-]{2,}[\"']?", re.IGNORECASE), "Banned comment-token CTA"),
+    (re.compile(r"\b(?:dm|message)\s+me\s+[\"']?[a-z0-9_-]{2,}[\"']?", re.IGNORECASE), "Banned DM-token funnel"),
+    (re.compile(r"https?://|www\.", re.IGNORECASE), "Raw URL"),
+    (re.compile(r"\b(?:tier\s*[ab]|packet\.md|muse|generate_carousel|publish_carousel)\b", re.IGNORECASE), "Internal codename"),
+]
 
 
 def load_metadata() -> dict:
@@ -40,10 +54,25 @@ def load_metadata() -> dict:
     return {}
 
 
+def pre_publish_gate(slide_images: list[Path], metadata: dict, caption: str, first_comment: str) -> None:
+    if len(slide_images) != 6:
+        raise ValueError(f"Pre-publish gate blocked: expected 6 slides, found {len(slide_images)}.")
+
+    for label, text in (("caption", caption), ("first_comment", first_comment)):
+        for pattern, reason in PRE_PUBLISH_BANNED:
+            if pattern.search(text):
+                raise ValueError(f"Pre-publish gate blocked: {reason} detected in {label}.")
+
+    qa_list = metadata.get("render_qa") or []
+    failed_qa = [q for q in qa_list if not q.get("passed", True)]
+    if failed_qa:
+        raise ValueError(f"Pre-publish gate blocked: visual overflow QA failed on slides {failed_qa}.")
+
+
 def upload_image_to_hosting(image_path: Path) -> str:
     """Uses the repository's raw GitHub CDN URL and confirms CDN availability."""
     repo_name = os.getenv("GITHUB_REPOSITORY", "samsivaji1297-byte/FMMediaEnterprises-Hub")
-    branch = "main"
+    branch = os.getenv("GITHUB_REF_NAME", "main")
     relative_path = f"DistributionPlatforms/Instagram/Carousels/{image_path.name}"
     raw_url = f"https://raw.githubusercontent.com/{repo_name}/{branch}/{relative_path}"
 
@@ -101,6 +130,8 @@ def publish_carousel_to_ig():
     caption = (metadata.get("caption") or DEFAULT_CAPTION).strip()
     first_comment = (metadata.get("first_comment") or DEFAULT_COMMENT).strip()
 
+    pre_publish_gate(slide_images, metadata, caption, first_comment)
+
     print(f"Found {len(slide_images)} slides to publish as an Instagram carousel.")
 
     # Step 1: Create item containers for each slide
@@ -120,7 +151,7 @@ def publish_carousel_to_ig():
         child_container_ids.append(response["id"])
         print(f"Created carousel item container for {img_path.name}: {response['id']}")
 
-    # Step 2: Create main carousel container with unique topic caption
+    # Step 2: Create main carousel container with topic caption
     carousel_url = f"https://graph.facebook.com/v19.0/{IG_USER_ID}/media"
     carousel_payload = {
         "media_type": "CAROUSEL",
@@ -152,7 +183,7 @@ def publish_carousel_to_ig():
     published_media_id = publish_response["id"]
     print(f"Successfully published Instagram Carousel! Post ID: {published_media_id}")
 
-    # Step 5: Post unique engagement-prompt comment (no repeated raw URLs)
+    # Step 5: Post earnest Compression + fork comment
     comment_url = f"https://graph.facebook.com/v19.0/{published_media_id}/comments"
     comment_payload = {
         "message": first_comment,
@@ -160,7 +191,7 @@ def publish_carousel_to_ig():
     }
     comment_response = requests.post(comment_url, data=comment_payload, timeout=30).json()
     if "id" in comment_response:
-        print(f"Posted unique engagement comment! Comment ID: {comment_response['id']}")
+        print(f"Posted engagement comment! Comment ID: {comment_response['id']}")
     else:
         print(f"Warning: Failed to post automatic comment: {comment_response}")
 
