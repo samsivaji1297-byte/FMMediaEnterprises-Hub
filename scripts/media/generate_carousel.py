@@ -4,6 +4,7 @@ import json
 import random
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -42,6 +43,23 @@ QUEUE_PATH = CAROUSEL_DIR / "carousel_queue.json"
 
 BRAND_HANDLE = "@THE_FINALMINDSET"
 
+# Moody dark/faceless architectural & atmospheric photos for 'faceless_editorial' (Screenshot 2 style)
+FACELESS_BG_POOL = [
+    "https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1080&auto=format&fit=crop",  # Moody dark city street
+    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1080&auto=format&fit=crop",  # Dark brutalist architecture
+    "https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?q=80&w=1080&auto=format&fit=crop",  # Minimal dark desk shadow
+    "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=1080&auto=format&fit=crop",  # Moody monochrome interior
+    "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1080&auto=format&fit=crop",  # Dark moody silhouette atmosphere
+]
+
+# Weighted visual style rotation (all options active, scroll-stopping covers favored)
+STYLE_ROTATION_WEIGHTS = {
+    "editorial_chart": 0.35,      # Screenshot 1: Dark serif + glowing SVG curve
+    "faceless_editorial": 0.35,   # Screenshot 2: Moody faceless photo + mixed tight sans & italic serif
+    "harvest": 0.20,              # Raw paper utility + enlarged tension word
+    "origin_bw": 0.10,            # Pure black & white flagship
+}
+
 SEARCH_PHRASES = [
     "make money with AI without showing your face",
     "know if your reel will work before you post it",
@@ -58,9 +76,9 @@ HOOK_FAMILIES = {
     "A": {
         "name": "Steal-my-system",
         "variants": [
-            ("STEAL MY SYSTEM", "SYSTEM"),
-            ("MY PAGE STUDIES WINNERS AT 6AM", "WINNERS"),
-            ("THE 6AM SYSTEM", "6AM"),
+            ("STEAL MY SYSTEM", "SYSTEM", "The 6AM System Behind This Faceless Page.", ("Here's the", "6AM AI system", "running this page")),
+            ("MY PAGE STUDIES WINNERS AT 6AM", "WINNERS", "The 6AM Loop That Studies Winners Daily.", ("How my page", "studies outliers", "every single morning")),
+            ("THE 6AM SYSTEM", "6AM", "The 4-Step Formula To Ship Without Filming.", ("Inside the", "4-step AI system", "that ships daily")),
         ],
         "format": "pipeline",
         "search_phrase": "how to run a one-person business with AI",
@@ -68,9 +86,9 @@ HOOK_FAMILIES = {
     "B": {
         "name": "Predict-before-posting",
         "variants": [
-            ("WILL IT WORK?", "WORK"),
-            ("SCORE IT BEFORE YOU POST", "SCORE"),
-            ("3 CHECKS BEFORE POSTING", "CHECKS"),
+            ("WILL IT WORK?", "WORK", "The 3-Check Formula To Predict Before Posting.", ("Know if your", "next carousel works", "before you post")),
+            ("SCORE IT BEFORE YOU POST", "SCORE", "The Pre-Post Scorecard That Stops Dead Decks.", ("Score every", "faceless carousel", "before hitting publish")),
+            ("3 CHECKS BEFORE POSTING", "CHECKS", "3 Checks That Keep Viewers Swiping Past Slide 1.", ("3 checks to", "keep viewers hooked", "before you post")),
         ],
         "format": "checklist",
         "search_phrase": "know if your reel will work before you post it",
@@ -78,9 +96,9 @@ HOOK_FAMILIES = {
     "C": {
         "name": "Runs-while-you-sleep",
         "variants": [
-            ("RUNS WHILE I SLEEP", "SLEEP"),
-            ("AI POSTED. I WALKED.", "WALKED"),
-            ("FACELESS. ASLEEP. POSTING.", "FACELESS"),
+            ("RUNS WHILE I SLEEP", "SLEEP", "How a Faceless AI System Runs Around the Clock.", ("Here's how a", "faceless digital system", "actually works")),
+            ("AI POSTED. I WALKED.", "WALKED", "The No-Camera Workflow That Posts While You Walk.", ("AI drafted it.", "The queue posted it.", "zero filming")),
+            ("FACELESS. ASLEEP. POSTING.", "FACELESS", "The Quiet Pipeline Behind 24/7 Faceless Output.", ("Zero camera.", "Zero retakes.", "just a system")),
         ],
         "format": "pipeline",
         "search_phrase": "make money with AI without showing your face",
@@ -88,9 +106,9 @@ HOOK_FAMILIES = {
     "D": {
         "name": "Stop-trading-time",
         "variants": [
-            ("STOP TRADING TIME", "TIME"),
-            ("YOU OWN A JOB", "JOB"),
-            ("CREATE ONCE. SELL REPEATEDLY.", "REPEATEDLY"),
+            ("STOP TRADING TIME", "TIME", "Why One Digital Asset Beats 60 Hours of Overtime.", ("Stop selling", "your best hours", "build an asset")),
+            ("YOU OWN A JOB", "JOB", "The Math Difference Between Hours and Digital Assets.", ("Why overtime", "keeps you capped", "and assets compound")),
+            ("CREATE ONCE. SELL REPEATEDLY.", "REPEATEDLY", "The 1-Asset Model That Compounds Without More Hours.", ("Build it once.", "Let the asset", "work repeatedly")),
         ],
         "format": "pipeline",
         "search_phrase": "make money with AI without showing your face",
@@ -98,8 +116,8 @@ HOOK_FAMILIES = {
     "E": {
         "name": "Real-numbers",
         "variants": [
-            ("REAL NUMBERS. NO ONE TELLS YOU.", "NUMBERS"),
-            ("REAL STATS. HONEST ZEROS.", "ZEROS"),
+            ("REAL NUMBERS. NO ONE TELLS YOU.", "NUMBERS", "The Real Telemetry No One Shows at Day Zero.", ("Here are the", "real system numbers", "honest zeros included")),
+            ("REAL STATS. HONEST ZEROS.", "ZEROS", "Why Starting at Zero Views Still Builds a Winner.", ("Real numbers.", "Dated logs.", "zero fake hype")),
         ],
         "format": "telemetry",
         "search_phrase": "how to run a one-person business with AI",
@@ -107,9 +125,9 @@ HOOK_FAMILIES = {
     "F": {
         "name": "One-asset-clock",
         "variants": [
-            ("ONE ASSET THIS MONTH", "ASSET"),
-            ("90 MINUTES. ONE ASSET.", "90"),
-            ("BUILD IT THIS WEEKEND", "BUILD"),
+            ("ONE ASSET THIS MONTH", "ASSET", "The 90-Minute Sprint To Ship Your First Asset.", ("90 minutes to", "ship one real", "digital asset")),
+            ("90 MINUTES. ONE ASSET.", "90", "The 90-Minute Formula To Finish What You Started.", ("One bottleneck.", "90 focused minutes.", "one shipped file")),
+            ("BUILD IT THIS WEEKEND", "BUILD", "How To Build a Faceless Digital Guide This Weekend.", ("Build one", "faceless asset", "this weekend")),
         ],
         "format": "checklist",
         "search_phrase": "make money with AI without showing your face",
@@ -117,8 +135,8 @@ HOOK_FAMILIES = {
     "G": {
         "name": "Saved-folder-swap",
         "variants": [
-            ("YOUR SAVED FOLDER ISN'T A BUSINESS", "BUSINESS"),
-            ("10 IDEAS. ZERO ASSETS.", "ZERO"),
+            ("YOUR SAVED FOLDER ISN'T A BUSINESS", "BUSINESS", "Why Your Saved Folder Earns Zero Until You Ship.", ("Your saved folder", "isn't a business", "until you ship")),
+            ("10 IDEAS. ZERO ASSETS.", "ZERO", "The 15-Minute Rule To Turn Bookmarks Into Assets.", ("10 saved ideas.", "Zero assets shipped.", "fix it today")),
         ],
         "format": "checklist",
         "search_phrase": "how to run a one-person business with AI",
@@ -127,76 +145,76 @@ HOOK_FAMILIES = {
 
 # 42 Faceless Digital Products Lane topics (7 families x 6 angles)
 FACELESS_TOPIC_MATRIX = [
-    {"id": "faceless-a1-6am-scan", "lane": "faceless", "family": "A", "variant_idx": 0, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "visual_variant": "harvest", "angle": "Walk through the exact 6am outlier scan, hook bank, draft render, and post log that runs a faceless page daily."},
-    {"id": "faceless-a2-winner-study", "lane": "faceless", "family": "A", "variant_idx": 1, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "visual_variant": "harvest", "angle": "How studying breakout formats at 6am beats guessing topics from scratch before building a digital product."},
-    {"id": "faceless-a3-same-door-loop", "lane": "faceless", "family": "A", "variant_idx": 2, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "visual_variant": "origin_bw", "angle": "One proven hook door tested across rotated slide bodies so distribution finds the winner instead of restarting daily."},
-    {"id": "faceless-a4-named-jobs", "lane": "faceless", "family": "A", "variant_idx": 0, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "visual_variant": "harvest", "angle": "Why breaking a one-person AI content workflow into timed named jobs eliminates burnout and missed days."},
-    {"id": "faceless-a5-hook-bank-queue", "lane": "faceless", "family": "A", "variant_idx": 1, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "visual_variant": "harvest", "angle": "Inside a structured hook bank: turning demand signals into queued 6-slide decks without showing your face."},
-    {"id": "faceless-a6-verdict-remake", "lane": "faceless", "family": "A", "variant_idx": 2, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "visual_variant": "origin_bw", "angle": "How a 7-day verdict and remake loop turns low-view experiments into compounding digital product traffic."},
+    {"id": "faceless-a1-6am-scan", "lane": "faceless", "family": "A", "variant_idx": 0, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "Walk through the exact 6am outlier scan, hook bank, draft render, and post log that runs a faceless page daily."},
+    {"id": "faceless-a2-winner-study", "lane": "faceless", "family": "A", "variant_idx": 1, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "How studying breakout formats at 6am beats guessing topics from scratch before building a digital product."},
+    {"id": "faceless-a3-same-door-loop", "lane": "faceless", "family": "A", "variant_idx": 2, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "One proven hook door tested across rotated slide bodies so distribution finds the winner instead of restarting daily."},
+    {"id": "faceless-a4-named-jobs", "lane": "faceless", "family": "A", "variant_idx": 0, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "Why breaking a one-person AI content workflow into timed named jobs eliminates burnout and missed days."},
+    {"id": "faceless-a5-hook-bank-queue", "lane": "faceless", "family": "A", "variant_idx": 1, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "Inside a structured hook bank: turning demand signals into queued 6-slide decks without showing your face."},
+    {"id": "faceless-a6-verdict-remake", "lane": "faceless", "family": "A", "variant_idx": 2, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "How a 7-day verdict and remake loop turns low-view experiments into compounding digital product traffic."},
 
-    {"id": "faceless-b1-prepost-score", "lane": "faceless", "family": "B", "variant_idx": 0, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "visual_variant": "harvest", "angle": "Score your faceless carousel before hitting publish: cover tension gap, search header clarity, and save trigger."},
-    {"id": "faceless-b2-3-checks", "lane": "faceless", "family": "B", "variant_idx": 2, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "visual_variant": "harvest", "angle": "Three fast pre-post checks that catch weak covers, cluttered text, and dead CTAs before distribution sees them."},
-    {"id": "faceless-b3-withheld-gap", "lane": "faceless", "family": "B", "variant_idx": 1, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "visual_variant": "harvest", "angle": "Never answer the cover question on slide 1: how scoring the curiosity gap doubles swipe-through."},
-    {"id": "faceless-b4-save-trigger", "lane": "faceless", "family": "B", "variant_idx": 0, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "visual_variant": "origin_bw", "angle": "Why checklists and summary boards on slide 5 outperform vague motivation when buyers search for fixes."},
-    {"id": "faceless-b5-overflow-qa", "lane": "faceless", "family": "B", "variant_idx": 1, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "visual_variant": "harvest", "angle": "Visual clutter kills faceless carousels silently: checking negative space, single tension word, and zero overlap."},
-    {"id": "faceless-b6-stop-posting-blind", "lane": "faceless", "family": "B", "variant_idx": 2, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "visual_variant": "harvest", "angle": "Posting blind wastes good ideas; use a repeatable checkpoint card before shipping any AI-assisted deck."},
+    {"id": "faceless-b1-prepost-score", "lane": "faceless", "family": "B", "variant_idx": 0, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Score your faceless carousel before hitting publish: cover tension gap, search header clarity, and save trigger."},
+    {"id": "faceless-b2-3-checks", "lane": "faceless", "family": "B", "variant_idx": 2, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Three fast pre-post checks that catch weak covers, cluttered text, and dead CTAs before distribution sees them."},
+    {"id": "faceless-b3-withheld-gap", "lane": "faceless", "family": "B", "variant_idx": 1, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Never answer the cover question on slide 1: how scoring the curiosity gap doubles swipe-through."},
+    {"id": "faceless-b4-save-trigger", "lane": "faceless", "family": "B", "variant_idx": 0, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Why checklists and summary boards on slide 5 outperform vague motivation when buyers search for fixes."},
+    {"id": "faceless-b5-overflow-qa", "lane": "faceless", "family": "B", "variant_idx": 1, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Visual clutter kills faceless carousels silently: checking negative space, clean typography, and zero overlap."},
+    {"id": "faceless-b6-stop-posting-blind", "lane": "faceless", "family": "B", "variant_idx": 2, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Posting blind wastes good ideas; use a repeatable checkpoint card before shipping any AI-assisted deck."},
 
-    {"id": "faceless-c1-quiet-cadence", "lane": "faceless", "family": "C", "variant_idx": 0, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "visual_variant": "harvest", "angle": "How scheduled faceless decks stay visible around the clock while you stay off camera and guard your focus."},
-    {"id": "faceless-c2-ai-posted-walked", "lane": "faceless", "family": "C", "variant_idx": 1, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "visual_variant": "harvest", "angle": "Build the pipeline once and let the schedule publish clean digital-asset education while you step away."},
-    {"id": "faceless-c3-no-camera-stack", "lane": "faceless", "family": "C", "variant_idx": 2, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "visual_variant": "origin_bw", "angle": "Zero studio lighting, zero filming, zero talking-head retakes: the plain-text faceless asset workflow."},
-    {"id": "faceless-c4-one-person-ops", "lane": "faceless", "family": "C", "variant_idx": 0, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "visual_variant": "harvest", "angle": "Running a solo digital product pipeline with automated quality gates instead of 24/7 phone babysitting."},
-    {"id": "faceless-c5-clean-comment-loop", "lane": "faceless", "family": "C", "variant_idx": 2, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "visual_variant": "harvest", "angle": "Replacing spammy comment-token funnels with an honest two-option fork and clean bio bridge."},
-    {"id": "faceless-c6-evergreen-shelf", "lane": "faceless", "family": "C", "variant_idx": 1, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "visual_variant": "harvest", "angle": "Why evergreen checklist decks keep collecting saves days after publishing without manual boosting."},
+    {"id": "faceless-c1-quiet-cadence", "lane": "faceless", "family": "C", "variant_idx": 0, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "How scheduled faceless decks stay visible around the clock while you stay off camera and guard your focus."},
+    {"id": "faceless-c2-ai-posted-walked", "lane": "faceless", "family": "C", "variant_idx": 1, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Build the pipeline once and let the schedule publish clean digital-asset education while you step away."},
+    {"id": "faceless-c3-no-camera-stack", "lane": "faceless", "family": "C", "variant_idx": 2, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Zero studio lighting, zero filming, zero talking-head retakes: the plain-text faceless asset workflow."},
+    {"id": "faceless-c4-one-person-ops", "lane": "faceless", "family": "C", "variant_idx": 0, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Running a solo digital product pipeline with automated quality gates instead of 24/7 phone babysitting."},
+    {"id": "faceless-c5-clean-comment-loop", "lane": "faceless", "family": "C", "variant_idx": 2, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Replacing spammy comment-token funnels with an honest two-option fork and clean bio bridge."},
+    {"id": "faceless-c6-evergreen-shelf", "lane": "faceless", "family": "C", "variant_idx": 1, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Why evergreen checklist decks keep collecting saves days after publishing without manual boosting."},
 
-    {"id": "faceless-d1-create-once", "lane": "faceless", "family": "D", "variant_idx": 2, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "visual_variant": "harvest", "angle": "Packaging one recurring problem into a digital checklist or template so effort compounds instead of resetting."},
-    {"id": "faceless-d2-own-a-job", "lane": "faceless", "family": "D", "variant_idx": 1, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "visual_variant": "origin_bw", "angle": "Freelancing and overtime cap your ceiling; building faceless digital assets decouples delivery from hours."},
-    {"id": "faceless-d3-hours-to-assets", "lane": "faceless", "family": "D", "variant_idx": 0, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "visual_variant": "harvest", "angle": "Turning the questions people already ask you into a structured faceless product others can download anytime."},
-    {"id": "faceless-d4-zero-inventory", "lane": "faceless", "family": "D", "variant_idx": 2, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "visual_variant": "harvest", "angle": "Digital files carry zero shipping overhead and infinite shelf life when built around a concrete bottleneck."},
-    {"id": "faceless-d5-quiet-distribution", "lane": "faceless", "family": "D", "variant_idx": 0, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "visual_variant": "harvest", "angle": "Search-first captions and saveable carousels act as quiet storefronts without loud sales tactics."},
-    {"id": "faceless-d6-weekend-shift", "lane": "faceless", "family": "D", "variant_idx": 1, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "visual_variant": "origin_bw", "angle": "The math difference between selling another week of hours versus shipping one repeatable digital solution."},
+    {"id": "faceless-d1-create-once", "lane": "faceless", "family": "D", "variant_idx": 2, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Packaging one recurring problem into a digital checklist or template so effort compounds instead of resetting."},
+    {"id": "faceless-d2-own-a-job", "lane": "faceless", "family": "D", "variant_idx": 1, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Freelancing and overtime cap your ceiling; building faceless digital assets decouples delivery from hours."},
+    {"id": "faceless-d3-hours-to-assets", "lane": "faceless", "family": "D", "variant_idx": 0, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Turning the questions people already ask you into a structured faceless product others can download anytime."},
+    {"id": "faceless-d4-zero-inventory", "lane": "faceless", "family": "D", "variant_idx": 2, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Digital files carry zero shipping overhead and infinite shelf life when built around a concrete bottleneck."},
+    {"id": "faceless-d5-quiet-distribution", "lane": "faceless", "family": "D", "variant_idx": 0, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Search-first captions and saveable carousels act as quiet storefronts without loud sales tactics."},
+    {"id": "faceless-d6-weekend-shift", "lane": "faceless", "family": "D", "variant_idx": 1, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "The math difference between selling another week of hours versus shipping one repeatable digital solution."},
 
-    {"id": "faceless-e1-honest-telemetry", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "visual_variant": "harvest", "angle": "Show dated queue counts, hook bank totals, and honest zero-metric rows to prove how real testing starts."},
-    {"id": "faceless-e2-honest-zeros", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "visual_variant": "harvest", "angle": "Why low initial views and honest zeros are normal early data—and why judging at 7 days beats quitting on day 1."},
-    {"id": "faceless-e3-saves-per-1k", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "visual_variant": "origin_bw", "angle": "Tracking saves and profile visits per 1,000 impressions instead of chasing empty vanity reach."},
-    {"id": "faceless-e4-three-deck-rule", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "visual_variant": "harvest", "angle": "Never kill a hook family on one slow post: the 3-deck judgment floor backed by real dated queue logs."},
-    {"id": "faceless-e5-zero-fake-claims", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "visual_variant": "harvest", "angle": "Why transparent process receipts build deeper buyer trust than inflated screenshot hype."},
-    {"id": "faceless-e6-daily-packet-math", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "visual_variant": "harvest", "angle": "Inside the daily review ledger: counting shipped slides, saved decks, and retired hooks in public."},
+    {"id": "faceless-e1-honest-telemetry", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Show dated queue counts, hook bank totals, and honest zero-metric rows to prove how real testing starts."},
+    {"id": "faceless-e2-honest-zeros", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Why low initial views and honest zeros are normal early data—and why judging at 7 days beats quitting on day 1."},
+    {"id": "faceless-e3-saves-per-1k", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Tracking saves and profile visits per 1,000 impressions instead of chasing empty vanity reach."},
+    {"id": "faceless-e4-three-deck-rule", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Never kill a hook family on one slow post: the 3-deck judgment floor backed by real dated queue logs."},
+    {"id": "faceless-e5-zero-fake-claims", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Why transparent process receipts build deeper buyer trust than inflated screenshot hype."},
+    {"id": "faceless-e6-daily-packet-math", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Inside the daily review ledger: counting shipped slides, saved decks, and retired hooks in public."},
 
-    {"id": "faceless-f1-90min-asset", "lane": "faceless", "family": "F", "variant_idx": 1, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "visual_variant": "harvest", "angle": "A focused 90-minute sprint to outline, format, and package one simple faceless digital guide."},
-    {"id": "faceless-f2-one-this-month", "lane": "faceless", "family": "F", "variant_idx": 0, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "visual_variant": "harvest", "angle": "Twelve months of finishing one real digital asset a month beats twelve months of unfinished big ideas."},
-    {"id": "faceless-f3-weekend-build", "lane": "faceless", "family": "F", "variant_idx": 2, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "visual_variant": "origin_bw", "angle": "Friday problem pick, Saturday checklist build, Sunday carousel launch: one weekend asset loop."},
-    {"id": "faceless-f4-narrow-fix", "lane": "faceless", "family": "F", "variant_idx": 1, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "visual_variant": "harvest", "angle": "Why small, narrow templates ship in 90 minutes while bloated courses sit in drafts for months."},
-    {"id": "faceless-f5-ai-draft-human-edit", "lane": "faceless", "family": "F", "variant_idx": 2, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "visual_variant": "harvest", "angle": "Using AI to draft structure in 20 minutes and spending 70 minutes making the logic sharp and human."},
-    {"id": "faceless-f6-ship-before-polish", "lane": "faceless", "family": "F", "variant_idx": 0, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "visual_variant": "harvest", "angle": "Putting a deadline on one minimum viable asset so real audience saves guide version 2."},
+    {"id": "faceless-f1-90min-asset", "lane": "faceless", "family": "F", "variant_idx": 1, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "A focused 90-minute sprint to outline, format, and package one simple faceless digital guide."},
+    {"id": "faceless-f2-one-this-month", "lane": "faceless", "family": "F", "variant_idx": 0, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Twelve months of finishing one real digital asset a month beats twelve months of unfinished big ideas."},
+    {"id": "faceless-f3-weekend-build", "lane": "faceless", "family": "F", "variant_idx": 2, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Friday problem pick, Saturday checklist build, Sunday carousel launch: one weekend asset loop."},
+    {"id": "faceless-f4-narrow-fix", "lane": "faceless", "family": "F", "variant_idx": 1, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Why small, narrow templates ship in 90 minutes while bloated courses sit in drafts for months."},
+    {"id": "faceless-f5-ai-draft-human-edit", "lane": "faceless", "family": "F", "variant_idx": 2, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Using AI to draft structure in 20 minutes and spending 70 minutes making the logic sharp and human."},
+    {"id": "faceless-f6-ship-before-polish", "lane": "faceless", "family": "F", "variant_idx": 0, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Putting a deadline on one minimum viable asset so real audience saves guide version 2."},
 
-    {"id": "faceless-g1-saved-not-biz", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "visual_variant": "harvest", "angle": "Your saved folder feels productive until you audit how many actual assets you shipped from it this quarter."},
-    {"id": "faceless-g2-10-ideas-zero", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "visual_variant": "harvest", "angle": "Ten bookmarked AI prompts earn nothing sitting idle; pick one and turn it into a working checklist today."},
-    {"id": "faceless-g3-bookmark-audit", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "visual_variant": "origin_bw", "angle": "A 15-minute rule for emptying your saved folder: build from it, archive it, or delete it."},
-    {"id": "faceless-g4-viewer-to-builder", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "visual_variant": "harvest", "angle": "The shift from collecting faceless business tips to publishing your own tested workflow."},
-    {"id": "faceless-g5-one-folder-one-file", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "visual_variant": "harvest", "angle": "Convert your top 5 saved lessons on one topic into a clean 1-page PDF people can actually use."},
-    {"id": "faceless-g6-stop-collecting", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "visual_variant": "harvest", "angle": "More tutorials only add friction once you already know the next 90-minute step."},
+    {"id": "faceless-g1-saved-not-biz", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "Your saved folder feels productive until you audit how many actual assets you shipped from it this quarter."},
+    {"id": "faceless-g2-10-ideas-zero", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "Ten bookmarked AI prompts earn nothing sitting idle; pick one and turn it into a working checklist today."},
+    {"id": "faceless-g3-bookmark-audit", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "A 15-minute rule for emptying your saved folder: build from it, archive it, or delete it."},
+    {"id": "faceless-g4-viewer-to-builder", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "The shift from collecting faceless business tips to publishing your own tested workflow."},
+    {"id": "faceless-g5-one-folder-one-file", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "Convert your top 5 saved lessons on one topic into a clean 1-page PDF people can actually use."},
+    {"id": "faceless-g6-stop-collecting", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "More tutorials only add friction once you already know the next 90-minute step."},
 ]
 
 # Original 18 Mindset Topics (minority share in mixed 60-topic matrix)
 MINDSET_TOPIC_MATRIX = [
-    {"id": "salary-ceiling-trap", "lane": "mindset", "family": "M", "variant_idx": 0, "pillar": "WEALTH & OWNERSHIP", "archetype": "Loss Aversion", "visual_variant": "origin_bw", "angle": "Why trading all your best morning hours for a capped paycheck leaves zero assets you own—and how 90 morning minutes flips the math."},
-    {"id": "unpaid-expertise-bleed", "lane": "mindset", "family": "M", "variant_idx": 1, "pillar": "WEALTH & OWNERSHIP", "archetype": "Loss Aversion", "visual_variant": "origin_bw", "angle": "You already solve problems people pay to fix; giving shortcuts away free while waiting to feel qualified costs years of leverage."},
-    {"id": "morning-focus-theft", "lane": "mindset", "family": "M", "variant_idx": 2, "pillar": "GETTING AHEAD", "archetype": "Loss Aversion", "visual_variant": "origin_bw", "angle": "Giving your sharpest morning hours to inboxes and feeds guarantees exhausted afternoons and zero personal assets built."},
-    {"id": "eighty-percent-graveyard", "lane": "mindset", "family": "M", "variant_idx": 3, "pillar": "EXECUTION & SHIPPING", "archetype": "Loss Aversion", "visual_variant": "origin_bw", "angle": "An 80%-finished product or goal earns nothing and steals months of focus. Perfectionism at the finish line is fear in a suit."},
-    {"id": "credentials-vs-proof", "lane": "mindset", "family": "M", "variant_idx": 4, "pillar": "STATUS & AUTHORITY", "archetype": "Industry Lie", "visual_variant": "origin_bw", "angle": "Extra certificates and courses prove compliance; shipped public proof commands instant trust and authority."},
-    {"id": "zero-follower-income", "lane": "mindset", "family": "M", "variant_idx": 5, "pillar": "WEALTH & OWNERSHIP", "archetype": "Industry Lie", "visual_variant": "origin_bw", "angle": "You don't need 10,000 followers to build independent leverage—people searching for a real fix only care if your solution works."},
-    {"id": "motivation-myth", "lane": "mindset", "family": "M", "variant_idx": 6, "pillar": "SELF-RESPECT", "archetype": "Industry Lie", "visual_variant": "origin_bw", "angle": "Motivation gives 3-day bursts followed by 2 weeks of guilt. Unbreakable self-trust comes from one non-negotiable daily rule."},
-    {"id": "six-week-launch-lie", "lane": "mindset", "family": "M", "variant_idx": 7, "pillar": "EXECUTION & SHIPPING", "archetype": "Industry Lie", "visual_variant": "origin_bw", "angle": "Complex 6-week launch calendars exist to sell bloat. Solo operators validate real demand in one 90-minute sprint."},
-    {"id": "quiet-proof-vs-loud-talk", "lane": "mindset", "family": "M", "variant_idx": 8, "pillar": "STATUS & AUTHORITY", "archetype": "Asymmetric Contrast", "visual_variant": "origin_bw", "angle": "Announcing big goals gives cheap applause now and quiet embarrassment later. Quiet daily shipping builds real authority."},
-    {"id": "owned-asset-vs-overtime", "lane": "mindset", "family": "M", "variant_idx": 9, "pillar": "WEALTH & OWNERSHIP", "archetype": "Asymmetric Contrast", "visual_variant": "origin_bw", "angle": "Grinding 60 hours a week hits a physical wall; one useful digital asset packaged once works every hour you don't."},
-    {"id": "zero-overhead-vs-bloat", "lane": "mindset", "family": "M", "variant_idx": 10, "pillar": "WEALTH & OWNERSHIP", "archetype": "Asymmetric Contrast", "visual_variant": "origin_bw", "angle": "Paying monthly software rent before making your first sale puts you behind. Lean execution makes asset #1 pure upside."},
-    {"id": "ninety-day-135-hours", "lane": "mindset", "family": "M", "variant_idx": 11, "pillar": "GETTING AHEAD", "archetype": "Asymmetric Contrast", "visual_variant": "origin_bw", "angle": "90 focused minutes every morning for 90 days = 135 hours of deep asset building—more than most distracted adults do in 3 years."},
-    {"id": "busywork-comfort-trap", "lane": "mindset", "family": "M", "variant_idx": 12, "pillar": "GETTING AHEAD", "archetype": "Audit Callout", "visual_variant": "origin_bw", "angle": "Feeling exhausted for 10 hours a day while moving zero personal needles means low-risk busywork replaced real leverage."},
-    {"id": "consumption-dopamine-loop", "lane": "mindset", "family": "M", "variant_idx": 13, "pillar": "SELF-RESPECT", "archetype": "Audit Callout", "visual_variant": "origin_bw", "angle": "Bingeing podcasts, threads, and videos mimics progress with zero risk. Freeze consumption and ship for 90 minutes."},
-    {"id": "fifteen-min-fragmentation", "lane": "mindset", "family": "M", "variant_idx": 14, "pillar": "DEEP FOCUS", "archetype": "Audit Callout", "visual_variant": "origin_bw", "angle": "Checking feeds every 15 minutes destroys working memory for 20 minutes after. High-value output lives past minute 30 of sealed focus."},
-    {"id": "workspace-switching-avoidance", "lane": "mindset", "family": "M", "variant_idx": 15, "pillar": "EXECUTION & SHIPPING", "archetype": "Audit Callout", "visual_variant": "origin_bw", "angle": "Rebuilding Notion, apps, or planners twice a month feels disciplined while hiding fear of publishing real work."},
-    {"id": "binary-kept-promises", "lane": "mindset", "family": "M", "variant_idx": 16, "pillar": "SELF-RESPECT", "archetype": "Binary Ultimatum", "visual_variant": "origin_bw", "angle": "Every morning you bargain out of your standard teaches your brain your word is optional. Make one 90-min block strictly binary: pass or 0."},
-    {"id": "ninety-min-ship-or-kill", "lane": "mindset", "family": "M", "variant_idx": 17, "pillar": "EXECUTION & SHIPPING", "archetype": "Binary Ultimatum", "visual_variant": "origin_bw", "angle": "Half-finished ideas charge mental rent every day. Put your best draft on a 90-minute clock: go live today or archive it permanently."},
+    {"id": "salary-ceiling-trap", "lane": "mindset", "family": "M", "variant_idx": 0, "pillar": "WEALTH & OWNERSHIP", "archetype": "Loss Aversion", "angle": "Why trading all your best morning hours for a capped paycheck leaves zero assets you own—and how 90 morning minutes flips the math."},
+    {"id": "unpaid-expertise-bleed", "lane": "mindset", "family": "M", "variant_idx": 1, "pillar": "WEALTH & OWNERSHIP", "archetype": "Loss Aversion", "angle": "You already solve problems people pay to fix; giving shortcuts away free while waiting to feel qualified costs years of leverage."},
+    {"id": "morning-focus-theft", "lane": "mindset", "family": "M", "variant_idx": 2, "pillar": "GETTING AHEAD", "archetype": "Loss Aversion", "angle": "Giving your sharpest morning hours to inboxes and feeds guarantees exhausted afternoons and zero personal assets built."},
+    {"id": "eighty-percent-graveyard", "lane": "mindset", "family": "M", "variant_idx": 3, "pillar": "EXECUTION & SHIPPING", "archetype": "Loss Aversion", "angle": "An 80%-finished product or goal earns nothing and steals months of focus. Perfectionism at the finish line is fear in a suit."},
+    {"id": "credentials-vs-proof", "lane": "mindset", "family": "M", "variant_idx": 4, "pillar": "STATUS & AUTHORITY", "archetype": "Industry Lie", "angle": "Extra certificates and courses prove compliance; shipped public proof commands instant trust and authority."},
+    {"id": "zero-follower-income", "lane": "mindset", "family": "M", "variant_idx": 5, "pillar": "WEALTH & OWNERSHIP", "archetype": "Industry Lie", "angle": "You don't need 10,000 followers to build independent leverage—people searching for a real fix only care if your solution works."},
+    {"id": "motivation-myth", "lane": "mindset", "family": "M", "variant_idx": 6, "pillar": "SELF-RESPECT", "archetype": "Industry Lie", "angle": "Motivation gives 3-day bursts followed by 2 weeks of guilt. Unbreakable self-trust comes from one non-negotiable daily rule."},
+    {"id": "six-week-launch-lie", "lane": "mindset", "family": "M", "variant_idx": 7, "pillar": "EXECUTION & SHIPPING", "archetype": "Industry Lie", "angle": "Complex 6-week launch calendars exist to sell bloat. Solo operators validate real demand in one 90-minute sprint."},
+    {"id": "quiet-proof-vs-loud-talk", "lane": "mindset", "family": "M", "variant_idx": 8, "pillar": "STATUS & AUTHORITY", "archetype": "Asymmetric Contrast", "angle": "Announcing big goals gives cheap applause now and quiet embarrassment later. Quiet daily shipping builds real authority."},
+    {"id": "owned-asset-vs-overtime", "lane": "mindset", "family": "M", "variant_idx": 9, "pillar": "WEALTH & OWNERSHIP", "archetype": "Asymmetric Contrast", "angle": "Grinding 60 hours a week hits a physical wall; one useful digital asset packaged once works every hour you don't."},
+    {"id": "zero-overhead-vs-bloat", "lane": "mindset", "family": "M", "variant_idx": 10, "pillar": "WEALTH & OWNERSHIP", "archetype": "Asymmetric Contrast", "angle": "Paying monthly software rent before making your first sale puts you behind. Lean execution makes asset #1 pure upside."},
+    {"id": "ninety-day-135-hours", "lane": "mindset", "family": "M", "variant_idx": 11, "pillar": "GETTING AHEAD", "archetype": "Asymmetric Contrast", "angle": "90 focused minutes every morning for 90 days = 135 hours of deep asset building—more than most distracted adults do in 3 years."},
+    {"id": "busywork-comfort-trap", "lane": "mindset", "family": "M", "variant_idx": 12, "pillar": "GETTING AHEAD", "archetype": "Audit Callout", "angle": "Feeling exhausted for 10 hours a day while moving zero personal needles means low-risk busywork replaced real leverage."},
+    {"id": "consumption-dopamine-loop", "lane": "mindset", "family": "M", "variant_idx": 13, "pillar": "SELF-RESPECT", "archetype": "Audit Callout", "angle": "Bingeing podcasts, threads, and videos mimics progress with zero risk. Freeze consumption and ship for 90 minutes."},
+    {"id": "fifteen-min-fragmentation", "lane": "mindset", "family": "M", "variant_idx": 14, "pillar": "DEEP FOCUS", "archetype": "Audit Callout", "angle": "Checking feeds every 15 minutes destroys working memory for 20 minutes after. High-value output lives past minute 30 of sealed focus."},
+    {"id": "workspace-switching-avoidance", "lane": "mindset", "family": "M", "variant_idx": 15, "pillar": "EXECUTION & SHIPPING", "archetype": "Audit Callout", "angle": "Rebuilding Notion, apps, or planners twice a month feels disciplined while hiding fear of publishing real work."},
+    {"id": "binary-kept-promises", "lane": "mindset", "family": "M", "variant_idx": 16, "pillar": "SELF-RESPECT", "archetype": "Binary Ultimatum", "angle": "Every morning you bargain out of your standard teaches your brain your word is optional. Make one 90-min block strictly binary: pass or 0."},
+    {"id": "ninety-min-ship-or-kill", "lane": "mindset", "family": "M", "variant_idx": 17, "pillar": "EXECUTION & SHIPPING", "archetype": "Binary Ultimatum", "angle": "Half-finished ideas charge mental rent every day. Put your best draft on a 90-minute clock: go live today or archive it permanently."},
 ]
 
 TOPIC_MATRIX_60 = FACELESS_TOPIC_MATRIX + MINDSET_TOPIC_MATRIX
@@ -207,8 +225,7 @@ HASHTAG_POOL = [
     ["#AISystems", "#Execution", "#AssetOwnership", "#90MinuteRule", "#CreatorSystems"],
 ]
 
-# Design palettes: Harvest (primary) & Origin Black/White (flagship variant)
-VISUAL_THEMES = {
+HARVEST_ORIGIN_THEMES = {
     "harvest": {
         "bg": "#F2EFE9",
         "ink": "#111111",
@@ -232,204 +249,6 @@ VISUAL_THEMES = {
         "badge_ink": "#0A0A0A",
     },
 }
-
-CAROUSEL_CSS_TEMPLATE = """
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
-* { box-sizing: border-box; margin: 0; padding: 0; }
-:root {
-  --bg: __BG__;
-  --ink: __INK__;
-  --muted: __MUTED__;
-  --accent: __ACCENT__;
-  --panel-bg: __PANEL_BG__;
-  --panel-border: __PANEL_BORDER__;
-  --card-bg: __CARD_BG__;
-  --badge-bg: __BADGE_BG__;
-  --badge-ink: __BADGE_INK__;
-  --fit-scale: 1;
-}
-html, body {
-  width: 1080px;
-  height: 1350px;
-  background: var(--bg);
-  color: var(--ink);
-  overflow: hidden;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-.slide-frame {
-  width: 1080px;
-  height: 1350px;
-  padding: 68px 74px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 28px;
-}
-.top-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 2px solid var(--panel-border);
-  padding-bottom: 20px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-.top-brand { color: var(--ink); }
-.top-counter { color: var(--muted); }
-.body-stage {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  gap: calc(28px * var(--fit-scale));
-  min-height: 0;
-}
-.pinned-search {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: calc(21px * var(--fit-scale));
-  font-weight: 700;
-  line-height: 1.35;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--badge-ink);
-  background: var(--badge-bg);
-  padding: 12px 18px;
-  border: 2px solid var(--panel-border);
-}
-.kicker-label {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: calc(20px * var(--fit-scale));
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-.hook-main {
-  font-weight: 900;
-  font-size: calc(84px * var(--fit-scale));
-  line-height: 1.03;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
-  color: var(--ink);
-  word-break: break-word;
-}
-.hook-main.body-headline {
-  font-size: calc(64px * var(--fit-scale));
-  line-height: 1.08;
-}
-.tension-word {
-  display: inline-block;
-  font-size: 1.24em;
-  line-height: 0.95;
-  color: var(--accent);
-  border-bottom: 6px solid var(--accent);
-  padding-bottom: 2px;
-}
-.sub-copy {
-  font-size: calc(32px * var(--fit-scale));
-  font-weight: 700;
-  line-height: 1.38;
-  color: var(--ink);
-  max-width: 900px;
-  word-break: break-word;
-}
-.sub-copy.muted {
-  color: var(--muted);
-  font-weight: 600;
-  font-size: calc(28px * var(--fit-scale));
-}
-.receipt-panel {
-  width: 100%;
-  background: var(--panel-bg);
-  border: 2px solid var(--panel-border);
-  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale));
-  font-family: 'JetBrains Mono', monospace;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.receipt-header {
-  font-size: calc(18px * var(--fit-scale));
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  border-bottom: 2px dashed var(--panel-border);
-  padding-bottom: 10px;
-}
-.receipt-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 20px;
-  font-size: calc(24px * var(--fit-scale));
-  font-weight: 700;
-  line-height: 1.35;
-}
-.receipt-key { color: var(--muted); }
-.receipt-val { color: var(--ink); text-align: right; }
-.checkpoint-card {
-  width: 100%;
-  background: var(--card-bg);
-  border: 3px solid var(--panel-border);
-  padding: calc(26px * var(--fit-scale)) calc(30px * var(--fit-scale));
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.checkpoint-item {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: calc(24px * var(--fit-scale));
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--ink);
-  border-left: 6px solid var(--accent);
-  padding-left: 16px;
-}
-.bridge-box {
-  width: 100%;
-  background: var(--badge-bg);
-  color: var(--badge-ink);
-  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale));
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.bridge-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: calc(24px * var(--fit-scale));
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-.bridge-sub {
-  font-size: calc(26px * var(--fit-scale));
-  font-weight: 700;
-  line-height: 1.32;
-}
-.bottom-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 2px solid var(--panel-border);
-  padding-top: 20px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  flex-shrink: 0;
-}
-.swipe-cue { color: var(--accent); }
-.save-cue { color: var(--muted); }
-""".strip()
 
 BANNED_PATTERNS = [
     (re.compile(r"\bdiagnostic\b", re.IGNORECASE), "Contains banned word 'Diagnostic'"),
@@ -464,14 +283,13 @@ def load_json_safe(path: Path, default):
 
 
 def load_history() -> list[dict]:
-    """Backward-compatible loader: normalizes legacy list[str] and structured dict records."""
     raw = load_json_safe(HISTORY_PATH, [])
     if not isinstance(raw, list):
         return []
     entries = []
     for item in raw:
         if isinstance(item, str):
-            entries.append({"topic_id": item, "family": "M", "variant": "", "hook": "", "timestamp": ""})
+            entries.append({"topic_id": item, "family": "M", "variant": "", "hook": "", "timestamp": "", "style": ""})
         elif isinstance(item, dict):
             entries.append({
                 "topic_id": str(item.get("topic_id", "")),
@@ -479,6 +297,7 @@ def load_history() -> list[dict]:
                 "variant": str(item.get("variant", "")),
                 "hook": str(item.get("hook", "")),
                 "timestamp": str(item.get("timestamp", "")),
+                "style": str(item.get("style", "")),
             })
     return entries
 
@@ -489,7 +308,6 @@ def save_history(entry: dict, history: list[dict]) -> None:
 
 
 def collect_real_fm_telemetry(history: list[dict]) -> dict:
-    """Reads real dated FM numbers from local repo files (honest zeros when absent)."""
     current = now_aedt()
     cutoff_7d = current - timedelta(days=7)
 
@@ -528,7 +346,6 @@ def collect_real_fm_telemetry(history: list[dict]) -> dict:
 
 
 def get_family_weights(telemetry: dict) -> dict[str, float]:
-    """Weights winning families up and retires bottom family after >=3 judged decks."""
     weights = {f: 1.0 for f in HOOK_FAMILIES}
     stats = telemetry.get("family_stats") or {}
     if not isinstance(stats, dict) or not stats:
@@ -554,6 +371,18 @@ def get_family_weights(telemetry: dict) -> dict[str, float]:
         weights[bottom_fam] = 0.0
 
     return weights
+
+
+def pick_visual_style(history: list[dict], forced_style: str | None = None) -> str:
+    if forced_style and forced_style in STYLE_ROTATION_WEIGHTS:
+        return forced_style
+    last_style = history[-1].get("style") if history else ""
+    styles = list(STYLE_ROTATION_WEIGHTS.keys())
+    weights = [
+        STYLE_ROTATION_WEIGHTS[s] * (0.25 if s == last_style else 1.0)
+        for s in styles
+    ]
+    return random.choices(styles, weights=weights, k=1)[0]
 
 
 def pick_next_topic(lane: str = "mixed", force_family: str | None = None) -> tuple[dict, list[dict], dict]:
@@ -590,7 +419,6 @@ def pick_next_topic(lane: str = "mixed", force_family: str | None = None) -> tup
         if fam_pool:
             pool = fam_pool
 
-    # Priority 1: Not retired, topic_id not in last 15, and door variant not used in last 7 days
     candidates = []
     for t in pool:
         fam = t["family"]
@@ -605,7 +433,6 @@ def pick_next_topic(lane: str = "mixed", force_family: str | None = None) -> tup
                 continue
         candidates.append(t)
 
-    # Priority 2 (12/day autonomous fallback): same door allowed with fresh topic_id/body rotation
     if not candidates:
         candidates = [
             t for t in pool
@@ -613,7 +440,6 @@ def pick_next_topic(lane: str = "mixed", force_family: str | None = None) -> tup
             and t["id"] not in recent_topic_ids
         ]
 
-    # Priority 3: any active topic in pool
     if not candidates:
         candidates = [t for t in pool if weights.get(t["family"], 1.0) > 0.0] or pool
 
@@ -633,20 +459,24 @@ def resolve_door_spec(topic: dict) -> dict:
     if fam in HOOK_FAMILIES:
         fam_info = HOOK_FAMILIES[fam]
         variants = fam_info["variants"]
-        hook_text, tension_word = variants[topic["variant_idx"] % len(variants)]
+        caps_hook, tension_word, title_hook, trio = variants[topic["variant_idx"] % len(variants)]
         return {
             "family": fam,
             "family_name": fam_info["name"],
-            "hook_text": hook_text,
+            "caps_hook": caps_hook,
             "tension_word": tension_word,
+            "title_hook": title_hook,
+            "trio": trio,
             "format": fam_info["format"],
             "search_phrase": fam_info["search_phrase"],
         }
     return {
         "family": "M",
         "family_name": topic["archetype"],
-        "hook_text": "",
+        "caps_hook": "",
         "tension_word": "",
+        "title_hook": "",
+        "trio": ("", "", ""),
         "format": "pipeline",
         "search_phrase": SEARCH_PHRASES[2],
     }
@@ -698,7 +528,6 @@ def count_words(text: str) -> int:
 
 
 def auto_repair_deck(deck: dict) -> dict:
-    """Repairs minor deterministic drift (Slide 6 bridge, closer, fork question) in autonomous mode."""
     slides = deck.get("slides") or []
     if len(slides) == 6:
         slides[5]["ctaLabel"] = "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"
@@ -735,11 +564,8 @@ def validate_deck(deck: dict, history: list[dict]) -> tuple[bool, list[str]]:
     cover = slides[0]
     cover_words = count_words(str(cover.get("mainText", "")))
     if cover_words == 0 or cover_words > 10:
-        errors.append(f"Cover headline word count {cover_words} outside 1..10 hard limit")
-    elif cover_words > 7 and deck.get("lane") == "faceless":
-        errors.append(f"Faceless cover headline has {cover_words} words (limit <=7)")
+        errors.append(f"Cover headline word count {cover_words} outside 1..10 limit")
 
-    # For freeform mindset hooks, block duplicates in last 15 runs; for faceless doors, block exact (topic_id, hook) in last 5
     cover_norm = normalize_hook(str(cover.get("mainText", "")))
     if deck.get("lane") == "mindset":
         recent_mindset_hooks = {
@@ -755,7 +581,7 @@ def validate_deck(deck: dict, history: list[dict]) -> tuple[bool, list[str]]:
         ("first_comment", str(deck.get("first_comment", ""))),
     ]
     for idx, slide in enumerate(slides, start=1):
-        for field in ("kicker", "pinnedSearch", "mainText", "subText", "receiptHeader", "ctaLabel"):
+        for field in ("kicker", "pinnedSearch", "mainText", "leadIn", "boldCore", "serifPunch", "subText", "receiptHeader", "ctaLabel"):
             val = slide.get(field)
             if val:
                 text_chunks.append((f"slide {idx} {field}", str(val)))
@@ -777,16 +603,27 @@ def validate_deck(deck: dict, history: list[dict]) -> tuple[bool, list[str]]:
     return len(errors) == 0, errors
 
 
-def build_prompt(topic: dict, door: dict, telemetry: dict, retry_feedback: list[str] | None = None) -> str:
+def build_prompt(topic: dict, door: dict, telemetry: dict, visual_style: str, retry_feedback: list[str] | None = None) -> str:
     closer_line = random.choice(COMPRESSION_CLOSERS)
     pinned_search = door["search_phrase"]
     is_faceless = topic["lane"] == "faceless"
 
-    hook_instruction = (
-        f'Use this exact Cover Hook on Slide 1: "{door["hook_text"]}" with tensionWord "{door["tension_word"]}"'
-        if door["hook_text"]
-        else "Write a <=7-word ALL-CAPS cover hook with one single tensionWord."
-    )
+    if visual_style == "editorial_chart" and door["title_hook"]:
+        cover_guidance = f'Slide 1 mainText MUST be "{door["title_hook"]}" (keep Title Case, crisp editorial tone).'
+    elif visual_style == "faceless_editorial" and door["trio"][0]:
+        lead, core, punch = door["trio"]
+        cover_guidance = (
+            f'Slide 1 MUST use leadIn="{lead}", boldCore="{core}", serifPunch="{punch}", '
+            f'and mainText="{lead} {core} {punch}".'
+        )
+    elif door["caps_hook"]:
+        cover_guidance = f'Slide 1 mainText MUST be "{door["caps_hook"]}" with tensionWord="{door["tension_word"]}".'
+    else:
+        cover_guidance = (
+            "Write a <=8-word scroll-stopping Slide 1 hook: include mainText, tensionWord (1 word), "
+            'AND editorial split fields leadIn (2-3 words), boldCore (2-4 lowercase tight words), serifPunch (2-3 italic punch words).'
+        )
+
     lane_context = (
         "crafting a 6-slide faceless Instagram carousel about AI-assisted digital product systems"
         if is_faceless
@@ -797,15 +634,15 @@ def build_prompt(topic: dict, door: dict, telemetry: dict, retry_feedback: list[
         feedback_block = "\nFIX THESE PREVIOUS VALIDATION ERRORS:\n- " + "\n- ".join(retry_feedback) + "\n"
 
     return f"""
-You are a sharp, plain-spoken operator {lane_context}.
+You are a sharp, plain-spoken editorial strategist {lane_context}.
 
-ASSIGNED TOPIC & DOOR:
+ASSIGNED TOPIC & VISUAL STYLE ({visual_style}):
 - Pillar: {topic['pillar']}
 - Hook Family: {door['family']} ({door['family_name']})
 - Format Bias: {door['format']}
 - Core Angle: {topic['angle']}
-- Pinned Search Header (Slide 1): "{pinned_search}"
-- {hook_instruction}
+- Pinned Search Phrase: "{pinned_search}"
+- {cover_guidance}
 
 VERIFIED REAL TELEMETRY (DATED {telemetry['date_aedt']} — USE ONLY THESE REAL NUMBERS, HONEST ZEROS INCLUDED):
 - Date: {telemetry['date_aedt']} ({telemetry['clock_aedt']})
@@ -823,10 +660,10 @@ STRICT COMPLIANCE RULES (ZERO EXCEPTIONS):
 3. NEVER use comment-token CTAs (NO "comment SYSTEM", NO "DM me", NO "drop a keyword").
 4. NEVER put raw URLs (no https://, no www.).
 5. NEVER mention internal names (no "Tier A", "Tier B", "PACKET.md", "Muse", "generate_carousel", "publish_carousel", "Groq", "Gemini").
-6. Cover headline MUST be <=7 words and withhold the payoff (create a gap, never answer it on Slide 1).
+6. Slide 1 MUST withhold the payoff (create a scroll-stopping curiosity gap, never answer it on Slide 1).
 
 SLIDE ARCHITECTURE (EXACTLY 6 SLIDES):
-- Slide 1 (Cover/door): slideNumber 1, pinnedSearch ("HOW TO: {pinned_search}"), mainText (<=7 words ALL CAPS), tensionWord (1 single word from mainText), subText (short 4-7 word gap cue).
+- Slide 1 (Cover/door): slideNumber 1, pinnedSearch ("HOW TO: {pinned_search}"), mainText (<=8 words), tensionWord, leadIn, boldCore, serifPunch, subText (3-6 words, e.g. "No camera. Just a system").
 - Slide 2 (The pain/fork): slideNumber 2, kicker "01 // THE FORK", mainText (want vs don't-have in one punchy line), subText (name the wrong default habit clearly).
 - Slide 3 (System beat 1): slideNumber 3, kicker "02 // SYSTEM BEAT 01", mainText (named job + clock time e.g. "06:00 // OUTLIER SCAN" or concrete execution rule), subText (1 crisp sentence), receiptHeader ("SYSTEM LOG • {telemetry['date_aedt']}"), receiptRows (3 key/value pairs with real clock times or real counts).
 - Slide 4 (System beat 2 / Checkpoint): slideNumber 4, kicker "03 // {'CHECKLIST' if door['format'] == 'checklist' else 'SYSTEM BEAT 02'}", mainText (next job or pre-post check), subText (concise explanation), checkpoints (array of 3 short actionable checks or steps).
@@ -845,8 +682,7 @@ Return ONLY one valid JSON object with keys: "slides" (array of 6 objects), "cap
 """.strip()
 
 
-def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry: dict) -> dict:
-    """Generates, auto-repairs, and validates a 6-slide deck + search-first caption."""
+def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry: dict, visual_style: str) -> dict:
     door = resolve_door_spec(selected_topic)
 
     def gemini_builder(model_name: str):
@@ -892,7 +728,7 @@ def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry:
 
     last_errors: list[str] = []
     for attempt in range(1, 4):
-        current_prompt = build_prompt(selected_topic, door, telemetry, retry_feedback=last_errors or None)
+        current_prompt = build_prompt(selected_topic, door, telemetry, visual_style, retry_feedback=last_errors or None)
         raw_response = call_with_fallback(
             gemini_api_func_builder=gemini_builder,
             groq_api_func_builder=groq_builder,
@@ -903,10 +739,17 @@ def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry:
         raw_slides = data.get("slides", [])
         sorted_slides = sorted(raw_slides, key=lambda x: int(x.get("slideNumber", 1)))[:6]
 
-        if sorted_slides and door["hook_text"]:
-            sorted_slides[0]["mainText"] = door["hook_text"]
-            sorted_slides[0]["tensionWord"] = door["tension_word"]
-            sorted_slides[0].setdefault("pinnedSearch", f"HOW TO: {door['search_phrase'].upper()}")
+        if sorted_slides:
+            s1 = sorted_slides[0]
+            if visual_style in ("harvest", "origin_bw") and door["caps_hook"]:
+                s1["mainText"] = door["caps_hook"]
+                s1["tensionWord"] = door["tension_word"]
+            elif visual_style == "editorial_chart" and door["title_hook"]:
+                s1["mainText"] = door["title_hook"]
+            elif visual_style == "faceless_editorial" and door["trio"][0]:
+                s1["leadIn"], s1["boldCore"], s1["serifPunch"] = door["trio"]
+                s1["mainText"] = " ".join(door["trio"])
+            s1.setdefault("pinnedSearch", f"HOW TO: {door['search_phrase'].upper()}")
 
         tags = random.choice(HASHTAG_POOL)
         caption_body = (data.get("caption") or "").strip()
@@ -918,8 +761,8 @@ def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry:
             "lane": selected_topic["lane"],
             "family": door["family"],
             "family_name": door["family_name"],
-            "hook_variant": door["hook_text"] or (sorted_slides[0].get("mainText", "") if sorted_slides else ""),
-            "visual_variant": selected_topic.get("visual_variant", "harvest"),
+            "hook_variant": door["caps_hook"] or (sorted_slides[0].get("mainText", "") if sorted_slides else ""),
+            "visual_variant": visual_style,
             "pillar": selected_topic["pillar"],
             "archetype": selected_topic["archetype"],
             "generated_at": now_aedt().isoformat(),
@@ -940,24 +783,451 @@ def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry:
     raise ValueError(f"Deck failed validation after 3 attempts: {last_errors}")
 
 
-def build_slide_html(slide: dict, index: int, total: int, deck: dict, theme_name: str) -> str:
-    theme = VISUAL_THEMES.get(theme_name, VISUAL_THEMES["harvest"])
-    css = (
-        CAROUSEL_CSS_TEMPLATE
-        .replace("__BG__", theme["bg"])
-        .replace("__INK__", theme["ink"])
-        .replace("__MUTED__", theme["muted"])
-        .replace("__ACCENT__", theme["accent"])
-        .replace("__PANEL_BG__", theme["panel_bg"])
-        .replace("__PANEL_BORDER__", theme["panel_border"])
-        .replace("__CARD_BG__", theme["card_bg"])
-        .replace("__BADGE_BG__", theme["badge_bg"])
-        .replace("__BADGE_INK__", theme["badge_ink"])
+def build_editorial_chart_svg(chart_variant: str = "retention_spike") -> str:
+    """Renders Screenshot 1 style glowing retention/growth curve + faceless timeline strip."""
+    if chart_variant == "compounding_curve":
+        path_d = "M 60 250 C 180 245, 320 230, 440 205 C 540 185, 610 130, 680 62 C 740 48, 810 42, 870 36"
+        peak_x, peak_y = 680, 62
+        active_idx = 4
+    elif chart_variant == "step_breakout":
+        path_d = "M 60 235 L 220 228 L 280 185 L 440 180 L 520 120 L 675 56 L 760 95 L 870 72"
+        peak_x, peak_y = 675, 56
+        active_idx = 4
+    else:  # retention_spike (closest to Screenshot 1)
+        path_d = "M 60 72 Q 210 140, 360 198 T 565 205 Q 615 190, 650 88 Q 685 188, 745 218 T 870 252"
+        peak_x, peak_y = 650, 88
+        active_idx = 4
+
+    area_d = f"{path_d} L 870 280 L 60 280 Z"
+    dots_x = [100, 235, 370, 510, 650, 785]
+    timeline_dots = "".join(
+        f'<circle cx="{x}" cy="312" r="{8 if i == active_idx else 5}" '
+        f'fill="{"#FACC15" if i == active_idx else "#52525B"}" />'
+        for i, x in enumerate(dots_x)
+    )
+    ticks = "".join(
+        f'<line x1="12" y1="{y}" x2="34" y2="{y}" stroke="#3F3F46" stroke-width="3" />'
+        for y in (65, 115, 165, 215, 265)
     )
 
+    frames = []
+    for i in range(6):
+        is_active = i == active_idx
+        border_cls = "thumb-card active" if is_active else "thumb-card"
+        frames.append(
+            f'<div class="{border_cls}">'
+            f'<div class="thumb-num">0{i+1}</div>'
+            f'<div class="thumb-bar"></div>'
+            f'<div class="thumb-bar short"></div>'
+            f'</div>'
+        )
+
+    return f"""
+    <div class="chart-wrap">
+      <svg viewBox="0 0 920 335" class="retention-svg" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#FACC15" stop-opacity="0.28"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="8" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+        {ticks}
+        <path d="{area_d}" fill="url(#curveFill)" />
+        <path d="{path_d}" fill="none" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="{peak_x}" cy="{peak_y}" r="22" fill="#FACC15" fill-opacity="0.32" filter="url(#goldGlow)" />
+        <circle cx="{peak_x}" cy="{peak_y}" r="9" fill="#FFFFFF" stroke="#FACC15" stroke-width="4" />
+        <line x1="60" y1="312" x2="870" y2="312" stroke="#3F3F46" stroke-width="3" />
+        {timeline_dots}
+      </svg>
+      <div class="thumb-strip">{"".join(frames)}</div>
+    </div>
+    """
+
+
+def split_trio_from_main(main_text: str) -> tuple[str, str, str]:
+    words = re.sub(r"<br\s*/?>", " ", main_text or "", flags=re.IGNORECASE).split()
+    if len(words) >= 5:
+        return " ".join(words[:2]), " ".join(words[2:-2]), " ".join(words[-2:])
+    if len(words) >= 3:
+        return words[0], " ".join(words[1:-1]), words[-1]
+    return "Here's how", main_text or "a faceless system", "actually works"
+
+
+def build_editorial_chart_slide(slide: dict, index: int, total: int, deck: dict, chart_variant: str) -> str:
+    """Screenshot 1 dark editorial + glowing SVG chart aesthetic."""
     is_cover = index == 1
     is_cta = index == total
+    css = """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@500;700&display=swap');
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --fit-scale: 1; }
+html, body {
+  width: 1080px; height: 1350px; background: #050505; color: #F5F5F5; overflow: hidden;
+  font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
+}
+.slide-frame {
+  width: 1080px; height: 1350px; padding: 72px 76px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}
+.subtle-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.42); text-transform: uppercase; flex-shrink: 0;
+}
+.body-stage {
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; gap: calc(34px * var(--fit-scale)); min-height: 0;
+}
+.body-stage.left-align { align-items: flex-start; text-align: left; }
+.serif-cover {
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 500;
+  font-size: calc(86px * var(--fit-scale)); line-height: 1.07; letter-spacing: -0.025em;
+  color: #FAFAFA; max-width: 900px;
+}
+.kicker {
+  font-family: 'JetBrains Mono', monospace; font-size: calc(19px * var(--fit-scale));
+  letter-spacing: 0.18em; text-transform: uppercase; color: #FACC15; font-weight: 700;
+}
+.body-title {
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
+  font-size: calc(64px * var(--fit-scale)); line-height: 1.1; letter-spacing: -0.02em; color: #FFFFFF;
+}
+.sub-copy {
+  font-size: calc(30px * var(--fit-scale)); line-height: 1.45; color: rgba(244,244,245,0.84);
+  font-weight: 500; max-width: 880px;
+}
+.chart-wrap { width: 100%; display: flex; flex-direction: column; gap: 22px; margin-top: 8px; }
+.retention-svg { width: 100%; height: auto; display: block; }
+.thumb-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; width: 100%; }
+.thumb-card {
+  height: 122px; background: #101012; border: 2px solid #27272A; border-radius: 10px;
+  padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
+}
+.thumb-card.active {
+  border-color: #FACC15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.42); background: #17150C;
+}
+.thumb-num { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #A1A1AA; font-weight: 700; }
+.thumb-card.active .thumb-num { color: #FACC15; }
+.thumb-bar { height: 8px; width: 100%; background: #27272A; border-radius: 4px; }
+.thumb-bar.short { width: 62%; }
+.thumb-card.active .thumb-bar { background: rgba(250, 204, 21, 0.65); }
+.data-panel {
+  width: 100%; background: #0E0E11; border: 1px solid #27272A; border-radius: 14px;
+  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale));
+  font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 14px;
+}
+.data-head { font-size: 17px; color: #FACC15; letter-spacing: 0.14em; border-bottom: 1px solid #27272A; padding-bottom: 10px; }
+.data-row { display: flex; justify-content: space-between; font-size: calc(23px * var(--fit-scale)); gap: 18px; }
+.data-k { color: #A1A1AA; }
+.data-v { color: #FFFFFF; font-weight: 700; text-align: right; }
+.check-item {
+  width: 100%; background: #0E0E11; border-left: 4px solid #FACC15; padding: 18px 22px;
+  font-size: calc(25px * var(--fit-scale)); font-weight: 600; color: #F4F4F5; text-align: left;
+}
+.cta-pill {
+  margin-top: 8px; padding: 22px 30px; border-radius: 12px; background: #FACC15; color: #050505;
+  font-family: 'JetBrains Mono', monospace; font-size: calc(22px * var(--fit-scale));
+  font-weight: 700; letter-spacing: 0.08em; width: 100%; text-align: center;
+}
+.bottom-cue {
+  display: flex; justify-content: space-between; font-size: 19px;
+  color: rgba(255,255,255,0.52); letter-spacing: 0.08em; flex-shrink: 0;
+}
+"""
+    main_html = sanitize_main_text(str(slide.get("mainText") or ""))
+    sub_html = html.escape(str(slide.get("subText") or ""))
+    kicker = html.escape(str(slide.get("kicker") or deck["pillar"]).upper())
 
+    if is_cover:
+        stage_cls = "body-stage"
+        blocks = [
+            f'<div class="serif-cover">{main_html}</div>',
+            build_editorial_chart_svg(chart_variant),
+        ]
+        bottom_left = html.escape(str(slide.get("subText") or "Swipe to break it down"))
+        bottom_right = "→"
+    else:
+        stage_cls = "body-stage left-align"
+        blocks = [
+            f'<div class="kicker">{kicker}</div>',
+            f'<div class="body-title">{main_html}</div>',
+        ]
+        if sub_html:
+            blocks.append(f'<div class="sub-copy">{sub_html}</div>')
+        rows = slide.get("receiptRows") or []
+        if rows:
+            hdr = html.escape(str(slide.get("receiptHeader") or "SYSTEM LOG"))
+            r_html = "".join(
+                f'<div class="data-row"><span class="data-k">{html.escape(str(r.get("label","")))}</span>'
+                f'<span class="data-v">{html.escape(str(r.get("value","")))}</span></div>'
+                for r in rows[:4]
+            )
+            blocks.append(f'<div class="data-panel"><div class="data-head">{hdr}</div>{r_html}</div>')
+        for chk in (slide.get("checkpoints") or [])[:3]:
+            blocks.append(f'<div class="check-item">{html.escape(str(chk))}</div>')
+        if is_cta:
+            cta_label = html.escape(str(slide.get("ctaLabel") or "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"))
+            blocks.append(f'<div class="cta-pill">{cta_label}</div>')
+        bottom_left = "SAVE THIS BREAKDOWN" if is_cta else "KEEP SWIPING"
+        bottom_right = "PICK BELOW" if is_cta else f"{index}/{total} →"
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>{css}</style></head>
+<body>
+  <div class="slide-frame" id="slide-frame">
+    <div class="subtle-meta"><span>{BRAND_HANDLE}</span><span>{index}/{total}</span></div>
+    <div class="{stage_cls}" id="body-stage">{"".join(blocks)}</div>
+    <div class="bottom-cue"><span>{bottom_left}</span><span>{bottom_right}</span></div>
+  </div>
+</body>
+</html>"""
+
+
+def build_faceless_editorial_slide(slide: dict, index: int, total: int, deck: dict, bg_url: str) -> str:
+    """Screenshot 2 moody faceless photo + mixed tight-sans & italic-serif aesthetic."""
+    is_cover = index == 1
+    is_cta = index == total
+    bg_filter = "grayscale(35%) contrast(114%) brightness(46%)" if is_cover else "grayscale(60%) contrast(118%) brightness(26%)"
+    css = f"""
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=JetBrains+Mono:wght@500;700&display=swap');
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+:root {{ --fit-scale: 1; }}
+html, body {{
+  width: 1080px; height: 1350px; background: #070709; color: #FFFFFF; overflow: hidden;
+  font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; position: relative;
+}}
+.bg-photo {{
+  position: absolute; inset: 0; background-size: cover; background-position: center;
+  filter: {bg_filter}; z-index: 1;
+}}
+.bg-vignette {{
+  position: absolute; inset: 0; z-index: 2;
+  background: linear-gradient(180deg, rgba(6,6,8,0.50) 0%, rgba(6,6,8,0.28) 38%, rgba(5,5,7,0.92) 82%, #040406 100%);
+}}
+.slide-frame {{
+  position: relative; z-index: 3; width: 1080px; height: 1350px; padding: 68px 74px;
+  display: flex; flex-direction: column; justify-content: space-between;
+}}
+.top-meta {{
+  display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
+  font-size: 17px; letter-spacing: 0.18em; color: rgba(255,255,255,0.48); flex-shrink: 0;
+}}
+.body-stage {{
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  align-items: center; text-align: center; gap: calc(20px * var(--fit-scale)); min-height: 0;
+}}
+.body-stage.left-align {{ align-items: flex-start; text-align: left; gap: calc(26px * var(--fit-scale)); }}
+.lead-in {{
+  font-size: calc(40px * var(--fit-scale)); font-weight: 500; letter-spacing: -0.02em;
+  color: rgba(255,255,255,0.92);
+}}
+.bold-core {{
+  font-size: calc(90px * var(--fit-scale)); font-weight: 700; line-height: 0.96;
+  letter-spacing: -0.048em; color: #FFFFFF; max-width: 900px;
+}}
+.serif-punch {{
+  font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400;
+  font-size: calc(56px * var(--fit-scale)); line-height: 1.15; color: rgba(255,255,255,0.95);
+  margin-top: 6px;
+}}
+.cover-footer {{
+  display: flex; flex-direction: column; align-items: center; gap: 22px; flex-shrink: 0;
+}}
+.swipe-line {{
+  font-size: 25px; font-weight: 500; color: rgba(255,255,255,0.78); letter-spacing: -0.01em;
+}}
+.mark-circle {{
+  width: 52px; height: 52px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.75);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; font-weight: 600;
+}}
+.kicker {{
+  font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.18em;
+  color: rgba(255,255,255,0.62); text-transform: uppercase;
+}}
+.body-headline {{
+  font-size: calc(64px * var(--fit-scale)); font-weight: 800; line-height: 1.04;
+  letter-spacing: -0.035em; color: #FFFFFF;
+}}
+.sub-copy {{
+  font-size: calc(30px * var(--fit-scale)); line-height: 1.42; color: rgba(244,244,245,0.88);
+  font-weight: 500; max-width: 880px;
+}}
+.glass-panel {{
+  width: 100%; background: rgba(18, 18, 22, 0.78); border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 14px; padding: calc(26px * var(--fit-scale)) calc(30px * var(--fit-scale));
+  font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 14px;
+}}
+.glass-head {{ font-size: 17px; color: rgba(255,255,255,0.65); letter-spacing: 0.14em; border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 10px; }}
+.glass-row {{ display: flex; justify-content: space-between; font-size: calc(23px * var(--fit-scale)); gap: 18px; }}
+.glass-k {{ color: rgba(255,255,255,0.64); }}
+.glass-v {{ color: #FFFFFF; font-weight: 700; text-align: right; }}
+.check-card {{
+  width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 12px; padding: 18px 24px; font-size: calc(25px * var(--fit-scale)); font-weight: 600;
+}}
+.cta-bar {{
+  width: 100%; background: #FFFFFF; color: #050507; border-radius: 10px; padding: 22px 28px;
+  font-family: 'JetBrains Mono', monospace; font-size: calc(21px * var(--fit-scale));
+  font-weight: 700; text-align: center; letter-spacing: 0.08em;
+}}
+"""
+    if is_cover:
+        lead = html.escape(str(slide.get("leadIn") or ""))
+        core = html.escape(str(slide.get("boldCore") or ""))
+        punch = html.escape(str(slide.get("serifPunch") or ""))
+        if not (lead and core and punch):
+            l, c, p = split_trio_from_main(str(slide.get("mainText") or ""))
+            lead, core, punch = html.escape(l), html.escape(c), html.escape(p)
+        sub_cue = html.escape(str(slide.get("subText") or "No camera. Just a system"))
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>{css}</style></head>
+<body>
+  <div class="bg-photo" style="background-image: url('{bg_url}');"></div>
+  <div class="bg-vignette"></div>
+  <div class="slide-frame" id="slide-frame">
+    <div class="top-meta"><span>{BRAND_HANDLE}</span><span>1/{total}</span></div>
+    <div class="body-stage" id="body-stage">
+      <div class="lead-in">{lead}</div>
+      <div class="bold-core">{core}</div>
+      <div class="serif-punch">{punch}</div>
+    </div>
+    <div class="cover-footer">
+      <div class="swipe-line">{sub_cue} &rarr;</div>
+      <div class="mark-circle">FM</div>
+    </div>
+  </div>
+</body>
+</html>"""
+
+    main_html = sanitize_main_text(str(slide.get("mainText") or ""))
+    sub_html = html.escape(str(slide.get("subText") or ""))
+    kicker = html.escape(str(slide.get("kicker") or deck["pillar"]).upper())
+
+    blocks = [
+        f'<div class="kicker">{kicker}</div>',
+        f'<div class="body-headline">{main_html}</div>',
+    ]
+    if sub_html:
+        blocks.append(f'<div class="sub-copy">{sub_html}</div>')
+    rows = slide.get("receiptRows") or []
+    if rows:
+        hdr = html.escape(str(slide.get("receiptHeader") or "SYSTEM LOG"))
+        r_html = "".join(
+            f'<div class="glass-row"><span class="glass-k">{html.escape(str(r.get("label","")))}</span>'
+            f'<span class="glass-v">{html.escape(str(r.get("value","")))}</span></div>'
+            for r in rows[:4]
+        )
+        blocks.append(f'<div class="glass-panel"><div class="glass-head">{hdr}</div>{r_html}</div>')
+    for chk in (slide.get("checkpoints") or [])[:3]:
+        blocks.append(f'<div class="check-card">{html.escape(str(chk))}</div>')
+    if is_cta:
+        cta_label = html.escape(str(slide.get("ctaLabel") or "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"))
+        blocks.append(f'<div class="cta-bar">{cta_label}</div>')
+
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><style>{css}</style></head>
+<body>
+  <div class="bg-photo" style="background-image: url('{bg_url}');"></div>
+  <div class="bg-vignette"></div>
+  <div class="slide-frame" id="slide-frame">
+    <div class="top-meta"><span>{BRAND_HANDLE}</span><span>{index}/{total}</span></div>
+    <div class="body-stage left-align" id="body-stage">{"".join(blocks)}</div>
+    <div class="top-meta"><span>{"SAVE + PICK BELOW" if is_cta else "NEXT"}</span><span>{"→" if not is_cta else "BIO #5"}</span></div>
+  </div>
+</body>
+</html>"""
+
+
+def build_harvest_origin_slide(slide: dict, index: int, total: int, deck: dict, theme_name: str) -> str:
+    """Muse Harvest / Origin Black & White utility aesthetic."""
+    theme = HARVEST_ORIGIN_THEMES.get(theme_name, HARVEST_ORIGIN_THEMES["harvest"])
+    css = f"""
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
+* {{ box-sizing: border-box; margin: 0; padding: 0; }}
+:root {{ --fit-scale: 1; }}
+html, body {{
+  width: 1080px; height: 1350px; background: {theme['bg']}; color: {theme['ink']}; overflow: hidden;
+  font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
+}}
+.slide-frame {{
+  width: 1080px; height: 1350px; padding: 68px 74px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+}}
+.top-bar {{
+  display: flex; justify-content: space-between; border-bottom: 2px solid {theme['panel_border']};
+  padding-bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; flex-shrink: 0;
+}}
+.body-stage {{
+  flex: 1; display: flex; flex-direction: column; justify-content: center;
+  align-items: flex-start; gap: calc(28px * var(--fit-scale)); min-height: 0;
+}}
+.pinned-search {{
+  font-family: 'JetBrains Mono', monospace; font-size: calc(21px * var(--fit-scale)); font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em; color: {theme['badge_ink']};
+  background: {theme['badge_bg']}; padding: 12px 18px; border: 2px solid {theme['panel_border']};
+}}
+.kicker-label {{
+  font-family: 'JetBrains Mono', monospace; font-size: calc(20px * var(--fit-scale));
+  font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: {theme['accent']};
+}}
+.hook-main {{
+  font-weight: 900; font-size: calc(84px * var(--fit-scale)); line-height: 1.03;
+  letter-spacing: -0.03em; text-transform: uppercase; color: {theme['ink']}; word-break: break-word;
+}}
+.hook-main.body-headline {{ font-size: calc(64px * var(--fit-scale)); line-height: 1.08; }}
+.tension-word {{
+  display: inline-block; font-size: 1.24em; line-height: 0.95; color: {theme['accent']};
+  border-bottom: 6px solid {theme['accent']}; padding-bottom: 2px;
+}}
+.sub-copy {{ font-size: calc(32px * var(--fit-scale)); font-weight: 700; line-height: 1.38; max-width: 900px; }}
+.sub-copy.muted {{ color: {theme['muted']}; font-weight: 600; font-size: calc(28px * var(--fit-scale)); }}
+.receipt-panel {{
+  width: 100%; background: {theme['panel_bg']}; border: 2px solid {theme['panel_border']};
+  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale));
+  font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 14px;
+}}
+.receipt-header {{
+  font-size: calc(18px * var(--fit-scale)); font-weight: 700; letter-spacing: 0.14em;
+  color: {theme['muted']}; border-bottom: 2px dashed {theme['panel_border']}; padding-bottom: 10px;
+}}
+.receipt-row {{ display: flex; justify-content: space-between; gap: 20px; font-size: calc(24px * var(--fit-scale)); font-weight: 700; }}
+.receipt-key {{ color: {theme['muted']}; }}
+.receipt-val {{ color: {theme['ink']}; text-align: right; }}
+.checkpoint-card {{
+  width: 100%; background: {theme['card_bg']}; border: 3px solid {theme['panel_border']};
+  padding: calc(26px * var(--fit-scale)) calc(30px * var(--fit-scale)); display: flex; flex-direction: column; gap: 14px;
+}}
+.checkpoint-item {{
+  font-family: 'JetBrains Mono', monospace; font-size: calc(24px * var(--fit-scale));
+  font-weight: 700; border-left: 6px solid {theme['accent']}; padding-left: 16px;
+}}
+.bridge-box {{
+  width: 100%; background: {theme['badge_bg']}; color: {theme['badge_ink']};
+  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale)); display: flex; flex-direction: column; gap: 10px;
+}}
+.bridge-title {{ font-family: 'JetBrains Mono', monospace; font-size: calc(24px * var(--fit-scale)); font-weight: 700; letter-spacing: 0.1em; }}
+.bridge-sub {{ font-size: calc(26px * var(--fit-scale)); font-weight: 700; }}
+.bottom-bar {{
+  display: flex; justify-content: space-between; border-top: 2px solid {theme['panel_border']};
+  padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
+  letter-spacing: 0.14em; text-transform: uppercase; flex-shrink: 0;
+}}
+"""
+    is_cover = index == 1
+    is_cta = index == total
     kicker = html.escape(str(slide.get("kicker") or deck["pillar"]).upper())
     main_html = sanitize_main_text(str(slide.get("mainText") or ""))
     if is_cover:
@@ -998,42 +1268,25 @@ def build_slide_html(slide: dict, index: int, total: int, deck: dict, theme_name
     if is_cta:
         cta_label = html.escape(str(slide.get("ctaLabel") or "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"))
         blocks.append(
-            f'<div class="bridge-box">'
-            f'<div class="bridge-title">{cta_label}</div>'
-            f'<div class="bridge-sub">Save this checklist. Pick your option in the comments.</div>'
-            f'</div>'
+            f'<div class="bridge-box"><div class="bridge-title">{cta_label}</div>'
+            f'<div class="bridge-sub">Save this checklist. Pick your option in the comments.</div></div>'
         )
 
     bottom_right = "SAVE + PICK IN COMMENTS" if is_cta else "SWIPE →"
-    bottom_cls = "save-cue" if is_cta else "swipe-cue"
-
     return f"""<!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>{BRAND_HANDLE} - Slide {index}</title>
-  <style>{css}</style>
-</head>
+<head><meta charset="UTF-8"><style>{css}</style></head>
 <body>
   <div class="slide-frame" id="slide-frame">
-    <div class="top-bar">
-      <span class="top-brand">{BRAND_HANDLE}</span>
-      <span class="top-counter">{index}/{total}</span>
-    </div>
-    <div class="body-stage" id="body-stage">
-      {"".join(blocks)}
-    </div>
-    <div class="bottom-bar">
-      <span class="save-cue">{html.escape(deck['family_name'].upper())}</span>
-      <span class="{bottom_cls}">{bottom_right}</span>
-    </div>
+    <div class="top-bar"><span>{BRAND_HANDLE}</span><span>{index}/{total}</span></div>
+    <div class="body-stage" id="body-stage">{"".join(blocks)}</div>
+    <div class="bottom-bar"><span>{html.escape(deck['family_name'].upper())}</span><span>{bottom_right}</span></div>
   </div>
 </body>
 </html>"""
 
 
 def autofit_and_check_overflow(page) -> dict:
-    """Checks for overflow or sibling overlap and shrinks --fit-scale iteratively."""
     js_check = """
     () => {
       const frame = document.getElementById('slide-frame');
@@ -1079,28 +1332,31 @@ def autofit_and_check_overflow(page) -> dict:
 
 
 def render_carousel(deck: dict) -> dict:
-    """Renders 6 slides + QA telemetry into CAROUSEL_DIR."""
     CAROUSEL_DIR.mkdir(parents=True, exist_ok=True)
     for old_png in CAROUSEL_DIR.glob("output-slide-*.png"):
         old_png.unlink()
 
     slides = deck["slides"]
     total = len(slides)
-    theme_name = deck.get("visual_variant", "harvest")
-    if theme_name not in VISUAL_THEMES:
-        theme_name = "harvest"
-
+    style_name = deck.get("visual_variant", "editorial_chart")
+    bg_url = f"{random.choice(FACELESS_BG_POOL)}&cb={int(time.time())}"
+    chart_variant = random.choice(["retention_spike", "compounding_curve", "step_breakout"])
     qa_logs: list[dict] = []
 
-    print(f"Rendering {total} slides (family={deck['family']}, theme={theme_name}, topic={deck['topic_id']})...")
+    print(f"Rendering {total} slides (family={deck['family']}, style={style_name}, topic={deck['topic_id']})...")
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox"])
         page = browser.new_page(viewport={"width": 1080, "height": 1350})
 
         for index, slide in enumerate(slides, start=1):
-            slide_html = build_slide_html(slide, index, total, deck, theme_name)
-            TEMPLATE_PATH.write_text(slide_html, encoding="utf-8")
+            if style_name == "editorial_chart":
+                slide_html = build_editorial_chart_slide(slide, index, total, deck, chart_variant)
+            elif style_name == "faceless_editorial":
+                slide_html = build_faceless_editorial_slide(slide, index, total, deck, bg_url)
+            else:
+                slide_html = build_harvest_origin_slide(slide, index, total, deck, style_name)
 
+            TEMPLATE_PATH.write_text(slide_html, encoding="utf-8")
             page.goto(f"file://{TEMPLATE_PATH.resolve()}", wait_until="networkidle")
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(150)
@@ -1124,15 +1380,18 @@ def render_carousel(deck: dict) -> dict:
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Autonomous Carousel Generation Engine")
+    parser = argparse.ArgumentParser(description="Autonomous Multi-Style Carousel Engine")
     parser.add_argument("--lane", choices=["faceless", "mindset", "mixed"], default="mixed")
     parser.add_argument("--family", choices=list(HOOK_FAMILIES.keys()), default=None)
+    parser.add_argument("--style", choices=list(STYLE_ROTATION_WEIGHTS.keys()), default=None)
     args = parser.parse_args()
 
     print(f"Initializing Autonomous Carousel Engine (lane={args.lane})...")
     topic, history, telemetry = pick_next_topic(lane=args.lane, force_family=args.family)
-    print(f"Selected '{topic['id']}' (family={topic['family']}, variant={topic['visual_variant']})")
-    deck_payload = generate_carousel_deck(topic, history, telemetry)
+    visual_style = pick_visual_style(history, forced_style=args.style)
+    print(f"Selected '{topic['id']}' (family={topic['family']}, style={visual_style})")
+
+    deck_payload = generate_carousel_deck(topic, history, telemetry, visual_style)
     render_carousel(deck_payload)
     save_history(
         {
@@ -1140,6 +1399,7 @@ if __name__ == "__main__":
             "family": deck_payload["family"],
             "variant": deck_payload["hook_variant"],
             "hook": deck_payload["hook_variant"],
+            "style": visual_style,
             "timestamp": deck_payload["generated_at"],
         },
         history,
