@@ -42,7 +42,12 @@ VOICE_NAME = "en-US-AndrewNeural"
 VOICE_RATE = "+10%"
 SAFE_LEFT, SAFE_RIGHT, SAFE_TOP = 84, 936, 252
 SAFE_WIDTH = SAFE_RIGHT - SAFE_LEFT  # 852px
-CAPTION_Y = 1230
+CAPTION_Y = 1265
+
+KNOWN_COMPOUND_BRANDS = {
+    "ChatGPT", "OpenAI", "YouTube", "TikTok", "GitHub", "JavaScript",
+    "TypeScript", "PayPal", "LinkedIn", "WordPress", "iOS", "macOS",
+}
 
 
 def resolve_project_root() -> Path:
@@ -112,9 +117,9 @@ class Sprite:
     x: int
     y: int
     enter_sec: Decimal
-    slide_px: int = 34
+    slide_px: int = 32
     fade_sec: Decimal = Decimal("0.18")
-    slide_sec: Decimal = Decimal("0.26")
+    slide_sec: Decimal = Decimal("0.24")
 
 
 @dataclass(frozen=True)
@@ -165,8 +170,8 @@ class RenderedCard:
     cursor_moves: tuple[CursorMove, ...]
     typing_lines: tuple[TypingLine, ...]
     chrome_lines: tuple[TextLayer, ...] = ()
-    chrome_box_y: int = 795
-    chrome_box_h: int = 310
+    chrome_box_y: int = 615
+    chrome_box_h: int = 300
 
 
 @dataclass(frozen=True)
@@ -184,6 +189,23 @@ class DirectorPlan:
     llm_meta: dict[str, Any]
 
 
+def _clean_text(raw: str, keep_newlines: bool = False) -> str:
+    """Fix literal \\n, collapse spaces, and split accidental CamelCase joins like FacelessBusiness."""
+    txt = str(raw or "").replace("\\n", "\n")
+
+    def _split_tok(m: re.Match[str]) -> str:
+        tok = m.group(0)
+        if tok in KNOWN_COMPOUND_BRANDS or tok.startswith("#") or "://" in tok or "." in tok or "_" in tok:
+            return tok
+        return re.sub(r"([a-z])([A-Z])", r"\1 \2", tok)
+
+    txt = re.sub(r"[A-Za-z0-9#./:_-]+", _split_tok, txt)
+    if keep_newlines:
+        lines = [re.sub(r"[ \t]+", " ", ln).strip() for ln in txt.splitlines()]
+        return "\n".join(ln for ln in lines if ln)
+    return re.sub(r"\s+", " ", txt).strip()
+
+
 def curated_presets() -> list[dict[str, Any]]:
     return [
         {
@@ -194,7 +216,7 @@ def curated_presets() -> list[dict[str, Any]]:
             "italic_sub": "from zero",
             "icons": ["claude", "gumroad"],
             "hook_voiceover": "Here is how to launch your first digital product from zero using Claude and Gumroad.",
-            "hashtags": ["#ClaudeAI", "#Gumroad", "#DigitalProducts", "#FacelessBusiness", "#SoloBuilder"],
+            "hashtags": ["#ClaudeAI", "#Gumroad", "#DigitalProducts", "#FacelessCreator", "#SoloBuilder"],
             "beats": [
                 {
                     "card_type": "ui_prompt", "kicker": "STEP 01 · PROMPT CLAUDE",
@@ -387,17 +409,16 @@ def _save_history(path: Path, entry: dict[str, Any]) -> None:
 
 
 def _build_topic_from_dict(raw: dict[str, Any], cta_mode: str) -> TopicSpec:
-    eyebrow = str(raw.get("eyebrow") or "How to get started with").strip()
-    chrome_title = str(raw.get("chrome_title") or raw.get("hook", "Claude &\nGumroad")).strip()
-    italic_sub = str(raw.get("italic_sub") or "from zero").strip()
+    eyebrow = _clean_text(raw.get("eyebrow") or "How to get started with")
+    chrome_title = _clean_text(raw.get("chrome_title") or raw.get("hook", "Claude &\nGumroad"), keep_newlines=True)
+    italic_sub = _clean_text(raw.get("italic_sub") or "from zero")
     icons = list(raw.get("icons") or ["claude", "gumroad"])[:2]
-    hook_vo = str(raw.get("hook_voiceover") or f"{eyebrow} {chrome_title.replace(chr(10), ' ')} {italic_sub}.").strip()
+    hook_txt = _clean_text(raw.get("hook") or f"{eyebrow} {chrome_title.replace(chr(10), ' ')} {italic_sub}")
+    hook_vo = _clean_text(raw.get("hook_voiceover") or f"{eyebrow} {chrome_title.replace(chr(10), ' ')} {italic_sub}.")
 
     hook_beat = BeatSpec(
         beat_id="01_hook", card_type="hook", min_duration_sec=Decimal("2.60"),
-        motion="zoom_in", kicker="SEARCH HOOK",
-        headline=str(raw.get("hook") or f"{eyebrow} {chrome_title.replace(chr(10), ' ')} {italic_sub}").strip(),
-        voiceover=hook_vo,
+        motion="zoom_in", kicker="SEARCH HOOK", headline=hook_txt, voiceover=hook_vo,
         payload={"eyebrow": eyebrow, "chrome_title": chrome_title, "italic_sub": italic_sub, "icons": icons},
     )
 
@@ -407,15 +428,33 @@ def _build_topic_from_dict(raw: dict[str, Any], cta_mode: str) -> TopicSpec:
         ctype = str(b.get("card_type", types_cycle[(idx - 2) % 3]))
         if ctype not in types_cycle:
             ctype = types_cycle[(idx - 2) % 3]
+        raw_p = dict(b.get("payload", {}))
+        # Sanitize all string fields inside payload
+        cleaned_p: dict[str, Any] = {}
+        for k, v in raw_p.items():
+            if isinstance(v, str):
+                cleaned_p[k] = _clean_text(v)
+            elif isinstance(v, list):
+                new_list = []
+                for item in v:
+                    if isinstance(item, str):
+                        new_list.append(_clean_text(item))
+                    elif isinstance(item, (list, tuple)):
+                        new_list.append([_clean_text(str(x)) for x in item])
+                    else:
+                        new_list.append(item)
+                cleaned_p[k] = new_list
+            else:
+                cleaned_p[k] = v
+
         body_beats.append(
             BeatSpec(
-                beat_id=f"{idx:02d}_{ctype}", card_type=ctype,
-                min_duration_sec=Decimal("3.40"),
+                beat_id=f"{idx:02d}_{ctype}", card_type=ctype, min_duration_sec=Decimal("3.40"),
                 motion=str(b.get("motion", "zoom_in" if ctype != "ui_build" else "pan_up")),
-                kicker=str(b.get("kicker", f"STEP 0{idx - 1}")),
-                headline=str(b.get("headline", "Execute step by step")),
-                voiceover=str(b.get("voiceover") or b.get("headline", "")),
-                payload=dict(b.get("payload", {})),
+                kicker=_clean_text(b.get("kicker") or f"STEP 0{idx - 1}"),
+                headline=_clean_text(b.get("headline") or "Execute step by step"),
+                voiceover=_clean_text(b.get("voiceover") or b.get("headline", "")),
+                payload=cleaned_p,
             )
         )
 
@@ -468,14 +507,16 @@ def resolve_topic_and_cta(
                 "You are a Kallaway-style faceless Instagram Reels creative director.\n"
                 "Return STRICT valid JSON only (no markdown). Focus: faceless content, digital products, "
                 "90-minute builds, and Claude + Gumroad from zero.\n"
+                "CRITICAL: Always put normal spaces between every word (never join words like FacelessBusiness).\n"
                 "Each beat needs a 10-15 word spoken 'voiceover'.\n"
-                "chrome_title: 2-4 words split across max 2 lines using \\n. Icons (pick 2): claude, gumroad, faceless, timer90, product, ai."
+                "chrome_title: 2-4 words split across max 2 lines using \\n (max 11 chars per line). "
+                "Icons (pick 2): claude, gumroad, faceless, timer90, product, ai."
             )
             usr_p = json.dumps({
                 "seed_hook": seed["hook"],
                 "avoid_hooks": recent_hooks[-6:],
                 "required_keys": {
-                    "slug": "kebab-slug", "hook": "str", "eyebrow": "3-5 words", "chrome_title": "Line1\\nLine2",
+                    "slug": "kebab-slug", "hook": "str", "eyebrow": "3-5 words", "chrome_title": "Word1\\nWord2",
                     "italic_sub": "2-4 words", "icons": ["claude", "gumroad"], "hook_voiceover": "12-15 words",
                     "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"],
                     "beats": [
@@ -486,7 +527,7 @@ def resolve_topic_and_cta(
                          "payload": {"window_title": "Builder.pdf", "blocks": [["01", "x<=26c"], ["02", "y<=26c"], ["03", "z<=26c"]],
                                      "btn_idle": "Export PDF", "btn_done": "EXPORTED"}},
                         {"card_type": "ui_publish", "kicker": "STEP 03", "headline": "<=36 chars", "voiceover": "12-15 words",
-                         "payload": {"window_title": "gumroad.com", "product_name": "<=24c", "price": "$19",
+                         "payload": {"window_title": "gumroad.com", "product_name": "<=22c", "price": "$19",
                                      "file_name": "Kit.pdf attached", "btn_idle": "Publish", "btn_done": "LIVE"}},
                     ],
                 },
@@ -631,11 +672,11 @@ class PurePngCanvas:
 
         def _in_poly(px: float, py: float) -> bool:
             ins, j = False, len(poly) - 1
-            for xi, yi in poly:
+            for i, (xi, yi) in enumerate(poly):
                 xj, yj = poly[j]
                 if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) + 1e-9) + xi):
                     ins = not ins
-                j = poly.index((xi, yi))
+                j = i
             return ins
 
         def _edge_d(px: float, py: float) -> float:
@@ -690,7 +731,7 @@ class PurePngCanvas:
         for y in range(1500, self.height):
             self.fill_rect_alpha(0, y, self.width, 1, (4, 6, 10), 0.70 * ((y - 1500) / float(self.height - 1500)))
 
-    def draw_brand_icon(self, name: str, cx: int, cy: int, size: int = 116) -> None:
+    def draw_brand_icon(self, name: str, cx: int, cy: int, size: int = 112) -> None:
         x0, y0, r, n = cx - size // 2, cy - size // 2, int(size * 0.24), name.lower().strip()
         if n == "claude":
             self.draw_rounded_rect(x0, y0, size, size, r, (246, 241, 232), (255, 255, 255), 2)
@@ -793,11 +834,16 @@ def synthesize_scene_voice(beat: BeatSpec, idx: int, work_dir: Path, enable_voic
 
         chunks: list[CaptionChunk] = []
         if words:
-            for i in range(0, len(words), 3):
-                grp = words[i : i + 3]
-                txt = " ".join(w["text"] for w in grp).strip()
-                if txt:
-                    chunks.append(CaptionChunk(txt, grp[0]["start"], max(grp[-1]["end"] + Decimal("0.08"), grp[0]["start"] + Decimal("0.35"))))
+            cur_words: list[dict[str, Any]] = []
+            for w in words:
+                cur_words.append(w)
+                joined = " ".join(cw["text"] for cw in cur_words).strip()
+                if len(cur_words) >= 3 or len(joined) >= 20:
+                    chunks.append(CaptionChunk(joined, cur_words[0]["start"], max(cur_words[-1]["end"] + Decimal("0.06"), cur_words[0]["start"] + Decimal("0.32"))))
+                    cur_words = []
+            if cur_words:
+                joined = " ".join(cw["text"] for cw in cur_words).strip()
+                chunks.append(CaptionChunk(joined, cur_words[0]["start"], max(cur_words[-1]["end"] + Decimal("0.08"), cur_words[0]["start"] + Decimal("0.32"))))
         else:
             toks = beat.voiceover.strip().split()
             n_grp = max(1, math.ceil(len(toks) / 3))
@@ -841,7 +887,7 @@ def _run_ffmpeg(args: list[str]) -> None:
 
 
 def wrap_box(text: str, box_w: int, fs: int, mono: bool = False) -> list[str]:
-    max_c = max(12, int((Decimal(box_w) / (Decimal(fs) * Decimal("0.60" if mono else "0.53"))).quantize(Decimal("1"), rounding=ROUND_HALF_UP)))
+    max_c = max(10, int((Decimal(box_w) / (Decimal(fs) * Decimal("0.60" if mono else "0.54"))).quantize(Decimal("1"), rounding=ROUND_HALF_UP)))
     out: list[str] = []
     for ln in text.splitlines():
         if ln.strip():
@@ -871,22 +917,22 @@ def _draw_window_chrome(c: PurePngCanvas, w: int, h: int, title: str, layers: li
     c.draw_circle(34, 28, 8, (248, 113, 113))
     c.draw_circle(60, 28, 8, (251, 191, 36))
     c.draw_circle(86, 28, 8, (52, 211, 153))
-    layers.append(TextLayer(title, 118, 16, 22, HEX["muted"], "mono"))
+    layers.append(TextLayer(title[:40], 118, 16, 22, HEX["muted"], "mono"))
 
 
 def _make_scene_header(bg: PurePngCanvas, idx: int, total: int, kicker: str, headline: str) -> tuple[int, list[TextLayer]]:
     layers: list[TextLayer] = []
-    bar_y = SAFE_TOP + 12
+    bar_y = SAFE_TOP + 10
     for i in range(total):
         bg.draw_rounded_rect(SAFE_LEFT + i * 56, bar_y, 44, 8, 4, PAL["accent"] if i == idx else PAL["border"])
-    py = bar_y + 30
+    py = bar_y + 28
     pw = min(SAFE_WIDTH, max(280, len(kicker) * 16 + 52))
-    bg.draw_rounded_rect(SAFE_LEFT, py, pw, 44, 22, PAL["accent_soft"], PAL["accent"], 1)
-    layers.append(TextLayer(kicker, SAFE_LEFT + 24, py + 11, 21, HEX["accent"], "bold"))
-    y = py + 70
-    for ln in wrap_box(headline, SAFE_WIDTH, 44)[:2]:
-        layers.append(TextLayer(ln, SAFE_LEFT, y, 44, HEX["txt"], "bold"))
-        y += 52
+    bg.draw_rounded_rect(SAFE_LEFT, py, pw, 42, 21, PAL["accent_soft"], PAL["accent"], 1)
+    layers.append(TextLayer(kicker, SAFE_LEFT + 24, py + 10, 21, HEX["accent"], "bold"))
+    y = py + 64
+    for ln in wrap_box(headline, SAFE_WIDTH, 42)[:2]:
+        layers.append(TextLayer(ln, SAFE_LEFT, y, 42, HEX["txt"], "bold"))
+        y += 50
     return y, layers
 
 
@@ -907,7 +953,7 @@ def stage_render_cards(plan: DirectorPlan, work_dir: Path, fonts: dict[str, str 
         typing: list[TypingLine] = []
         header_texts: list[TextLayer] = []
         chrome_lines: list[TextLayer] = []
-        chrome_box_y, chrome_box_h = 795, 310
+        chrome_box_y, chrome_box_h = 620, 300
 
         if beat.card_type == "hook":
             bg.draw_moody_skyline()
@@ -917,160 +963,175 @@ def stage_render_cards(plan: DirectorPlan, work_dir: Path, fonts: dict[str, str 
             isub = str(beat.payload.get("italic_sub", "from zero"))
             icons = list(beat.payload.get("icons", ["claude", "gumroad"]))[:2]
 
+            # ALL Frame 1 hook elements enter at t=0.00s so Frame 0 / IG cover shows the full hook
             ey_r, ey_b = work_dir / f"h{idx}_eyr.png", work_dir / f"h{idx}_ey.png"
-            PurePngCanvas(WIDTH, 76, rgba=True).write_png(ey_r)
-            _bake_sprite(ey_r, ey_b, [TextLayer(eyebrow, 0, 10, 46, HEX["txt"], "regular", "center")], work_dir, f"h{idx}ey", fonts)
-            sprites.append(Sprite(ey_b, 0, 725, Decimal("0.08"), 24))
+            PurePngCanvas(WIDTH, 72, rgba=True).write_png(ey_r)
+            _bake_sprite(ey_r, ey_b, [TextLayer(eyebrow, 0, 8, 44, HEX["txt"], "regular", "center")], work_dir, f"h{idx}ey", fonts)
+            sprites.append(Sprite(ey_b, 0, 545, Decimal("0"), 0))
 
             lines = [ln.strip() for ln in ctitle.splitlines() if ln.strip()][:2]
-            if len(lines) == 1 and len(lines[0]) > 14:
-                lines = wrap_box(lines[0], 780, 118)[:2]
-            ly = 24
+            if len(lines) == 1 and len(lines[0]) > 12:
+                lines = wrap_box(lines[0], 760, 114)[:2]
+            ly = 18
             for ln in lines:
-                chrome_lines.append(TextLayer(ln, 0, ly, 124, "#FFFFFF", "bold", "center"))
-                ly += 126
-            chrome_box_h = ly + 28
+                chrome_lines.append(TextLayer(ln, 0, ly, 116, "#FFFFFF", "bold", "center"))
+                ly += 134
+            chrome_box_h = ly + 22
 
-            sub_y = chrome_box_y + chrome_box_h - 10
+            sub_y = chrome_box_y + chrome_box_h + 4
             sb_r, sb_b = work_dir / f"h{idx}_sbr.png", work_dir / f"h{idx}_sb.png"
-            PurePngCanvas(WIDTH, 86, rgba=True).write_png(sb_r)
-            _bake_sprite(sb_r, sb_b, [TextLayer(isub, 0, 10, 56, HEX["txt"], "italic_serif", "center")], work_dir, f"h{idx}sb", fonts)
-            sprites.append(Sprite(sb_b, 0, sub_y, Decimal("0.38"), 24))
+            PurePngCanvas(WIDTH, 82, rgba=True).write_png(sb_r)
+            _bake_sprite(sb_r, sb_b, [TextLayer(isub, 0, 8, 52, HEX["txt"], "italic_serif", "center")], work_dir, f"h{idx}sb", fonts)
+            sprites.append(Sprite(sb_b, 0, sub_y, Decimal("0"), 0))
 
-            iy = sub_y + 100
+            iy = sub_y + 92  # ends around y=1150, strictly above CAPTION_Y=1265
             if len(icons) >= 2:
                 i1, i2, pl = work_dir / f"h{idx}_i0.png", work_dir / f"h{idx}_i1.png", work_dir / f"h{idx}_pl.png"
-                c1 = PurePngCanvas(140, 140, True); c1.draw_brand_icon(icons[0], 70, 70, 116); c1.write_png(i1)
-                cp = PurePngCanvas(48, 48, True); cp.draw_plus(24, 24, 24); cp.write_png(pl)
-                c2 = PurePngCanvas(140, 140, True); c2.draw_brand_icon(icons[1], 70, 70, 116); c2.write_png(i2)
+                c1 = PurePngCanvas(132, 132, True); c1.draw_brand_icon(icons[0], 66, 66, 112); c1.write_png(i1)
+                cp = PurePngCanvas(44, 44, True); cp.draw_plus(22, 22, 22); cp.write_png(pl)
+                c2 = PurePngCanvas(132, 132, True); c2.draw_brand_icon(icons[1], 66, 66, 112); c2.write_png(i2)
                 sprites.extend([
-                    Sprite(i1, WIDTH // 2 - 188, iy, Decimal("0.52"), 36),
-                    Sprite(pl, WIDTH // 2 - 24, iy + 46, Decimal("0.64"), 16),
-                    Sprite(i2, WIDTH // 2 + 48, iy, Decimal("0.70"), 36),
+                    Sprite(i1, WIDTH // 2 - 182, iy, Decimal("0"), 0),
+                    Sprite(pl, WIDTH // 2 - 22, iy + 44, Decimal("0"), 0),
+                    Sprite(i2, WIDTH // 2 + 50, iy, Decimal("0"), 0),
                 ])
-                t_c1 = min(dur - Decimal("0.55"), Decimal("1.35"))
-                cursors.append(CursorMove(Decimal("0.88"), t_c1, 880, 1480, WIDTH // 2 - 112, iy + 72, t_c1 + Decimal("0.04"), PAL["accent"]))
+                t_c1 = min(dur - Decimal("0.55"), Decimal("1.15"))
+                cursors.append(CursorMove(Decimal("0.45"), t_c1, 880, 1460, WIDTH // 2 - 110, iy + 68, t_c1 + Decimal("0.04"), PAL["accent"]))
 
         elif beat.card_type == "ui_prompt":
             bg.draw_blueprint_grid()
             y, header_texts = _make_scene_header(bg, idx, total, beat.kicker, beat.headline)
             bg.write_png(bg_path)
-            win_y = y + 18
-            win_h = 440
+            win_y, win_h = y + 16, 416
             w_raw, w_bak = work_dir / f"uip_{idx}_r.png", work_dir / f"uip_{idx}.png"
             cw = PurePngCanvas(SAFE_WIDTH, win_h, True)
             wl: list[TextLayer] = []
             _draw_window_chrome(cw, SAFE_WIDTH, win_h, str(beat.payload.get("window_title", "claude.ai")), wl)
-            cw.draw_rounded_rect(26, 76, SAFE_WIDTH - 52, 236, 16, PAL["code"], PAL["border"], 1)
-            cw.draw_rounded_rect(SAFE_WIDTH - 246, win_h - 94, 220, 64, 16, PAL["accent_soft"], PAL["accent"], 2)
+            cw.draw_rounded_rect(26, 72, SAFE_WIDTH - 52, 220, 16, PAL["code"], PAL["border"], 1)
             cw.write_png(w_raw)
-            wl.append(TextLayer(str(beat.payload.get("btn_label", "Run Prompt")), SAFE_WIDTH - 214, win_h - 76, 26, HEX["accent"], "bold"))
             _bake_sprite(w_raw, w_bak, wl, work_dir, f"uip{idx}", fonts)
-            sprites.append(Sprite(w_bak, SAFE_LEFT, win_y, Decimal("0.14"), 34))
+            sprites.append(Sprite(w_bak, SAFE_LEFT, win_y, Decimal("0.10"), 30))
+
+            # Centered button sprite inside window
+            btn_w, btn_h = 236, 62
+            bt_r, bt_b = work_dir / f"uipb_{idx}_r.png", work_dir / f"uipb_{idx}.png"
+            cb_btn = PurePngCanvas(btn_w, btn_h, True)
+            cb_btn.draw_rounded_rect(0, 0, btn_w, btn_h, 16, PAL["accent_soft"], PAL["accent"], 2)
+            cb_btn.write_png(bt_r)
+            _bake_sprite(bt_r, bt_b, [TextLayer(str(beat.payload.get("btn_label", "Run Prompt")), 0, 18, 25, HEX["accent"], "bold", "center")], work_dir, f"uipb{idx}", fonts)
+            sprites.append(Sprite(bt_b, SAFE_LEFT + SAFE_WIDTH - btn_w - 26, win_y + win_h - 86, Decimal("0.14"), 24))
 
             plines = list(beat.payload.get("prompt_lines", ["Build 1-page buyer checklist"]))[:3]
-            tc = Decimal("0.42")
+            tc = Decimal("0.38")
             for li, pln in enumerate(plines):
-                typing.append(TypingLine(str(pln)[:34], SAFE_LEFT + 46, win_y + 102 + li * 44, 26, tc, tc + Decimal("0.42")))
-                tc += Decimal("0.46")
+                typing.append(TypingLine(str(pln)[:34], SAFE_LEFT + 44, win_y + 98 + li * 42, 25, tc, tc + Decimal("0.40")))
+                tc += Decimal("0.44")
 
-            t_click = min(dur - Decimal("1.10"), tc + Decimal("0.22"))
-            bx, by = SAFE_LEFT + SAFE_WIDTH - 136, win_y + win_h - 62
-            cursors.append(CursorMove(max(Decimal("0.60"), t_click - Decimal("0.50")), t_click - Decimal("0.04"), 870, 1400, bx, by, t_click, PAL["accent"]))
+            t_click = min(dur - Decimal("1.05"), tc + Decimal("0.20"))
+            bx, by = SAFE_LEFT + SAFE_WIDTH - btn_w // 2 - 26, win_y + win_h - 55
+            cursors.append(CursorMove(max(Decimal("0.55"), t_click - Decimal("0.48")), t_click - Decimal("0.04"), 870, 1380, bx, by, t_click, PAL["accent"]))
 
-            out_y = win_y + win_h + 24
-            out_h = 266
+            out_y, out_h = win_y + win_h + 20, 254
             o_raw, o_bak = work_dir / f"uipo_{idx}_r.png", work_dir / f"uipo_{idx}.png"
             co = PurePngCanvas(SAFE_WIDTH, out_h, True)
             co.draw_rounded_rect(0, 0, SAFE_WIDTH, out_h, 22, PAL["emerald_bg"], PAL["emerald"], 2)
             co.write_png(o_raw)
-            ol = [TextLayer(str(beat.payload.get("response_title", "Output Ready")), 28, 24, 26, HEX["emerald"], "bold")]
-            ry = 76
+            ol = [TextLayer(str(beat.payload.get("response_title", "Output Ready"))[:42], 28, 22, 25, HEX["emerald"], "bold")]
+            ry = 72
             for rln in list(beat.payload.get("response_lines", []))[:3]:
-                ol.append(TextLayer(str(rln), 28, ry, 28, HEX["txt"], "regular"))
-                ry += 56
+                ol.append(TextLayer(str(rln)[:42], 28, ry, 26, HEX["txt"], "regular"))
+                ry += 54
             _bake_sprite(o_raw, o_bak, ol, work_dir, f"uipo{idx}", fonts)
-            sprites.append(Sprite(o_bak, SAFE_LEFT, out_y, t_click + Decimal("0.14"), 38))
+            sprites.append(Sprite(o_bak, SAFE_LEFT, out_y, t_click + Decimal("0.14"), 34))
 
         elif beat.card_type == "ui_build":
             bg.draw_blueprint_grid()
             y, header_texts = _make_scene_header(bg, idx, total, beat.kicker, beat.headline)
             bg.write_png(bg_path)
-            win_y, win_h = y + 18, 690
+            win_y, win_h = y + 16, 668
             w_raw, w_bak = work_dir / f"uib_{idx}_r.png", work_dir / f"uib_{idx}.png"
             cw = PurePngCanvas(SAFE_WIDTH, win_h, True)
             wl: list[TextLayer] = []
             _draw_window_chrome(cw, SAFE_WIDTH, win_h, str(beat.payload.get("window_title", "Builder.pdf")), wl)
-            cw.draw_rounded_rect(26, win_h - 96, SAFE_WIDTH - 52, 68, 16, PAL["accent_soft"], PAL["accent"], 2)
+            cw.draw_rounded_rect(26, win_h - 92, SAFE_WIDTH - 52, 66, 16, PAL["accent_soft"], PAL["accent"], 2)
             cw.write_png(w_raw)
-            wl.append(TextLayer(str(beat.payload.get("btn_idle", "Export PDF")), 0, win_h - 76, 28, HEX["accent"], "bold", "center"))
+            wl.append(TextLayer(str(beat.payload.get("btn_idle", "Export PDF")), 0, win_h - 72, 27, HEX["accent"], "bold", "center"))
             _bake_sprite(w_raw, w_bak, wl, work_dir, f"uib{idx}", fonts)
-            sprites.append(Sprite(w_bak, SAFE_LEFT, win_y, Decimal("0.12"), 34))
+            sprites.append(Sprite(w_bak, SAFE_LEFT, win_y, Decimal("0.10"), 30))
 
             blocks = list(beat.payload.get("blocks", []))[:3]
             bcols = [PAL["accent"], PAL["violet"], PAL["emerald"]]
             bhex = [HEX["accent"], HEX["violet"], HEX["emerald"]]
             for bi, blk in enumerate(blocks):
-                by = win_y + 78 + bi * 164
+                tag_txt = str(blk[0])[:10]
+                title_txt = str(blk[1])
+                by = win_y + 76 + bi * 158
                 br, bb = work_dir / f"uibb_{idx}_{bi}r.png", work_dir / f"uibb_{idx}_{bi}.png"
-                cb = PurePngCanvas(SAFE_WIDTH - 52, 140, True)
-                cb.draw_rounded_rect(0, 0, SAFE_WIDTH - 52, 140, 18, PAL["code"], bcols[bi % 3], 2)
-                cb.draw_rounded_rect(20, 42, 130, 52, 12, PAL["surface_alt"], bcols[bi % 3], 1)
+                cb = PurePngCanvas(SAFE_WIDTH - 52, 136, True)
+                cb.draw_rounded_rect(0, 0, SAFE_WIDTH - 52, 136, 18, PAL["code"], bcols[bi % 3], 2)
+                tag_w = max(124, len(tag_txt) * 16 + 38)
+                cb.draw_rounded_rect(20, 42, tag_w, 52, 12, PAL["surface_alt"], bcols[bi % 3], 1)
                 cb.write_png(br)
-                bl = [
-                    TextLayer(str(blk[0]), 36, 56, 22, bhex[bi % 3], "bold"),
-                    TextLayer(str(blk[1]), 172, 50, 30, HEX["txt"], "bold"),
-                ]
+                tx_x = 20 + tag_w + 22
+                bl = [TextLayer(tag_txt, 38, 56, 22, bhex[bi % 3], "bold")]
+                wrapped_b = wrap_box(title_txt, (SAFE_WIDTH - 52) - tx_x - 20, 28)[:2]
+                ty_b = 50 if len(wrapped_b) == 1 else 32
+                for wln in wrapped_b:
+                    bl.append(TextLayer(wln, tx_x, ty_b, 28, HEX["txt"], "bold"))
+                    ty_b += 38
                 _bake_sprite(br, bb, bl, work_dir, f"uibb{idx}_{bi}", fonts)
-                sprites.append(Sprite(bb, SAFE_LEFT + 26, by, Decimal("0.32") + Decimal(bi) * Decimal("0.48"), 36))
+                sprites.append(Sprite(bb, SAFE_LEFT + 26, by, Decimal("0.28") + Decimal(bi) * Decimal("0.45"), 34))
 
-            t_click = min(dur - Decimal("0.75"), Decimal("2.15"))
-            bx, by = SAFE_LEFT + SAFE_WIDTH // 2, win_y + win_h - 62
-            cursors.append(CursorMove(t_click - Decimal("0.52"), t_click - Decimal("0.04"), 870, 1420, bx, by, t_click, PAL["emerald"]))
+            t_click = min(dur - Decimal("0.75"), Decimal("2.10"))
+            bx, by = SAFE_LEFT + SAFE_WIDTH // 2, win_y + win_h - 59
+            cursors.append(CursorMove(t_click - Decimal("0.50"), t_click - Decimal("0.04"), 870, 1400, bx, by, t_click, PAL["emerald"]))
 
             dr, db = work_dir / f"uibd_{idx}_r.png", work_dir / f"uibd_{idx}.png"
-            cd = PurePngCanvas(SAFE_WIDTH - 52, 68, True)
-            cd.draw_rounded_rect(0, 0, SAFE_WIDTH - 52, 68, 16, PAL["emerald_bg"], PAL["emerald"], 2)
+            cd = PurePngCanvas(SAFE_WIDTH - 52, 66, True)
+            cd.draw_rounded_rect(0, 0, SAFE_WIDTH - 52, 66, 16, PAL["emerald_bg"], PAL["emerald"], 2)
             cd.write_png(dr)
-            _bake_sprite(dr, db, [TextLayer(str(beat.payload.get("btn_done", "EXPORTED")), 0, 20, 28, HEX["emerald"], "bold", "center")], work_dir, f"uibd{idx}", fonts)
-            sprites.append(Sprite(db, SAFE_LEFT + 26, win_y + win_h - 96, t_click + Decimal("0.08"), 0, Decimal("0.12"), Decimal("0.12")))
+            _bake_sprite(dr, db, [TextLayer(str(beat.payload.get("btn_done", "EXPORTED")), 0, 19, 27, HEX["emerald"], "bold", "center")], work_dir, f"uibd{idx}", fonts)
+            sprites.append(Sprite(db, SAFE_LEFT + 26, win_y + win_h - 92, t_click + Decimal("0.08"), 0, Decimal("0.12"), Decimal("0.12")))
 
         elif beat.card_type == "ui_publish":
             bg.draw_blueprint_grid()
             y, header_texts = _make_scene_header(bg, idx, total, beat.kicker, beat.headline)
             bg.write_png(bg_path)
-            win_y, win_h = y + 22, 650
+            win_y, win_h = y + 18, 636
             w_raw, w_bak = work_dir / f"uipu_{idx}_r.png", work_dir / f"uipu_{idx}.png"
             cw = PurePngCanvas(SAFE_WIDTH, win_h, True)
             wl: list[TextLayer] = []
             _draw_window_chrome(cw, SAFE_WIDTH, win_h, str(beat.payload.get("window_title", "gumroad.com")), wl)
-            cw.draw_rounded_rect(30, 88, SAFE_WIDTH - 60, 240, 20, PAL["code"], PAL["border"], 1)
-            cw.draw_rounded_rect(SAFE_WIDTH - 190, 114, 130, 62, 14, PAL["emerald_bg"], PAL["emerald"], 2)
-            cw.draw_rounded_rect(30, 360, SAFE_WIDTH - 60, 84, 14, PAL["surface_alt"], PAL["border"], 1)
-            cw.draw_rounded_rect(30, win_h - 118, SAFE_WIDTH - 60, 78, 18, (64, 24, 58), PAL["pink"], 2)
+            cw.draw_rounded_rect(30, 86, SAFE_WIDTH - 60, 236, 20, PAL["code"], PAL["border"], 1)
+            cw.draw_rounded_rect(SAFE_WIDTH - 196, 112, 136, 62, 14, PAL["emerald_bg"], PAL["emerald"], 2)
+            cw.draw_rounded_rect(30, 354, SAFE_WIDTH - 60, 82, 14, PAL["surface_alt"], PAL["border"], 1)
+            cw.draw_rounded_rect(30, win_h - 114, SAFE_WIDTH - 60, 76, 18, (64, 24, 58), PAL["pink"], 2)
             cw.write_png(w_raw)
 
+            wl.append(TextLayer("PRODUCT LISTING", 56, 112, 20, HEX["muted"], "bold"))
+            py_n = 152
+            for pln in wrap_box(str(beat.payload.get("product_name", "Digital Starter Kit")), SAFE_WIDTH - 280, 32)[:2]:
+                wl.append(TextLayer(pln, 56, py_n, 32, HEX["txt"], "bold"))
+                py_n += 40
             wl.extend([
-                TextLayer("PRODUCT LISTING", 56, 116, 20, HEX["muted"], "bold"),
-                TextLayer(str(beat.payload.get("product_name", "Digital Starter Kit")), 56, 158, 36, HEX["txt"], "bold"),
-                TextLayer(str(beat.payload.get("price", "$19")), SAFE_WIDTH - 160, 129, 32, HEX["emerald"], "bold"),
+                TextLayer(str(beat.payload.get("price", "$19"))[:8], SAFE_WIDTH - 166, 128, 30, HEX["emerald"], "bold"),
                 TextLayer("STATUS: READY TO LAUNCH", 56, 260, 22, HEX["accent"], "mono"),
-                TextLayer(f"FILE: {beat.payload.get('file_name', 'Kit.pdf')}", 56, 390, 26, HEX["sub"], "mono"),
-                TextLayer(str(beat.payload.get("btn_idle", "Publish Product")), 0, win_h - 94, 30, HEX["pink"], "bold", "center"),
+                TextLayer(f"FILE: {str(beat.payload.get('file_name', 'Kit.pdf'))[:34]}", 56, 384, 25, HEX["sub"], "mono"),
+                TextLayer(str(beat.payload.get("btn_idle", "Publish Product")), 0, win_h - 90, 29, HEX["pink"], "bold", "center"),
             ])
             _bake_sprite(w_raw, w_bak, wl, work_dir, f"uipu{idx}", fonts)
-            sprites.append(Sprite(w_bak, SAFE_LEFT, win_y, Decimal("0.14"), 38))
+            sprites.append(Sprite(w_bak, SAFE_LEFT, win_y, Decimal("0.12"), 34))
 
             t_click = min(dur - Decimal("0.85"), Decimal("1.65"))
-            bx, by = SAFE_LEFT + SAFE_WIDTH // 2, win_y + win_h - 79
-            cursors.append(CursorMove(t_click - Decimal("0.55"), t_click - Decimal("0.04"), 870, 1440, bx, by, t_click, PAL["pink"]))
+            bx, by = SAFE_LEFT + SAFE_WIDTH // 2, win_y + win_h - 76
+            cursors.append(CursorMove(t_click - Decimal("0.52"), t_click - Decimal("0.04"), 870, 1420, bx, by, t_click, PAL["pink"]))
 
             dr, db = work_dir / f"uipud_{idx}_r.png", work_dir / f"uipud_{idx}.png"
-            cd = PurePngCanvas(SAFE_WIDTH - 60, 78, True)
-            cd.draw_rounded_rect(0, 0, SAFE_WIDTH - 60, 78, 18, PAL["emerald_bg"], PAL["emerald"], 2)
+            cd = PurePngCanvas(SAFE_WIDTH - 60, 76, True)
+            cd.draw_rounded_rect(0, 0, SAFE_WIDTH - 60, 76, 18, PAL["emerald_bg"], PAL["emerald"], 2)
             cd.write_png(dr)
-            _bake_sprite(dr, db, [TextLayer(str(beat.payload.get("btn_done", "LIVE ON GUMROAD")), 0, 22, 30, HEX["emerald"], "bold", "center")], work_dir, f"uipud{idx}", fonts)
-            sprites.append(Sprite(db, SAFE_LEFT + 30, win_y + win_h - 118, t_click + Decimal("0.08"), 0, Decimal("0.12"), Decimal("0.12")))
+            _bake_sprite(dr, db, [TextLayer(str(beat.payload.get("btn_done", "LIVE ON GUMROAD")), 0, 22, 29, HEX["emerald"], "bold", "center")], work_dir, f"uipud{idx}", fonts)
+            sprites.append(Sprite(db, SAFE_LEFT + 30, win_y + win_h - 114, t_click + Decimal("0.08"), 0, Decimal("0.12"), Decimal("0.12")))
 
         elif beat.card_type == "cta":
             bg.draw_moody_skyline()
@@ -1078,27 +1139,27 @@ def stage_render_cards(plan: DirectorPlan, work_dir: Path, fonts: dict[str, str 
             y, header_texts = _make_scene_header(bg, idx, total, beat.kicker, "")
             bg.write_png(bg_path)
 
-            cy, ch = y + 50, 480
+            cy, ch = y + 40, 470
             cr, cb = work_dir / f"cta_{idx}_r.png", work_dir / f"cta_{idx}.png"
             cc = PurePngCanvas(SAFE_WIDTH, ch, True)
             cc.draw_rounded_rect(0, 0, SAFE_WIDTH, ch, 30, PAL["surface"], PAL["accent"], 2)
-            cc.draw_rounded_rect(36, 200, SAFE_WIDTH - 72, 110, 20, PAL["accent_soft"], PAL["accent"], 2)
+            cc.draw_rounded_rect(36, 196, SAFE_WIDTH - 72, 108, 20, PAL["accent_soft"], PAL["accent"], 2)
             cc.write_png(cr)
             cl = []
             hy = 44
-            for ln in wrap_box(beat.headline, SAFE_WIDTH - 72, 48)[:2]:
-                cl.append(TextLayer(ln, 36, hy, 48, HEX["txt"], "bold"))
-                hy += 58
-            cl.append(TextLayer(str(beat.payload.get("badge_text", "Follow for more")), 0, 232, 42, HEX["accent"], "bold", "center"))
-            sy = 346
-            for ln in wrap_box(beat.payload.get("subtext", ""), SAFE_WIDTH - 72, 28)[:2]:
-                cl.append(TextLayer(ln, 36, sy, 28, HEX["sub"], "regular"))
-                sy += 38
+            for ln in wrap_box(beat.headline, SAFE_WIDTH - 72, 46)[:2]:
+                cl.append(TextLayer(ln, 36, hy, 46, HEX["txt"], "bold"))
+                hy += 56
+            cl.append(TextLayer(str(beat.payload.get("badge_text", "Follow for more")), 0, 228, 40, HEX["accent"], "bold", "center"))
+            sy = 342
+            for ln in wrap_box(beat.payload.get("subtext", ""), SAFE_WIDTH - 72, 27)[:2]:
+                cl.append(TextLayer(ln, 36, sy, 27, HEX["sub"], "regular"))
+                sy += 36
             _bake_sprite(cr, cb, cl, work_dir, f"cta{idx}", fonts)
-            sprites.append(Sprite(cb, SAFE_LEFT, cy, Decimal("0.14"), 40))
+            sprites.append(Sprite(cb, SAFE_LEFT, cy, Decimal("0.12"), 36))
 
-            tc = min(dur - Decimal("0.75"), Decimal("1.30"))
-            cursors.append(CursorMove(Decimal("0.65"), tc - Decimal("0.04"), 880, 1440, SAFE_LEFT + SAFE_WIDTH // 2 + 40, cy + 255, tc, PAL["accent"]))
+            tc = min(dur - Decimal("0.75"), Decimal("1.25"))
+            cursors.append(CursorMove(Decimal("0.60"), tc - Decimal("0.04"), 880, 1420, SAFE_LEFT + SAFE_WIDTH // 2 + 40, cy + 250, tc, PAL["accent"]))
 
         cards.append(RenderedCard(
             beat=beat, bg_png=bg_path, frames=frames, duration_sec=dur, voice=voice,
@@ -1154,6 +1215,7 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
     parts.append(f"[0:v]{pre}scale=2160:3840:flags=lanczos,zoompan=z='{z_e}':x='{x_e}':y='{y_e}':d={card.frames}:s={WIDTH}x{HEIGHT}:fps={FPS},setsar=1,format=rgba[b0]")
     cur_v, st = "b0", 1
 
+    # Metallic chrome title on Frame 1: visible immediately at t=0.00s + animated shimmer
     if card.chrome_lines:
         cw, ch = WIDTH, card.chrome_box_h
         gp, mp, sp = work_dir / f"cg{idx}.png", work_dir / f"cm{idx}.png", work_dir / f"cs{idx}.png"
@@ -1162,7 +1224,7 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
         for ci, cl in enumerate(card.chrome_lines):
             tf = work_dir / f"ch_{idx}_{ci}.txt"; tf.write_text(cl.text, encoding="utf-8")
             md.append(f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:fontsize={cl.fontsize}:fontcolor=white:x=(w-text_w)/2:y={cl.y}")
-            sd.append(f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:fontsize={cl.fontsize}:fontcolor=black@0.72:x=(w-text_w)/2+4:y={cl.y + 6}")
+            sd.append(f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:fontsize={cl.fontsize}:fontcolor=black@0.75:x=(w-text_w)/2+4:y={cl.y + 6}")
         _run_ffmpeg(["-f", "lavfi", "-i", f"color=c=black:s={cw}x{ch}:r=1:d=1", "-vf", "format=gray," + ",".join(md), "-frames:v", "1", str(mp)])
         _run_ffmpeg(["-f", "lavfi", "-i", f"color=c=black@0.0:s={cw}x{ch}:r=1:d=1", "-vf", "format=rgba," + ",".join(sd), "-frames:v", "1", "-pix_fmt", "rgba", str(sp)])
         g_in, sh_in, m_in, s_in = nin, nin + 1, nin + 2, nin + 3
@@ -1174,23 +1236,28 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
             "-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(sp),
         ])
         parts.extend([
-            f"[{g_in}:v][{sh_in}:v]overlay=x='-260+(t-0.42)*1650':y=0:enable='between(t,0.42,1.32)':shortest=1[gl{idx}]",
+            f"[{g_in}:v][{sh_in}:v]overlay=x='-260+(t-0.18)*1650':y=0:enable='between(t,0.18,1.15)':shortest=1[gl{idx}]",
             f"[gl{idx}]format=rgba[gla{idx}]", f"[{m_in}:v]format=gray[mka{idx}]",
-            f"[gla{idx}][mka{idx}]alphamerge,fade=t=in:st=0.18:d=0.24:alpha=1[ca{idx}]",
-            f"[{s_in}:v]format=rgba,fade=t=in:st=0.18:d=0.24:alpha=1[sa{idx}]",
+            f"[gla{idx}][mka{idx}]alphamerge[ca{idx}]",
+            f"[{s_in}:v]format=rgba[sa{idx}]",
         ])
         cy0 = card.chrome_box_y
-        ys = f"if(lt(t,0.18),{cy0+32},if(lt(t,0.48),{cy0}+32*(1-(t-0.18)/0.30)*(1-(t-0.18)/0.30),{cy0}))"
-        parts.append(f"[{cur_v}][sa{idx}]overlay=x=0:y='{ys}':enable='gte(t,0.18)':shortest=1[b{st}]"); cur_v = f"b{st}"; st += 1
-        parts.append(f"[{cur_v}][ca{idx}]overlay=x=0:y='{ys}':enable='gte(t,0.18)':shortest=1[b{st}]"); cur_v = f"b{st}"; st += 1
+        parts.append(f"[{cur_v}][sa{idx}]overlay=x=0:y={cy0}:shortest=1[b{st}]"); cur_v = f"b{st}"; st += 1
+        parts.append(f"[{cur_v}][ca{idx}]overlay=x=0:y={cy0}:shortest=1[b{st}]"); cur_v = f"b{st}"; st += 1
 
     for si, sp in enumerate(card.sprites):
         sin = nin; nin += 1
         inputs.extend(["-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(sp.png_path)])
-        ts, te, sd, fd = fmt_dec(sp.enter_sec), fmt_dec(sp.enter_sec + sp.slide_sec), fmt_dec(sp.slide_sec), fmt_dec(sp.fade_sec)
-        parts.append(f"[{sin}:v]format=rgba,fade=t=in:st={ts}:d={fd}:alpha=1[sp_{idx}_{si}]")
-        ye = f"if(lt(t,{ts}),{sp.y+sp.slide_px},if(lt(t,{te}),{sp.y}+{sp.slide_px}*(1-(t-{ts})/{sd})*(1-(t-{ts})/{sd}),{sp.y}))"
-        parts.append(f"[{cur_v}][sp_{idx}_{si}]overlay=x={sp.x}:y='{ye}':enable='gte(t,{ts})':shortest=1[b{st}]"); cur_v = f"b{st}"; st += 1
+        if sp.enter_sec <= Decimal("0"):
+            # Instant Frame-0 visibility (zero fade-from-black on Frame 1)
+            parts.append(f"[{sin}:v]format=rgba[sp_{idx}_{si}]")
+            parts.append(f"[{cur_v}][sp_{idx}_{si}]overlay=x={sp.x}:y={sp.y}:shortest=1[b{st}]")
+        else:
+            ts, te, sd, fd = fmt_dec(sp.enter_sec), fmt_dec(sp.enter_sec + sp.slide_sec), fmt_dec(sp.slide_sec), fmt_dec(sp.fade_sec)
+            parts.append(f"[{sin}:v]format=rgba,fade=t=in:st={ts}:d={fd}:alpha=1[sp_{idx}_{si}]")
+            ye = f"if(lt(t,{ts}),{sp.y+sp.slide_px},if(lt(t,{te}),{sp.y}+{sp.slide_px}*(1-(t-{ts})/{sd})*(1-(t-{ts})/{sd}),{sp.y}))"
+            parts.append(f"[{cur_v}][sp_{idx}_{si}]overlay=x={sp.x}:y='{ye}':enable='gte(t,{ts})':shortest=1[b{st}]")
+        cur_v = f"b{st}"; st += 1
 
     if card.typing_lines:
         tws: list[str] = []
@@ -1241,7 +1308,7 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
             tf = work_dir / f"cap_{idx}_{ci}.txt"; tf.write_text(cap.text.upper(), encoding="utf-8")
             caps.append(
                 f"drawtext={_font_opt(fonts, 'bold')}:textfile={_esc_ff(str(tf))}:reload=0:"
-                f"fontsize=42:fontcolor=#F8FAFC:box=1:boxcolor=#0A0D14@0.84:boxborderw=18:"
+                f"fontsize=38:fontcolor=#F8FAFC:box=1:boxcolor=#0A0D14@0.86:boxborderw=16:"
                 f"x=(w-text_w)/2:y={CAPTION_Y}:enable='between(t,{fmt_dec(cap.start_sec)},{fmt_dec(cap.end_sec)})'"
             )
         parts.append(f"[{cur_v}]" + ",".join(caps) + f"[b{st}]"); cur_v = f"b{st}"; st += 1
