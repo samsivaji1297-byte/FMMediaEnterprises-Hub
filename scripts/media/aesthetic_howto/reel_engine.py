@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
 """
-Standalone Aesthetic How-To Instagram Reels Engine & Publisher
+Standalone Kinetic Aesthetic How-To Instagram Reels Engine & Publisher
 Location: scripts/media/aesthetic_howto/reel_engine.py
 
-Design & Constraints:
-- Completely isolated from scripts/media/generate_reel.py and publish_reel.py.
-- Uses scripts/core/llm_router.py (Gemini -> Groq -> OpenRouter fallback + telemetry).
-- Zero heavy video/browser frameworks (no Playwright, MoviePy, Pillow, or Edge-TTS).
-- Deterministic Decimal arithmetic for timing, pacing, xfade offsets, and layout budgets.
-- Fixed AEDT (UTC+11) timestamps and 2-hour idempotent cron guard.
-- Ephemeral intermediate rendering in /tmp; stages final_reel.mp4 + manifest.json into
-  DistributionPlatforms/Instagram/ReelsAestheticHowTo/ for GitHub Raw CDN -> Meta IG API.
+Visual & Motion Upgrades:
+- Staggered ease-out card/icon reveals (no frozen slides).
+- Metallic silver-chrome Frame 1 typography with animated diagonal specular shimmer.
+- Animated mouse pointer cursor gliding, clicking, and triggering expanding ripple rings.
+- Progressive chunked typewriter + live blinking '|' caret inside AFTER prompt blocks.
+- Directional xfade transitions (smoothup / smoothleft / fade) + animated top progress bar.
+- Uses scripts/core/llm_router.py, Decimal timing, AEDT (UTC+11) 2h cron guard, and
+  stages into DistributionPlatforms/Instagram/ReelsAestheticHowTo/.
 """
 
 from __future__ import annotations
@@ -37,24 +37,21 @@ import urllib.error
 import urllib.request
 import zlib
 
-# Precision & Timezone
 getcontext().prec = 28
 AEDT = timezone(timedelta(hours=11), name="AEDT")
 
-# Locked Video Spec
 WIDTH = 1080
 HEIGHT = 1920
 FPS = 30
 XFADE_SEC = Decimal("0.30")  # Exact 9 frames at 30fps
 
-# Instagram 9:16 Safe Zone
 SAFE_TOP = 250
 SAFE_BOTTOM = 1480
 SAFE_LEFT = 84
 SAFE_RIGHT = 936
 SAFE_WIDTH = SAFE_RIGHT - SAFE_LEFT  # 852px
 
-# Paths
+
 def resolve_project_root() -> Path:
     current = Path(__file__).resolve()
     for parent in current.parents:
@@ -71,7 +68,6 @@ STAGING_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Instagram" / "ReelsAesth
 MAX_IG_HASHTAGS = 5
 WATERMARK_BLOCKLIST = ("tiktok", "capcut", "snaptik", "watermark", "repost", "musically")
 
-# Mood & Editorial Palette
 PALETTE: dict[str, tuple[int, int, int]] = {
     "sky_top": (12, 18, 28),
     "sky_mid": (32, 44, 62),
@@ -129,22 +125,60 @@ class TopicSpec:
 @dataclass(frozen=True)
 class TextLayer:
     text: str
-    x: int              # ignored if align == "center"
+    x: int
     y: int
     fontsize: int
     color_hex: str
     font_role: str = "regular"  # "bold" | "regular" | "italic_serif" | "mono"
-    align: str = "left"         # "left" | "center"
-    chrome: bool = False        # render with metallic silver gradient + shadow
+    align: str = "left"
+
+
+@dataclass(frozen=True)
+class SpritePlacement:
+    png_path: Path
+    x: int
+    y: int
+    enter_sec: Decimal
+    slide_px: int = 44
+    fade_sec: Decimal = Decimal("0.24")
+    slide_sec: Decimal = Decimal("0.34")
+
+
+@dataclass(frozen=True)
+class CursorMove:
+    t_start: Decimal
+    t_arrive: Decimal
+    x0: int
+    y0: int
+    x1: int
+    y1: int
+    click_sec: Decimal | None = None
+    ripple_rgb: tuple[int, int, int] = (148, 197, 255)
+
+
+@dataclass(frozen=True)
+class TypingLine:
+    text: str
+    x: int
+    y: int
+    fontsize: int
+    start_sec: Decimal
+    end_sec: Decimal
 
 
 @dataclass(frozen=True)
 class RenderedCard:
     beat: BeatSpec
-    png_path: Path
-    chrome_grad_path: Path | None
-    text_layers: tuple[TextLayer, ...]
+    bg_png: Path
     frames: int
+    header_texts: tuple[TextLayer, ...]
+    sprites: tuple[SpritePlacement, ...]
+    cursor_moves: tuple[CursorMove, ...]
+    typing_lines: tuple[TypingLine, ...]
+    # Hook-specific chrome hero pieces
+    chrome_lines: tuple[TextLayer, ...] = ()
+    chrome_box_y: int = 795
+    chrome_box_h: int = 320
 
 
 @dataclass(frozen=True)
@@ -164,7 +198,7 @@ class DirectorPlan:
 
 
 # ---------------------------------------------------------------------------
-# Deterministic Curated Topic Presets (Seeds + Fallback)
+# Curated Topic Presets & LLM Router
 # ---------------------------------------------------------------------------
 
 def curated_presets() -> list[dict[str, Any]]:
@@ -181,7 +215,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "02_flow_boxes",
                     "card_type": "flow_boxes",
-                    "duration_sec": "3.60",
+                    "duration_sec": "3.80",
                     "motion": "zoom_in",
                     "kicker": "01 / ZERO-CODE STACK",
                     "headline": "From blank screen to live checkout",
@@ -196,7 +230,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "03_before_after",
                     "card_type": "before_after",
-                    "duration_sec": "3.80",
+                    "duration_sec": "4.00",
                     "motion": "pan_drift",
                     "kicker": "02 / PROMPT FOR SELLABLE OUTPUT",
                     "headline": "Never ask Claude for 'ebook ideas'",
@@ -204,15 +238,15 @@ def curated_presets() -> list[dict[str, Any]]:
                         "before_label": "BEFORE · UNSELLABLE FLUFF",
                         "before_text": "Give me 10 digital product ideas I can sell on Gumroad.",
                         "before_note": "Result: Broad topics nobody searches or pays for.",
-                        "after_label": "AFTER · SPECIFIC BUYER PAIN",
-                        "after_text": "Audience: Freelance designers\nPain: Client onboarding delays\nBuild: 15-min intake kit + email scripts",
-                        "after_note": "Result: Specific tool ready to list in 1 afternoon.",
+                        "after_label": "AFTER · XML OPERATOR PROMPT",
+                        "after_text": "Audience: Freelance designers\nPain: Client onboarding delays\nBuild: 15-min intake kit + scripts",
+                        "after_note": "Result: Sellable asset built in 1 afternoon.",
                     },
                 },
                 {
                     "beat_id": "04_three_step",
                     "card_type": "three_step",
-                    "duration_sec": "3.80",
+                    "duration_sec": "3.90",
                     "motion": "pan_up",
                     "kicker": "03 / DAY-ONE LAUNCH",
                     "headline": "Ship your first listing tonight",
@@ -253,7 +287,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "03_before_after",
                     "card_type": "before_after",
-                    "duration_sec": "3.70",
+                    "duration_sec": "4.00",
                     "motion": "pan_drift",
                     "kicker": "02 / SCOPE DISCIPLINE",
                     "headline": "Mini-tools outsell 100-page courses",
@@ -261,15 +295,15 @@ def curated_presets() -> list[dict[str, Any]]:
                         "before_label": "BEFORE · OVERBUILT COURSE",
                         "before_text": "Spend 6 weeks filming 14 modules before checking if anyone wants it.",
                         "before_note": "High burnout, zero validation.",
-                        "after_label": "AFTER · 90-MIN UTILITY",
-                        "after_text": "1 interactive checklist + 5 copy-paste prompts\nSolves a 3-hour headache in 10 minutes",
+                        "after_label": "AFTER · 90-MIN UTILITY PROMPT",
+                        "after_text": "Build: 1 checklist + 5 copy-paste prompts\nOutcome: Solve a 3-hr task in 10 min\nFormat: Instant-use 1-page PDF",
                         "after_note": "Fast to ship, easy impulse buy.",
                     },
                 },
                 {
                     "beat_id": "04_flow_boxes",
                     "card_type": "flow_boxes",
-                    "duration_sec": "3.60",
+                    "duration_sec": "3.80",
                     "motion": "zoom_in",
                     "kicker": "03 / PRODUCT PIPELINE",
                     "headline": "Build once, distribute daily",
@@ -295,7 +329,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "02_before_after",
                     "card_type": "before_after",
-                    "duration_sec": "3.80",
+                    "duration_sec": "4.00",
                     "motion": "pan_drift",
                     "kicker": "01 / VISUAL HOOK SHIFT",
                     "headline": "Stop posting generic quotes over B-roll",
@@ -303,22 +337,22 @@ def curated_presets() -> list[dict[str, Any]]:
                         "before_label": "BEFORE · PASSIVE WALLPAPER",
                         "before_text": "Vague motivational quote over random city footage with zero takeaway.",
                         "before_note": "Viewers scroll past in under 1 second.",
-                        "after_label": "AFTER · SAVEABLE CHEAT SHEET",
-                        "after_text": "Frame 1: Clear search hook + icons\nBody: 3 concrete steps or Before/After\nClose: Clean loop + direct CTA",
+                        "after_label": "AFTER · KINETIC CHEAT SHEET",
+                        "after_text": "Frame 1: Search hook + icons\nBody: 3 animated steps + live prompt\nClose: Clean loop + direct CTA",
                         "after_note": "Drives saves, shares, and profile clicks.",
                     },
                 },
                 {
                     "beat_id": "03_three_step",
                     "card_type": "three_step",
-                    "duration_sec": "3.80",
+                    "duration_sec": "3.90",
                     "motion": "pan_up",
                     "kicker": "02 / FACELESS ENGINE",
                     "headline": "The 3-card faceless Reel formula",
                     "payload": {
                         "steps": [
                             ("01", "Moody contrast Frame 1", "Lead with a broad-door how-to search line inside IG safe zones."),
-                            ("02", "Show the system visually", "Use numbered steps, prompt comparisons, or 3-box flows."),
+                            ("02", "Show the system visually", "Animate steps, prompt comparisons, or 3-box flows sequentially."),
                             ("03", "Pair with calm ambient audio", "Let viewers read, save, and replay without noisy distractions."),
                         ]
                     },
@@ -326,7 +360,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "04_flow_boxes",
                     "card_type": "flow_boxes",
-                    "duration_sec": "3.60",
+                    "duration_sec": "3.80",
                     "motion": "zoom_in",
                     "kicker": "03 / MONETIZATION LOOP",
                     "headline": "Turn views into digital product clicks",
@@ -352,7 +386,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "02_three_step",
                     "card_type": "three_step",
-                    "duration_sec": "3.80",
+                    "duration_sec": "3.90",
                     "motion": "pan_up",
                     "kicker": "01 / VALIDATE BEFORE DESIGN",
                     "headline": "Build what people already search for",
@@ -360,14 +394,14 @@ def curated_presets() -> list[dict[str, Any]]:
                         "steps": [
                             ("01", "Mine real how-to queries", "Look for 'how to organize / automate / calculate X' phrases."),
                             ("02", "Compress into 1 deliverable", "Choose a template, Notion hub, or prompt pack over long theory."),
-                            ("03", "Test with a 15-sec Reel", "Publish a visual walkthrough and track saves + link clicks."),
+                            ("03", "Test with a 16-sec Reel", "Publish a visual walkthrough and track saves + link clicks."),
                         ]
                     },
                 },
                 {
                     "beat_id": "03_flow_boxes",
                     "card_type": "flow_boxes",
-                    "duration_sec": "3.70",
+                    "duration_sec": "3.80",
                     "motion": "zoom_in",
                     "kicker": "02 / ASSET ARCHITECTURE",
                     "headline": "Every high-converting kit has 3 parts",
@@ -382,7 +416,7 @@ def curated_presets() -> list[dict[str, Any]]:
                 {
                     "beat_id": "04_before_after",
                     "card_type": "before_after",
-                    "duration_sec": "3.70",
+                    "duration_sec": "4.00",
                     "motion": "pan_drift",
                     "kicker": "03 / OFFER POSITIONING",
                     "headline": "Sell the shortcut, not the format",
@@ -390,8 +424,8 @@ def curated_presets() -> list[dict[str, Any]]:
                         "before_label": "BEFORE · GENERIC TITLE",
                         "before_text": "My 25-page Productivity PDF Guide",
                         "before_note": "Sounds like homework.",
-                        "after_label": "AFTER · OUTCOME TITLE",
-                        "after_text": "The 90-Minute Digital Product Launch Kit\n(Checklist + AI Prompts + Listing Copy)",
+                        "after_label": "AFTER · OUTCOME POSITIONING",
+                        "after_text": "Kit: 90-Min Digital Product Launch\nIncludes: Checklist + AI Prompts\nResult: Live offer in 1 afternoon",
                         "after_note": "Clear outcome + instant utility.",
                     },
                 },
@@ -399,10 +433,6 @@ def curated_presets() -> list[dict[str, Any]]:
         },
     ]
 
-
-# ---------------------------------------------------------------------------
-# LLM Router Integration (scripts/core/llm_router.py)
-# ---------------------------------------------------------------------------
 
 def _load_history(history_path: Path) -> list[dict[str, Any]]:
     if not history_path.exists():
@@ -431,7 +461,7 @@ def _build_topic_from_dict(raw: dict[str, Any], cta_mode: str) -> TopicSpec:
     hook_beat = BeatSpec(
         beat_id="01_hook",
         card_type="hook",
-        duration_sec=Decimal("2.50"),
+        duration_sec=Decimal("2.60"),
         motion="zoom_in",
         kicker="SEARCH HOOK",
         headline=str(raw.get("hook") or f"{eyebrow} {chrome_title.replace(chr(10), ' ')} {italic_sub}").strip(),
@@ -445,11 +475,8 @@ def _build_topic_from_dict(raw: dict[str, Any], cta_mode: str) -> TopicSpec:
 
     body_beats: list[BeatSpec] = []
     for idx, b in enumerate(raw.get("beats", [])[:3], start=2):
-        dur = Decimal(str(b.get("duration_sec", "3.70")))
-        if dur < Decimal("2.40"):
-            dur = Decimal("2.40")
-        elif dur > Decimal("4.50"):
-            dur = Decimal("4.50")
+        dur = Decimal(str(b.get("duration_sec", "3.90")))
+        dur = max(Decimal("3.20"), min(Decimal("4.40"), dur))
         body_beats.append(
             BeatSpec(
                 beat_id=str(b.get("beat_id") or f"{idx:02d}_{b.get('card_type', 'three_step')}"),
@@ -467,7 +494,7 @@ def _build_topic_from_dict(raw: dict[str, Any], cta_mode: str) -> TopicSpec:
         cta_beat = BeatSpec(
             beat_id="05_cta",
             card_type="cta",
-            duration_sec=Decimal("2.60"),
+            duration_sec=Decimal("2.80"),
             motion="zoom_out",
             kicker="SAVE THIS BREAKDOWN",
             headline="Follow for more step-by-step systems",
@@ -483,7 +510,7 @@ def _build_topic_from_dict(raw: dict[str, Any], cta_mode: str) -> TopicSpec:
         cta_beat = BeatSpec(
             beat_id="05_cta",
             card_type="cta",
-            duration_sec=Decimal("2.60"),
+            duration_sec=Decimal("2.80"),
             motion="zoom_out",
             kicker="START TODAY",
             headline="Grab the full system at the link in bio",
@@ -524,6 +551,7 @@ def _generate_topic_via_llm(
         "- No fluff, no hype promises, concrete actionable steps.\n"
         "- chrome_title must be 2-4 words split across max 2 lines with '\\n' (e.g. 'Claude &\\nGumroad').\n"
         "- Keep text concise so it fits cleanly inside 1080x1920 IG safe zones.\n"
+        "- after_text in before_after MUST have 3 short lines separated by '\\n' (<= 34 chars per line) so the live typewriter animation fits cleanly.\n"
         "- Allowed icons (pick exactly 2): 'claude', 'gumroad', 'faceless', 'timer90', 'product', 'ai'.\n"
         "- Return 3 body beats using a mix of card_type: 'before_after', 'three_step', and 'flow_boxes'."
     )
@@ -541,31 +569,31 @@ def _generate_topic_via_llm(
             "required_json_schema": {
                 "slug": "kebab-case-slug",
                 "hook": "Full searchable how-to hook line",
-                "eyebrow": "3-5 word top line (e.g. 'How to get started with')",
-                "chrome_title": "2-4 word hero title with 1 newline (e.g. 'Claude &\\nGumroad')",
-                "italic_sub": "2-5 word italic kicker (e.g. 'from zero')",
+                "eyebrow": "3-5 word top line",
+                "chrome_title": "2-4 word hero title with 1 newline",
+                "italic_sub": "2-5 word italic kicker",
                 "icons": ["icon_a", "icon_b"],
                 "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"],
                 "beats": [
                     {
                         "card_type": "before_after",
                         "motion": "pan_drift",
-                        "duration_sec": "3.70",
+                        "duration_sec": "4.00",
                         "kicker": "01 / SECTION",
                         "headline": "Short punchy headline (<= 45 chars)",
                         "payload": {
                             "before_label": "BEFORE · WEAK APPROACH",
                             "before_text": "Concrete weak example (<= 90 chars)",
                             "before_note": "Short consequence (<= 55 chars)",
-                            "after_label": "AFTER · STRUCTURED SYSTEM",
-                            "after_text": "Concrete prompt or framework (<= 110 chars)",
+                            "after_label": "AFTER · STRUCTURED PROMPT",
+                            "after_text": "Line 1 (<=34 chars)\\nLine 2 (<=34 chars)\\nLine 3 (<=34 chars)",
                             "after_note": "Short outcome (<= 55 chars)",
                         },
                     },
                     {
                         "card_type": "three_step",
                         "motion": "pan_up",
-                        "duration_sec": "3.80",
+                        "duration_sec": "3.90",
                         "kicker": "02 / EXECUTION",
                         "headline": "Short punchy headline (<= 45 chars)",
                         "payload": {
@@ -579,7 +607,7 @@ def _generate_topic_via_llm(
                     {
                         "card_type": "flow_boxes",
                         "motion": "zoom_in",
-                        "duration_sec": "3.60",
+                        "duration_sec": "3.80",
                         "kicker": "03 / PIPELINE",
                         "headline": "Short punchy headline (<= 45 chars)",
                         "payload": {
@@ -608,13 +636,12 @@ def _generate_topic_via_llm(
     parsed = parse_json_response(resp["text"])
     if not isinstance(parsed, dict) or not parsed.get("beats"):
         raise ValueError("LLM returned invalid beat structure")
-    llm_meta = {
+    return parsed, {
         "source": "llm_router",
         "provider": resp["provider"],
         "model": resp["model"],
         "latency_ms": resp["latency_ms"],
     }
-    return parsed, llm_meta
 
 
 def resolve_topic_and_cta(
@@ -629,9 +656,7 @@ def resolve_topic_and_cta(
     history = _load_history(history_path)
     recent_hooks = [str(item.get("hook", "")) for item in history]
 
-    # Deterministic 2-hour slot index in AEDT
-    slot_num = ((dt_aedt.toordinal() * 12) + ((dt_aedt - timedelta(hours=1)).hour // 2))
-
+    slot_num = (dt_aedt.toordinal() * 12) + ((dt_aedt - timedelta(hours=1)).hour // 2)
     if forced_cta in ("follow_for_more", "link_in_bio"):
         cta_mode = forced_cta
     else:
@@ -655,56 +680,68 @@ def resolve_topic_and_cta(
 
 
 # ---------------------------------------------------------------------------
-# Pure-Stdlib Atmospheric PNG Rasterizer & Vector Icons (1080x1920 RGB)
+# Pure-Stdlib RGBA / RGB PNG Rasterizer (Cards, Icons, Mouse Cursor, Shimmer)
 # ---------------------------------------------------------------------------
 
 class PurePngCanvas:
-    def __init__(self, width: int = WIDTH, height: int = HEIGHT) -> None:
+    def __init__(self, width: int, height: int, rgba: bool = False) -> None:
         self.width = width
         self.height = height
-        self.stride = 1 + width * 3
+        self.rgba = rgba
+        self.bpp = 4 if rgba else 3
+        self.stride = 1 + width * self.bpp
         self.buf = bytearray(height * self.stride)
 
     def _blend_pixel(self, x: int, y: int, color: tuple[int, int, int], alpha: float) -> None:
         if x < 0 or x >= self.width or y < 0 or y >= self.height or alpha <= 0.0:
             return
-        p = y * self.stride + 1 + x * 3
-        if alpha >= 1.0:
-            self.buf[p], self.buf[p + 1], self.buf[p + 2] = color
+        p = y * self.stride + 1 + x * self.bpp
+        if not self.rgba:
+            if alpha >= 1.0:
+                self.buf[p], self.buf[p + 1], self.buf[p + 2] = color
+                return
+            inv = 1.0 - alpha
+            self.buf[p] = int(self.buf[p] * inv + color[0] * alpha)
+            self.buf[p + 1] = int(self.buf[p + 1] * inv + color[1] * alpha)
+            self.buf[p + 2] = int(self.buf[p + 2] * inv + color[2] * alpha)
             return
-        inv = 1.0 - alpha
-        self.buf[p] = int(self.buf[p] * inv + color[0] * alpha)
-        self.buf[p + 1] = int(self.buf[p + 1] * inv + color[1] * alpha)
-        self.buf[p + 2] = int(self.buf[p + 2] * inv + color[2] * alpha)
 
-    def fill_rect(self, x: int, y: int, w: int, h: int, color: tuple[int, int, int]) -> None:
+        # Porter-Duff source-over for RGBA buffer
+        sa = min(1.0, max(0.0, alpha))
+        da = self.buf[p + 3] / 255.0
+        out_a = sa + da * (1.0 - sa)
+        if out_a <= 1e-6:
+            return
+        if sa >= 0.999 or da <= 1e-6:
+            self.buf[p], self.buf[p + 1], self.buf[p + 2] = color
+            self.buf[p + 3] = int(round(out_a * 255))
+            return
+        inv = da * (1.0 - sa)
+        self.buf[p] = int(round((color[0] * sa + self.buf[p] * inv) / out_a))
+        self.buf[p + 1] = int(round((color[1] * sa + self.buf[p + 1] * inv) / out_a))
+        self.buf[p + 2] = int(round((color[2] * sa + self.buf[p + 2] * inv) / out_a))
+        self.buf[p + 3] = int(round(out_a * 255))
+
+    def fill_rect(self, x: int, y: int, w: int, h: int, color: tuple[int, int, int], alpha: int = 255) -> None:
         x0, y0 = max(0, x), max(0, y)
         x1, y1 = min(self.width, x + w), min(self.height, y + h)
         cw = x1 - x0
         if cw <= 0 or y1 <= y0:
             return
-        row = bytes(color) * cw
+        px = bytes((*color, alpha)) if self.rgba else bytes(color)
+        row = px * cw
         for yy in range(y0, y1):
-            pos = yy * self.stride + 1 + x0 * 3
-            self.buf[pos : pos + cw * 3] = row
+            pos = yy * self.stride + 1 + x0 * self.bpp
+            self.buf[pos : pos + cw * self.bpp] = row
 
     def fill_rect_alpha(self, x: int, y: int, w: int, h: int, color: tuple[int, int, int], alpha: float) -> None:
         x0, y0 = max(0, x), max(0, y)
         x1, y1 = min(self.width, x + w), min(self.height, y + h)
-        if x1 <= x0 or y1 <= y0:
-            return
-        cr, cg, cb = color
-        inv = 1.0 - alpha
         for yy in range(y0, y1):
-            base = yy * self.stride + 1
             for xx in range(x0, x1):
-                p = base + xx * 3
-                self.buf[p] = int(self.buf[p] * inv + cr * alpha)
-                self.buf[p + 1] = int(self.buf[p + 1] * inv + cg * alpha)
-                self.buf[p + 2] = int(self.buf[p + 2] * inv + cb * alpha)
+                self._blend_pixel(xx, yy, color, alpha)
 
     def fill_metallic_chrome_gradient(self) -> None:
-        """Multi-stop brushed silver-chrome vertical gradient for Frame 1 display typography."""
         stops = [
             (0.00, (255, 255, 255)),
             (0.28, (236, 241, 248)),
@@ -713,7 +750,6 @@ class PurePngCanvas:
             (0.72, (218, 226, 238)),
             (1.00, (248, 250, 252)),
         ]
-        # Repeat metallic reflection cycle every 180px vertically so multi-line titles shine evenly
         cycle = 160
         for y in range(self.height):
             t = (y % cycle) / float(cycle)
@@ -729,12 +765,77 @@ class PurePngCanvas:
                         int(c0[2] + (c1[2] - c0[2]) * k),
                     )
                     break
-            pos = y * self.stride + 1
-            self.buf[pos : pos + self.width * 3] = bytes(col) * self.width
+            self.fill_rect(0, y, self.width, 1, col)
+
+    def draw_shimmer_streak(self) -> None:
+        """Diagonal specular light-sweep streak for metallic chrome shine."""
+        w, h = self.width, self.height
+        for y in range(h):
+            center_x = (w * 0.5) + (y - h * 0.5) * 0.35
+            for x in range(w):
+                dist = abs(x - center_x) / (w * 0.34)
+                if dist < 1.0:
+                    a = 0.78 * ((1.0 - dist * dist) ** 2)
+                    self._blend_pixel(x, y, (255, 255, 255), a)
+
+    def draw_mouse_cursor(self) -> None:
+        """Crisp vector macOS/editorial arrow pointer sprite with dark outline + shadow."""
+        # Normalized polygon vertices scaled onto 64x76 sprite
+        poly = [
+            (8.0, 6.0),
+            (8.0, 56.0),
+            (20.0, 44.0),
+            (29.0, 64.0),
+            (37.0, 60.0),
+            (28.0, 41.0),
+            (46.0, 41.0),
+        ]
+
+        def _point_in_poly(px: float, py: float) -> bool:
+            inside = False
+            n = len(poly)
+            j = n - 1
+            for i in range(n):
+                xi, yi = poly[i]
+                xj, yj = poly[j]
+                if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) + 1e-9) + xi):
+                    inside = not inside
+                j = i
+            return inside
+
+        def _dist_to_edges(px: float, py: float) -> float:
+            best = 1e9
+            n = len(poly)
+            for i in range(n):
+                x0, y0 = poly[i]
+                x1, y1 = poly[(i + 1) % n]
+                vx, vy = x1 - x0, y1 - y0
+                l2 = vx * vx + vy * vy
+                t = max(0.0, min(1.0, ((px - x0) * vx + (py - y0) * vy) / max(l2, 1e-9)))
+                best = min(best, math.hypot(px - (x0 + t * vx), py - (y0 + t * vy)))
+            return best
+
+        # Soft drop shadow
+        for y in range(self.height):
+            for x in range(self.width):
+                if _point_in_poly(x - 3.0, y - 4.0) or _dist_to_edges(x - 3.0, y - 4.0) < 2.2:
+                    self._blend_pixel(x, y, (4, 8, 16), 0.45)
+
+        # Dark outline + crisp white fill
+        for y in range(self.height):
+            for x in range(self.width):
+                inside = _point_in_poly(x + 0.5, y + 0.5)
+                d = _dist_to_edges(x + 0.5, y + 0.5)
+                if inside:
+                    if d < 2.3:
+                        self._blend_pixel(x, y, (15, 23, 42), 1.0)
+                    else:
+                        self._blend_pixel(x, y, (248, 250, 252), 1.0)
+                elif d < 2.6:
+                    cov = max(0.0, min(1.0, (2.6 - d) / 1.2))
+                    self._blend_pixel(x, y, (15, 23, 42), cov)
 
     def draw_moody_skyline_backdrop(self, dim_strength: float = 0.0) -> None:
-        """Procedural moody night cityscape silhouette matching editorial dark aesthetic."""
-        # 1. Twilight sky-to-noir gradient
         for y in range(self.height):
             t = y / float(self.height - 1)
             if t < 0.48:
@@ -743,20 +844,19 @@ class PurePngCanvas:
             else:
                 k = (t - 0.48) / 0.52
                 c0, c1 = PALETTE["sky_mid"], PALETTE["ground_bot"]
-            r = int(c0[0] + (c1[0] - c0[0]) * k)
-            g = int(c0[1] + (c1[1] - c0[1]) * k)
-            b = int(c0[2] + (c1[2] - c0[2]) * k)
-            pos = y * self.stride + 1
-            self.buf[pos : pos + self.width * 3] = bytes((r, g, b)) * self.width
+            col = (
+                int(c0[0] + (c1[0] - c0[0]) * k),
+                int(c0[1] + (c1[1] - c0[1]) * k),
+                int(c0[2] + (c1[2] - c0[2]) * k),
+            )
+            self.fill_rect(0, y, self.width, 1, col)
 
-        # 2. Soft horizon haze band
         for y in range(520, 1140):
             dist = abs(y - 780) / 360.0
             a = max(0.0, 0.22 * (1.0 - dist * dist))
             if a > 0.005:
                 self.fill_rect_alpha(0, y, self.width, 1, (82, 102, 130), a)
 
-        # 3. Layered skyline towers (far -> mid -> near)
         far_towers = [
             (20, 360, 130), (140, 290, 145), (300, 420, 120),
             (460, 380, 150), (630, 310, 140), (790, 250, 165), (950, 330, 140),
@@ -770,23 +870,18 @@ class PurePngCanvas:
         ]
         for tx, ty, tw in mid_towers:
             self.fill_rect(tx, ty, tw, 1560 - ty, PALETTE["tower_mid"])
-            # Subtle muted window slits
             for wy in range(ty + 40, 1280, 46):
                 for wx in range(tx + 20, tx + tw - 24, 34):
                     if ((wx * 13 + wy * 7) % 11) < 3:
                         self.fill_rect_alpha(wx, wy, 14, 18, (140, 165, 198), 0.16)
 
-        near_towers = [
-            (0, 590, 125), (150, 680, 110), (840, 620, 130), (970, 530, 120),
-        ]
+        near_towers = [(0, 590, 125), (150, 680, 110), (840, 620, 130), (970, 530, 120)]
         for tx, ty, tw in near_towers:
             self.fill_rect(tx, ty, tw, self.height - ty, PALETTE["tower_near"])
 
-        # 4. Soft distant warm streetlamp / ambient bokeh glows
         for cx, cy, rad, col in [
             (250, 780, 42, (165, 185, 210)),
             (815, 760, 48, (190, 175, 155)),
-            (540, 1020, 140, (25, 34, 48)),
         ]:
             for dy in range(-rad, rad + 1, 2):
                 for dx in range(-rad, rad + 1, 2):
@@ -796,7 +891,6 @@ class PurePngCanvas:
                         self._blend_pixel(cx + dx, cy + dy, col, a)
                         self._blend_pixel(cx + dx + 1, cy + dy, col, a)
 
-        # 5. Deep bottom & center readability gradient so typography pops
         for y in range(1180, self.height):
             a = min(0.92, ((y - 1180) / float(self.height - 1180)) * 0.92)
             self.fill_rect_alpha(0, y, self.width, 1, (4, 6, 10), a)
@@ -859,10 +953,8 @@ class PurePngCanvas:
                     self._blend_pixel(cx + dx, cy + dy, color, cov)
 
     def draw_thick_line(self, x0: float, y0: float, x1: float, y1: float, width: float, color: tuple[int, int, int]) -> None:
-        min_x = int(math.floor(min(x0, x1) - width))
-        max_x = int(math.ceil(max(x0, x1) + width))
-        min_y = int(math.floor(min(y0, y1) - width))
-        max_y = int(math.ceil(max(y0, y1) + width))
+        min_x, max_x = int(math.floor(min(x0, x1) - width)), int(math.ceil(max(x0, x1) + width))
+        min_y, max_y = int(math.floor(min(y0, y1) - width)), int(math.ceil(max(y0, y1) + width))
         vx, vy = x1 - x0, y1 - y0
         seg_len2 = vx * vx + vy * vy
         half_w = width / 2.0
@@ -872,22 +964,13 @@ class PurePngCanvas:
                     dist = math.hypot(xx - x0, yy - y0)
                 else:
                     t = max(0.0, min(1.0, ((xx - x0) * vx + (yy - y0) * vy) / seg_len2))
-                    px, py = x0 + t * vx, y0 + t * vy
-                    dist = math.hypot(xx - px, yy - py)
+                    dist = math.hypot(xx - (x0 + t * vx), yy - (y0 + t * vy))
                 cov = max(0.0, min(1.0, (half_w - dist) + 0.6))
                 if cov > 0.0:
                     self._blend_pixel(xx, yy, color, cov)
 
-    def draw_down_arrow(
-        self,
-        cx: int,
-        y_start: int,
-        y_end: int,
-        color: tuple[int, int, int],
-        shaft_w: int = 5,
-        head_w: int = 26,
-        head_h: int = 18,
-    ) -> None:
+    def draw_down_arrow(self, cx: int, y_start: int, y_end: int, color: tuple[int, int, int]) -> None:
+        head_h, head_w, shaft_w = 18, 26, 5
         if y_end - y_start <= head_h:
             return
         self.fill_rect(cx - shaft_w // 2, y_start, shaft_w, (y_end - head_h) - y_start, color)
@@ -897,13 +980,10 @@ class PurePngCanvas:
             half = max(1, int(round((head_w / 2.0) * ratio)))
             self.fill_rect(cx - half, base_y + i, half * 2, 1, color)
 
-    def draw_brand_icon(self, icon_name: str, cx: int, cy: int, size: int = 112) -> None:
-        """Draws crisp rounded icon badges matching the Claude + Gumroad style."""
-        x0 = cx - size // 2
-        y0 = cy - size // 2
+    def draw_brand_icon(self, icon_name: str, cx: int, cy: int, size: int = 116) -> None:
+        x0, y0 = cx - size // 2, cy - size // 2
         r = int(size * 0.24)
         name = icon_name.lower().strip()
-
         if name == "claude":
             self.draw_rounded_rect(x0, y0, size, size, r, (246, 241, 232), (255, 255, 255), border_px=2)
             coral = (214, 114, 78)
@@ -912,47 +992,33 @@ class PurePngCanvas:
                 outer_r = size * (0.34 if k % 2 == 0 else 0.27)
                 inner_r = size * 0.08
                 self.draw_thick_line(
-                    cx + math.cos(ang) * inner_r,
-                    cy + math.sin(ang) * inner_r,
-                    cx + math.cos(ang) * outer_r,
-                    cy + math.sin(ang) * outer_r,
-                    width=size * 0.068,
-                    color=coral,
+                    cx + math.cos(ang) * inner_r, cy + math.sin(ang) * inner_r,
+                    cx + math.cos(ang) * outer_r, cy + math.sin(ang) * outer_r,
+                    width=size * 0.068, color=coral,
                 )
             self.draw_circle(cx, cy, int(size * 0.10), coral)
         elif name == "gumroad":
             self.draw_rounded_rect(x0, y0, size, size, r, (255, 144, 232), (255, 255, 255), border_px=3)
             ink = (14, 14, 18)
-            # Stylized vector 'G' arc + crossbar
-            arc_r = size * 0.24
-            stroke = size * 0.105
-            steps = 48
+            arc_r, stroke, steps = size * 0.24, size * 0.105, 48
             for i in range(steps):
                 a0 = math.radians(-30 + (315.0 * i) / steps)
                 a1 = math.radians(-30 + (315.0 * (i + 1)) / steps)
                 self.draw_thick_line(
-                    cx + math.cos(a0) * arc_r,
-                    cy + math.sin(a0) * arc_r,
-                    cx + math.cos(a1) * arc_r,
-                    cy + math.sin(a1) * arc_r,
-                    width=stroke,
-                    color=ink,
+                    cx + math.cos(a0) * arc_r, cy + math.sin(a0) * arc_r,
+                    cx + math.cos(a1) * arc_r, cy + math.sin(a1) * arc_r,
+                    width=stroke, color=ink,
                 )
             self.draw_thick_line(cx, cy + 2, cx + arc_r * 0.92, cy + 2, width=stroke, color=ink)
         elif name == "timer90":
             self.draw_rounded_rect(x0, y0, size, size, r, (14, 52, 42), (52, 211, 153), border_px=3)
-            mint = (52, 211, 153)
-            arc_r = size * 0.26
+            mint, arc_r = (52, 211, 153), size * 0.26
             for i in range(44):
-                a0 = (2.0 * math.pi * i) / 44.0
-                a1 = (2.0 * math.pi * (i + 1)) / 44.0
+                a0, a1 = (2.0 * math.pi * i) / 44.0, (2.0 * math.pi * (i + 1)) / 44.0
                 self.draw_thick_line(
-                    cx + math.cos(a0) * arc_r,
-                    cy + math.sin(a0) * arc_r,
-                    cx + math.cos(a1) * arc_r,
-                    cy + math.sin(a1) * arc_r,
-                    width=size * 0.065,
-                    color=mint,
+                    cx + math.cos(a0) * arc_r, cy + math.sin(a0) * arc_r,
+                    cx + math.cos(a1) * arc_r, cy + math.sin(a1) * arc_r,
+                    width=size * 0.065, color=mint,
                 )
             self.draw_thick_line(cx, cy, cx, cy - arc_r * 0.68, width=size * 0.065, color=(248, 250, 252))
             self.draw_thick_line(cx, cy, cx + arc_r * 0.55, cy + arc_r * 0.25, width=size * 0.065, color=mint)
@@ -960,12 +1026,8 @@ class PurePngCanvas:
             self.draw_rounded_rect(x0, y0, size, size, r, (24, 24, 48), (167, 139, 250), border_px=3)
             self.draw_circle(cx, cy - int(size * 0.08), int(size * 0.16), (226, 232, 240))
             self.draw_rounded_rect(
-                cx - int(size * 0.26),
-                cy + int(size * 0.12),
-                int(size * 0.52),
-                int(size * 0.20),
-                int(size * 0.10),
-                (167, 139, 250),
+                cx - int(size * 0.26), cy + int(size * 0.12),
+                int(size * 0.52), int(size * 0.20), int(size * 0.10), (167, 139, 250),
             )
         elif name == "product":
             self.draw_rounded_rect(x0, y0, size, size, r, (245, 247, 250), (148, 163, 184), border_px=3)
@@ -973,7 +1035,7 @@ class PurePngCanvas:
             self.fill_rect(cx - int(size * 0.24), cy - int(size * 0.22), int(size * 0.48), int(size * 0.08), (56, 189, 248))
             self.fill_rect(cx - int(size * 0.24), cy - int(size * 0.04), int(size * 0.48), int(size * 0.07), slate)
             self.fill_rect(cx - int(size * 0.24), cy + int(size * 0.12), int(size * 0.34), int(size * 0.07), slate)
-        else:  # "ai" sparkle
+        else:
             self.draw_rounded_rect(x0, y0, size, size, r, (14, 44, 68), (56, 189, 248), border_px=3)
             cyan = (56, 189, 248)
             for dx, dy in [(0, -0.28), (0.28, 0), (0, 0.28), (-0.28, 0)]:
@@ -991,7 +1053,8 @@ class PurePngCanvas:
             crc = struct.pack(">I", zlib.crc32(ctype + data) & 0xFFFFFFFF)
             return length + ctype + data + crc
 
-        ihdr = struct.pack(">IIBBBBB", self.width, self.height, 8, 2, 0, 0, 0)
+        color_type = 6 if self.rgba else 2
+        ihdr = struct.pack(">IIBBBBB", self.width, self.height, 8, color_type, 0, 0, 0)
         compressed = zlib.compress(bytes(self.buf), level=3)
         path.write_bytes(
             b"\x89PNG\r\n\x1a\n" + _chunk(b"IHDR", ihdr) + _chunk(b"IDAT", compressed) + _chunk(b"IEND", b"")
@@ -999,7 +1062,7 @@ class PurePngCanvas:
 
 
 # ---------------------------------------------------------------------------
-# Deterministic Timing, Wrapping & Card Rendering
+# Deterministic Timing, Wrapping & Sprite Baking
 # ---------------------------------------------------------------------------
 
 def fmt_dec(val: Decimal, places: str = "0.001") -> str:
@@ -1022,259 +1085,6 @@ def wrap_for_box(text: str, box_width_px: int, font_size: int, mono: bool = Fals
         lines.extend(textwrap.wrap(raw_line, width=max_chars, break_long_words=True))
     return lines
 
-
-def _draw_body_header(canvas: PurePngCanvas, layers: list[TextLayer], beat_idx: int, total_beats: int, kicker: str) -> int:
-    bar_y = SAFE_TOP + 10
-    dot_w, gap = 44, 12
-    for i in range(total_beats):
-        col = PALETTE["accent"] if i == beat_idx else PALETTE["border"]
-        canvas.draw_rounded_rect(SAFE_LEFT + i * (dot_w + gap), bar_y, dot_w, 8, 4, col)
-
-    pill_y = bar_y + 34
-    pill_w = min(SAFE_WIDTH, max(280, len(kicker) * 16 + 52))
-    canvas.draw_rounded_rect(SAFE_LEFT, pill_y, pill_w, 46, 23, PALETTE["accent_soft"], PALETTE["accent"], border_px=1)
-    layers.append(TextLayer(text=kicker, x=SAFE_LEFT + 24, y=pill_y + 12, fontsize=22, color_hex=PALETTE_HEX["accent"], font_role="bold"))
-    return pill_y + 76
-
-
-def _render_hook_card(canvas: PurePngCanvas, beat: BeatSpec) -> tuple[TextLayer, ...]:
-    """Editorial metallic-chrome hook card matching the visual reference."""
-    layers: list[TextLayer] = []
-    eyebrow = beat.payload.get("eyebrow", "How to get started with")
-    chrome_title = beat.payload.get("chrome_title", beat.headline)
-    italic_sub = beat.payload.get("italic_sub", "from zero")
-    icons = list(beat.payload.get("icons", ["claude", "gumroad"]))[:2]
-
-    # Eyebrow line centered around y=740
-    layers.append(
-        TextLayer(
-            text=eyebrow,
-            x=0,
-            y=735,
-            fontsize=46,
-            color_hex=PALETTE_HEX["text_primary"],
-            font_role="regular",
-            align="center",
-        )
-    )
-
-    # Metallic Chrome Display Headline (1-2 centered lines)
-    chrome_lines = [ln.strip() for ln in chrome_title.splitlines() if ln.strip()][:2]
-    if len(chrome_lines) == 1 and len(chrome_lines[0]) > 14:
-        chrome_lines = wrap_for_box(chrome_lines[0], 780, 118)[:2]
-
-    cy = 815
-    for line in chrome_lines:
-        layers.append(
-            TextLayer(
-                text=line,
-                x=0,
-                y=cy,
-                fontsize=124,
-                color_hex="#FFFFFF",
-                font_role="bold",
-                align="center",
-                chrome=True,
-            )
-        )
-        cy += 126
-
-    # Italic serif kicker underneath chrome headline
-    layers.append(
-        TextLayer(
-            text=italic_sub,
-            x=0,
-            y=cy + 10,
-            fontsize=56,
-            color_hex=PALETTE_HEX["text_primary"],
-            font_role="italic_serif",
-            align="center",
-        )
-    )
-
-    # Crisp icon badge pair below italic subline
-    icon_y = cy + 150
-    if len(icons) >= 2:
-        canvas.draw_brand_icon(icons[0], WIDTH // 2 - 118, icon_y, size=116)
-        canvas.draw_plus_symbol(WIDTH // 2, icon_y, size=24)
-        canvas.draw_brand_icon(icons[1], WIDTH // 2 + 118, icon_y, size=116)
-    elif len(icons) == 1:
-        canvas.draw_brand_icon(icons[0], WIDTH // 2, icon_y, size=120)
-
-    return tuple(layers)
-
-
-def _render_before_after_card(canvas: PurePngCanvas, beat: BeatSpec, idx: int, total: int) -> tuple[TextLayer, ...]:
-    layers: list[TextLayer] = []
-    y = _draw_body_header(canvas, layers, idx, total, beat.kicker)
-
-    for line in wrap_for_box(beat.headline, SAFE_WIDTH, 48)[:2]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT, y=y, fontsize=48, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
-        y += 58
-    y += 22
-
-    before_h = 310
-    canvas.draw_rounded_rect(SAFE_LEFT, y, SAFE_WIDTH, before_h, 24, PALETTE["crimson_bg"], PALETTE["crimson"], border_px=2)
-    layers.append(TextLayer(text=beat.payload.get("before_label", "BEFORE"), x=SAFE_LEFT + 28, y=y + 24, fontsize=24, color_hex=PALETTE_HEX["crimson"], font_role="bold"))
-    by = y + 72
-    for line in wrap_for_box(beat.payload.get("before_text", ""), SAFE_WIDTH - 64, 30)[:4]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT + 28, y=by, fontsize=30, color_hex=PALETTE_HEX["text_primary"], font_role="regular"))
-        by += 40
-    if beat.payload.get("before_note"):
-        layers.append(TextLayer(text=beat.payload["before_note"], x=SAFE_LEFT + 28, y=y + before_h - 48, fontsize=24, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
-
-    arrow_top = y + before_h + 12
-    arrow_bot = arrow_top + 64
-    canvas.draw_down_arrow(SAFE_LEFT + SAFE_WIDTH // 2, arrow_top, arrow_bot, PALETTE["accent"])
-
-    after_y = arrow_bot + 14
-    after_h = 380
-    canvas.draw_rounded_rect(SAFE_LEFT, after_y, SAFE_WIDTH, after_h, 24, PALETTE["emerald_bg"], PALETTE["emerald"], border_px=2)
-    layers.append(TextLayer(text=beat.payload.get("after_label", "AFTER"), x=SAFE_LEFT + 28, y=after_y + 24, fontsize=24, color_hex=PALETTE_HEX["emerald"], font_role="bold"))
-    canvas.draw_rounded_rect(SAFE_LEFT + 24, after_y + 68, SAFE_WIDTH - 48, 226, 16, PALETTE["surface_code"], PALETTE["border"], border_px=1)
-    ay = after_y + 92
-    for line in wrap_for_box(beat.payload.get("after_text", ""), SAFE_WIDTH - 96, 26, mono=True)[:5]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT + 44, y=ay, fontsize=26, color_hex=PALETTE_HEX["text_primary"], font_role="mono"))
-        ay += 38
-    if beat.payload.get("after_note"):
-        layers.append(TextLayer(text=beat.payload["after_note"], x=SAFE_LEFT + 28, y=after_y + after_h - 48, fontsize=24, color_hex=PALETTE_HEX["emerald"], font_role="bold"))
-
-    return tuple(layers)
-
-
-def _render_three_step_card(canvas: PurePngCanvas, beat: BeatSpec, idx: int, total: int) -> tuple[TextLayer, ...]:
-    layers: list[TextLayer] = []
-    y = _draw_body_header(canvas, layers, idx, total, beat.kicker)
-
-    for line in wrap_for_box(beat.headline, SAFE_WIDTH, 48)[:2]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT, y=y, fontsize=48, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
-        y += 58
-    y += 26
-
-    cols = [PALETTE["accent"], PALETTE["violet"], PALETTE["emerald"]]
-    hexes = [PALETTE_HEX["accent"], PALETTE_HEX["violet"], PALETTE_HEX["emerald"]]
-    card_h, gap = 232, 26
-
-    for s_idx, step in enumerate(beat.payload.get("steps", [])[:3]):
-        num, title, desc = step[0], step[1], step[2]
-        cy = y + s_idx * (card_h + gap)
-        col, col_hex = cols[s_idx % 3], hexes[s_idx % 3]
-        canvas.draw_rounded_rect(SAFE_LEFT, cy, SAFE_WIDTH, card_h, 24, PALETTE["surface"], PALETTE["border"], border_px=2)
-        canvas.draw_rounded_rect(SAFE_LEFT + 24, cy + 26, 76, 56, 14, PALETTE["surface_code"], col, border_px=2)
-        layers.append(TextLayer(text=str(num), x=SAFE_LEFT + 44, y=cy + 39, fontsize=30, color_hex=col_hex, font_role="bold"))
-        layers.append(TextLayer(text=str(title), x=SAFE_LEFT + 122, y=cy + 36, fontsize=34, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
-        dy = cy + 104
-        for dline in wrap_for_box(str(desc), SAFE_WIDTH - 64, 28)[:3]:
-            layers.append(TextLayer(text=dline, x=SAFE_LEFT + 28, y=dy, fontsize=28, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
-            dy += 38
-
-    return tuple(layers)
-
-
-def _render_flow_boxes_card(canvas: PurePngCanvas, beat: BeatSpec, idx: int, total: int) -> tuple[TextLayer, ...]:
-    layers: list[TextLayer] = []
-    y = _draw_body_header(canvas, layers, idx, total, beat.kicker)
-
-    for line in wrap_for_box(beat.headline, SAFE_WIDTH, 48)[:2]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT, y=y, fontsize=48, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
-        y += 58
-    y += 30
-
-    nodes = beat.payload.get("nodes", [])[:3]
-    box_h, arrow_gap = 200, 72
-    cols = [PALETTE["amber"], PALETTE["accent"], PALETTE["emerald"]]
-    hexes = [PALETTE_HEX["amber"], PALETTE_HEX["accent"], PALETTE_HEX["emerald"]]
-
-    for n_idx, node in enumerate(nodes):
-        tag, title, detail = str(node[0]), str(node[1]), str(node[2])
-        ny = y + n_idx * (box_h + arrow_gap)
-        col, col_hex = cols[n_idx % 3], hexes[n_idx % 3]
-        canvas.draw_rounded_rect(SAFE_LEFT, ny, SAFE_WIDTH, box_h, 24, PALETTE["surface"], col, border_px=2)
-        tag_w = max(160, len(tag) * 16 + 44)
-        canvas.draw_rounded_rect(SAFE_LEFT + 24, ny + 22, tag_w, 38, 19, PALETTE["surface_code"], col, border_px=1)
-        layers.append(TextLayer(text=tag, x=SAFE_LEFT + 42, y=ny + 30, fontsize=20, color_hex=col_hex, font_role="bold"))
-        layers.append(TextLayer(text=title, x=SAFE_LEFT + 24, y=ny + 78, fontsize=36, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
-        layers.append(TextLayer(text=detail, x=SAFE_LEFT + 24, y=ny + 130, fontsize=28, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
-        if n_idx < len(nodes) - 1:
-            canvas.draw_down_arrow(SAFE_LEFT + SAFE_WIDTH // 2, ny + box_h + 8, ny + box_h + arrow_gap - 8, PALETTE["text_muted"])
-
-    return tuple(layers)
-
-
-def _render_cta_card(canvas: PurePngCanvas, beat: BeatSpec, idx: int, total: int) -> tuple[TextLayer, ...]:
-    layers: list[TextLayer] = []
-    y = _draw_body_header(canvas, layers, idx, total, beat.kicker)
-
-    card_y = y + 90
-    canvas.draw_rounded_rect(SAFE_LEFT, card_y, SAFE_WIDTH, 500, 30, PALETTE["surface"], PALETTE["accent"], border_px=2)
-
-    hy = card_y + 48
-    for line in wrap_for_box(beat.headline, SAFE_WIDTH - 72, 52)[:2]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT + 36, y=hy, fontsize=52, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
-        hy += 64
-
-    badge_text = str(beat.payload.get("badge_text", "Follow for more"))
-    badge_y = card_y + 210
-    canvas.draw_rounded_rect(SAFE_LEFT + 36, badge_y, SAFE_WIDTH - 72, 114, 20, PALETTE["accent_soft"], PALETTE["accent"], border_px=2)
-    layers.append(TextLayer(text=badge_text, x=SAFE_LEFT + 68, y=badge_y + 34, fontsize=44, color_hex=PALETTE_HEX["accent"], font_role="bold"))
-
-    sy = badge_y + 148
-    for line in wrap_for_box(beat.payload.get("subtext", ""), SAFE_WIDTH - 72, 29)[:2]:
-        layers.append(TextLayer(text=line, x=SAFE_LEFT + 36, y=sy, fontsize=29, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
-        sy += 40
-
-    if beat.payload.get("loop_note"):
-        layers.append(TextLayer(text=beat.payload["loop_note"], x=SAFE_LEFT + 12, y=card_y + 544, fontsize=25, color_hex=PALETTE_HEX["text_muted"], font_role="mono"))
-
-    return tuple(layers)
-
-
-def stage_render_cards(plan: DirectorPlan, work_dir: Path) -> list[RenderedCard]:
-    cards: list[RenderedCard] = []
-    total = len(plan.beats)
-    chrome_grad_path = work_dir / "chrome_grad.png"
-    grad_canvas = PurePngCanvas(WIDTH, HEIGHT)
-    grad_canvas.fill_metallic_chrome_gradient()
-    grad_canvas.write_png(chrome_grad_path)
-
-    for idx, beat in enumerate(plan.beats):
-        canvas = PurePngCanvas(WIDTH, HEIGHT)
-        if beat.card_type == "hook":
-            canvas.draw_moody_skyline_backdrop(dim_strength=0.14)
-            layers = _render_hook_card(canvas, beat)
-        elif beat.card_type == "before_after":
-            canvas.draw_moody_skyline_backdrop(dim_strength=0.80)
-            layers = _render_before_after_card(canvas, beat, idx, total)
-        elif beat.card_type == "three_step":
-            canvas.draw_moody_skyline_backdrop(dim_strength=0.80)
-            layers = _render_three_step_card(canvas, beat, idx, total)
-        elif beat.card_type == "flow_boxes":
-            canvas.draw_moody_skyline_backdrop(dim_strength=0.80)
-            layers = _render_flow_boxes_card(canvas, beat, idx, total)
-        elif beat.card_type == "cta":
-            canvas.draw_moody_skyline_backdrop(dim_strength=0.62)
-            layers = _render_cta_card(canvas, beat, idx, total)
-        else:
-            raise ValueError(f"Unsupported card_type: {beat.card_type}")
-
-        png_path = work_dir / f"card_{idx:02d}_{beat.beat_id}.png"
-        canvas.write_png(png_path)
-        has_chrome = any(layer.chrome for layer in layers)
-        cards.append(
-            RenderedCard(
-                beat=beat,
-                png_path=png_path,
-                chrome_grad_path=chrome_grad_path if has_chrome else None,
-                text_layers=layers,
-                frames=dec_frames(beat.duration_sec),
-            )
-        )
-    return cards
-
-
-# ---------------------------------------------------------------------------
-# FFmpeg Rendering, Chrome Text Compositing & Post-Layer
-# ---------------------------------------------------------------------------
 
 def _discover_fonts() -> dict[str, str | None]:
     candidates = {
@@ -1299,35 +1109,11 @@ def _discover_fonts() -> dict[str, str | None]:
             Path("/System/Library/Fonts/Menlo.ttc"),
         ],
     }
-    out: dict[str, str | None] = {}
-    for role, paths in candidates.items():
-        out[role] = next((str(p) for p in paths if p.exists()), None)
-    return out
+    return {role: next((str(p) for p in paths if p.exists()), None) for role, paths in candidates.items()}
 
 
 def _esc_ff(value: str) -> str:
     return value.replace("\\", "\\\\").replace(":", "\\:").replace("'", "\\'")
-
-
-def _run_ffmpeg(args: list[str]) -> None:
-    proc = subprocess.run(
-        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args],
-        capture_output=True,
-        text=True,
-    )
-    if proc.returncode != 0:
-        raise RuntimeError(f"ffmpeg failed ({proc.returncode}):\n{proc.stderr.strip()}")
-
-
-def _motion_expr(motion: str, frames: int) -> tuple[str, str, str]:
-    d1 = max(1, frames - 1)
-    if motion == "zoom_out":
-        return f"1.05-0.05*(on/{d1})", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
-    if motion == "pan_up":
-        return "1.04", "iw/2-(iw/zoom/2)", f"clip(ih/2-(ih/zoom/2)+(1-(on/{d1}))*22-11,0,ih-ih/zoom)"
-    if motion == "pan_drift":
-        return f"1.03+0.03*(on/{d1})", f"clip(iw/2-(iw/zoom/2)+sin((on/{d1})*PI)*14,0,iw-iw/zoom)", "ih/2-(ih/zoom/2)"
-    return f"1+0.05*(on/{d1})", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
 
 
 def _font_opt(fonts: dict[str, str | None], role: str) -> str:
@@ -1341,87 +1127,691 @@ def _font_opt(fonts: dict[str, str | None], role: str) -> str:
     return "font=Sans"
 
 
-def _render_single_beat_clip(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, str | None]) -> Path:
-    normal_layers = [l for l in card.text_layers if not l.chrome]
-    chrome_layers = [l for l in card.text_layers if l.chrome]
+def _run_ffmpeg(args: list[str]) -> None:
+    proc = subprocess.run(
+        ["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", *args],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        raise RuntimeError(f"ffmpeg failed ({proc.returncode}):\n{proc.stderr.strip()}")
 
-    base_filters: list[str] = []
-    mask_filters: list[str] = []
 
-    # Drop shadows on base for chrome text
-    for c_idx, layer in enumerate(chrome_layers):
-        txt_file = work_dir / f"txt_{idx:02d}_c{c_idx:02d}.txt"
-        txt_file.write_text(layer.text, encoding="utf-8")
-        x_expr = "(w-text_w)/2+4" if layer.align == "center" else str(layer.x + 4)
-        base_filters.append(
-            f"drawtext={_font_opt(fonts, layer.font_role)}:"
-            f"textfile={_esc_ff(str(txt_file))}:reload=0:"
-            f"fontsize={layer.fontsize}:fontcolor=black@0.72:x={x_expr}:y={layer.y + 6}"
-        )
-        mx_expr = "(w-text_w)/2" if layer.align == "center" else str(layer.x)
-        mask_filters.append(
-            f"drawtext={_font_opt(fonts, layer.font_role)}:"
-            f"textfile={_esc_ff(str(txt_file))}:reload=0:"
-            f"fontsize={layer.fontsize}:fontcolor=white:x={mx_expr}:y={layer.y}"
-        )
-
-    for t_idx, layer in enumerate(normal_layers):
-        txt_file = work_dir / f"txt_{idx:02d}_{t_idx:02d}.txt"
-        txt_file.write_text(layer.text, encoding="utf-8")
+def _bake_text_onto_sprite(
+    raw_png: Path,
+    baked_png: Path,
+    layers: list[TextLayer],
+    work_dir: Path,
+    tag: str,
+    fonts: dict[str, str | None],
+) -> Path:
+    if not layers:
+        shutil.copyfile(raw_png, baked_png)
+        return baked_png
+    filters = ["format=rgba"]
+    for i, layer in enumerate(layers):
+        tf = work_dir / f"bake_{tag}_{i:02d}.txt"
+        tf.write_text(layer.text, encoding="utf-8")
         x_expr = "(w-text_w)/2" if layer.align == "center" else str(layer.x)
-        base_filters.append(
+        filters.append(
             f"drawtext={_font_opt(fonts, layer.font_role)}:"
-            f"textfile={_esc_ff(str(txt_file))}:reload=0:"
+            f"textfile={_esc_ff(str(tf))}:reload=0:"
             f"fontsize={layer.fontsize}:fontcolor={layer.color_hex}:x={x_expr}:y={layer.y}"
         )
+    script = work_dir / f"bake_{tag}.ffscript"
+    script.write_text(",".join(filters), encoding="utf-8")
+    _run_ffmpeg(["-i", str(raw_png), "-filter_script:v", str(script), "-pix_fmt", "rgba", str(baked_png)])
+    return baked_png
 
+
+# ---------------------------------------------------------------------------
+# Stage 2: Build Staggered Kinetic Cards & Cursor Paths
+# ---------------------------------------------------------------------------
+
+def _make_header_chrome(
+    bg: PurePngCanvas,
+    beat_idx: int,
+    total_beats: int,
+    kicker: str,
+    headline: str,
+) -> tuple[int, list[TextLayer]]:
+    layers: list[TextLayer] = []
+    bar_y = SAFE_TOP + 20
+    dot_w, gap = 44, 12
+    for i in range(total_beats):
+        col = PALETTE["accent"] if i == beat_idx else PALETTE["border"]
+        bg.draw_rounded_rect(SAFE_LEFT + i * (dot_w + gap), bar_y, dot_w, 8, 4, col)
+
+    pill_y = bar_y + 34
+    pill_w = min(SAFE_WIDTH, max(280, len(kicker) * 16 + 52))
+    bg.draw_rounded_rect(SAFE_LEFT, pill_y, pill_w, 46, 23, PALETTE["accent_soft"], PALETTE["accent"], border_px=1)
+    layers.append(TextLayer(text=kicker, x=SAFE_LEFT + 24, y=pill_y + 12, fontsize=22, color_hex=PALETTE_HEX["accent"], font_role="bold"))
+    y = pill_y + 76
+    for line in wrap_for_box(headline, SAFE_WIDTH, 48)[:2]:
+        layers.append(TextLayer(text=line, x=SAFE_LEFT, y=y, fontsize=48, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
+        y += 58
+    return y, layers
+
+
+def stage_render_cards(plan: DirectorPlan, work_dir: Path, fonts: dict[str, str | None]) -> list[RenderedCard]:
+    cards: list[RenderedCard] = []
+    total = len(plan.beats)
+
+    for idx, beat in enumerate(plan.beats):
+        bg = PurePngCanvas(WIDTH, HEIGHT, rgba=False)
+        bg_path = work_dir / f"bg_{idx:02d}.png"
+        sprites: list[SpritePlacement] = []
+        cursor_moves: list[CursorMove] = []
+        typing_lines: list[TypingLine] = []
+        header_texts: list[TextLayer] = []
+        chrome_lines: list[TextLayer] = []
+        chrome_box_y = 795
+        chrome_box_h = 310
+
+        if beat.card_type == "hook":
+            bg.draw_moody_skyline_backdrop(dim_strength=0.14)
+            bg.write_png(bg_path)
+
+            eyebrow = str(beat.payload.get("eyebrow", "How to get started with"))
+            chrome_title = str(beat.payload.get("chrome_title", beat.headline))
+            italic_sub = str(beat.payload.get("italic_sub", "from zero"))
+            icons = list(beat.payload.get("icons", ["claude", "gumroad"]))[:2]
+
+            # Eyebrow sprite (852x72)
+            ey_raw = work_dir / f"h_{idx}_ey_raw.png"
+            ey_baked = work_dir / f"h_{idx}_ey.png"
+            PurePngCanvas(WIDTH, 76, rgba=True).write_png(ey_raw)
+            _bake_text_onto_sprite(
+                ey_raw, ey_baked,
+                [TextLayer(text=eyebrow, x=0, y=10, fontsize=46, color_hex=PALETTE_HEX["text_primary"], font_role="regular", align="center")],
+                work_dir, f"h{idx}_ey", fonts,
+            )
+            sprites.append(SpritePlacement(ey_baked, 0, 725, enter_sec=Decimal("0.10"), slide_px=28, fade_sec=Decimal("0.22"), slide_sec=Decimal("0.28")))
+
+            # Chrome lines (rendered into animated 1080x310 chrome hero)
+            lines = [ln.strip() for ln in chrome_title.splitlines() if ln.strip()][:2]
+            if len(lines) == 1 and len(lines[0]) > 14:
+                lines = wrap_for_box(lines[0], 780, 118)[:2]
+            ly = 24
+            for ln in lines:
+                chrome_lines.append(TextLayer(text=ln, x=0, y=ly, fontsize=124, color_hex="#FFFFFF", font_role="bold", align="center"))
+                ly += 126
+            chrome_box_h = ly + 28
+
+            # Italic serif subline sprite
+            sub_y = chrome_box_y + chrome_box_h - 10
+            sub_raw = work_dir / f"h_{idx}_sub_raw.png"
+            sub_baked = work_dir / f"h_{idx}_sub.png"
+            PurePngCanvas(WIDTH, 86, rgba=True).write_png(sub_raw)
+            _bake_text_onto_sprite(
+                sub_raw, sub_baked,
+                [TextLayer(text=italic_sub, x=0, y=10, fontsize=56, color_hex=PALETTE_HEX["text_primary"], font_role="italic_serif", align="center")],
+                work_dir, f"h{idx}_sub", fonts,
+            )
+            sprites.append(SpritePlacement(sub_baked, 0, sub_y, enter_sec=Decimal("0.44"), slide_px=26, fade_sec=Decimal("0.24"), slide_sec=Decimal("0.30")))
+
+            # Icon sprites popping in sequentially + cursor clicking icons
+            icon_y = sub_y + 106
+            if len(icons) >= 2:
+                ic1 = work_dir / f"h_{idx}_ic0.png"
+                c1 = PurePngCanvas(140, 140, rgba=True)
+                c1.draw_brand_icon(icons[0], 70, 70, size=116)
+                c1.write_png(ic1)
+                sprites.append(SpritePlacement(ic1, WIDTH // 2 - 118 - 70, icon_y, enter_sec=Decimal("0.60"), slide_px=40))
+
+                pl = work_dir / f"h_{idx}_plus.png"
+                cp = PurePngCanvas(48, 48, rgba=True)
+                cp.draw_plus_symbol(24, 24, size=24)
+                cp.write_png(pl)
+                sprites.append(SpritePlacement(pl, WIDTH // 2 - 24, icon_y + 46, enter_sec=Decimal("0.72"), slide_px=16))
+
+                ic2 = work_dir / f"h_{idx}_ic1.png"
+                c2 = PurePngCanvas(140, 140, rgba=True)
+                c2.draw_brand_icon(icons[1], 70, 70, size=116)
+                c2.write_png(ic2)
+                sprites.append(SpritePlacement(ic2, WIDTH // 2 + 118 - 70, icon_y, enter_sec=Decimal("0.78"), slide_px=40))
+
+                # Mouse cursor glides onto Icon 1 -> clicks -> glides onto Icon 2 -> clicks
+                cursor_moves.append(
+                    CursorMove(
+                        t_start=Decimal("0.92"),
+                        t_arrive=Decimal("1.42"),
+                        x0=880,
+                        y0=1520,
+                        x1=WIDTH // 2 - 112,
+                        y1=icon_y + 72,
+                        click_sec=Decimal("1.46"),
+                        ripple_rgb=(214, 114, 78),
+                    )
+                )
+                cursor_moves.append(
+                    CursorMove(
+                        t_start=Decimal("1.74"),
+                        t_arrive=Decimal("2.12"),
+                        x0=WIDTH // 2 - 112,
+                        y0=icon_y + 72,
+                        x1=WIDTH // 2 + 124,
+                        y1=icon_y + 72,
+                        click_sec=Decimal("2.16"),
+                        ripple_rgb=(255, 144, 232),
+                    )
+                )
+
+        elif beat.card_type == "before_after":
+            bg.draw_moody_skyline_backdrop(dim_strength=0.80)
+            y, header_texts = _make_header_chrome(bg, idx, total, beat.kicker, beat.headline)
+            bg.write_png(bg_path)
+            y += 22
+
+            # BEFORE card sprite
+            before_h = 300
+            b_raw = work_dir / f"ba_{idx}_b_raw.png"
+            b_baked = work_dir / f"ba_{idx}_b.png"
+            cb = PurePngCanvas(SAFE_WIDTH, before_h, rgba=True)
+            cb.draw_rounded_rect(0, 0, SAFE_WIDTH, before_h, 24, PALETTE["crimson_bg"], PALETTE["crimson"], border_px=2)
+            cb.write_png(b_raw)
+
+            b_layers = [
+                TextLayer(text=beat.payload.get("before_label", "BEFORE"), x=28, y=22, fontsize=24, color_hex=PALETTE_HEX["crimson"], font_role="bold")
+            ]
+            by = 70
+            for ln in wrap_for_box(beat.payload.get("before_text", ""), SAFE_WIDTH - 64, 30)[:4]:
+                b_layers.append(TextLayer(text=ln, x=28, y=by, fontsize=30, color_hex=PALETTE_HEX["text_primary"], font_role="regular"))
+                by += 40
+            if beat.payload.get("before_note"):
+                b_layers.append(TextLayer(text=beat.payload["before_note"], x=28, y=before_h - 46, fontsize=24, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
+            _bake_text_onto_sprite(b_raw, b_baked, b_layers, work_dir, f"ba{idx}_b", fonts)
+            sprites.append(SpritePlacement(b_baked, SAFE_LEFT, y, enter_sec=Decimal("0.22"), slide_px=44))
+
+            # Arrow sprite
+            arrow_top = y + before_h + 10
+            arr_p = work_dir / f"ba_{idx}_arr.png"
+            ca = PurePngCanvas(40, 64, rgba=True)
+            ca.draw_down_arrow(20, 0, 60, PALETTE["accent"])
+            ca.write_png(arr_p)
+            sprites.append(SpritePlacement(arr_p, SAFE_LEFT + SAFE_WIDTH // 2 - 20, arrow_top, enter_sec=Decimal("0.72"), slide_px=20))
+
+            # AFTER card sprite (shell + code panel; lines type live inside!)
+            after_y = arrow_top + 74
+            after_h = 376
+            a_raw = work_dir / f"ba_{idx}_a_raw.png"
+            a_baked = work_dir / f"ba_{idx}_a.png"
+            ca_card = PurePngCanvas(SAFE_WIDTH, after_h, rgba=True)
+            ca_card.draw_rounded_rect(0, 0, SAFE_WIDTH, after_h, 24, PALETTE["emerald_bg"], PALETTE["emerald"], border_px=2)
+            ca_card.draw_rounded_rect(24, 68, SAFE_WIDTH - 48, 224, 16, PALETTE["surface_code"], PALETTE["border"], border_px=1)
+            ca_card.write_png(a_raw)
+
+            a_layers = [
+                TextLayer(text=beat.payload.get("after_label", "AFTER"), x=28, y=24, fontsize=24, color_hex=PALETTE_HEX["emerald"], font_role="bold")
+            ]
+            if beat.payload.get("after_note"):
+                a_layers.append(TextLayer(text=beat.payload["after_note"], x=28, y=after_h - 46, fontsize=24, color_hex=PALETTE_HEX["emerald"], font_role="bold"))
+            _bake_text_onto_sprite(a_raw, a_baked, a_layers, work_dir, f"ba{idx}_a", fonts)
+            sprites.append(SpritePlacement(a_baked, SAFE_LEFT, after_y, enter_sec=Decimal("0.92"), slide_px=44))
+
+            # Live typewriter + blinking caret lines inside the AFTER terminal box
+            raw_after = str(beat.payload.get("after_text", ""))
+            code_lines = wrap_for_box(raw_after, SAFE_WIDTH - 104, 25, mono=True)[:4]
+            t_cur = Decimal("1.32")
+            per_line_span = Decimal("0.58")
+            for l_idx, cline in enumerate(code_lines):
+                typing_lines.append(
+                    TypingLine(
+                        text=cline,
+                        x=SAFE_LEFT + 46,
+                        y=after_y + 92 + l_idx * 42,
+                        fontsize=25,
+                        start_sec=t_cur,
+                        end_sec=t_cur + per_line_span,
+                    )
+                )
+                t_cur += per_line_span + Decimal("0.06")
+
+        elif beat.card_type == "three_step":
+            bg.draw_moody_skyline_backdrop(dim_strength=0.80)
+            y, header_texts = _make_header_chrome(bg, idx, total, beat.kicker, beat.headline)
+            bg.write_png(bg_path)
+            y += 26
+
+            cols = [PALETTE["accent"], PALETTE["violet"], PALETTE["emerald"]]
+            hexes = [PALETTE_HEX["accent"], PALETTE_HEX["violet"], PALETTE_HEX["emerald"]]
+            card_h, gap = 228, 26
+            steps = beat.payload.get("steps", [])[:3]
+            badge_targets: list[tuple[int, int]] = []
+
+            for s_idx, step in enumerate(steps):
+                num, title, desc = str(step[0]), str(step[1]), str(step[2])
+                cy = y + s_idx * (card_h + gap)
+                col, col_hex = cols[s_idx % 3], hexes[s_idx % 3]
+                s_raw = work_dir / f"st_{idx}_{s_idx}_raw.png"
+                s_baked = work_dir / f"st_{idx}_{s_idx}.png"
+                cs = PurePngCanvas(SAFE_WIDTH, card_h, rgba=True)
+                cs.draw_rounded_rect(0, 0, SAFE_WIDTH, card_h, 24, PALETTE["surface"], PALETTE["border"], border_px=2)
+                cs.draw_rounded_rect(24, 26, 76, 56, 14, PALETTE["surface_code"], col, border_px=2)
+                cs.write_png(s_raw)
+
+                slayers = [
+                    TextLayer(text=num, x=44, y=39, fontsize=30, color_hex=col_hex, font_role="bold"),
+                    TextLayer(text=title, x=122, y=36, fontsize=34, color_hex=PALETTE_HEX["text_primary"], font_role="bold"),
+                ]
+                dy = 102
+                for dline in wrap_for_box(desc, SAFE_WIDTH - 64, 28)[:3]:
+                    slayers.append(TextLayer(text=dline, x=28, y=dy, fontsize=28, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
+                    dy += 38
+                _bake_text_onto_sprite(s_raw, s_baked, slayers, work_dir, f"st{idx}_{s_idx}", fonts)
+
+                enter_t = Decimal("0.22") + Decimal(s_idx) * Decimal("0.58")
+                sprites.append(SpritePlacement(s_baked, SAFE_LEFT, cy, enter_sec=enter_t, slide_px=46))
+                badge_targets.append((SAFE_LEFT + 72, cy + 56))
+
+            if len(badge_targets) >= 3:
+                cursor_moves.append(
+                    CursorMove(
+                        t_start=Decimal("1.65"),
+                        t_arrive=Decimal("2.15"),
+                        x0=860,
+                        y0=1440,
+                        x1=badge_targets[1][0],
+                        y1=badge_targets[1][1],
+                        click_sec=Decimal("2.20"),
+                        ripple_rgb=PALETTE["violet"],
+                    )
+                )
+                cursor_moves.append(
+                    CursorMove(
+                        t_start=Decimal("2.48"),
+                        t_arrive=Decimal("2.95"),
+                        x0=badge_targets[1][0],
+                        y0=badge_targets[1][1],
+                        x1=badge_targets[2][0],
+                        y1=badge_targets[2][1],
+                        click_sec=Decimal("3.00"),
+                        ripple_rgb=PALETTE["emerald"],
+                    )
+                )
+
+        elif beat.card_type == "flow_boxes":
+            bg.draw_moody_skyline_backdrop(dim_strength=0.80)
+            y, header_texts = _make_header_chrome(bg, idx, total, beat.kicker, beat.headline)
+            bg.write_png(bg_path)
+            y += 28
+
+            nodes = beat.payload.get("nodes", [])[:3]
+            box_h, arrow_gap = 198, 70
+            cols = [PALETTE["amber"], PALETTE["accent"], PALETTE["emerald"]]
+            hexes = [PALETTE_HEX["amber"], PALETTE_HEX["accent"], PALETTE_HEX["emerald"]]
+            last_node_y = y
+
+            for n_idx, node in enumerate(nodes):
+                tag, title, detail = str(node[0]), str(node[1]), str(node[2])
+                ny = y + n_idx * (box_h + arrow_gap)
+                last_node_y = ny
+                col, col_hex = cols[n_idx % 3], hexes[n_idx % 3]
+                n_raw = work_dir / f"fl_{idx}_{n_idx}_raw.png"
+                n_baked = work_dir / f"fl_{idx}_{n_idx}.png"
+                cn = PurePngCanvas(SAFE_WIDTH, box_h, rgba=True)
+                cn.draw_rounded_rect(0, 0, SAFE_WIDTH, box_h, 24, PALETTE["surface"], col, border_px=2)
+                tag_w = max(160, len(tag) * 16 + 44)
+                cn.draw_rounded_rect(24, 22, tag_w, 38, 19, PALETTE["surface_code"], col, border_px=1)
+                cn.write_png(n_raw)
+
+                nlayers = [
+                    TextLayer(text=tag, x=42, y=30, fontsize=20, color_hex=col_hex, font_role="bold"),
+                    TextLayer(text=title, x=24, y=76, fontsize=36, color_hex=PALETTE_HEX["text_primary"], font_role="bold"),
+                    TextLayer(text=detail, x=24, y=128, fontsize=28, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"),
+                ]
+                _bake_text_onto_sprite(n_raw, n_baked, nlayers, work_dir, f"fl{idx}_{n_idx}", fonts)
+
+                enter_t = Decimal("0.22") + Decimal(n_idx) * Decimal("0.62")
+                sprites.append(SpritePlacement(n_baked, SAFE_LEFT, ny, enter_sec=enter_t, slide_px=42))
+
+                if n_idx < len(nodes) - 1:
+                    arr_p = work_dir / f"fl_{idx}_arr{n_idx}.png"
+                    ca = PurePngCanvas(40, arrow_gap - 12, rgba=True)
+                    ca.draw_down_arrow(20, 0, arrow_gap - 14, PALETTE["text_muted"])
+                    ca.write_png(arr_p)
+                    sprites.append(
+                        SpritePlacement(arr_p, SAFE_LEFT + SAFE_WIDTH // 2 - 20, ny + box_h + 6, enter_sec=enter_t + Decimal("0.34"), slide_px=18)
+                    )
+
+            cursor_moves.append(
+                CursorMove(
+                    t_start=Decimal("1.95"),
+                    t_arrive=Decimal("2.55"),
+                    x0=860,
+                    y0=1460,
+                    x1=SAFE_LEFT + SAFE_WIDTH - 140,
+                    y1=last_node_y + 100,
+                    click_sec=Decimal("2.62"),
+                    ripple_rgb=PALETTE["emerald"],
+                )
+            )
+
+        elif beat.card_type == "cta":
+            bg.draw_moody_skyline_backdrop(dim_strength=0.62)
+            y, header_texts = _make_header_chrome(bg, idx, total, beat.kicker, "")
+            bg.write_png(bg_path)
+
+            card_y = y + 60
+            card_h = 500
+            c_raw = work_dir / f"cta_{idx}_raw.png"
+            c_baked = work_dir / f"cta_{idx}.png"
+            cc = PurePngCanvas(SAFE_WIDTH, card_h, rgba=True)
+            cc.draw_rounded_rect(0, 0, SAFE_WIDTH, card_h, 30, PALETTE["surface"], PALETTE["accent"], border_px=2)
+            cc.draw_rounded_rect(36, 210, SAFE_WIDTH - 72, 114, 20, PALETTE["accent_soft"], PALETTE["accent"], border_px=2)
+            cc.write_png(c_raw)
+
+            clayers: list[TextLayer] = []
+            hy = 48
+            for line in wrap_for_box(beat.headline, SAFE_WIDTH - 72, 50)[:2]:
+                clayers.append(TextLayer(text=line, x=36, y=hy, fontsize=50, color_hex=PALETTE_HEX["text_primary"], font_role="bold"))
+                hy += 62
+            clayers.append(
+                TextLayer(
+                    text=str(beat.payload.get("badge_text", "Follow for more")),
+                    x=68,
+                    y=244,
+                    fontsize=44,
+                    color_hex=PALETTE_HEX["accent"],
+                    font_role="bold",
+                )
+            )
+            sy = 358
+            for line in wrap_for_box(beat.payload.get("subtext", ""), SAFE_WIDTH - 72, 29)[:2]:
+                clayers.append(TextLayer(text=line, x=36, y=sy, fontsize=29, color_hex=PALETTE_HEX["text_secondary"], font_role="regular"))
+                sy += 40
+            _bake_text_onto_sprite(c_raw, c_baked, clayers, work_dir, f"cta{idx}", fonts)
+
+            sprites.append(SpritePlacement(c_baked, SAFE_LEFT, card_y, enter_sec=Decimal("0.18"), slide_px=46))
+            cursor_moves.append(
+                CursorMove(
+                    t_start=Decimal("0.72"),
+                    t_arrive=Decimal("1.35"),
+                    x0=890,
+                    y0=1460,
+                    x1=SAFE_LEFT + SAFE_WIDTH // 2 + 40,
+                    y1=card_y + 272,
+                    click_sec=Decimal("1.42"),
+                    ripple_rgb=PALETTE["accent"],
+                )
+            )
+        else:
+            raise ValueError(f"Unsupported card_type: {beat.card_type}")
+
+        cards.append(
+            RenderedCard(
+                beat=beat,
+                bg_png=bg_path,
+                frames=dec_frames(beat.duration_sec),
+                header_texts=tuple(header_texts),
+                sprites=tuple(sprites),
+                cursor_moves=tuple(cursor_moves),
+                typing_lines=tuple(typing_lines),
+                chrome_lines=tuple(chrome_lines),
+                chrome_box_y=chrome_box_y,
+                chrome_box_h=chrome_box_h,
+            )
+        )
+    return cards
+
+
+# ---------------------------------------------------------------------------
+# Stage 4: FFmpeg Kinetic Compositing, Shimmer, Cursors & Post-Layer
+# ---------------------------------------------------------------------------
+
+def _motion_expr(motion: str, frames: int) -> tuple[str, str, str]:
+    d1 = max(1, frames - 1)
+    if motion == "zoom_out":
+        return f"1.05-0.05*(on/{d1})", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    if motion == "pan_up":
+        return "1.04", "iw/2-(iw/zoom/2)", f"clip(ih/2-(ih/zoom/2)+(1-(on/{d1}))*22-11,0,ih-ih/zoom)"
+    if motion == "pan_drift":
+        return f"1.03+0.03*(on/{d1})", f"clip(iw/2-(iw/zoom/2)+sin((on/{d1})*PI)*14,0,iw-iw/zoom)", "ih/2-(ih/zoom/2)"
+    return f"1+0.05*(on/{d1})", "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+
+
+def _build_cursor_xy_exprs(moves: tuple[CursorMove, ...]) -> tuple[str, str, Decimal]:
+    first_t = moves[0].t_start
+    # Piecewise cosine-eased trajectory across segments + click dip
+    x_expr = str(moves[-1].x1)
+    y_expr = str(moves[-1].y1)
+    for m in reversed(moves):
+        span = fmt_dec(max(Decimal("0.10"), m.t_arrive - m.t_start))
+        ts = fmt_dec(m.t_start)
+        ta = fmt_dec(m.t_arrive)
+        ease = f"(0.5-0.5*cos(PI*clip((t-{ts})/{span},0,1)))"
+        seg_x = f"{m.x0}+({m.x1 - m.x0})*{ease}"
+        seg_y = f"{m.y0}+({m.y1 - m.y0})*{ease}"
+        if m.click_sec is not None:
+            tc = fmt_dec(m.click_sec)
+            tc_end = fmt_dec(m.click_sec + Decimal("0.14"))
+            seg_y = f"({seg_y})+if(between(t,{tc},{tc_end}),5*sin(PI*(t-{tc})/0.14),0)"
+        x_expr = f"if(lte(t,{ta}),{seg_x},{x_expr})"
+        y_expr = f"if(lte(t,{ta}),{seg_y},{y_expr})"
+    return x_expr, y_expr, first_t
+
+
+def _render_single_beat_clip(
+    card: RenderedCard,
+    idx: int,
+    work_dir: Path,
+    fonts: dict[str, str | None],
+    cursor_png: Path,
+    shimmer_png: Path,
+) -> Path:
+    dur_dec = Decimal(card.frames) / Decimal(FPS)
+    dur_str = fmt_dec(dur_dec)
+    cmd_inputs: list[str] = ["-i", str(card.bg_png)]
+    next_in = 1
+    filter_parts: list[str] = []
+
+    # 1. Background slow motion (zoompan on 2x upscale for smooth 30fps breathing)
     z_expr, x_expr, y_expr = _motion_expr(card.beat.motion, card.frames)
-    motion_chain = (
-        f"scale=3240:5760:flags=lanczos,"
+    bg_filters: list[str] = []
+    for h_idx, h_layer in enumerate(card.header_texts):
+        tf = work_dir / f"hdr_{idx}_{h_idx}.txt"
+        tf.write_text(h_layer.text, encoding="utf-8")
+        bg_filters.append(
+            f"drawtext={_font_opt(fonts, h_layer.font_role)}:"
+            f"textfile={_esc_ff(str(tf))}:reload=0:"
+            f"fontsize={h_layer.fontsize}:fontcolor={h_layer.color_hex}:x={h_layer.x}:y={h_layer.y}"
+        )
+    pre_motion = (",".join(bg_filters) + ",") if bg_filters else ""
+    filter_parts.append(
+        f"[0:v]{pre_motion}scale=2160:3840:flags=lanczos,"
         f"zoompan=z='{z_expr}':x='{x_expr}':y='{y_expr}':d={card.frames}:s={WIDTH}x{HEIGHT}:fps={FPS},"
-        f"setsar=1,format=yuv420p"
+        f"setsar=1,format=rgba[bg_0]"
     )
+    cur_v = "bg_0"
+    stage_idx = 1
+
+    # 2. Hook metallic chrome hero with animated specular light-sweep shimmer
+    if card.chrome_lines:
+        cw, ch = WIDTH, card.chrome_box_h
+        grad_p = work_dir / f"cgrad_{idx}.png"
+        cg = PurePngCanvas(cw, ch, rgba=False)
+        cg.fill_metallic_chrome_gradient()
+        cg.write_png(grad_p)
+
+        mask_p = work_dir / f"cmask_{idx}.png"
+        shdw_p = work_dir / f"cshdw_{idx}.png"
+        mask_draws: list[str] = []
+        shdw_draws: list[str] = []
+        for c_idx, cl in enumerate(card.chrome_lines):
+            tf = work_dir / f"chr_{idx}_{c_idx}.txt"
+            tf.write_text(cl.text, encoding="utf-8")
+            mask_draws.append(
+                f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:"
+                f"fontsize={cl.fontsize}:fontcolor=white:x=(w-text_w)/2:y={cl.y}"
+            )
+            shdw_draws.append(
+                f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:"
+                f"fontsize={cl.fontsize}:fontcolor=black@0.72:x=(w-text_w)/2+4:y={cl.y + 6}"
+            )
+        _run_ffmpeg([
+            "-f", "lavfi", "-i", f"color=c=black:s={cw}x{ch}:d=1",
+            "-vf", "format=gray," + ",".join(mask_draws),
+            str(mask_p),
+        ])
+        _run_ffmpeg([
+            "-f", "lavfi", "-i", f"color=c=black@0.0:s={cw}x{ch}:d=1",
+            "-vf", "format=rgba," + ",".join(shdw_draws),
+            "-pix_fmt", "rgba",
+            str(shdw_p),
+        ])
+
+        grad_in = next_in
+        shim_in = next_in + 1
+        mask_in = next_in + 2
+        shdw_in = next_in + 3
+        next_in += 4
+        cmd_inputs.extend([
+            "-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(grad_p),
+            "-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(shimmer_png),
+            "-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(mask_p),
+            "-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(shdw_p),
+        ])
+
+        # Sweep specular streak across chrome letters between t=0.45s and t=1.35s
+        filter_parts.append(
+            f"[{grad_in}:v][{shim_in}:v]overlay=x='-260+(t-0.45)*1650':y=0:enable='between(t,0.45,1.35)':shortest=1[grad_lit_{idx}]"
+        )
+        filter_parts.append(f"[grad_lit_{idx}]format=rgba[gl_{idx}]")
+        filter_parts.append(f"[{mask_in}:v]format=gray[mk_{idx}]")
+        filter_parts.append(f"[gl_{idx}][mk_{idx}]alphamerge,fade=t=in:st=0.20:d=0.26:alpha=1[chrome_anim_{idx}]")
+        filter_parts.append(f"[{shdw_in}:v]format=rgba,fade=t=in:st=0.20:d=0.26:alpha=1[shdw_anim_{idx}]")
+
+        cy0 = card.chrome_box_y
+        y_slide = f"if(lt(t,0.20),{cy0 + 36},if(lt(t,0.52),{cy0}+36*(1-(t-0.20)/0.32)*(1-(t-0.20)/0.32),{cy0}))"
+        nxt1 = f"bg_{stage_idx}"
+        stage_idx += 1
+        filter_parts.append(f"[{cur_v}][shdw_anim_{idx}]overlay=x=0:y='{y_slide}':enable='gte(t,0.20)':shortest=1[{nxt1}]")
+        cur_v = nxt1
+        nxt2 = f"bg_{stage_idx}"
+        stage_idx += 1
+        filter_parts.append(f"[{cur_v}][chrome_anim_{idx}]overlay=x=0:y='{y_slide}':enable='gte(t,0.20)':shortest=1[{nxt2}]")
+        cur_v = nxt2
+
+    # 3. Staggered RGBA Sprite Cards & Icons (smooth ease-out slide + fade-in)
+    for s_idx, sp in enumerate(card.sprites):
+        sp_in = next_in
+        next_in += 1
+        cmd_inputs.extend(["-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(sp.png_path)])
+        ts = fmt_dec(sp.enter_sec)
+        te = fmt_dec(sp.enter_sec + sp.slide_sec)
+        sd = fmt_dec(sp.slide_sec)
+        fd = fmt_dec(sp.fade_sec)
+        sp_lbl = f"sp_{idx}_{s_idx}"
+        filter_parts.append(f"[{sp_in}:v]format=rgba,fade=t=in:st={ts}:d={fd}:alpha=1[{sp_lbl}]")
+        y_expr_sp = (
+            f"if(lt(t,{ts}),{sp.y + sp.slide_px},"
+            f"if(lt(t,{te}),{sp.y}+{sp.slide_px}*(1-(t-{ts})/{sd})*(1-(t-{ts})/{sd}),{sp.y}))"
+        )
+        nxt = f"bg_{stage_idx}"
+        stage_idx += 1
+        filter_parts.append(f"[{cur_v}][{sp_lbl}]overlay=x={sp.x}:y='{y_expr_sp}':enable='gte(t,{ts})':shortest=1[{nxt}]")
+        cur_v = nxt
+
+    # 4. Progressive Chunked Typewriter + Live Blinking '|' Caret (AFTER prompt block)
+    if card.typing_lines:
+        tw_filters: list[str] = []
+        last_line = card.typing_lines[-1]
+        for l_idx, tl in enumerate(card.typing_lines):
+            txt = tl.text
+            n_chars = max(1, len(txt))
+            steps = min(8, max(3, (n_chars + 3) // 4))
+            span = max(Decimal("0.18"), tl.end_sec - tl.start_sec)
+            step_d = span / Decimal(steps)
+            char_w = Decimal(tl.fontsize) * Decimal("0.60")
+
+            for k in range(1, steps + 1):
+                c_end = int(math.ceil((n_chars * k) / float(steps)))
+                prefix = txt[:c_end]
+                t0 = tl.start_sec + step_d * Decimal(k - 1)
+                t1 = tl.start_sec + step_d * Decimal(k)
+                # Final chunk of each line stays visible until end of clip
+                en_expr = f"gte(t,{fmt_dec(t0)})" if k == steps else f"between(t,{fmt_dec(t0)},{fmt_dec(t1)})"
+                tf = work_dir / f"tw_{idx}_{l_idx}_{k}.txt"
+                tf.write_text(prefix, encoding="utf-8")
+                tw_filters.append(
+                    f"drawtext={_font_opt(fonts, 'mono')}:textfile={_esc_ff(str(tf))}:reload=0:"
+                    f"fontsize={tl.fontsize}:fontcolor={PALETTE_HEX['text_primary']}:"
+                    f"x={tl.x}:y={tl.y}:enable='{en_expr}'"
+                )
+                # Caret jumps with active typing prefix
+                caret_x = tl.x + int((Decimal(len(prefix)) * char_w).quantize(Decimal("1"), rounding=ROUND_HALF_UP)) + 3
+                if k == steps and l_idx == len(card.typing_lines) - 1:
+                    c_en = f"gte(t,{fmt_dec(t0)})*lt(mod(t,0.48),0.28)"
+                elif k == steps and l_idx < len(card.typing_lines) - 1:
+                    next_start = card.typing_lines[l_idx + 1].start_sec
+                    c_en = f"between(t,{fmt_dec(t0)},{fmt_dec(next_start)})*lt(mod(t,0.48),0.28)"
+                else:
+                    c_en = f"between(t,{fmt_dec(t0)},{fmt_dec(t1)})"
+                tw_filters.append(
+                    f"drawbox=x={caret_x}:y={tl.y - 2}:w=3:h={tl.fontsize + 4}:color=#38BDF8@0.95:t=fill:enable='{c_en}'"
+                )
+
+        nxt = f"bg_{stage_idx}"
+        stage_idx += 1
+        filter_parts.append(f"[{cur_v}]" + ",".join(tw_filters) + f"[{nxt}]")
+        cur_v = nxt
+
+    # 5. Expanding Click Ripple Rings + Animated Mouse Pointer Cursor
+    for r_idx, cm in enumerate(card.cursor_moves):
+        if cm.click_sec is None:
+            continue
+        rc_in = next_in
+        next_in += 1
+        cmd_inputs.extend([
+            "-f", "lavfi", "-i", f"color=c=black@0.0:s=160x160:r={FPS}:d={dur_str}"
+        ])
+        tc = fmt_dec(cm.click_sec)
+        te = fmt_dec(cm.click_sec + Decimal("0.46"))
+        rr, rg, rb = cm.ripple_rgb
+        ring_lbl = f"ring_{idx}_{r_idx}"
+        filter_parts.append(
+            f"[{rc_in}:v]format=rgba,geq=r={rr}:g={rg}:b={rb}:"
+            f"a='if(between(T,{tc},{te}),if(lt(abs(sqrt((X-80)*(X-80)+(Y-80)*(Y-80))-(12+56*(T-{tc})/0.46)),3.4),235*(1-(T-{tc})/0.46),0),0)'"
+            f"[{ring_lbl}]"
+        )
+        nxt = f"bg_{stage_idx}"
+        stage_idx += 1
+        filter_parts.append(
+            f"[{cur_v}][{ring_lbl}]overlay=x={cm.x1 - 80}:y={cm.y1 - 80}:enable='between(t,{tc},{te})':shortest=1[{nxt}]"
+        )
+        cur_v = nxt
+
+    if card.cursor_moves:
+        cur_in = next_in
+        next_in += 1
+        cmd_inputs.extend(["-loop", "1", "-framerate", str(FPS), "-t", dur_str, "-i", str(cursor_png)])
+        cx_expr, cy_expr, t_first = _build_cursor_xy_exprs(card.cursor_moves)
+        tf_str = fmt_dec(t_first)
+        cur_lbl = f"cur_{idx}"
+        filter_parts.append(f"[{cur_in}:v]format=rgba,fade=t=in:st={tf_str}:d=0.14:alpha=1[{cur_lbl}]")
+        nxt = f"bg_{stage_idx}"
+        stage_idx += 1
+        # Cursor hotspot is at (8, 6) inside 64x76 sprite
+        filter_parts.append(
+            f"[{cur_v}][{cur_lbl}]overlay=x='({cx_expr})-8':y='({cy_expr})-6':enable='gte(t,{tf_str})':shortest=1[{nxt}]"
+        )
+        cur_v = nxt
+
+    filter_parts.append(f"[{cur_v}]fps={FPS},setsar=1,format=yuv420p[vout]")
 
     clip_path = work_dir / f"beat_{idx:02d}.mp4"
     script_path = work_dir / f"beat_{idx:02d}.ffscript"
+    script_path.write_text(";\n".join(filter_parts), encoding="utf-8")
 
-    if chrome_layers and card.chrome_grad_path is not None:
-        base_chain = "[0:v]" + ",".join(base_filters) + "[base]" if base_filters else "[0:v]copy[base]"
-        mask_chain = "[2:v]format=gray," + ",".join(mask_filters) + "[mask]"
-        full_graph = ";\n".join(
-            [
-                base_chain,
-                "[1:v]format=rgba[grad]",
-                mask_chain,
-                "[grad][mask]alphamerge[chrome_txt]",
-                "[base][chrome_txt]overlay=0:0[comp]",
-                f"[comp]{motion_chain}[vout]",
-            ]
-        )
-        script_path.write_text(full_graph, encoding="utf-8")
-        _run_ffmpeg(
-            [
-                "-i", str(card.png_path),
-                "-i", str(card.chrome_grad_path),
-                "-f", "lavfi", "-i", f"color=c=black:s={WIDTH}x{HEIGHT}:d=1",
-                "-filter_complex_script", str(script_path),
-                "-map", "[vout]",
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-an",
-                str(clip_path),
-            ]
-        )
-    else:
-        vf_str = (",".join(base_filters) + "," if base_filters else "") + motion_chain
-        script_path.write_text(vf_str, encoding="utf-8")
-        _run_ffmpeg(
-            [
-                "-i", str(card.png_path),
-                "-filter_script:v", str(script_path),
-                "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-an",
-                str(clip_path),
-            ]
-        )
-
+    _run_ffmpeg(
+        [
+            *cmd_inputs,
+            "-filter_complex_script", str(script_path),
+            "-map", "[vout]",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "16", "-pix_fmt", "yuv420p", "-an",
+            str(clip_path),
+        ]
+    )
     return clip_path
 
 
@@ -1430,14 +1820,27 @@ def stage_assemble_video(
     cards: list[RenderedCard],
     work_dir: Path,
     final_mp4: Path,
+    fonts: dict[str, str | None],
     audio_file: Path | None,
     no_audio: bool,
 ) -> None:
     if shutil.which("ffmpeg") is None:
         raise RuntimeError("ffmpeg not found on PATH")
 
-    fonts = _discover_fonts()
-    beat_clips = [_render_single_beat_clip(card, idx, work_dir, fonts) for idx, card in enumerate(cards)]
+    cursor_png = work_dir / "cursor_arrow.png"
+    cur_c = PurePngCanvas(64, 76, rgba=True)
+    cur_c.draw_mouse_cursor()
+    cur_c.write_png(cursor_png)
+
+    shimmer_png = work_dir / "shimmer_streak.png"
+    sh_c = PurePngCanvas(260, 360, rgba=True)
+    sh_c.draw_shimmer_streak()
+    sh_c.write_png(shimmer_png)
+
+    beat_clips = [
+        _render_single_beat_clip(card, idx, work_dir, fonts, cursor_png, shimmer_png)
+        for idx, card in enumerate(cards)
+    ]
 
     cmd_inputs: list[str] = []
     for clip in beat_clips:
@@ -1447,6 +1850,7 @@ def stage_assemble_video(
         f"[{i}:v]setpts=PTS-STARTPTS,fps={FPS},setsar=1[v{i}]" for i in range(len(beat_clips))
     ]
 
+    transitions = ["smoothup", "smoothleft", "smoothup", "fade"]
     if len(beat_clips) == 1:
         v_chain_out = "v0"
     else:
@@ -1455,24 +1859,40 @@ def stage_assemble_video(
         for i in range(1, len(beat_clips)):
             offset = (running - plan.xfade_sec).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
             nxt = f"vx{i}"
+            tr = transitions[(i - 1) % len(transitions)]
+            if i == len(beat_clips) - 1:
+                tr = "fade"
             filter_parts.append(
-                f"[{prev}][v{i}]xfade=transition=fade:duration={fmt_dec(plan.xfade_sec)}:offset={fmt_dec(offset)}[{nxt}]"
+                f"[{prev}][v{i}]xfade=transition={tr}:duration={fmt_dec(plan.xfade_sec)}:offset={fmt_dec(offset)}[{nxt}]"
             )
             running = running + (Decimal(cards[i].frames) / Decimal(FPS)) - plan.xfade_sec
             prev = nxt
         v_chain_out = prev
 
-    filter_parts.append(
-        f"[{v_chain_out}]vignette=angle=PI/5,noise=alls=3:allf=t+u,fps={FPS},setsar=1,format=yuv420p[vout]"
-    )
-
     total_str = fmt_dec(plan.total_duration_sec)
     fade_out_start = fmt_dec(max(Decimal("0"), plan.total_duration_sec - Decimal("0.35")))
+
+    # Top safe-zone progress bar track + smooth animated cyan fill
+    pbar_in = len(beat_clips)
+    cmd_inputs.extend([
+        "-f", "lavfi", "-i", f"color=c=black@0.0:s={SAFE_WIDTH}x6:r={FPS}:d={total_str}"
+    ])
+    filter_parts.append(
+        f"[{v_chain_out}]vignette=angle=PI/5,noise=alls=3:allf=t+u,"
+        f"drawbox=x={SAFE_LEFT}:y=238:w={SAFE_WIDTH}:h=6:color=#38445E@0.55:t=fill[vfx]"
+    )
+    filter_parts.append(
+        f"[{pbar_in}:v]format=rgba,geq=r=148:g=197:b=255:a='if(lte(X,{SAFE_WIDTH}*T/{total_str}),235,0)'[pbar]"
+    )
+    filter_parts.append(
+        f"[vfx][pbar]overlay=x={SAFE_LEFT}:y=238:shortest=1,fps={FPS},setsar=1,format=yuv420p[vout]"
+    )
+
     map_args = ["-map", "[vout]"]
     audio_codec_args: list[str] = []
 
     if not no_audio:
-        a_idx = len(beat_clips)
+        a_idx = pbar_in + 1
         if audio_file is not None and audio_file.exists():
             cmd_inputs.extend(["-stream_loop", "-1", "-i", str(audio_file)])
             filter_parts.append(
@@ -1482,7 +1902,6 @@ def stage_assemble_video(
                 f"loudnorm=I=-16:TP=-1.5:LRA=11[aout]"
             )
         else:
-            # Moody lo-fi ambient bed (normalized with loudnorm at -18 LUFS)
             cmd_inputs.extend(
                 [
                     "-f", "lavfi", "-i", f"anoisesrc=color=pink:amplitude=0.05:sample_rate=48000:duration={total_str}",
@@ -1532,7 +1951,6 @@ def now_aedt() -> datetime:
 
 
 def build_2h_slot_key(dt_aedt: datetime) -> str:
-    """Aligns 2h AEDT slot centered on odd-hour ticks (e.g. 11:11, 13:11) for delay tolerance."""
     shifted = dt_aedt - timedelta(hours=1)
     bucket_start_hour = ((shifted.hour // 2) * 2 + 1) % 24
     return f"{shifted.strftime('%Y-%m-%d')}-H{bucket_start_hour:02d}-AEDT"
@@ -1550,8 +1968,7 @@ def build_caption_and_comment(topic: TopicSpec) -> tuple[str, str]:
         comment_line = "Link in my bio for the templates and 90-minute launch systems."
 
     tags = " ".join(topic.hashtags[:MAX_IG_HASHTAGS])
-    caption = f"{topic.hook}\n\n{bullets}\n\n{cta_line}\n\n{tags}".strip()
-    return caption, comment_line
+    return f"{topic.hook}\n\n{bullets}\n\n{cta_line}\n\n{tags}".strip(), comment_line
 
 
 def compute_content_hash(topic: TopicSpec) -> str:
@@ -1601,7 +2018,6 @@ def check_and_record_cron_state(state_file: Path, slot_key: str, force: bool) ->
             state = {"slots": {}}
     else:
         state = {"slots": {}}
-
     if not force and state.get("slots", {}).get(slot_key, {}).get("status") == "completed":
         return {"skip": True, "state": state}
     return {"skip": False, "state": state}
@@ -1805,17 +2221,17 @@ def stage_publish_to_ig(output_dir: Path) -> None:
 # ---------------------------------------------------------------------------
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    p = argparse.ArgumentParser(description="Aesthetic How-To Reels Engine (Generate + Publish)")
-    p.add_argument("--mode", choices=["generate", "publish"], default="generate", help="Run generation or IG publishing")
-    p.add_argument("--output-dir", type=Path, default=STAGING_DIR, help="Staging output folder")
-    p.add_argument("--preset-index", type=int, default=None, help="Force curated preset index (0-3)")
-    p.add_argument("--no-llm", action="store_true", help="Use curated presets directly without calling llm_router")
+    p = argparse.ArgumentParser(description="Kinetic Aesthetic How-To Reels Engine (Generate + Publish)")
+    p.add_argument("--mode", choices=["generate", "publish"], default="generate")
+    p.add_argument("--output-dir", type=Path, default=STAGING_DIR)
+    p.add_argument("--preset-index", type=int, default=None)
+    p.add_argument("--no-llm", action="store_true")
     p.add_argument("--preferred-tier", choices=["gemini", "groq", "openrouter"], default="gemini")
-    p.add_argument("--cta-mode", choices=["follow_for_more", "link_in_bio"], default=None, help="Override rotated CTA mode")
-    p.add_argument("--audio", type=Path, default=None, help="Optional custom audio file (trimmed/looped + loudnorm)")
-    p.add_argument("--no-audio", action="store_true", help="Omit audio stream entirely")
-    p.add_argument("--force", action="store_true", help="Bypass 2-hour AEDT idempotent cron guard")
-    p.add_argument("--plan-only", action="store_true", help="Write manifest.json only without FFmpeg render")
+    p.add_argument("--cta-mode", choices=["follow_for_more", "link_in_bio"], default=None)
+    p.add_argument("--audio", type=Path, default=None)
+    p.add_argument("--no-audio", action="store_true")
+    p.add_argument("--force", action="store_true")
+    p.add_argument("--plan-only", action="store_true")
     return p.parse_args(argv)
 
 
@@ -1855,14 +2271,16 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"planned_only": True, "manifest": manifest}, indent=2))
         return 0
 
+    fonts = _discover_fonts()
     with tempfile.TemporaryDirectory(prefix="aesthetic_reel_", dir="/tmp") as tmp:
         work_dir = Path(tmp)
-        cards = stage_render_cards(plan, work_dir)
+        cards = stage_render_cards(plan, work_dir, fonts)
         stage_assemble_video(
             plan=plan,
             cards=cards,
             work_dir=work_dir,
             final_mp4=final_mp4,
+            fonts=fonts,
             audio_file=args.audio,
             no_audio=args.no_audio,
         )
