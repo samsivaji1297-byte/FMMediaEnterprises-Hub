@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-31T13:30:27+11:00",
+  "updated_at_aedt": "2026-12-31T21:42:59+11:00",
   "current_date_aedt": "2026-12-31",
   "safety_guards": {
     "openrouter_daily_limit": 20,
@@ -11,13 +11,13 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 9,
+      "calls": 10,
       "success": 9,
-      "errors": 0
+      "errors": 1
     },
     "groq": {
-      "calls": 2,
-      "success": 2,
+      "calls": 3,
+      "success": 3,
       "errors": 0
     },
     "openrouter": {
@@ -28,13 +28,13 @@
   },
   "lifetime_counts": {
     "gemini": {
-      "calls": 123,
+      "calls": 124,
       "success": 113,
-      "errors": 10
+      "errors": 11
     },
     "groq": {
-      "calls": 48,
-      "success": 48,
+      "calls": 49,
+      "success": 49,
       "errors": 0
     },
     "openrouter": {
@@ -1964,6 +1964,26 @@
       "status": "success",
       "latency_ms": 57446,
       "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T21:42:56+11:00",
+      "task_name": "aesthetic_howto_kallaway_reel",
+      "provider": "gemini",
+      "model": "gemini",
+      "status": "error",
+      "latency_ms": 14836,
+      "epistemic_tier": "VERIFIED_API",
+      "error": "Gemini tier exhausted: 404 NOT_FOUND. {'error': {'code': 404, 'message': 'This model models/gemini-2.5-flash is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improv"
+    },
+    {
+      "timestamp_aedt": "2026-12-31T21:42:59+11:00",
+      "task_name": "aesthetic_howto_kallaway_reel",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 2518,
+      "epistemic_tier": "AI_HYPOTHESIS",
+      "fallback_from": "gemini"
     }
   ]
 }
