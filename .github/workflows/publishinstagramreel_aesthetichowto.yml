@@ -19,7 +19,7 @@ on:
         type: string
   schedule:
     # Every 2 hours at :11 (staggered away from :23 carousel and :41 existing reel)
-    - cron: '11 */2 * * *'
+    - cron: '11 */1 * * *'
 
 permissions:
   contents: write
