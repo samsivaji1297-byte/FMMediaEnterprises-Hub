@@ -1,0 +1,67 @@
+{
+  "hook": "Here's how you create digital products in under 90 minutes",
+  "beats": [
+    {
+      "beat_id": "01_hook",
+      "card_type": "hook",
+      "headline": "Here's how you create digital products in under 90 minutes",
+      "motion": "zoom_in",
+      "duration_sec": "2.50",
+      "start_sec": "0.00",
+      "end_sec": "2.50"
+    },
+    {
+      "beat_id": "02_three_step",
+      "card_type": "three_step",
+      "headline": "Three timed blocks, one finished asset",
+      "motion": "pan_up",
+      "duration_sec": "3.90",
+      "start_sec": "2.20",
+      "end_sec": "6.10"
+    },
+    {
+      "beat_id": "03_before_after",
+      "card_type": "before_after",
+      "headline": "Mini-tools outsell 100-page courses",
+      "motion": "pan_drift",
+      "duration_sec": "3.70",
+      "start_sec": "5.80",
+      "end_sec": "9.50"
+    },
+    {
+      "beat_id": "04_flow_boxes",
+      "card_type": "flow_boxes",
+      "headline": "Build once, distribute daily",
+      "motion": "zoom_in",
+      "duration_sec": "3.60",
+      "start_sec": "9.20",
+      "end_sec": "12.80"
+    },
+    {
+      "beat_id": "05_cta",
+      "card_type": "cta",
+      "headline": "Grab the full system at the link in bio",
+      "motion": "zoom_out",
+      "duration_sec": "2.60",
+      "start_sec": "12.50",
+      "end_sec": "15.10"
+    }
+  ],
+  "caption": "Here's how you create digital products in under 90 minutes\n\n• Three timed blocks, one finished asset\n• Mini-tools outsell 100-page courses\n• Build once, distribute daily\n\nSave this breakdown & grab the templates at the link in my bio.\n\n#DigitalProducts #90MinuteSprint #CreatorEconomy #Gumroad #AIWorkflows",
+  "comment_msg": "Link in my bio for the templates and 90-minute launch systems.",
+  "cta_mode": "link_in_bio",
+  "cta_keyword": "BIO",
+  "content_hash": "066b046f1e423f06017bdc293911997b2c7799394dcd58e5c7f0d93181614b6f",
+  "aedt_timestamp": "2026-12-31T12:20:21+11:00",
+  "slot_key": "2026-12-31-H11-AEDT",
+  "topic_slug": "digital-products-under-90-minutes",
+  "duration_sec": "15.10",
+  "resolution": "1080x1920",
+  "fps": 30,
+  "audio_mode": "ambient_loudnorm",
+  "llm_meta": {
+    "source": "curated_fallback",
+    "error": "Unterminated string starting at: line 5 column 3 (char 164)"
+  },
+  "output_video": "final_reel.mp4"
+}
