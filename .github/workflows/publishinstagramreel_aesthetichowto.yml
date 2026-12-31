@@ -1,0 +1,91 @@
+name: Aesthetic How-To Reel Engine
+
+concurrency:
+  group: aesthetic-howto-reel-engine
+  cancel-in-progress: false
+
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Bypass 2-hour AEDT idempotent cron guard"
+        required: false
+        default: true
+        type: boolean
+      preset_index:
+        description: "Optional curated preset seed (0-3, leave blank for auto rotation)"
+        required: false
+        default: ""
+        type: string
+  schedule:
+    # Every 2 hours at :11 (staggered away from :23 carousel and :41 existing reel)
+    - cron: '11 */2 * * *'
+
+permissions:
+  contents: write
+
+jobs:
+  run-aesthetic-howto-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install System Dependencies (FFmpeg + DejaVu/Liberation Fonts)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fonts-liberation
+
+      - name: Install Lightweight LLM Router Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install google-genai groq
+
+      - name: Generate Aesthetic How-To Reel
+        id: generate
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ inputs.force }}" = "true" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --force"
+          fi
+          if [ -n "${{ inputs.preset_index }}" ]; then
+            EXTRA_ARGS="$EXTRA_ARGS --preset-index ${{ inputs.preset_index }}"
+          fi
+          python scripts/media/aesthetic_howto/reel_engine.py --mode generate $EXTRA_ARGS
+
+      - name: Commit Overwritten Reel & Manifest for GitHub Raw CDN
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            DistributionPlatforms/Instagram/ReelsAestheticHowTo/final_reel.mp4 \
+            DistributionPlatforms/Instagram/ReelsAestheticHowTo/manifest.json \
+            DistributionPlatforms/Instagram/ReelsAestheticHowTo/cron_state.json \
+            DistributionPlatforms/Instagram/ReelsAestheticHowTo/topic_history.json \
+            data/ledgers/llm_telemetry.json || true
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: update aesthetic how-to reel [skip ci]"
+            git pull --rebase --autostash origin main
+            git push origin HEAD:main
+          else
+            echo "No changes to commit (skipped or unchanged)"
+          fi
+
+      - name: Publish Aesthetic How-To Reel to Instagram
+        if: hashFiles('DistributionPlatforms/Instagram/ReelsAestheticHowTo/final_reel.mp4') != ''
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+        run: |
+          python scripts/media/aesthetic_howto/reel_engine.py --mode publish
