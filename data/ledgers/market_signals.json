@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2026-12-31T03:53:04+11:00",
+  "updated_at_aedt": "2027-01-01T04:00:46+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -442,7 +442,7 @@
     "feeling-stuck-in-career-low-agency": {
       "slug": "feeling-stuck-in-career-low-agency",
       "topic": "feeling stuck in career low agency",
-      "last_verified_aedt": "2026-12-26T03:19:59+11:00",
+      "last_verified_aedt": "2027-01-01T04:00:37+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -455,51 +455,51 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Feeling stuck in a low‑agency role",
-          "Overwhelmed by career choices and information overload",
-          "Fear of losing agency due to short‑term constraints"
+          "Feeling stuck and powerless in career progression",
+          "Overwhelmed by new roles and lack of direction",
+          "Low agency mindset limiting personal growth"
         ],
         "exact_buyer_language": [
-          "feeling stuck",
+          "feeling stuck in your career",
           "overwhelmed",
-          "lost"
+          "low agency mindset"
         ],
         "competitor_flaws_and_gaps": [
-          "Templates lack personalized career guidance",
-          "No real‑time coaching or feedback"
+          "Generic counseling without actionable steps",
+          "No tech-enabled personalized roadmap"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
           "suggested_anchor_aud": 99.0,
-          "rationale": "Typical digital career coaching tools in the market range from $50–$150 AUD; $99 is a psychologically strong anchor that signals value while remaining affordable."
+          "rationale": "Affordable entry point for career coaching, aligns with market entry-level packages"
         },
         "suggested_angles": [
-          "Interactive career agency assessment + action plan",
-          "AI‑powered career path recommendation engine"
+          "Interactive Career Agency Blueprint App",
+          "AI-Powered Low-Agency Mindset Reset Program"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AYxxw3Pn3NcCay6XdAGhDMFa41bpQ0Z3dMzbaBBNgKplZBxCLeabL50jrEUu_LB0L4pEpaMr5gZKnvOAZ7lQuABN45cMTfAI5d22qFn5ve4EaOVAdiPfcQUl7Wzxel5aE0XPPudkczWUsOUuEnKeXgjXPOl8nO4lVAFZMVABJcXVU8G5eFBMERgO1iGyvrJ6MQNUg0_B_jgT5SmxDQI",
-          "/go/v1/AYxxw3Pn3NcCay6XdAGhDMFa41bpQ0Z3dMzbaBBNgbR2DUkmhZyxFr0H-1BdEcShkzptYxYHFm3Ay4Egaz54xPp-CSSBiEop7SzHVm4_cdIpp1qmnaK_9MSIuYMPYKyKsmJk2KflpD2ias564d7uifpaZGoVjRUlqSblVteWwuO49WX7M2MfkMx1dWRvFWiqn8HCzDe0yUibOvltcKUZ4WOgXf2BPixlM_EfJtl3kS1nomCPkq602Rz8zwN3ZhvYdOBDqD1J0jqfg7p-AIvbuSbBAxuzAeYXuo3xnoK0Cw",
-          "/go/v1/AYxxw3Pn3NcCay6XdAGhDMFa41bpQ0Z3dMzbaBBNg-KxL3YYodJNRWFCXMEC0KJD0GVK_PV8xRC7uvRvPJ2XXX4RsgEwiSHNouPN9TdQ9J42ePyMQEdDsXfnHtz_I6qT0OmufuCkaLANZV-brUvi5FXKUIfbmc-rzLbirrvy3oY1FzRrASDisuD_r1mH_RNxqXRUJb-xvoFIGkbESLQKF7pQ-Cue-lJhNE3mh3GCHG98QKYGKW7wmTlGIgfPtaT84hKYAQ"
+          "https://www.indeed.com/career-advice/career-development/career-stuck",
+          "https://nickwignall.com/low-agency-mindset/",
+          "https://www.indeed.com/career-advice/career-development/career-stagnation"
         ],
         "reddit": [
-          "https://www.reddit.com/r/DecidingToBeBetter/comments/163azxm/feeling_lost_and_overwhelmed_regarding_career/",
           "https://www.reddit.com/r/Career/comments/15oifgj/been_at_job_3_months_and_feeling_so_overwhelmed/",
-          "https://www.reddit.com/r/careerguidance/comments/bag06e/feeling_overwhelmed_at_work_and_actually_broke/"
+          "https://www.reddit.com/r/careerguidance/comments/bag06e/feeling_overwhelmed_at_work_and_actually_broke/",
+          "https://www.reddit.com/r/careeradvice/comments/17q02an/feeling_lost_and_overwhelmed_how_do_i_choose_a/"
         ],
         "marketplace": [
-          "/go/v1/AWV89kK_PSJGay6XdAFBJ0AKZfx4OHjKPvBi6_9ggAOZQEFBo3gTgVgMXfi19CwlFNj8udBBHlF9Wxu5rBKfV_mVyIn0XoQ1DnpnY0hY1vgnJBdPXSNhG5tx7JccOziRPN7cWIZzFmCNBFU9wP9Jv5NrxqVdCKwpJJKAK_c873THgACG_6rgG_tJdz2W61L4CDDPnPJ_-0rGarrgDg",
-          "/go/v1/AWV89kK_PSJGay6XdAFBJ0AKZfx4OHjKPvBi6_9gghmXin6qEBadKfSBW6LYQUNz_6T-VxOK__THhzGQtFJHuJRPtnwR5psauem5pewmhpoaYDLPDVPBtHqmO-9NVktH5NyG6UUkWdAb5w2gRrvU-w0gpUS6W9KcWTeET6H_h1gfGqq4J1otcih5u-o5fC4KSyoB",
-          "/go/v1/AWV89kK_PSJGay6XdAFBJ0AKZfx4OHjKPvBi6_9ghXNRUjii0z0TlKaFZjInTwG_GiTXQJr5s0XrXXuZdF3hq_nMAqrwOfJ_diXIPMwwyH6TGuzJsNwHBcDnahIs07DmU2HVIV5pUqz5pJCHf7WLm57t0cMtkSU4mYhfbdd64qLsN4RlCibGkaz3oi4khbX7rz7ZrwsXo_nRAgjBdhxYDw"
+          "https://uk.linkedin.com/in/gemmarogerstherapy",
+          "https://www.reachlink.com/advice/imposter-syndrome/learned-helplessness/",
+          "https://www.reddit.com/r/usajobs/comments/x8d149/i_hate_my_federal_job_and_i_feel_stuck/"
         ]
       },
       "first_seen_aedt": "2026-12-16T15:11:38+11:00",
-      "observation_count": 5,
+      "observation_count": 6,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -531,13 +531,19 @@
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2027-01-01T04:00:37+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
         }
       ]
     },
     "overthinking-project-launch-perfectionism": {
       "slug": "overthinking-project-launch-perfectionism",
       "topic": "overthinking project launch perfectionism",
-      "last_verified_aedt": "2026-12-17T06:20:57+11:00",
+      "last_verified_aedt": "2027-01-01T04:00:46+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -550,55 +556,61 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Overthinking stalls action",
-          "Perfectionism turns into procrastination",
-          "Fear of judgment freezes progress"
+          "Fear of failure drives endless revisions",
+          "Perfectionism stalls progress and causes burnout",
+          "Uncertainty about when a project is 'good enough' leads to paralysis"
         ],
         "exact_buyer_language": [
-          "stop thinking about launching an entire tea company",
-          "Waiting for the “perfect” moment",
-          "Overthinking and perfectionism are slowing me down"
+          "overthinking and feeling stressed",
+          "I get overwhelmed with wanting to do things perfectly",
+          "Perfectionism is another word for procrastination"
         ],
         "competitor_flaws_and_gaps": [
-          "Lack of actionable steps to break perfectionism",
-          "No iterative launch framework to reduce paralysis"
+          "Existing guides focus on theory but lack step‑by‑step execution tools",
+          "Many products assume a full project management stack, overcomplicating simple launches"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical digital course price that signals value while remaining accessible for self‑help and productivity tools."
+          "suggested_anchor_aud": 30.0,
+          "rationale": "Typical digital launch guides range $25‑$35 AUD; $30 anchors value while remaining affordable for solo creators"
         },
         "suggested_angles": [
-          "Rapid Launch Playbook: 30‑day micro‑launch framework to beat perfectionism",
-          "Perfectionism Breakthrough Course: 5 modules to stop overthinking and start launching"
+          "Rapid Launch Checklist App – a mobile tool that auto‑generates a minimal viable launch plan and tracks progress in real time",
+          "Perfectionism Breaker Coaching Program – a 4‑week online course with daily micro‑tasks and accountability to eliminate over‑analysis"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "/go/v1/AVpZBZvzeFx_ayLkYAHzIvMLst4W8jc7ZWZZSHXXgQ3Ca-8_pFTQvlCexg_ZIFgQE4tRuoVrEsAxlzEqyseVk-aNbFgkBj1nQXXXueSDOnDdzjHPVYj5NDEPQhycD-m1BDcKPNTpAknGHy13gKsNtHeFjgVx_UuVnf-e1gSK5S5uf-XPywnyE5aZXs0n3dyr0LoJ65ZkMb9I9RZiUuC09m6RnRXgNMvc9Qi39ZpP4vb4MFKf_nfSOws",
-          "/go/v1/AVpZBZvzeFx_ayLkYAHzIvMLst4W8jc7ZWZZSHXXgjaH-2VbxOjVq2JiTguktfQj2vTNbgcvy7OyZ0NXk7B586k-zBt7NNqoZa3c-_6g8Ud37oWLQqSIJUAPhMkI17wR4ZN9jp4ewfswdiRFKooRM0-7vo7-RjsLf21dAyFXluY8_n2YJQiPDQ0P204vRvVkL_Suv54x-YdCh00oywFQjNq-zhFXYTnKCsDUELN5EN0MXod3G7rnHyv1SA6bXUITaBZk3bgN",
-          "/go/v1/AVpZBZvzeFx_ayLkYAHzIvMLst4W8jc7ZWZZSHXXhMpyuPy8mQiE7DiNE1iQeqOdYkCQP7YvPHJNuNzthJkXA2LRD8sgf76n525_MdDg1oLITEGGCWgQ3tb5HMdjpRxHkrHOgh8t4Wirjm5sbhxggrtwR7teLphUILmkfuuCE9B0MV0pfeddKlKop-hm8EPtKGCL2dWsRRnnMM7BVmKocRE3v_FIytweLxj_-RjkVtKPgMqkIod9akanGbpar94yg-oN"
+          "https://www.linkedin.com/pulse/done-better-than-perfect-how-launch-without-overthinking-8iy4e",
+          "https://www.medium.com/@msbytedev/how-to-launch-more-projects-with-less-overthinking-446b7cc0ecbd",
+          "https://smartup.network/why-perfectionism-can-kill-your-idea/"
         ],
         "reddit": [
-          "/go/v1/AevRz0_20pnhayLkYAFxVTU5WdhIlle-jgjN4066jbkjKWkEwUQyWw2y5n0EMqdIqzwrjNykOKLj1J0Lqavn0zmey682gcDQHZ-T2Uvip4iG2vt4P0_HxYSZiJb5_t6yuj9qZKPtmOYkV9t39dXCNtSWLStN0x3FkYgwMttEpobj_0l3c7kC9T1l9UG0VQYLsIqW4YmWTiI6Azo982dhCIlL_-q0B-vbK-ANI_mGvKusYWljyFurQhW-u9xb74iwC4ZuhlmwSl-r6pFyvjCPJbk115QzAA",
-          "/go/v1/AevRz0_20pnhayLkYAFxVTU5WdhIlle-jgjN4066kFNVHYlWmTsayjw5CeXy72aohywa0Il1vah6XL0Wba08UkdaZH8CUSbDaIq0p6GyvSb15zCM5d9QkYx4LU6UzHO3quvm7UVo8wIXzsxwJ2z0OIHqDWU65Qo4vCvpDOv9uUCm9P2v8RooGx_ZHzqui6Po5nQ7WTpisqFqp9Qaej8CdqLigNX3JPzX6LuPV2_ThyC6zLCKCzno5Zyz4betg0N-Q_Zbx9sD",
-          "/go/v1/AevRz0_20pnhayLkYAFxVTU5WdhIlle-jgjN4066gB2xL03UzeK7f58FsDCN3KmR6bLTFvDnvc0pm7Q1YFGWlW2TDpPROrHD2m5NgTH4y9kSERb-iHmXw6zKVZv4GiR8UpZDBIUb0S3g1ufJScttszF3CLBp22sPFun7n4qqDH-bXk5rUaw0h_4OLbXhQrhO6B07cLbiUOBnCuyuAnKey7Tx4MAI7AUEKqqxdEGeDV2NKWpBc84dfDUIi1QOKAuA6955ikr9j9QdL_Y2LzEmfZU3BA"
+          "https://www.reddit.com/r/writing/comments/14lkxe3/how_to_stop_getting_overwhelmed_by_the_idea_of/",
+          "https://www.reddit.com/r/Meditation/comments/yobm2u/how_do_you_stop_overthinking_and_feeling/",
+          "https://www.reddit.com/r/Entrepreneur/comments/1br0wl9/whats_the_best_business_advice_youve_ever_received/"
         ],
         "marketplace": [
-          "/go/v1/AWw1EKedx_ZaayLkYAFTyA_gU1fSy7iExuMLrjjGgQu49IUGjUsCGKhdc9KS7hgzZ8KXcWb5tRi7iKsxz3biPQcK7FYGHWU3IQzyl_Nk0-Q-tB9Hc-l8EsQTaWgsSswdc5aaKmxDHsxszxyALDhXULkUVHHmReopk_tQoQysVbHJW5s7B3kO3fu5QaOZ8gJJbGXVPe5fJEKpmaUJbQI",
-          "/go/v1/AWw1EKedx_ZaayLkYAFTyA_gU1fSy7iExuMLrjjGhEeH0DJbo6yhZoeq4nYO2sC0CKX-RGqipU27gPElfBWHU6NsYTys7ZXLnDy1PCJJQqcbrOCSHwNVdb10cbO8N4_gGnEdCLmYO2VxjsbJU_8qloMX_GQFdBKlw5N0y130AqSjg51dIjuLbl6u1qSsrua4eg-OI4wqBQ",
-          "/go/v1/AWw1EKedx_ZaayLkYAFTyA_gU1fSy7iExuMLrjjGhtzpuAdJNHEgmRRpsm1qioGEPT11zlg1JbtSavNghtGxAkj1HWtTfjwk5Ld3fwETPZLf7-jrBGxtdoECN8XMDdJeHte_7JJ3o7QppkTlUHlYhKSwIt_Y-Zl_XQJ6gQPuO1REB4TWzmSWPf-R8_zR06XtKZh7BGiRCw"
+          "https://projectstarterguides.gumroad.com/l/chebut",
+          "https://www.amazon.com/DONE-BETTER-THAN-PERFECT-Perfectionism/dp/B0HRP2S6T6",
+          "https://www.instagram.com/reel/DgMex_ehPOx/"
         ]
       },
       "first_seen_aedt": "2026-12-17T06:20:57+11:00",
-      "observation_count": 1,
+      "observation_count": 2,
       "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-17T06:20:57+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2027-01-01T04:00:46+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5

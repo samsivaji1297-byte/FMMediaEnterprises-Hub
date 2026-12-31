@@ -2,8 +2,8 @@
   "schema_version": "1.0",
   "timezone": "AEDT (UTC+11)",
   "epistemic_tier": "VERIFIED_API",
-  "updated_at_aedt": "2026-12-31T21:42:59+11:00",
-  "current_date_aedt": "2026-12-31",
+  "updated_at_aedt": "2027-01-01T04:00:45+11:00",
+  "current_date_aedt": "2027-01-01",
   "safety_guards": {
     "openrouter_daily_limit": 20,
     "openrouter_hard_ceiling": 50,
@@ -11,13 +11,13 @@
   },
   "daily_counts": {
     "gemini": {
-      "calls": 10,
-      "success": 9,
-      "errors": 1
+      "calls": 0,
+      "success": 0,
+      "errors": 0
     },
     "groq": {
-      "calls": 3,
-      "success": 3,
+      "calls": 2,
+      "success": 2,
       "errors": 0
     },
     "openrouter": {
@@ -33,8 +33,8 @@
       "errors": 11
     },
     "groq": {
-      "calls": 49,
-      "success": 49,
+      "calls": 51,
+      "success": 51,
       "errors": 0
     },
     "openrouter": {
@@ -395,6 +395,26 @@
         "groq": {
           "calls": 2,
           "success": 2,
+          "errors": 0
+        },
+        "openrouter": {
+          "calls": 0,
+          "success": 0,
+          "errors": 0
+        }
+      }
+    },
+    {
+      "date_aedt": "2026-12-31",
+      "counts": {
+        "gemini": {
+          "calls": 10,
+          "success": 9,
+          "errors": 1
+        },
+        "groq": {
+          "calls": 3,
+          "success": 3,
           "errors": 0
         },
         "openrouter": {
@@ -1984,6 +2004,24 @@
       "latency_ms": 2518,
       "epistemic_tier": "AI_HYPOTHESIS",
       "fallback_from": "gemini"
+    },
+    {
+      "timestamp_aedt": "2027-01-01T04:00:37+11:00",
+      "task_name": "research_live_query_extract",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 1135,
+      "epistemic_tier": "AI_HYPOTHESIS"
+    },
+    {
+      "timestamp_aedt": "2027-01-01T04:00:45+11:00",
+      "task_name": "research_live_query_extract",
+      "provider": "groq",
+      "model": "openai/gpt-oss-20b",
+      "status": "success",
+      "latency_ms": 918,
+      "epistemic_tier": "AI_HYPOTHESIS"
     }
   ]
 }
