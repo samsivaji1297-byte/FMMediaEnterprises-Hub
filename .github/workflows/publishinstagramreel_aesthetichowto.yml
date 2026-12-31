@@ -46,7 +46,7 @@ jobs:
       - name: Install Lightweight LLM Router Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install google-genai groq
+          pip install google-genai groq edge-tts
 
       - name: Generate Aesthetic How-To Reel
         id: generate
