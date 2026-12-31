@@ -18,6 +18,12 @@
       "aedt_timestamp": "2026-12-31T21:42:41+11:00",
       "slug": "faceless-90min-digital",
       "content_hash": "aa4b41516971d8069d54a63f87fee335bfd5d7fc262ed86e6773bf77341a9a91"
+    },
+    "2027-01-01-H05-AEDT": {
+      "status": "completed",
+      "aedt_timestamp": "2027-01-01T05:40:20+11:00",
+      "slug": "scale-faceless-brand-fast",
+      "content_hash": "ccbc012ed5d6c581f668c12536e2dc0f2e8fbcb37ed255011bcd20fed3cd61ce"
     }
   }
 }
