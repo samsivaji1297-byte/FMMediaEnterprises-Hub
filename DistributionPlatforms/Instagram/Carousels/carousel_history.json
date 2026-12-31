@@ -140,7 +140,15 @@
     "family": "M",
     "variant": "Binge, ship, repeat: No risk.",
     "hook": "Binge, ship, repeat: No risk.",
-    "style": "editorial_chart",
-    "timestamp": "2026-12-30T23:04:22.019803+11:00"
+    "timestamp": "2026-12-30T23:04:22.019803+11:00",
+    "style": "editorial_chart"
+  },
+  {
+    "topic_id": "owned-asset-vs-overtime",
+    "family": "M",
+    "variant": "Grinding 60 hours? One digital asset flips",
+    "hook": "Grinding 60 hours? One digital asset flips",
+    "style": "faceless_editorial",
+    "timestamp": "2026-12-31T12:14:08.430717+11:00"
   }
 ]

@@ -1,20 +1,20 @@
 {
-  "topic_id": "consumption-dopamine-loop",
+  "topic_id": "owned-asset-vs-overtime",
   "lane": "mindset",
   "family": "M",
-  "family_name": "Audit Callout",
-  "hook_variant": "Binge, ship, repeat: No risk.",
-  "visual_variant": "editorial_chart",
-  "pillar": "SELF-RESPECT",
-  "archetype": "Audit Callout",
-  "generated_at": "2026-12-30T23:04:22.019803+11:00",
+  "family_name": "Asymmetric Contrast",
+  "hook_variant": "Grinding 60 hours? One digital asset flips",
+  "visual_variant": "faceless_editorial",
+  "pillar": "WEALTH & OWNERSHIP",
+  "archetype": "Asymmetric Contrast",
+  "generated_at": "2026-12-31T12:14:08.430717+11:00",
   "telemetry_snapshot": {
-    "date_aedt": "2026-12-30",
-    "clock_aedt": "23:04 AEDT",
+    "date_aedt": "2026-12-31",
+    "clock_aedt": "12:14 AEDT",
     "hook_bank_topics": 60,
     "faceless_topics": 42,
-    "logged_decks_total": 17,
-    "logged_decks_7d": 2,
+    "logged_decks_total": 18,
+    "logged_decks_7d": 3,
     "queue_rows": 0,
     "saves_per_1k": 0,
     "profile_per_1k": 0,
@@ -25,63 +25,63 @@
     {
       "slideNumber": 1,
       "pinnedSearch": "HOW TO: how to run a one-person business with AI",
-      "mainText": "Binge, ship, repeat: No risk.",
-      "tensionWord": "Binge",
-      "leadIn": "Zero risk",
-      "boldCore": "pure progress",
-      "serifPunch": "stop scrolling",
+      "mainText": "Grinding 60 hours? One digital asset flips",
+      "tensionWord": "stagnation",
+      "leadIn": "Time wasted",
+      "boldCore": "digital asset",
+      "serifPunch": "*effortless* *returns*",
       "subText": "No camera. Just a system"
     },
     {
       "slideNumber": 2,
       "kicker": "01 // THE FORK",
-      "mainText": "Want real progress, but stuck in endless consumption.",
-      "subText": "Binge listening"
+      "mainText": "Want 60-hour grind but lack passive flow",
+      "subText": "Working nonstop without automation"
     },
     {
       "slideNumber": 3,
       "kicker": "02 // SYSTEM BEAT 01",
-      "mainText": "06:00 // 90m OUTLIER SCAN",
-      "subText": "Scan your day to find time thieves.",
-      "receiptHeader": "SYSTEM LOG • 2026-12-30",
+      "mainText": "06:00 // OUTLIER SCAN",
+      "subText": "Identify outliers in data before tasks",
+      "receiptHeader": "SYSTEM LOG • 2026-12-31",
       "receiptRows": [
         {
-          "Hook slots": "60"
+          "Logged decks total": 18
         },
         {
-          "Decks total": "17"
+          "Logged decks last 7d": 3
         },
         {
-          "Decks last 7d": "2"
+          "Queue rows ready": 0
         }
       ]
     },
     {
       "slideNumber": 4,
       "kicker": "03 // SYSTEM BEAT 02",
-      "mainText": "09:30 // ACT: Ship 90min chunk",
-      "subText": "Drop content, ship, no buffer.",
+      "mainText": "10:00 // CHECK IN",
+      "subText": "Validate asset performance before scaling",
       "checkpoints": [
-        "Set a timer",
-        "Write one paragraph",
-        "Upload instantly"
+        "Review asset metrics",
+        "Confirm revenue flow",
+        "Adjust pricing tier"
       ]
     },
     {
       "slideNumber": 5,
       "kicker": "04 // DATED TELEMETRY",
-      "mainText": "Testing starts at zero, results in 7 days",
-      "subText": "All counts at 0; start testing today, evaluate in 7 days.",
-      "receiptHeader": "FM LEDGER • 2026-12-30",
+      "mainText": "Verdict: Testing Begins at Zero",
+      "subText": "Initial counts show baseline; progress measured after 7 days",
+      "receiptHeader": "FM LEDGER • 2026-12-31",
       "receiptRows": [
         {
-          "Date": "2026-12-30"
+          "Saves per 1k": 0
         },
         {
-          "Hook slots": "60"
+          "Profile visits per 1k": 0
         },
         {
-          "Decks last 7d": "2"
+          "Verdict score": 0
         }
       ]
     },
@@ -93,11 +93,11 @@
       "ctaLabel": "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"
     }
   ],
-  "caption": "How to run a one-person business with ai — here is the exact 6-step breakdown.\nStop bingeing content and start shipping. The 2026‑12‑30 telemetry shows all counts at zero, so testing begins today and will be judged in 7 days.\nDo you want to keep bingeing for progress, or commit to the 90‑minute shipping rule? New system breakdown tested daily and judged in public. Built to ship without noise — start at Compression System (IG bio #5 / Threads #1).\n\n#AISystems #Execution #AssetOwnership #90MinuteRule #CreatorSystems",
-  "first_comment": "Check out the Compression System (IG bio #5 / Threads #1). Do you want to keep bingeing for progress, or commit to the 90‑minute shipping rule?",
+  "caption": "How to run a one-person business with ai — here is the exact 6-step breakdown.\nOne digital asset can replace 60-hour workweeks. On 2026-12-31, our system logged zero saves and visits—proof that starting at zero is fine.\nWill you keep grinding or automate? Pick a or b.\nNew system breakdown tested daily and judged in public. Want the quiet system behind this? Compression System is at IG bio #5 / Threads #1.\n\n#DigitalAssets #SoloOperator #FacelessMarketing #ContentSystems #DeepWork",
+  "first_comment": "Compression System is at IG bio #5 / Threads #1. Will you keep grinding or automate? Pick a or b.",
   "validation": {
     "passed": true,
-    "attempts": 1,
+    "attempts": 2,
     "errors": []
   },
   "render_qa": [
