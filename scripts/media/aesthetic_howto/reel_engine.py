@@ -466,16 +466,32 @@ def resolve_topic_and_cta(
             from scripts.core.llm_router import parse_json_response, route_llm_call
             sys_p = (
                 "You are a Kallaway-style faceless Instagram Reels creative director.\n"
-                "Generate a narrated visual-UI explainer Reel in STRICT JSON.\n"
-                "Each beat needs a natural 1-sentence spoken 'voiceover' (10-16 words) explaining the screen action.\n"
-                "Beats: 1='ui_prompt' (3 prompt_lines <=30 chars, btn_label, response_title, 3 response_lines <=32 chars), "
-                "2='ui_build' (window_title, 3 blocks [tag, text<=28 chars], btn_idle, btn_done), "
-                "3='ui_publish' (window_title, product_name<=24 chars, price, file_name<=28 chars, btn_idle, btn_done).\n"
-                "chrome_title: 2-4 words across max 2 lines with '\\n'. Allowed icons (pick 2): claude, gumroad, faceless, timer90, product, ai."
+                "Return STRICT valid JSON only (no markdown). Focus: faceless content, digital products, "
+                "90-minute builds, and Claude + Gumroad from zero.\n"
+                "Each beat needs a 10-15 word spoken 'voiceover'.\n"
+                "chrome_title: 2-4 words split across max 2 lines using \\n. Icons (pick 2): claude, gumroad, faceless, timer90, product, ai."
             )
-            usr_p = json.dumps({"seed": {k: seed[k] for k in ("hook", "eyebrow", "chrome_title", "italic_sub", "icons")},
-                                "avoid_hooks": recent_hooks[-8:], "schema_example": seed})
-            resp = route_llm_call("aesthetic_howto_kallaway_reel", sys_p, usr_p, preferred_tier=preferred_tier, json_mode=True, temperature=0.35, max_tokens=1700)
+            usr_p = json.dumps({
+                "seed_hook": seed["hook"],
+                "avoid_hooks": recent_hooks[-6:],
+                "required_keys": {
+                    "slug": "kebab-slug", "hook": "str", "eyebrow": "3-5 words", "chrome_title": "Line1\\nLine2",
+                    "italic_sub": "2-4 words", "icons": ["claude", "gumroad"], "hook_voiceover": "12-15 words",
+                    "hashtags": ["#Tag1", "#Tag2", "#Tag3", "#Tag4", "#Tag5"],
+                    "beats": [
+                        {"card_type": "ui_prompt", "kicker": "STEP 01", "headline": "<=36 chars", "voiceover": "12-15 words",
+                         "payload": {"window_title": "claude.ai", "prompt_lines": ["line1<=28c", "line2<=28c", "line3<=28c"],
+                                     "btn_label": "Run Prompt", "response_title": "Output Ready", "response_lines": ["01. x", "02. y", "03. z"]}},
+                        {"card_type": "ui_build", "kicker": "STEP 02", "headline": "<=36 chars", "voiceover": "12-15 words",
+                         "payload": {"window_title": "Builder.pdf", "blocks": [["01", "x<=26c"], ["02", "y<=26c"], ["03", "z<=26c"]],
+                                     "btn_idle": "Export PDF", "btn_done": "EXPORTED"}},
+                        {"card_type": "ui_publish", "kicker": "STEP 03", "headline": "<=36 chars", "voiceover": "12-15 words",
+                         "payload": {"window_title": "gumroad.com", "product_name": "<=24c", "price": "$19",
+                                     "file_name": "Kit.pdf attached", "btn_idle": "Publish", "btn_done": "LIVE"}},
+                    ],
+                },
+            })
+            resp = route_llm_call("aesthetic_howto_kallaway_reel", sys_p, usr_p, preferred_tier=preferred_tier, json_mode=True, temperature=0.35, max_tokens=2800)
             parsed = parse_json_response(resp["text"])
             if isinstance(parsed, dict) and parsed.get("beats"):
                 return _build_topic_from_dict(parsed, cta_mode), {
@@ -489,7 +505,7 @@ def resolve_topic_and_cta(
 
 
 # ---------------------------------------------------------------------------
-# Pure-Stdlib PNG Rasterizer (Backdrop, Grid, Icons, Cursor, Shimmer)
+# Pure-Stdlib PNG Rasterizer
 # ---------------------------------------------------------------------------
 
 class PurePngCanvas:
@@ -615,11 +631,11 @@ class PurePngCanvas:
 
         def _in_poly(px: float, py: float) -> bool:
             ins, j = False, len(poly) - 1
-            for i, (xi, yi) in enumerate(poly):
+            for xi, yi in poly:
                 xj, yj = poly[j]
                 if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) + 1e-9) + xi):
                     ins = not ins
-                j = i
+                j = poly.index((xi, yi))
             return ins
 
         def _edge_d(px: float, py: float) -> float:
@@ -669,7 +685,6 @@ class PurePngCanvas:
             self.fill_rect(x, 0, 1, self.height, PAL["grid_line"])
         for y in range(0, self.height, 72):
             self.fill_rect(0, y, self.width, 1, PAL["grid_line"])
-        # Subtle vignette framing
         for y in range(0, 220):
             self.fill_rect_alpha(0, y, self.width, 1, (4, 6, 10), 0.55 * (1.0 - y / 220.0))
         for y in range(1500, self.height):
@@ -728,7 +743,7 @@ class PurePngCanvas:
 
 
 # ---------------------------------------------------------------------------
-# Voice Synthesis (Edge-TTS) & Synced Caption Builder
+# Voice Synthesis & Synced Caption Builder
 # ---------------------------------------------------------------------------
 
 def fmt_dec(val: Decimal, places: str = "0.001") -> str:
@@ -773,7 +788,6 @@ def synthesize_scene_voice(beat: BeatSpec, idx: int, work_dir: Path, enable_voic
         words = asyncio.run(_tts_async(beat.voiceover.strip(), mp3))
         raw_dur = _probe_duration(mp3)
         scene_dur = max(beat.min_duration_sec, raw_dur + Decimal("0.35"))
-        # Snap scene_dur cleanly to exact 30fps frame boundary
         frames = dec_frames(scene_dur)
         scene_dur = (Decimal(frames) / Decimal(FPS)).quantize(Decimal("0.001"), rounding=ROUND_HALF_UP)
 
@@ -847,7 +861,7 @@ def _bake_sprite(raw_png: Path, baked_png: Path, layers: list[TextLayer], work_d
         flts.append(f"drawtext={_font_opt(fonts, ly.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:fontsize={ly.fontsize}:fontcolor={ly.color_hex}:x={xe}:y={ly.y}")
     sc = work_dir / f"bk_{tag}.ff"
     sc.write_text(",".join(flts), encoding="utf-8")
-    _run_ffmpeg(["-i", str(raw_png), "-filter_script:v", str(sc), "-pix_fmt", "rgba", str(baked_png)])
+    _run_ffmpeg(["-i", str(raw_png), "-filter_script:v", str(sc), "-frames:v", "1", "-pix_fmt", "rgba", str(baked_png)])
     return baked_png
 
 
@@ -964,7 +978,6 @@ def stage_render_cards(plan: DirectorPlan, work_dir: Path, fonts: dict[str, str 
             bx, by = SAFE_LEFT + SAFE_WIDTH - 136, win_y + win_h - 62
             cursors.append(CursorMove(max(Decimal("0.60"), t_click - Decimal("0.50")), t_click - Decimal("0.04"), 870, 1400, bx, by, t_click, PAL["accent"]))
 
-            # Output response panel pops up right after Run click
             out_y = win_y + win_h + 24
             out_h = 266
             o_raw, o_bak = work_dir / f"uipo_{idx}_r.png", work_dir / f"uipo_{idx}.png"
@@ -1015,7 +1028,6 @@ def stage_render_cards(plan: DirectorPlan, work_dir: Path, fonts: dict[str, str 
             bx, by = SAFE_LEFT + SAFE_WIDTH // 2, win_y + win_h - 62
             cursors.append(CursorMove(t_click - Decimal("0.52"), t_click - Decimal("0.04"), 870, 1420, bx, by, t_click, PAL["emerald"]))
 
-            # Flipped EXPORTED state button overlays on click
             dr, db = work_dir / f"uibd_{idx}_r.png", work_dir / f"uibd_{idx}.png"
             cd = PurePngCanvas(SAFE_WIDTH - 52, 68, True)
             cd.draw_rounded_rect(0, 0, SAFE_WIDTH - 52, 68, 16, PAL["emerald_bg"], PAL["emerald"], 2)
@@ -1151,8 +1163,8 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
             tf = work_dir / f"ch_{idx}_{ci}.txt"; tf.write_text(cl.text, encoding="utf-8")
             md.append(f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:fontsize={cl.fontsize}:fontcolor=white:x=(w-text_w)/2:y={cl.y}")
             sd.append(f"drawtext={_font_opt(fonts, cl.font_role)}:textfile={_esc_ff(str(tf))}:reload=0:fontsize={cl.fontsize}:fontcolor=black@0.72:x=(w-text_w)/2+4:y={cl.y + 6}")
-        _run_ffmpeg(["-f", "lavfi", "-i", f"color=c=black:s={cw}x{ch}:d=1", "-vf", "format=gray," + ",".join(md), str(mp)])
-        _run_ffmpeg(["-f", "lavfi", "-i", f"color=c=black@0.0:s={cw}x{ch}:d=1", "-vf", "format=rgba," + ",".join(sd), "-pix_fmt", "rgba", str(sp)])
+        _run_ffmpeg(["-f", "lavfi", "-i", f"color=c=black:s={cw}x{ch}:r=1:d=1", "-vf", "format=gray," + ",".join(md), "-frames:v", "1", str(mp)])
+        _run_ffmpeg(["-f", "lavfi", "-i", f"color=c=black@0.0:s={cw}x{ch}:r=1:d=1", "-vf", "format=rgba," + ",".join(sd), "-frames:v", "1", "-pix_fmt", "rgba", str(sp)])
         g_in, sh_in, m_in, s_in = nin, nin + 1, nin + 2, nin + 3
         nin += 4
         inputs.extend([
@@ -1223,7 +1235,6 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
         parts.append(f"[{cin}:v]format=rgba,fade=t=in:st={t0s}:d=0.14:alpha=1[cu_{idx}]")
         parts.append(f"[{cur_v}][cu_{idx}]overlay=x='({xe})-8':y='({ye})-6':enable='gte(t,{t0s})':shortest=1[b{st}]"); cur_v = f"b{st}"; st += 1
 
-    # Synced kinetic captions in lower safe zone
     if card.voice.captions:
         caps = []
         for ci, cap in enumerate(card.voice.captions):
@@ -1237,7 +1248,6 @@ def _render_beat(card: RenderedCard, idx: int, work_dir: Path, fonts: dict[str, 
 
     parts.append(f"[{cur_v}]fps={FPS},setsar=1,format=yuv420p[vout]")
 
-    # Audio stream for this beat: voiceover + UI tap click SFX padded to exact beat duration
     a_sources: list[str] = []
     if card.voice.audio_path and card.voice.audio_path.exists():
         vin = nin; nin += 1
