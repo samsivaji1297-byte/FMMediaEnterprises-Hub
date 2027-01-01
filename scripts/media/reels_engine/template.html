@@ -18,6 +18,7 @@
       --amber: #C89B3C;
       --amber-bright: #E5B95C;
       --amber-glow: rgba(200, 155, 60, 0.36);
+      --hook-crimson: #E03A2F;
 
       --font-serif: "Georgia", "Liberation Serif", "DejaVu Serif", serif;
       --font-sans: "Inter", "SF Pro Display", "Segoe UI", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
@@ -88,7 +89,7 @@
       left: 72px;
       top: 220px;
       width: 868px;   /* 1080 - 72 - 140 */
-      height: 1350px; /* 220 + 1350 = 1570px (30px buffer above 1600px) */
+      height: 1350px; /* 220 + 1350 = 1570px */
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -113,12 +114,94 @@
       border: 2px dashed rgba(200, 155, 60, 0.65);
     }
 
-    /* === HEADER & BURNED-IN ANCHOR === */
+    /* === FRAME-0 TWO-TONE HOOK STACK (Inside Safe Frame, Top 220px+) === */
+    #hook-overlay {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 868px;
+      z-index: 30;
+      pointer-events: none;
+      will-change: opacity, clip-path;
+    }
+
+    .hook-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(200, 155, 60, 0.48);
+      background: rgba(18, 21, 26, 0.92);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--dossier-bone);
+      margin-bottom: 18px;
+    }
+
+    .hook-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--hook-crimson);
+      box-shadow: 0 0 12px rgba(224, 58, 47, 0.75);
+      will-change: transform, opacity;
+    }
+
+    .hook-setup {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 56px;
+      line-height: 1.06;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #FFFFFF 0%, #D9DEE6 52%, #8A93A2 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+    }
+
+    .hook-payoff {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 58px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--hook-crimson);
+      text-shadow: 0 8px 32px rgba(224, 58, 47, 0.25);
+    }
+
+    .hook-pulse-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      margin-top: 20px;
+      background: rgba(243, 239, 230, 0.14);
+      overflow: hidden;
+    }
+
+    .hook-pulse-runner {
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 180px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, var(--amber-bright) 55%, var(--hook-crimson) 100%);
+      will-change: transform;
+    }
+
+    /* === HEADER & BURNED-IN ANCHOR (Suppressed during Hook Window) === */
     .hud-header {
       position: relative;
       height: 196px;
       padding-top: 4px;
       z-index: 20;
+      will-change: opacity;
     }
 
     .hud-meta-row {
@@ -220,6 +303,7 @@
       text-transform: uppercase;
       color: rgba(243, 239, 230, 0.48);
       z-index: 20;
+      will-change: opacity;
     }
 
     .hud-footer .accent {
@@ -252,8 +336,8 @@
       top: 50%;
       width: 560px;
       margin-left: -280px;
-      margin-top: -80px;
-      padding: 24px 30px 24px 38px;
+      margin-top: -60px;
+      padding: 22px 28px 22px 36px;
       background: var(--dossier-bone);
       color: var(--ink-primary);
       border-radius: 2px;
@@ -291,7 +375,7 @@
 
     .folio-slip-title {
       font-family: var(--font-serif);
-      font-size: 33px;
+      font-size: 32px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
@@ -680,8 +764,21 @@
     </div>
 
     <div id="safe-frame">
-      <!-- Top Burned-In Anchor Header -->
-      <header class="hud-header">
+      <!-- Frame-0 Rock-Still Two-Tone Hook Stack (t = 0.0s .. ~2.5s) -->
+      <section id="hook-overlay">
+        <div class="hook-pill" id="hook-pill">
+          <span class="hook-pill-dot" id="hook-pill-dot"></span>
+          <span id="hook-pill-text">90-MIN SPEC</span>
+        </div>
+        <div class="hook-setup" id="hook-setup">FOURTEEN OPEN LOOPS</div>
+        <div class="hook-payoff" id="hook-payoff">90-MINUTE EXECUTION COMPRESSION</div>
+        <div class="hook-pulse-track">
+          <div class="hook-pulse-runner" id="hook-pulse-runner"></div>
+        </div>
+      </section>
+
+      <!-- Top Burned-In Anchor Header (Suppressed during initial Hook Window) -->
+      <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
           <span id="hud-timecode">0.0s / 20.0s</span>
@@ -758,8 +855,8 @@
         </section>
       </main>
 
-      <!-- Bottom Safe-Zone Ledger Footer (y <= 1570px) -->
-      <footer class="hud-footer">
+      <!-- Bottom Safe-Zone Ledger Footer (Strictly <= 1570px, suppressed during Hook Window) -->
+      <footer class="hud-footer" id="hud-footer">
         <span id="footer-title">THE FINALMINDSET</span>
         <span class="accent" id="footer-primitive">READY</span>
       </footer>
@@ -769,6 +866,8 @@
   <script>
     (function () {
       "use strict";
+
+      const HOOK_END_S = 2.5;
 
       const DEFAULT_PAYLOAD = {
         meta: {
@@ -885,13 +984,42 @@
         };
       }
 
+      function deriveHookCopy(payload) {
+        const meta = payload.meta || {};
+        const beats = payload.beats || [];
+        const firstAnchor = String(beats[0]?.anchor_text || "SYSTEM OVERLOAD").trim();
+        const setupWords = firstAnchor.split(/\s+/).slice(0, 4).join(" ").toUpperCase();
+
+        const setup = meta.hook_setup ? String(meta.hook_setup).toUpperCase() : setupWords;
+        const payoff = meta.hook_payoff
+          ? String(meta.hook_payoff).toUpperCase()
+          : String(meta.title || beats[beats.length - 1]?.anchor_text || "EXECUTION COMPRESSION").toUpperCase();
+
+        let pill = "ONE-PAGE BLUEPRINT";
+        if (meta.hook_pill) {
+          pill = String(meta.hook_pill).toUpperCase();
+        } else if (String(meta.reel_id || "").includes("90")) {
+          pill = "90-MIN SPEC";
+        }
+        return { setup, payoff, pill };
+      }
+
       const dom = {
         safeDebug: document.getElementById("safe-debug"),
+        hookOverlay: document.getElementById("hook-overlay"),
+        hookPillDot: document.getElementById("hook-pill-dot"),
+        hookPillText: document.getElementById("hook-pill-text"),
+        hookSetup: document.getElementById("hook-setup"),
+        hookPayoff: document.getElementById("hook-payoff"),
+        hookPulseRunner: document.getElementById("hook-pulse-runner"),
+
+        hudHeader: document.getElementById("hud-header"),
         hudBeatCode: document.getElementById("hud-beat-code"),
         hudTimecode: document.getElementById("hud-timecode"),
         progressFill: document.getElementById("progress-fill"),
         anchorText: document.getElementById("anchor-text"),
         anchorSubline: document.getElementById("anchor-subline"),
+        hudFooter: document.getElementById("hud-footer"),
         footerTitle: document.getElementById("footer-title"),
         footerPrimitive: document.getElementById("footer-primitive"),
 
@@ -926,7 +1054,7 @@
         totalDuration: 20.0,
         builtKey: "",
         activeBeatSig: "",
-        folio: { cards: [], lines: [] },
+        folio: { cards: [], lines: [], pulses: [] },
         sieve: { frags: [], signalCards: [], paths: [] },
         conduit: { plates: [], paths: [], pulses: [], rings: [] },
         blueprint: { lines: [], nodes: [], steps: [] }
@@ -938,24 +1066,23 @@
         dom.folioSvg.innerHTML = "";
         dom.folioCardsHost.innerHTML = "";
         dom.folioCoverList.innerHTML = "";
-        STATE.folio = { cards: [], lines: [] };
+        STATE.folio = { cards: [], lines: [], pulses: [] };
 
         const nodes = beat.nodes || [];
-        // Strictly clamped horizontal presets so 560px slips stay well inside [0..868] stage & [0..1080] canvas
+        // Positioned below the Frame-0 hook block while clamped safely inside [0..868]
         const scatterPresets = [
-          { x: -108, y: -285, r: -8.5, s: 0.93 },
-          { x: 108,  y: -175, r: 7.4,  s: 0.95 },
-          { x: -92,  y: 10,   r: -5.2, s: 0.97 },
+          { x: -108, y: -210, r: -8.5, s: 0.93 },
+          { x: 108,  y: -115, r: 7.4,  s: 0.95 },
+          { x: -92,  y: 25,   r: -5.2, s: 0.97 },
           { x: 104,  y: 165,  r: 8.8,  s: 0.94 },
-          { x: -76,  y: 295,  r: -6.8, s: 0.94 }
+          { x: -76,  y: 280,  r: -6.8, s: 0.94 }
         ];
 
         const centerX = 434;
-        const centerY = 530;
+        const centerY = 580;
 
         nodes.forEach((label, idx) => {
           const rawPreset = scatterPresets[idx % scatterPresets.length];
-          // Explicit horizontal clamp safety check
           const safeX = clamp(rawPreset.x, -110, 110);
           const preset = { ...rawPreset, x: safeX };
 
@@ -963,13 +1090,27 @@
             d: `M ${centerX + preset.x} ${centerY + preset.y} Q ${centerX + preset.x * 0.25} ${centerY} ${centerX} ${centerY}`,
             fill: "none",
             stroke: "#C89B3C",
-            "stroke-width": "1.75",
+            "stroke-width": "1.85",
             "stroke-opacity": "0.65"
           });
           dom.folioSvg.appendChild(line);
           const len = line.getTotalLength();
-          line.style.strokeDasharray = `${len}`;
-          line.style.strokeDashoffset = `${len}`;
+
+          // Frame-0 conduit pulse node traveling immediately from t = 0.0s
+          const pGlow = svgEl("circle", {
+            cx: centerX + preset.x,
+            cy: centerY + preset.y,
+            r: 13,
+            fill: "url(#amber-pulse-grad)"
+          });
+          const pCore = svgEl("circle", {
+            cx: centerX + preset.x,
+            cy: centerY + preset.y,
+            r: 4,
+            fill: "#FFF4D2"
+          });
+          dom.folioSvg.appendChild(pGlow);
+          dom.folioSvg.appendChild(pCore);
 
           const card = document.createElement("div");
           card.className = "folio-slip";
@@ -984,6 +1125,7 @@
 
           STATE.folio.cards.push({ el: card, preset, idx });
           STATE.folio.lines.push({ el: line, len });
+          STATE.folio.pulses.push({ glow: pGlow, core: pCore, pathEl: line, len, idx });
         });
 
         dom.folioCoverTitle.textContent = `${nodes.length} LOOPS COLLAPSED`;
@@ -1009,7 +1151,6 @@
           const y = startY + idx * rowSpacing;
           const isSignal = item.kind === "signal";
 
-          // Left-side incoming typographic fragment (anti-box: hairline underline only)
           const frag = document.createElement("div");
           frag.className = "sieve-frag";
           frag.style.top = `${y}px`;
@@ -1023,7 +1164,6 @@
           const strike = frag.querySelector(".sieve-frag-strike");
           STATE.sieve.frags.push({ el: frag, strike, isSignal, y, idx });
 
-          // Slot conduit vector passing through vertical louver (x: 316 -> 404)
           if (isSignal) {
             const conduit = svgEl("path", {
               d: `M 316 ${y + 48} L 404 ${y + 48}`,
@@ -1161,7 +1301,6 @@
 
       function buildBlueprintBeat(beat) {
         const meta = STATE.payload.meta || {};
-        // Full untruncated protocol ref ID
         dom.bpReelCode.textContent = `REF // ${String(meta.reel_id || "PROTOCOL").toUpperCase()}`;
         dom.bpTitle.textContent = meta.title || "Execution Blueprint";
 
@@ -1235,34 +1374,75 @@
 
       // === DETERMINISTIC PRIMITIVE RENDERERS ===
 
-      function renderFolio(p) {
-        const bindT = easeOutCubic(subRange(p, 0.56, 0.86));
-        const settleT = easeOutCubic(subRange(p, 0.72, 1.0));
+      function renderHookOverlay(t) {
+        const active = t < HOOK_END_S;
+        if (!active) {
+          dom.hookOverlay.style.opacity = "0";
+          return;
+        }
+
+        // Rock-still typography on frame 0; crisp exit wipe in final 0.28s of hook window
+        const exitT = subRange(t, HOOK_END_S - 0.28, HOOK_END_S);
+        const alpha = 1 - easeInOutCubic(exitT);
+        dom.hookOverlay.style.opacity = String(alpha);
+        dom.hookOverlay.style.clipPath = exitT > 0
+          ? `inset(0 0 ${(exitT * 100).toFixed(2)}% 0)`
+          : "inset(0 0 0 0)";
+
+        // Micro-pulses drive attention without moving text
+        const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.0);
+        dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
+        dom.hookPillDot.style.transform = `scale(${lerp(0.85, 1.25, beatWave).toFixed(3)})`;
+
+        const travelPhase = (t * 0.72) % 1.0;
+        const runnerX = lerp(-180, 868, easeInOutCubic(travelPhase));
+        dom.hookPulseRunner.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0)`;
+      }
+
+      function renderFolio(p, t) {
+        const bindT = easeOutCubic(subRange(p, 0.52, 0.80));
+        const exitT = easeInOutCubic(subRange(p, 0.88, 1.0));
 
         const cardCount = STATE.folio.cards.length;
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
-          const localCollapse = easeInOutCubic(subRange(p, 0.14 + idx * 0.03, 0.58 + idx * 0.02));
+          const localCollapse = easeInOutCubic(subRange(p, 0.34 + idx * 0.03, 0.64 + idx * 0.02));
           const x = clamp(lerp(preset.x, 0, localCollapse), -110, 110);
           const y = lerp(preset.y, (idx - (cardCount - 1) / 2) * 14, localCollapse);
           const rot = lerp(preset.r, 0, localCollapse);
           const zDepthScale = lerp(preset.s, 1 - idx * 0.02, localCollapse);
-          const fadeOutIntoCover = 1 - subRange(p, 0.60, 0.72);
+          const fadeOutIntoCover = 1 - subRange(p, 0.60, 0.70);
 
           el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${zDepthScale})`;
           el.style.opacity = String(clamp(fadeOutIntoCover, 0, 1));
-          el.classList.toggle("is-bound", localCollapse > 0.85);
+          el.classList.toggle("is-bound", localCollapse > 0.82);
         });
 
-        STATE.folio.lines.forEach(({ el, len }) => {
-          const drawIn = easeOutCubic(subRange(p, 0.0, 0.24));
-          const clearOut = 1 - subRange(p, 0.48, 0.66);
-          el.style.strokeDashoffset = String(len * (1 - drawIn));
-          el.style.opacity = String(clearOut * 0.75);
+        // Lines already visible on frame 0; pulses travel continuously from t = 0.0s
+        STATE.folio.lines.forEach(({ el }) => {
+          const clearOut = 1 - subRange(p, 0.54, 0.68);
+          el.style.opacity = String(clearOut * 0.72);
         });
 
-        const coverAlpha = easeOutCubic(subRange(p, 0.56, 0.72));
-        const coverScale = lerp(0.92, 1.0, bindT) * lerp(1.0, 0.985, settleT * 0.3);
-        const coverY = lerp(24, 0, bindT);
+        STATE.folio.pulses.forEach(({ glow, core, pathEl, len, idx }) => {
+          const clearOut = 1 - subRange(p, 0.52, 0.66);
+          if (clearOut <= 0.01) {
+            glow.style.opacity = "0";
+            core.style.opacity = "0";
+            return;
+          }
+          const phase = (t * 0.85 + idx * 0.19) % 1.0;
+          const pt = pathEl.getPointAtLength(len * phase);
+          glow.setAttribute("cx", pt.x.toFixed(2));
+          glow.setAttribute("cy", pt.y.toFixed(2));
+          core.setAttribute("cx", pt.x.toFixed(2));
+          core.setAttribute("cy", pt.y.toFixed(2));
+          glow.style.opacity = String(clearOut);
+          core.style.opacity = String(clearOut);
+        });
+
+        const coverAlpha = easeOutCubic(subRange(p, 0.54, 0.68)) * lerp(1.0, 0.78, exitT);
+        const coverScale = lerp(0.92, 1.0, bindT) * lerp(1.0, 0.96, exitT);
+        const coverY = lerp(24, 0, bindT) + lerp(0, -18, exitT);
         dom.folioCover.style.opacity = String(coverAlpha);
         dom.folioCover.style.transform = `translate3d(0, ${coverY}px, 0) scale(${coverScale})`;
         dom.folioCoverSpine.style.transform = `scaleY(${bindT})`;
@@ -1273,26 +1453,23 @@
         const firstY = fragCount ? STATE.sieve.frags[0].y : 120;
         const lastY = fragCount ? STATE.sieve.frags[fragCount - 1].y : 600;
 
-        // Vertical louver aperture glides continuously down the slot rail
-        const gateT = easeInOutCubic(subRange(p, 0.08, 0.76));
+        const gateT = easeInOutCubic(subRange(p, 0.06, 0.74));
         const gateY = lerp(firstY - 40, lastY + 10, gateT);
         dom.sieveApertureBeam.style.transform = `translate3d(0, ${gateY}px, 0)`;
-        dom.sieveApertureBeam.style.opacity = String(clamp(subRange(p, 0.0, 0.12), 0, 1));
+        dom.sieveApertureBeam.style.opacity = String(clamp(subRange(p, 0.0, 0.10), 0, 1));
 
         STATE.sieve.frags.forEach(({ el, strike, isSignal, idx }) => {
-          const enterT = easeOutCubic(subRange(p, 0.02 + idx * 0.05, 0.22 + idx * 0.05));
-          const gateAt = 0.18 + (idx / Math.max(1, fragCount - 1)) * 0.46;
-          const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.22));
+          const enterT = easeOutCubic(subRange(p, 0.02 + idx * 0.05, 0.20 + idx * 0.05));
+          const gateAt = 0.16 + (idx / Math.max(1, fragCount - 1)) * 0.44;
+          const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.20));
 
           if (isSignal) {
-            // Signal slides forward into the vertical louver slot & stays illuminated
             const xShift = lerp(-24, 18, enterT) + lerp(0, 8, evalT);
             el.style.transform = `translate3d(${xShift}px, 0, 0)`;
             el.style.opacity = String(enterT);
             el.style.borderBottomColor = evalT > 0.3 ? "#C89B3C" : "rgba(243,239,230,0.35)";
             strike.style.transform = "scaleX(0)";
           } else {
-            // Non-core noise hits the vertical louver, strikes, fades, and drifts off-axis left/down
             const driftX = lerp(-24, 0, enterT) + lerp(0, -68, evalT);
             const driftY = lerp(0, 22, evalT);
             const rot = lerp(0, -2.6, evalT);
@@ -1306,36 +1483,35 @@
         });
 
         STATE.sieve.paths.forEach(({ el, len }) => {
-          const passT = easeOutCubic(subRange(p, 0.56, 0.78));
+          const passT = easeOutCubic(subRange(p, 0.54, 0.76));
           el.style.strokeDashoffset = String(len * (1 - passT));
         });
 
+        const exitT = easeInOutCubic(subRange(p, 0.88, 1.0));
         STATE.sieve.signalCards.forEach(({ el, seam }) => {
-          const passT = easeOutQuart(subRange(p, 0.60, 0.88));
-          const focusT = easeOutCubic(subRange(p, 0.82, 1.0));
+          const passT = easeOutQuart(subRange(p, 0.58, 0.84));
           const insetRight = (1 - passT) * 100;
           el.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
-          el.style.opacity = String(passT);
-          el.style.transform = `translate3d(${lerp(-24, 0, passT)}px, ${lerp(0, -14, focusT)}px, 0) scale(${lerp(0.96, 1.03, passT)})`;
+          el.style.opacity = String(passT * lerp(1.0, 0.78, exitT));
+          el.style.transform = `translate3d(${lerp(-24, 0, passT)}px, ${lerp(0, -18, exitT)}px, 0) scale(${lerp(0.96, 1.03, passT) * lerp(1.0, 0.96, exitT)})`;
           seam.style.transform = `scaleY(${passT})`;
         });
       }
 
       function renderConduit(p) {
-        // Brisk pacing with zero dead air across the entire beat
         const plateCount = STATE.conduit.plates.length;
         const pathCount = STATE.conduit.paths.length;
-        const exitCompressT = easeInOutCubic(subRange(p, 0.84, 1.0));
+        const exitCompressT = easeInOutCubic(subRange(p, 0.86, 1.0));
 
         STATE.conduit.plates.forEach(({ el, seam, idx }) => {
-          const enterT = easeOutCubic(subRange(p, idx * 0.12, idx * 0.12 + 0.18));
-          const focusCenter = (idx / Math.max(1, plateCount - 1)) * 0.54 + 0.12;
-          const reachT = easeOutCubic(subRange(p, focusCenter - 0.10, focusCenter + 0.10));
+          const enterT = easeOutCubic(subRange(p, idx * 0.10, idx * 0.10 + 0.16));
+          const focusCenter = (idx / Math.max(1, plateCount - 1)) * 0.50 + 0.10;
+          const reachT = easeOutCubic(subRange(p, focusCenter - 0.08, focusCenter + 0.10));
 
           const baseScale = lerp(0.93, 1.0, reachT);
-          const scale = lerp(baseScale, 0.94, exitCompressT * 0.65);
-          const yOffset = lerp(22, 0, enterT) + lerp(0, -18, exitCompressT);
-          const opacity = enterT * (reachT > 0.15 ? 1.0 : 0.52) * lerp(1.0, 0.72, exitCompressT);
+          const scale = lerp(baseScale, 0.90, exitCompressT);
+          const yOffset = lerp(22, 0, enterT) + lerp(0, -24, exitCompressT);
+          const opacity = enterT * (reachT > 0.15 ? 1.0 : 0.52) * lerp(1.0, 0.55, exitCompressT);
 
           el.style.opacity = String(opacity);
           el.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
@@ -1346,24 +1522,23 @@
         });
 
         STATE.conduit.rings.forEach(({ el, dot, len }, idx) => {
-          const start = idx * 0.22 + 0.04;
-          const lockT = easeOutCubic(subRange(p, start, start + 0.18));
+          const start = idx * 0.20 + 0.04;
+          const lockT = easeOutCubic(subRange(p, start, start + 0.16));
           el.style.strokeDashoffset = String(len * (1 - lockT));
           dot.style.opacity = String(lockT);
         });
 
         STATE.conduit.paths.forEach(({ el, len }, idx) => {
-          const segStart = 0.12 + idx * (0.44 / Math.max(1, pathCount));
-          const segEnd = segStart + 0.30;
+          const segStart = 0.10 + idx * (0.42 / Math.max(1, pathCount));
+          const segEnd = segStart + 0.28;
           const drawT = easeInOutCubic(subRange(p, segStart, segEnd));
 
           el.style.strokeDashoffset = String(len * (1 - drawT));
 
-          // Secondary confirmation surge near end (0.74 -> 0.94) so beat stays alive until pullback
           const pulse = STATE.conduit.pulses[idx];
           const primaryActive = p >= segStart && p <= segEnd + 0.04;
-          const surgeStart = 0.72 + idx * 0.09;
-          const surgeActive = p >= surgeStart && p <= surgeStart + 0.16;
+          const surgeStart = 0.68 + idx * 0.10;
+          const surgeActive = p >= surgeStart && p <= surgeStart + 0.18;
 
           if (primaryActive) {
             const pt = pulse.pathEl.getPointAtLength(len * drawT);
@@ -1374,14 +1549,14 @@
             pulse.glow.style.opacity = "1";
             pulse.core.style.opacity = "1";
           } else if (surgeActive) {
-            const st = easeInOutCubic(subRange(p, surgeStart, surgeStart + 0.16));
+            const st = easeInOutCubic(subRange(p, surgeStart, surgeStart + 0.18));
             const pt = pulse.pathEl.getPointAtLength(len * st);
             pulse.glow.setAttribute("cx", pt.x.toFixed(2));
             pulse.glow.setAttribute("cy", pt.y.toFixed(2));
             pulse.core.setAttribute("cx", pt.x.toFixed(2));
             pulse.core.setAttribute("cy", pt.y.toFixed(2));
-            pulse.glow.style.opacity = "0.85";
-            pulse.core.style.opacity = "0.95";
+            pulse.glow.style.opacity = "0.9";
+            pulse.core.style.opacity = "1";
           } else {
             pulse.glow.style.opacity = "0";
             pulse.core.style.opacity = "0";
@@ -1390,26 +1565,26 @@
       }
 
       function renderBlueprint(p) {
-        const pullT = easeOutQuart(subRange(p, 0.0, 0.42));
-        const scale = lerp(1.18, 1.0, pullT);
-        const yShift = lerp(38, 0, pullT);
-        const alpha = easeOutCubic(subRange(p, 0.0, 0.16));
+        const pullT = easeOutQuart(subRange(p, 0.0, 0.36));
+        const scale = lerp(1.16, 1.0, pullT);
+        const yShift = lerp(34, 0, pullT);
+        const alpha = easeOutCubic(subRange(p, 0.0, 0.14));
 
         dom.blueprintWrap.style.opacity = String(alpha);
         dom.blueprintWrap.style.transform = `translate3d(0, ${yShift}px, 0) scale(${scale})`;
 
-        const drawT = easeInOutCubic(subRange(p, 0.14, 0.54));
+        const drawT = easeInOutCubic(subRange(p, 0.10, 0.48));
         STATE.blueprint.lines.forEach(({ el, len }) => {
           el.style.strokeDashoffset = String(len * (1 - drawT));
         });
 
         STATE.blueprint.nodes.forEach((g, idx) => {
-          const nt = easeOutCubic(subRange(p, 0.20 + idx * 0.12, 0.34 + idx * 0.12));
+          const nt = easeOutCubic(subRange(p, 0.16 + idx * 0.11, 0.28 + idx * 0.11));
           g.style.opacity = String(nt);
         });
 
         STATE.blueprint.steps.forEach((row, idx) => {
-          const st = easeOutCubic(subRange(p, 0.32 + idx * 0.13, 0.52 + idx * 0.13));
+          const st = easeOutCubic(subRange(p, 0.26 + idx * 0.12, 0.44 + idx * 0.12));
           const insetRight = (1 - st) * 100;
           row.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
           row.style.opacity = String(st);
@@ -1436,6 +1611,11 @@
         STATE.payload = payload;
         STATE.builtKey = key;
         STATE.totalDuration = Number(payload.meta?.total_duration_s || 20.0);
+
+        const hook = deriveHookCopy(payload);
+        dom.hookPillText.textContent = hook.pill;
+        dom.hookSetup.textContent = hook.setup;
+        dom.hookPayoff.textContent = hook.payoff;
 
         dom.footerTitle.textContent = String(payload.meta?.title || "THE FINALMINDSET").toUpperCase();
 
@@ -1464,8 +1644,10 @@
           ensurePayloadBuilt(window.__REEL_PAYLOAD__ || DEFAULT_PAYLOAD);
         }
 
-        const total = STATE.totalDuration;
-        // Strictly clamp elapsed t to [0.0, total_duration_s] with zero offset
+        const total = Number(STATE.payload.meta?.total_duration_s || STATE.totalDuration);
+        STATE.totalDuration = total;
+
+        // Bind HUD clock strictly to clamped t in [0, total_duration_s]
         const t = clamp(Number(seconds) || 0, 0, total);
         const { beat, index } = findBeatAtTime(t);
         const beatDur = Math.max(1e-6, beat.end_s - beat.start_s);
@@ -1480,7 +1662,12 @@
           if (beat.primitive === "blueprint_pullback") buildBlueprintBeat(beat);
         }
 
-        // Top-right HUD timer strictly bound to clamped t
+        // Hook window suppresses competing top/bottom HUD chrome during [0.0s .. HOOK_END_S)
+        renderHookOverlay(t);
+        const hudVisible = easeOutCubic(subRange(t, HOOK_END_S - 0.15, HOOK_END_S + 0.15));
+        dom.hudHeader.style.opacity = String(hudVisible);
+        dom.hudFooter.style.opacity = String(hudVisible);
+
         const globalProgress = total > 0 ? t / total : 0;
         dom.progressFill.style.transform = `scaleX(${globalProgress.toFixed(5)})`;
         dom.hudBeatCode.textContent = `PROTOCOL // 0${index + 1}`;
@@ -1498,7 +1685,7 @@
         dom.layerConduit.style.opacity = beat.primitive === "conduit_couple" ? "1" : "0";
         dom.layerBlueprint.style.opacity = beat.primitive === "blueprint_pullback" ? "1" : "0";
 
-        if (beat.primitive === "folio_collapse") renderFolio(p);
+        if (beat.primitive === "folio_collapse") renderFolio(p, t);
         else if (beat.primitive === "sieve_wipe") renderSieve(p);
         else if (beat.primitive === "conduit_couple") renderConduit(p);
         else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
