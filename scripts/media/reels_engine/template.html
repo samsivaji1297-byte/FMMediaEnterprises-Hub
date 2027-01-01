@@ -41,7 +41,7 @@
       user-select: none;
     }
 
-    /* === OBSIDIAN DESK CANVAS === */
+    /* === OBSIDIAN DESK CANVAS (Lightweight CSS gradients only, zero feTurbulence) === */
     #canvas {
       position: relative;
       width: 1080px;
@@ -55,7 +55,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.22;
+      opacity: 0.20;
       background-image:
         linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
@@ -66,11 +66,14 @@
 
     .grain-layer {
       position: absolute;
-      inset: -32px;
+      inset: 0;
       pointer-events: none;
-      opacity: 0.055;
-      mix-blend-mode: overlay;
-      background: transparent;
+      opacity: 0.04;
+      background-image:
+        radial-gradient(rgba(243, 239, 230, 0.55) 0.6px, transparent 0.6px),
+        radial-gradient(rgba(243, 239, 230, 0.35) 0.6px, transparent 0.6px);
+      background-size: 24px 24px, 37px 37px;
+      background-position: 0 0, 12px 18px;
     }
 
     .vignette-layer {
@@ -86,8 +89,8 @@
       position: absolute;
       left: 140px;
       top: 220px;
-      width: 800px;   /* 1080 - 140 - 140: centered on 540px, clears right 140px */
-      height: 1350px; /* 220 + 1350 = 1570px < 1600px (clears bottom 320px) */
+      width: 800px;
+      height: 1350px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -218,7 +221,7 @@
       will-change: transform;
     }
 
-    /* === HEADER & BURNED-IN ANCHOR (Suppressed during Hook Window) === */
+    /* === HEADER & BURNED-IN ANCHOR === */
     .hud-header {
       position: relative;
       height: 196px;
@@ -315,7 +318,7 @@
       pointer-events: none;
     }
 
-    /* === FOOTER LEDGER BAR (Strictly <= 1570px, suppressed during Hook Window) === */
+    /* === FOOTER LEDGER BAR === */
     .hud-footer {
       position: relative;
       height: 50px;
@@ -347,7 +350,7 @@
         inset 0 0 0 1px rgba(20, 22, 25, 0.08);
     }
 
-    /* === PRIMITIVE 1: FOLIO COLLAPSE (Centered inside 800px stage) === */
+    /* === PRIMITIVE 1: FOLIO COLLAPSE === */
     #layer-folio svg.folio-svg {
       position: absolute;
       inset: 0;
@@ -461,7 +464,7 @@
       border-top: 1px solid rgba(20, 22, 25, 0.15);
     }
 
-    /* === PRIMITIVE 2: CONTINUOUS VERTICAL LOUVER SIEVE (Centered inside 800px) === */
+    /* === PRIMITIVE 2: CONTINUOUS VERTICAL LOUVER SIEVE === */
     #layer-sieve svg.sieve-svg {
       position: absolute;
       inset: 0;
@@ -582,7 +585,7 @@
       color: var(--ink-primary);
     }
 
-    /* === PRIMITIVE 3: CONDUIT COUPLE (Centered inside 800px) === */
+    /* === PRIMITIVE 3: CONDUIT COUPLE === */
     #layer-conduit svg.conduit-svg {
       position: absolute;
       inset: 0;
@@ -626,7 +629,7 @@
       transform-origin: top center;
     }
 
-    /* === PRIMITIVE 4: BLUEPRINT PULLBACK (Centered inside 800px) === */
+    /* === PRIMITIVE 4: BLUEPRINT PULLBACK === */
     #blueprint-wrap {
       position: absolute;
       inset: 0;
@@ -772,10 +775,6 @@
 
     <svg width="0" height="0" style="position:absolute;">
       <defs>
-        <filter id="obsidian-grain" x="0%" y="0%" width="100%" height="100%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
         <radialGradient id="amber-pulse-grad" cx="50%" cy="50%" r="50%">
           <stop offset="0%" stop-color="#FFF2CC" stop-opacity="1" />
           <stop offset="40%" stop-color="#E5B95C" stop-opacity="0.9" />
@@ -783,7 +782,7 @@
         </radialGradient>
       </defs>
     </svg>
-    <div class="grain-layer" style="filter: url(#obsidian-grain); background: #808080;"></div>
+    <div class="grain-layer"></div>
     <div class="vignette-layer"></div>
 
     <div id="safe-debug">
@@ -791,7 +790,7 @@
     </div>
 
     <div id="safe-frame">
-      <!-- Centered Frame-0 Hook Stack (Zero Left Anchor, Vertically & Horizontally Centered) -->
+      <!-- Centered Frame-0 Hook Stack -->
       <section id="hook-overlay">
         <svg class="hook-reticle-svg" id="hook-reticle-svg" viewBox="0 0 800 1350">
           <circle cx="400" cy="675" r="240" fill="none" stroke="rgba(200,155,60,0.16)" stroke-width="1.2" id="hook-ring-outer" />
@@ -810,7 +809,7 @@
         </div>
       </section>
 
-      <!-- Top Burned-In Anchor Header (Suppressed during Hook Window) -->
+      <!-- Top Burned-In Anchor Header -->
       <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
@@ -888,7 +887,7 @@
         </section>
       </main>
 
-      <!-- Bottom Safe-Zone Ledger Footer (Strictly <= 1570px, suppressed during Hook Window) -->
+      <!-- Bottom Safe-Zone Ledger Footer -->
       <footer class="hud-footer" id="hud-footer">
         <span id="footer-title">THE FINALMINDSET</span>
         <span class="accent" id="footer-primitive">READY</span>
@@ -899,6 +898,9 @@
   <script>
     (function () {
       "use strict";
+
+      window.__reelReady = false;
+      window.__reelInitError = null;
 
       const HOOK_END_S = 2.5;
 
@@ -941,7 +943,7 @@
             nodes: ["NOISE: REACTIVE CHAT", "NOISE: ADMIN", "SIGNAL: CORE BUILD"]
           },
           {
-            id": "beat_03",
+            id: "beat_03",
             start_s: 9.0,
             end_s: 15.5,
             primitive: "conduit_couple",
@@ -1110,8 +1112,6 @@
         blueprint: { lines: [], nodes: [], steps: [] }
       };
 
-      // === BUILD PRIMITIVES ===
-
       function buildFolioBeat(beat) {
         dom.folioSvg.innerHTML = "";
         dom.folioCardsHost.innerHTML = "";
@@ -1261,7 +1261,6 @@
           let x;
           let termX;
           if (STATE.layoutVariant === "folio_stack") {
-            // Centered symmetric spine stack
             x = 160;
             termX = idx % 2 === 0 ? x + 460 : x + 20;
           } else if (STATE.layoutVariant === "conduit_split") {
@@ -1376,7 +1375,6 @@
         });
         dom.bpSchematic.appendChild(frameLine);
 
-        // Secondary schematic geometry varies deterministically by accent_mode
         let spanPathD = "M 76 80 C 195 22, 290 22, 326 80 C 362 138, 457 138, 576 80";
         if (STATE.accentMode === "crimson_crosshair") {
           spanPathD = "M 76 80 L 200 32 L 326 80 L 452 128 L 576 80";
@@ -1449,15 +1447,12 @@
         });
       }
 
-      // === DETERMINISTIC RENDERERS ===
-
       function renderHookOverlay(t) {
         if (t >= HOOK_END_S) {
           dom.hookOverlay.style.opacity = "0";
           return;
         }
 
-        // Rock-still typography at t = 0.0s; fast clean exit wipe at end of hook window
         const exitT = subRange(t, HOOK_END_S - 0.25, HOOK_END_S);
         const alpha = 1 - easeInOutCubic(exitT);
         dom.hookOverlay.style.opacity = String(alpha);
@@ -1473,7 +1468,6 @@
         const runnerX = lerp(-150, 440, easeInOutCubic(travelPhase));
         dom.hookPulseRunner.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0)`;
 
-        // Subtle reticle micro-pulse centered behind hook
         const ringPulse = 1 + 0.025 * Math.sin(t * Math.PI * 2.2);
         dom.hookRingOuter.style.transformOrigin = "400px 675px";
         dom.hookRingOuter.style.transform = `scale(${ringPulse.toFixed(4)})`;
@@ -1482,7 +1476,6 @@
       }
 
       function renderFolio(p, t) {
-        // Keep stage subdued behind centered Frame-0 hook until t ~ 2.15s, then snap into focus
         const revealStage = easeOutCubic(subRange(t, HOOK_END_S - 0.35, HOOK_END_S));
         const baseBackdrop = lerp(0.14, 1.0, revealStage);
 
@@ -1677,7 +1670,6 @@
         });
       }
 
-      // === DETERMINISTIC TIME SEEKER ===
       function findBeatAtTime(t) {
         const beats = STATE.payload.beats || [];
         for (let i = 0; i < beats.length; i++) {
@@ -1721,7 +1713,6 @@
       window.loadPayload = function (payloadObj) {
         ensurePayloadBuilt(payloadObj);
         window.setTime(0);
-        window.__ENGINE_READY__ = true;
       };
 
       window.getMeta = function () {
@@ -1779,30 +1770,42 @@
       };
 
       async function boot() {
-        const params = new URLSearchParams(window.location.search);
-        if (params.get("safezone") === "1") {
-          dom.safeDebug.classList.add("active");
-        }
-
-        let payload = window.__REEL_PAYLOAD__ || null;
-        if (!payload) {
-          const payloadUrl = params.get("payload") || "./payload.json";
-          try {
-            const resp = await fetch(payloadUrl, { cache: "no-store" });
-            if (resp.ok) payload = await resp.json();
-          } catch (_) {
-            // Standalone file:// preview falls back cleanly to DEFAULT_PAYLOAD
+        try {
+          const params = new URLSearchParams(window.location.search);
+          if (params.get("safezone") === "1") {
+            dom.safeDebug.classList.add("active");
           }
-        }
 
-        window.loadPayload(payload || DEFAULT_PAYLOAD);
+          let payload = window.__REEL_PAYLOAD__ || null;
+          if (!payload && window.location.protocol !== "file:") {
+            const payloadUrl = params.get("payload") || "./payload.json";
+            try {
+              const resp = await fetch(payloadUrl, { cache: "no-store" });
+              if (resp.ok) payload = await resp.json();
+            } catch (_) {
+              // Standalone preview falls back cleanly to DEFAULT_PAYLOAD
+            }
+          }
 
-        if (params.has("t")) {
-          window.setTime(parseFloat(params.get("t")) || 0);
+          window.loadPayload(payload || DEFAULT_PAYLOAD);
+
+          if (params.has("t")) {
+            window.setTime(parseFloat(params.get("t")) || 0);
+          }
+        } catch (err) {
+          window.__reelInitError = String(err && err.stack ? err.stack : err);
+          console.error("Reels Engine boot error:", window.__reelInitError);
+        } finally {
+          window.__reelReady = true;
+          window.__ENGINE_READY__ = true;
         }
       }
 
-      boot();
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot, { once: true });
+      } else {
+        boot();
+      }
     })();
   </script>
 </body>
