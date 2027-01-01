@@ -1,0 +1,201 @@
+{
+  "brand_handle": "@the_finalmindset",
+  "cta_label": "FULL SYSTEM IN BIO",
+  "flagship_product": "The Compression System",
+  "products": [
+    {
+      "name": "90-Minute Product Sprint Checklist",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": false
+    },
+    {
+      "name": "AI Content Team Setup Guide",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": false
+    },
+    {
+      "name": "Create a Digital Product This Weekend",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": false
+    },
+    {
+      "name": "Mental Sovereignty Framework",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": false
+    },
+    {
+      "name": "90-Minute Protocol Workbook",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": false
+    },
+    {
+      "name": "90-Minute Protocol Tracker",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": false
+    },
+    {
+      "name": "The Compression System",
+      "platform": "Gumroad",
+      "status": "live",
+      "flagship": true
+    }
+  ],
+  "artefact_banks": {
+    "ten_prompt_system": {
+      "setup_line": "THE EXACT PROMPTS",
+      "red_headline": "STEAL THESE",
+      "cards": [
+        {
+          "title": "Prompt 1 — Find the gap",
+          "body": "\"List 10 problems people already pay to solve. Rank them by urgency, clarity and how fast I can build the answer.\""
+        },
+        {
+          "title": "Prompt 2 — Make the promise",
+          "body": "\"Turn the best problem into one promise: who it helps, what they get, and what changes when they have it.\""
+        },
+        {
+          "title": "Prompt 3 — Shrink it",
+          "body": "\"Cut this to the smallest product that still delivers the promise. One outcome. No filler.\""
+        }
+      ],
+      "remainder_line": "+ 7 more prompts: contents, draft, name, sell, launch, stack."
+    },
+    "ninety_minute_sprint": {
+      "setup_line": "THE BUILD PROMPTS",
+      "red_headline": "RUN IN ORDER",
+      "cards": [
+        {
+          "title": "Prompt 1 — Lock the scope",
+          "body": "\"Define one narrow buyer bottleneck I can package as a printable checklist and workbook in under 90 minutes.\""
+        },
+        {
+          "title": "Prompt 2 — Build the skeleton",
+          "body": "\"Outline the exact 5-section checklist, decision rules, and action tracker with zero fluff or background theory.\""
+        },
+        {
+          "title": "Prompt 3 — Write the shelf card",
+          "body": "\"Draft a plain-spoken Gumroad listing: what is inside, who it saves time for, and what they hold when done.\""
+        }
+      ],
+      "remainder_line": "+ 4 finishing checks: format, export PDF, cover, publish."
+    },
+    "faceless_repeat_loop": {
+      "setup_line": "THE DAILY LOOP",
+      "red_headline": "NO CAMERA NEEDED",
+      "cards": [
+        {
+          "title": "Step 1 — Pull proven demand",
+          "body": "\"Extract 5 real questions buyers search before purchasing a digital template in this niche.\""
+        },
+        {
+          "title": "Step 2 — Package the artefact",
+          "body": "\"Turn the sharpest question into a clean 1-page decision matrix inside ChatGPT or Claude.\""
+        },
+        {
+          "title": "Step 3 — Ship the storefront",
+          "body": "\"Connect one 6-slide proof carousel directly to the live Gumroad shelf. Track saves after 7 days.\""
+        }
+      ],
+      "remainder_line": "+ Repeats daily: study winners, package proof, ship clean."
+    },
+    "product_portfolio_stack": {
+      "setup_line": "ONE CORE PROBLEM",
+      "red_headline": "FOUR REAL ASSETS",
+      "cards": [
+        {
+          "title": "Asset 01 — The Sprint Checklist",
+          "body": "\"Compress the entire workflow into a 1-page execution checklist buyers can run immediately.\""
+        },
+        {
+          "title": "Asset 02 — The Protocol Workbook",
+          "body": "\"Expand the checklist into guided fill-in templates that remove guesswork at every decision.\""
+        },
+        {
+          "title": "Asset 03 — The Protocol Tracker",
+          "body": "\"Give buyers a repeatable scorecard to track execution across 30 days without starting over.\""
+        }
+      ],
+      "remainder_line": "+ Flagship hub: The Compression System ties the entire shelf together."
+    }
+  },
+  "cover_doors": [
+    {
+      "id": "products-people-pay-for",
+      "setup_line": "HOW TO CREATE",
+      "desire_asset": "PRODUCTS<br>PEOPLE PAY FOR",
+      "kicker_text": "PRODUCTS PEOPLE PAY FOR",
+      "pill_text": "THE 10-PROMPT SYSTEM",
+      "scene_key": "crowd_cube",
+      "artefact_key": "ten_prompt_system",
+      "search_query": "How to create products people pay for.",
+      "slide2_mode": "diagram",
+      "angle": "Find a problem people already pay to solve, run the 10 prompts in Claude or ChatGPT, build in 90 minutes, and list it live on Gumroad."
+    },
+    {
+      "id": "exact-prompts-steal",
+      "setup_line": "HOW TO PACKAGE",
+      "desire_asset": "THE EXACT<br>PROMPTS",
+      "kicker_text": "THE EXACT PROMPTS",
+      "pill_text": "THE 10-PROMPT SYSTEM",
+      "scene_key": "screen_wall",
+      "artefact_key": "ten_prompt_system",
+      "search_query": "How to package digital products with AI prompts.",
+      "slide2_mode": "artefact",
+      "angle": "Show the exact prompts that isolate urgent buyer gaps, sharpen a single promise, and cut bloat before drafting."
+    },
+    {
+      "id": "product-in-90-minutes",
+      "setup_line": "HOW TO SHIP",
+      "desire_asset": "A PRODUCT IN<br>90 MINUTES",
+      "kicker_text": "A PRODUCT IN 90 MINUTES",
+      "pill_text": "THE 4-BLOCK SPRINT",
+      "scene_key": "timer_ring",
+      "artefact_key": "ninety_minute_sprint",
+      "search_query": "How to build and launch a digital product in 90 minutes.",
+      "slide2_mode": "diagram",
+      "angle": "Break product creation into four strict clock blocks: 0-15 decide, 15-45 draft with AI, 45-70 package, 70-90 publish on Gumroad."
+    },
+    {
+      "id": "faceless-paid-repeated",
+      "setup_line": "HOW TO BUILD",
+      "desire_asset": "FACELESS. PAID.<br>REPEATED.",
+      "kicker_text": "FACELESS. PAID. REPEATED.",
+      "pill_text": "THE ZERO-CAMERA SYSTEM",
+      "scene_key": "monolith_vault",
+      "artefact_key": "faceless_repeat_loop",
+      "search_query": "How to build a faceless digital product system.",
+      "slide2_mode": "contrast",
+      "angle": "Replace camera filming and loud hype with a quiet faceless asset pipeline: demand signal, clean artefact, live storefront."
+    },
+    {
+      "id": "the-product-portfolio",
+      "setup_line": "HOW TO OWN",
+      "desire_asset": "THE PRODUCT<br>PORTFOLIO",
+      "kicker_text": "THE PRODUCT PORTFOLIO",
+      "pill_text": "THE 7-ASSET SHELF",
+      "scene_key": "desk_terminal",
+      "artefact_key": "product_portfolio_stack",
+      "search_query": "How to build a portfolio of digital products.",
+      "slide2_mode": "diagram",
+      "angle": "Turn one solved problem into a real multi-format shelf—checklist, workbook, tracker, and flagship guide—instead of one random file."
+    },
+    {
+      "id": "one-product-infinite-doors",
+      "setup_line": "HOW TO TURN",
+      "desire_asset": "ONE PRODUCT —<br>INFINITE DOORS",
+      "kicker_text": "ONE PRODUCT — INFINITE DOORS",
+      "pill_text": "THE FRONT-DOOR SYSTEM",
+      "scene_key": "infinite_doors",
+      "artefact_key": "product_portfolio_stack",
+      "search_query": "How to market one digital product from multiple angles.",
+      "slide2_mode": "contrast",
+      "angle": "Keep one proven digital product behind multiple clear front doors so buyers enter through the exact bottleneck they feel today."
+    }
+  ]
+}
