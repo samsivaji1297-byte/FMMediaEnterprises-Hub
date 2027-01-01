@@ -24,6 +24,12 @@
       "aedt_timestamp": "2027-01-01T05:40:20+11:00",
       "slug": "scale-faceless-brand-fast",
       "content_hash": "ccbc012ed5d6c581f668c12536e2dc0f2e8fbcb37ed255011bcd20fed3cd61ce"
+    },
+    "2027-01-01-H11-AEDT": {
+      "status": "completed",
+      "aedt_timestamp": "2027-01-01T11:27:01+11:00",
+      "slug": "90-minute-digital-product-launch",
+      "content_hash": "c8b1c1b4adcc5439319be7077b835c794ee9f5652e2a82e19f322a26292fe495"
     }
   }
 }
