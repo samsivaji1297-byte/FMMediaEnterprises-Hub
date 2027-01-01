@@ -49,6 +49,14 @@ METRICS_PATH = CAROUSEL_DIR / "carousel_metrics.json"
 
 CANVAS_W, CANVAS_H, LOOP_SECONDS, LOOP_FPS = 1080, 1350, 4, 30
 IMAGE_GEN_MODELS = ["gemini-3.1-flash-lite-image", "gemini-3.1-flash-image-preview", "gemini-2.5-flash-image", "gemini-3-pro-image"]
+IMAGEN_MODELS = ["imagen-4.0-generate-001", "imagen-3.0-generate-002"]
+
+ACCENT_THEMES = {
+    "red": {"rgb": "255, 28, 28", "kicker": "255, 70, 70", "border": "255, 48, 48"},
+    "gold": {"rgb": "245, 196, 66", "kicker": "250, 212, 102", "border": "245, 196, 66"},
+    "blue": {"rgb": "56, 189, 248", "kicker": "96, 205, 252", "border": "56, 189, 248"},
+    "green": {"rgb": "52, 211, 153", "kicker": "82, 224, 170", "border": "52, 211, 153"},
+}
 
 SCENE_PROMPTS = {
     "crowd_cube": "Monochrome black-and-white editorial illustration, 4:5 vertical, symmetrical center. Pitch-black negative space in top 42%. Lower half: faceless silhouette operator in tailored suit above a dark crowd holding faint glowing phones, holding a bright glowing white geometric cube before his chest. Zero text, no face.",
@@ -147,9 +155,9 @@ def build_prompt(door: dict, inventory: dict, slide_count: int, retry_feedback: 
 You are a sharp editorial strategist crafting a {slide_count}-slide faceless Instagram carousel for {inventory['brand_handle']}.
 
 LOCKED FRONT DOOR:
-- Setup Line: "{door['setup_line']}" | Red Desire Asset: "{normalize_text(door['desire_asset']).upper()}"
-- Pill: "{door['pill_text']}" | Search Hook: "{door['search_query']}"
-- Angle (Kallaway Context -> Contrarian Snapback): {door['angle']}
+- Setup Line: "{door['setup_line']}" | Desire Asset: "{normalize_text(door['desire_asset']).upper()}"
+- Mechanism Pill: "{door['pill_text']}" | Search Hook: "{door['search_query']}"
+- Angle (Context Lean -> Contrarian Snapback): {door['angle']}
 - Slide 2 Visual Mode: "{door['slide2_mode']}"
 
 VERIFIED ARTEFACT BANK (USE VERBATIM OR TIGHTEN SLIGHTLY):
@@ -159,21 +167,20 @@ Remainder: {artefact['remainder_line']}
 REAL LIVE PRODUCT SHELF (ONLY THESE REAL PRODUCTS):
 {product_lines}
 
-STRICT RULES: Never use "Diagnostic", prices ($), income claims, comment/DM-token bait, raw URLs, or internal codenames (Muse, Groq, Gemini, Tier A/B). Tools like Claude, ChatGPT, and Gumroad ARE allowed. Slide 2 must be visual (never abstract text-only).
+STRICT RULES: Never use "Diagnostic", prices ($), income claims, comment/DM-token bait, raw URLs, or internal codenames (Muse, Groq, Gemini, Tier A/B). Tools like Claude, ChatGPT, and Gumroad ARE allowed. Slide 2 MUST show a concrete map, artefact, or structural contrast—NEVER abstract philosophy or a text-only quote.
 
 Return ONLY valid JSON:
-- "slide2": {{"mode": "{door['slide2_mode']}", "setupLine": "THE SYSTEM:", "redHeadline": "ONE PRODUCT.", "nodes": [4 objects {{"step":"01","title":"SHORT CAPS","sub":"4-6 words","highlight":false}} last=true], "contrastLeft": {{"title":"OLD DEFAULT","items":["...","..."]}}, "contrastRight": {{"title":"THE SYSTEM","items":["...","..."]}}, "bottomTakeaway": "Crisp possession line."}}
+- "slide2": {{"mode": "{door['slide2_mode']}", "setupLine": "THE SYSTEM:", "redHeadline": "ONE PRODUCT.", "nodes": [4 objects {{"step":"01","title":"SHORT CAPS","sub":"4-6 words","highlight":false}} last=true], "contrastLeft": {{"title":"OLD DEFAULT","items":["...","..."]}}, "contrastRight": {{"title":"THE SYSTEM","items":["...","..."]}}, "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."}}
 - "slide3": {{"setupLine": "{artefact['setup_line']}", "redHeadline": "{artefact['red_headline']}", "cards": [3 objects {{"title":"...","body":"..."}}], "bottomNote": "{artefact['remainder_line']}"}}
-- "slide4": {{"setupLine": "THEN BUILD IT IN", "redHeadline": "90 MINUTES", "steps": [4 objects {{"badge":"0-15","title":"1-2 words","sub":"5-8 words"}}], "bottomTakeaway": "Crisp punchline."}}
+- "slide4": {{"setupLine": "THEN BUILD IT IN", "redHeadline": "90 MINUTES", "steps": [4 objects {{"badge":"0-15","title":"1-2 words","sub":"5-8 words"}}], "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."}}
 {s5_line}- "slideClose": {{"setupLine": "START WITH ONE.", "redHeadline": "MAKE IT PAY.", "bodyText": "2 short plain action sentences.", "ctaPill": "{inventory['cta_label']}", "subNote": "Save this. Send it to someone sitting on an idea."}}
-- "captionHook": "1-2 short Kallaway-style lines: Context Lean -> Contrarian Snapback (e.g. Most creators think X. They don't—people pay to own a fix, not watch you talk.)"
+- "captionHook": "1-2 short lines: Context Lean -> Contrarian Snapback + possession line."
 - "captionQuestion": "1 crisp open-ended question (zero comment-token bait)."
 - "firstComment": "Echo 'Full system in bio.' + 1 open question."
 {fb}""".strip()
 
 def format_structured_caption(data: dict, door: dict) -> str:
-    """Builds a well-spaced caption pulling real slide 2/3/4 steps directly from the deck."""
-    hook = str(data.get("captionHook") or "Most people chase content.\nBuyers only pay for a finished fix they can hold.").strip()
+    hook = str(data.get("captionHook") or "People don't pay for information.\nThey pay to have what they didn't have.").strip()
     question = str(data.get("captionQuestion") or "What product have you been sitting on?").strip()
     if "?" not in question:
         question += "?"
@@ -194,7 +201,7 @@ def format_structured_caption(data: dict, door: dict) -> str:
     sections = [
         door["search_query"],
         hook,
-        "The map:\n" + "\n".join(map_lines) if map_lines else "",
+        "The system:\n" + "\n".join(map_lines) if map_lines else "",
         "Inside this deck:\n" + "\n".join(inside_lines) if inside_lines else "",
         "Full system in bio.",
         question,
@@ -223,8 +230,10 @@ def auto_repair_payload(data: dict, door: dict, inventory: dict, slide_count: in
     data["caption"] = format_structured_caption(data, door)
     return data
 
-def validate_payload(data: dict, slide_count: int) -> tuple[bool, list[str]]:
+def validate_payload(data: dict, door: dict, slide_count: int) -> tuple[bool, list[str]]:
     errors = []
+    if count_words(f"{door['setup_line']} {door['desire_asset']}") > 8:
+        errors.append("Cover setup + desire exceeds 8-word Muse limit")
     req = ["slide2", "slide3", "slide4", "slideClose", "caption", "firstComment"] + (["slide5"] if slide_count == 6 else [])
     for k in req:
         if not data.get(k):
@@ -281,10 +290,10 @@ def generate_deck_content(door: dict, inventory: dict, slide_count: int) -> dict
         current_prompt = build_prompt(door, inventory, slide_count, last_errs or None)
         raw = call_with_fallback(gemini_api_func_builder=gemini_builder, groq_api_func_builder=groq_builder, model_chain=DEFAULT_HYBRID_CASCADE)
         repaired = auto_repair_payload(extract_json_object(raw), door, inventory, slide_count)
-        ok, last_errs = validate_payload(repaired, slide_count)
+        ok, last_errs = validate_payload(repaired, door, slide_count)
         if ok:
             return {
-                "door_id": door["id"], "scene_key": door["scene_key"], "slide_count": slide_count,
+                "door_id": door["id"], "scene_key": door["scene_key"], "accent": door.get("accent", "red"), "slide_count": slide_count,
                 "brand_handle": inventory["brand_handle"],
                 "cover": {"setupLine": door["setup_line"], "desireAsset": door["desire_asset"], "kickerText": door["kicker_text"], "pillText": door["pill_text"], "coverWordCount": count_words(f"{door['setup_line']} {door['desire_asset']}")},
                 "content": repaired, "caption": repaired["caption"], "first_comment": repaired["firstComment"].strip(),
@@ -303,7 +312,6 @@ def normalize_scene(raw_img: Path, out_img: Path) -> bool:
 def ensure_scene_image(scene_key: str, page, force_regen: bool = False) -> Path:
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
     cached_path = ASSETS_DIR / f"{scene_key}.png"
-    # Purge tiny (<45KB) old SVG placeholder files if accidentally cached previously
     if cached_path.exists() and (force_regen or cached_path.stat().st_size < 45000):
         cached_path.unlink()
     if cached_path.exists():
@@ -313,11 +321,12 @@ def ensure_scene_image(scene_key: str, page, force_regen: bool = False) -> Path:
     if genai_types is not None:
         client = get_client()
         raw_tmp = ASSETS_DIR / f"_{scene_key}_raw.png"
+        prompt = SCENE_PROMPTS.get(scene_key, SCENE_PROMPTS["crowd_cube"])
         for model_name in IMAGE_GEN_MODELS:
             try:
                 print(f"Generating bespoke monochrome artwork ({scene_key}) via {model_name}...")
                 resp = client.models.generate_content(
-                    model=model_name, contents=SCENE_PROMPTS.get(scene_key, SCENE_PROMPTS["crowd_cube"]),
+                    model=model_name, contents=prompt,
                     config=genai_types.GenerateContentConfig(response_modalities=["IMAGE"], image_config=genai_types.ImageConfig(aspect_ratio="4:5")),
                 )
                 for cand in getattr(resp, "candidates", []) or []:
@@ -330,9 +339,21 @@ def ensure_scene_image(scene_key: str, page, force_regen: bool = False) -> Path:
                                 return cached_path
             except Exception as exc:
                 print(f"[SCENE GEN] {model_name} unavailable ({exc})")
+
+        for img_model in IMAGEN_MODELS:
+            try:
+                print(f"Trying Imagen ({img_model}) for {scene_key}...")
+                resp = client.models.generate_images(model=img_model, prompt=prompt, config=genai_types.GenerateImagesConfig(number_of_images=1, aspect_ratio="4:5"))
+                imgs = getattr(resp, "generated_images", []) or []
+                if imgs and getattr(imgs[0].image, "image_bytes", None):
+                    raw_tmp.write_bytes(imgs[0].image.image_bytes)
+                    if normalize_scene(raw_tmp, cached_path):
+                        raw_tmp.unlink(missing_ok=True)
+                        return cached_path
+            except Exception as exc:
+                print(f"[SCENE GEN] {img_model} unavailable ({exc})")
         raw_tmp.unlink(missing_ok=True)
 
-    # Render procedural fallback to a temp path (never poison the real artwork cache)
     fallback_path = CAROUSEL_DIR / f"_fallback_{scene_key}.png"
     print(f"Rendering volumetric procedural monochrome scene for '{scene_key}'...")
     TEMPLATE_PATH.write_text(build_procedural_scene_html(scene_key), encoding="utf-8")
@@ -342,7 +363,6 @@ def ensure_scene_image(scene_key: str, page, force_regen: bool = False) -> Path:
     return fallback_path
 
 def build_procedural_scene_html(scene_key: str) -> str:
-    extra = ""
     if scene_key == "timer_ring":
         extra = '<circle cx="540" cy="910" r="310" fill="none" stroke="rgba(255,255,255,0.34)" stroke-width="4" stroke-dasharray="3 14"/><circle cx="540" cy="910" r="248" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>'
     elif scene_key == "screen_wall":
@@ -369,7 +389,7 @@ def base_css() -> str:
     return "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap');*{box-sizing:border-box;margin:0;padding:0}:root{--fit-scale:1}html,body{width:1080px;height:1350px;overflow:hidden;font-family:'Inter',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}"
 
 def build_cover_html(deck: dict, scene_uri: str, transparent_mode: bool = False) -> str:
-    c = deck["cover"]
+    c, th = deck["cover"], ACCENT_THEMES.get(deck.get("accent", "red"), ACCENT_THEMES["red"])
     bg_css = "background:transparent;" if transparent_mode else "background:#050507;"
     bg_layers = "" if transparent_mode else f'<div class="bg-scene" style="background-image:url(\'{scene_uri}\');"></div><div class="bg-vignette"></div>'
     css = f"""{base_css()}
@@ -379,7 +399,7 @@ html,body{{{bg_css}position:relative;color:#FFF}}
 .cover-frame{{position:relative;z-index:3;width:1080px;height:1350px;padding:86px 56px 38px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}}
 .cover-stage{{width:100%;max-height:620px;display:flex;flex-direction:column;align-items:center;gap:calc(18px * var(--fit-scale))}}
 .setup-chrome{{font-weight:800;font-size:calc(44px * var(--fit-scale));letter-spacing:0.22em;padding-left:0.22em;text-transform:uppercase;line-height:1.1;background:linear-gradient(180deg,#FFF 0%,#E5E7EB 55%,#9CA3AF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 10px rgba(255,255,255,0.18))}}
-.desire-red{{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-style:italic;font-size:calc(102px * var(--fit-scale));line-height:1.02;letter-spacing:-0.01em;padding:0 16px 0 8px;color:rgb(255,28,28);text-shadow:0 0 32px rgba(255,28,28,0.42),0 4px 16px rgba(0,0,0,0.85);max-width:960px;text-wrap:balance}}
+.desire-red{{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-style:italic;font-size:calc(104px * var(--fit-scale));line-height:1.02;letter-spacing:-0.01em;padding:0 16px 0 8px;color:rgb({th['rgb']});text-shadow:0 0 32px rgba({th['rgb']},0.42),0 4px 16px rgba(0,0,0,0.85);max-width:960px;text-wrap:balance}}
 .system-pill{{margin-top:calc(12px * var(--fit-scale));padding:13px 32px 13px calc(32px + 0.14em);border-radius:999px;border:1.8px solid rgba(255,255,255,0.72);background:rgba(8,8,12,0.58);font-weight:600;font-size:calc(26px * var(--fit-scale));letter-spacing:0.14em;color:#FFF;text-transform:uppercase}}
 .cover-footer{{font-size:23px;color:rgba(190,195,205,0.85);padding-bottom:6px}}"""
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><style>{css}</style></head>
@@ -387,12 +407,15 @@ html,body{{{bg_css}position:relative;color:#FFF}}
 <div class="setup-chrome">{html.escape(c['setupLine'].upper())}</div><div class="desire-red">{sanitize_html_lines(c['desireAsset'].upper())}</div><div class="system-pill">{html.escape(c['pillText'].upper())}</div>
 </div><div class="cover-footer">{html.escape(deck['brand_handle'])}</div></div></body></html>"""
 
-def build_cover_pulse_html(scene_key: str) -> str:
-    glow = '<div style="position:absolute;left:50%;top:64%;width:560px;height:560px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,0.28) 0%,rgba(255,28,28,0.08) 44%,transparent 72%);filter:blur(16px);"></div>'
+def build_cover_pulse_html(accent: str) -> str:
+    th = ACCENT_THEMES.get(accent, ACCENT_THEMES["red"])
+    glow = f'<div style="position:absolute;left:50%;top:64%;width:560px;height:560px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,255,255,0.28) 0%,rgba({th["rgb"]},0.09) 44%,transparent 72%);filter:blur(16px);"></div>'
     return f'<!DOCTYPE html><html><body style="margin:0;width:1080px;height:1350px;background:transparent;position:relative;overflow:hidden;">{glow}</body></html>'
 
 def build_interior_slide_html(deck: dict, idx: int, total: int, scene_uri: str) -> str:
     content, kicker, handle, is_close = deck["content"], html.escape(deck["cover"]["kickerText"].upper()), html.escape(deck["brand_handle"]), idx == total
+    th = ACCENT_THEMES.get(deck.get("accent", "red"), ACCENT_THEMES["red"])
+
     if idx == 2:
         s = content["slide2"]
         setup, red_hl = html.escape(str(s.get("setupLine", "THE SYSTEM:")).upper()), sanitize_html_lines(str(s.get("redHeadline", "ONE PRODUCT.")).upper())
@@ -435,32 +458,32 @@ def build_interior_slide_html(deck: dict, idx: int, total: int, scene_uri: str) 
     op = "0.42" if is_close or idx in (2, 4, 5) else "0.24"
     css = f"""{base_css()}
 html,body{{background:#060608;color:#FFF;position:relative}}
-.ambient-red{{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 90% 34% at 50% 0%,rgba(255,28,28,0.16) 0%,transparent 70%)}}
+.ambient-red{{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 90% 34% at 50% 0%,rgba({th['rgb']},0.16) 0%,transparent 70%)}}
 .bottom-scene{{position:absolute;left:0;right:0;bottom:0;height:520px;z-index:1;background-size:cover;background-position:center bottom;filter:grayscale(100%) contrast(115%) brightness(65%);opacity:{op};-webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.9) 55%,#000 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,0.9) 55%,#000 100%)}}
 .slide-frame{{position:relative;z-index:3;width:1080px;height:1350px;padding:58px 72px 36px;display:flex;flex-direction:column;justify-content:space-between}}
 .top-bar{{display:flex;justify-content:space-between;align-items:center;flex-shrink:0}}
-.kicker-red{{font-size:21px;font-weight:600;color:rgb(255,70,70);letter-spacing:0.04em;text-transform:uppercase}}
+.kicker-red{{font-size:21px;font-weight:600;color:rgb({th['kicker']});letter-spacing:0.04em;text-transform:uppercase}}
 .page-counter{{font-size:21px;font-weight:500;color:rgb(170,175,185)}}
 .content-stage{{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(44px * var(--fit-scale));gap:calc(28px * var(--fit-scale))}}
 .header-block{{display:flex;flex-direction:column;gap:6px;flex-shrink:0}}
 .setup-white{{font-size:calc(40px * var(--fit-scale));font-weight:800;line-height:1.15;letter-spacing:0.02em;color:#FFF;text-transform:uppercase}}
-.headline-red{{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-style:italic;font-size:calc(86px * var(--fit-scale));line-height:1.02;color:rgb(255,28,28);text-shadow:0 0 26px rgba(255,28,28,0.28)}}
+.headline-red{{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-style:italic;font-size:calc(86px * var(--fit-scale));line-height:1.02;color:rgb({th['rgb']});text-shadow:0 0 26px rgba({th['rgb']},0.28)}}
 .diagram-stack{{display:flex;flex-direction:column;align-items:center;gap:calc(8px * var(--fit-scale));width:100%}}
 .diagram-card,.dark-card{{width:100%;background:rgba(14,15,20,0.88);border:1.5px solid rgba(255,255,255,0.20);border-radius:14px;padding:calc(22px * var(--fit-scale)) calc(26px * var(--fit-scale));display:flex;flex-direction:column;gap:8px}}
-.highlight-card{{border-color:rgb(255,48,48)!important;box-shadow:0 0 24px rgba(255,28,28,0.16)}}
-.diag-title{{font-size:calc(30px * var(--fit-scale));font-weight:700;color:#FFF}}.highlight-card .diag-title{{color:rgb(255,70,70)}}
-.diag-sub{{font-size:calc(25px * var(--fit-scale));color:rgb(195,200,210)}}.diag-arrow{{font-size:calc(28px * var(--fit-scale));font-weight:800;color:rgb(255,48,48);line-height:0.95}}
+.highlight-card{{border-color:rgb({th['border']})!important;box-shadow:0 0 24px rgba({th['rgb']},0.16)}}
+.diag-title{{font-size:calc(30px * var(--fit-scale));font-weight:700;color:#FFF}}.highlight-card .diag-title{{color:rgb({th['kicker']})}}
+.diag-sub{{font-size:calc(25px * var(--fit-scale));color:rgb(195,200,210)}}.diag-arrow{{font-size:calc(28px * var(--fit-scale));font-weight:800;color:rgb({th['border']});line-height:0.95}}
 .contrast-grid{{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%}}
-.card-title{{font-size:calc(26px * var(--fit-scale));font-weight:700;letter-spacing:0.04em;text-transform:uppercase}}.muted-head{{color:rgb(170,175,185)}}.red-head{{color:rgb(255,70,70)}}
+.card-title{{font-size:calc(26px * var(--fit-scale));font-weight:700;letter-spacing:0.04em;text-transform:uppercase}}.muted-head{{color:rgb(170,175,185)}}.red-head{{color:rgb({th['kicker']})}}
 .contrast-item{{font-size:calc(28px * var(--fit-scale));line-height:1.38;color:rgb(232,236,242)}}.contrast-item.muted{{color:rgb(170,175,185)}}
 .cards-stack{{display:flex;flex-direction:column;gap:calc(18px * var(--fit-scale));width:100%}}
 .artefact-title{{font-size:calc(30px * var(--fit-scale));font-weight:700;color:#FFF}}.artefact-body{{font-size:calc(26px * var(--fit-scale));line-height:1.42;color:rgb(210,215,224);font-style:italic}}
 .timeline-list{{display:flex;flex-direction:column;gap:calc(28px * var(--fit-scale));margin-top:8px}}.timeline-row{{display:flex;align-items:flex-start;gap:22px}}
-.step-badge{{min-width:64px;height:64px;border-radius:999px;border:2px solid rgb(255,48,48);background:rgba(255,28,28,0.08);display:flex;align-items:center;justify-content:center;font-size:calc(19px * var(--fit-scale));font-weight:700;color:rgb(255,70,70);flex-shrink:0}}
+.step-badge{{min-width:64px;height:64px;border-radius:999px;border:2px solid rgb({th['border']});background:rgba({th['rgb']},0.08);display:flex;align-items:center;justify-content:center;font-size:calc(19px * var(--fit-scale));font-weight:700;color:rgb({th['kicker']});flex-shrink:0}}
 .step-copy{{display:flex;flex-direction:column;gap:6px}}.step-title{{font-size:calc(38px * var(--fit-scale));font-weight:700;color:#FFF;line-height:1.15}}.step-sub{{font-size:calc(31px * var(--fit-scale));color:rgb(205,210,220);line-height:1.38}}
 .shelf-grid{{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%}}.shelf-card{{background:rgba(14,15,20,0.88);border:1.5px solid rgba(255,255,255,0.22);border-radius:14px;padding:calc(24px * var(--fit-scale));font-size:calc(28px * var(--fit-scale));font-weight:600;line-height:1.28;color:#FFF;display:flex;align-items:center}}
-.shelf-flagship{{align-self:center;width:54%;text-align:center;background:rgba(24,10,12,0.90);border:1.8px solid rgb(255,48,48);border-radius:14px;padding:calc(26px * var(--fit-scale)) 28px;font-size:calc(29px * var(--fit-scale));font-weight:700;color:rgb(255,70,70)}}
-.bottom-red-note{{font-size:calc(29px * var(--fit-scale));font-weight:500;line-height:1.4;color:rgb(255,70,70);margin-top:4px}}
+.shelf-flagship{{align-self:center;width:54%;text-align:center;background:rgba(24,10,12,0.90);border:1.8px solid rgb({th['border']});border-radius:14px;padding:calc(26px * var(--fit-scale)) 28px;font-size:calc(29px * var(--fit-scale));font-weight:700;color:rgb({th['kicker']})}}
+.bottom-red-note{{font-size:calc(29px * var(--fit-scale));font-weight:500;line-height:1.4;color:rgb({th['kicker']});margin-top:4px}}
 .close-body{{font-size:calc(36px * var(--fit-scale));line-height:1.45;color:rgb(225,230,238);max-width:936px;margin-top:10px}}
 .close-pill-wrap{{display:flex;justify-content:center;width:100%;margin:22px 0 8px}}.close-pill{{padding:20px 48px;border-radius:999px;border:2px solid rgba(255,255,255,0.85);background:rgba(12,12,16,0.72);font-size:calc(28px * var(--fit-scale));font-weight:600;letter-spacing:0.08em;color:#FFF;text-transform:uppercase}}
 .close-sub{{font-size:calc(27px * var(--fit-scale));color:rgb(200,206,216);line-height:1.4}}.slide-footer{{text-align:center;font-size:23px;color:rgba(175,180,190,0.85);flex-shrink:0;padding-top:10px}}"""
@@ -539,7 +562,7 @@ def render_carousel(deck: dict, force_regen_bg: bool = False, skip_video: bool =
             page.evaluate(f"document.documentElement.style.setProperty('--fit-scale','{qa1['fit_scale']}');")
             page.wait_for_timeout(80)
             page.screenshot(path=str(typo_tmp), type="png", omit_background=True)
-            TEMPLATE_PATH.write_text(build_cover_pulse_html(scene_key), encoding="utf-8")
+            TEMPLATE_PATH.write_text(build_cover_pulse_html(deck.get("accent", "red")), encoding="utf-8")
             page.goto(TEMPLATE_PATH.resolve().as_uri(), wait_until="load")
             page.wait_for_timeout(40)
             page.screenshot(path=str(pulse_tmp), type="png", omit_background=True)
