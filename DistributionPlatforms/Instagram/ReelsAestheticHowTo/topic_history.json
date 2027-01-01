@@ -35,5 +35,11 @@
     "slot_key": "2027-01-01-H11-AEDT",
     "slug": "90-minute-digital-product-launch",
     "hook": "You are exactly 90 minutes away from your first digital product sale"
+  },
+  {
+    "aedt_timestamp": "2027-01-01T19:10:18+11:00",
+    "slot_key": "2027-01-01-H19-AEDT",
+    "slug": "digital-products-under-90-minutes",
+    "hook": "Here's how you create digital products in under 90 minutes"
   }
 ]
