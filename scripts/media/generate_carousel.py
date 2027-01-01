@@ -239,6 +239,12 @@ def build_prompt(
     if retry_feedback:
         feedback_block = "\nFIX THESE PREVIOUS VALIDATION ERRORS:\n- " + "\n- ".join(retry_feedback) + "\n"
 
+    slide5_schema_line = (
+        '- "slide5": {"setupLine": "ALREADY BUILT.", "redHeadline": "ALREADY LIVE.", "bottomNote": "Real products. Real shelf. No fake proof."},\n'
+        if slide_count == 6
+        else ""
+    )
+
     return f"""
 You are a sharp editorial strategist crafting a {slide_count}-slide faceless Instagram carousel for {inventory['brand_handle']}.
 
@@ -290,8 +296,7 @@ Return JSON with:
     "steps": [4 objects with {{"badge": "0-15" or "01", "title": "1-2 word title", "sub": "concise 5-8 word action line"}}],
     "bottomTakeaway": "One crisp mechanism/possession line in red."
   }}
-{"- \"slide5\": {\"setupLine\": \"ALREADY BUILT.\", \"redHeadline\": \"ALREADY LIVE.\", \"bottomNote\": \"Real products. Real shelf. No fake proof.\"}," if slide_count == 6 else ""}
-- "slideClose": {{
+{slide5_schema_line}- "slideClose": {{
     "setupLine": "e.g. START WITH ONE.",
     "redHeadline": "e.g. MAKE IT PAY.",
     "bodyText": "2 short plain sentences telling them the exact next step.",
