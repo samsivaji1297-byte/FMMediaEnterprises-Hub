@@ -1,109 +1,112 @@
 {
-  "door_id": "faceless-paid-repeated",
-  "scene_key": "monolith_vault",
+  "door_id": "the-product-portfolio",
+  "scene_key": "desk_terminal",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
-    "setupLine": "HOW TO BUILD",
-    "desireAsset": "FACELESS. PAID.<br>REPEATED.",
-    "kickerText": "FACELESS. PAID. REPEATED.",
-    "pillText": "THE ZERO-CAMERA SYSTEM",
-    "coverWordCount": 6
+    "setupLine": "HOW TO OWN",
+    "desireAsset": "THE 7-ASSET<br>PORTFOLIO",
+    "kickerText": "THE 7-ASSET PORTFOLIO",
+    "pillText": "ONE PROBLEM. REAL SHELF.",
+    "coverWordCount": 7
   },
   "content": {
     "slide2": {
-      "mode": "contrast",
+      "mode": "diagram",
       "setupLine": "THE SYSTEM:",
-      "redHeadline": "ONE PRODUCT",
+      "redHeadline": "ONE PRODUCT.",
       "nodes": [
         {
           "step": "01",
-          "title": "DEMAND",
-          "sub": "Pull proven questions",
+          "title": "COMPACT CHECKLIST",
+          "sub": "Execute instantly",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "ARTIFACT",
-          "sub": "Create 1-page matrix",
+          "title": "GUIDED WORKBOOK",
+          "sub": "Fill templates",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "STORAGE",
-          "sub": "Link to storefront",
+          "title": "REPEATABLE TRACKER",
+          "sub": "Track 30 days",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "SHELF",
-          "sub": "Track saves, iterate",
-          "highlight": true
+          "title": "FLAT HUB",
+          "sub": "Tie everything together",
+          "highlight": false,
+          "last": true
         }
       ],
       "contrastLeft": {
-        "title": "WHAT YOU DO",
+        "title": "OLD DEFAULT",
         "items": [
-          "Pull questions",
-          "Turn into matrix",
-          "Ship to shelf"
+          "Launch single PDF",
+          "No follow-ups",
+          "Limited formats",
+          "Low ROI"
         ]
       },
       "contrastRight": {
-        "title": "WHAT IT LOOKS LIKE",
+        "title": "THE SYSTEM",
         "items": [
-          "Demand signals",
-          "Clean artefact",
-          "Live storefront"
+          "Multi-format shelf",
+          "Guided templates",
+          "Scorecard tracking",
+          "Compression Hub"
         ]
       },
-      "bottomTakeaway": "Get more sales with less camera."
+      "bottomTakeaway": "Own a shelf, own success."
     },
     "slide3": {
-      "setupLine": "THE DAILY LOOP",
-      "redHeadline": "NO CAMERA NEEDED",
+      "setupLine": "ONE CORE PROBLEM",
+      "redHeadline": "FOUR REAL ASSETS",
       "cards": [
         {
-          "title": "Step 1 — Pull proven demand",
-          "body": "Extract 5 real questions buyers search before purchasing a digital template in this niche."
+          "title": "90-Minute Product Sprint Checklist",
+          "body": "One-page checklist to compress the workflow"
         },
         {
-          "title": "Step 2 — Package the artefact",
-          "body": "Turn the sharpest question into a clean 1-page decision matrix inside ChatGPT or Claude."
+          "title": "90-Minute Protocol Workbook",
+          "body": "Guided templates that remove guesswork"
         },
         {
-          "title": "Step 3 — Ship the storefront",
-          "body": "Connect one 6-slide proof carousel directly to the live Gumroad shelf. Track saves after 7 days."
+          "title": "90-Minute Protocol Tracker",
+          "body": "Scorecard to track execution over 30 days"
         }
       ],
-      "bottomNote": "+ Repeats daily: study winners, package proof, ship clean."
+      "bottomNote": "+ Flagship hub: The Compression System ties the entire shelf together."
     },
     "slide4": {
       "setupLine": "THEN BUILD IT IN",
       "redHeadline": "90 MINUTES",
       "steps": [
         {
-          "badge": "01",
-          "title": "LIST",
-          "sub": "Identify 5 buyer questions fast"
+          "badge": "0-15",
+          "title": "IDEATE",
+          "sub": "Outline your core problem"
         },
         {
-          "badge": "02",
-          "title": "DESIGN",
-          "sub": "Build matrix layout efficiently in minutes"
+          "badge": "15-30",
+          "title": "DEV",
+          "sub": "Create content & assets"
         },
         {
-          "badge": "03",
-          "title": "WRITE",
-          "sub": "Draft a clean decision sheet"
+          "badge": "30-45",
+          "title": "LAUNCH",
+          "sub": "Publish to Gumroad instantly"
         },
         {
-          "badge": "04",
-          "title": "PROVE",
-          "sub": "Launch and track saves daily"
+          "badge": "45-60",
+          "title": "OPTIMIZE",
+          "sub": "Track results & refine"
         }
       ],
-      "bottomTakeaway": "Zero camera, zero hype, pure results."
+      "bottomTakeaway": "Launch, iterate, repeat."
     },
     "slide5": {
       "setupLine": "ALREADY BUILT.",
@@ -157,16 +160,18 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Grab a free template today. Link in bio.",
+      "bodyText": "Start with a single product. Scale with a shelf.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "caption": "How to build a faceless digital product system. People don't pay for information. They pay to have what they didn't have. Pull real buyer questions. Turn them into a clean decision matrix. Link that to a live storefront. Track and iterate daily. Full system in bio. What’s the biggest hurdle you face in launching a faceless product?",
-    "firstComment": "Full system in bio. How will a faceless approach change the way you create content?"
+    "captionHook": "Most creators launch one PDF and stop.\nThey’re missing a shelf.",
+    "captionQuestion": "What’s the one problem you’d solve with a multi-format product shelf?",
+    "firstComment": "Full system in bio. What’s your next product idea?",
+    "caption": "How to build a portfolio of digital products.\n\nMost creators launch one PDF and stop.\nThey’re missing a shelf.\n\nThe map:\n→ 01 Compact Checklist — Execute instantly\n→ 02 Guided Workbook — Fill templates\n→ 03 Repeatable Tracker — Track 30 days\n→ 04 Flat Hub — Tie everything together\n\nInside this deck:\n• 90-Minute Product Sprint Checklist\n• 90-Minute Protocol Workbook\n• 90-Minute Protocol Tracker\n• Build sprint: IDEATE (0-15) → DEV (15-30) → LAUNCH (30-45) → OPTIMIZE (45-60)\n\nFull system in bio.\n\nWhat’s the one problem you’d solve with a multi-format product shelf?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
   },
-  "caption": "How to build a faceless digital product system. People don't pay for information. They pay to have what they didn't have. Pull real buyer questions. Turn them into a clean decision matrix. Link that to a live storefront. Track and iterate daily. Full system in bio. What’s the biggest hurdle you face in launching a faceless product?\n\n#SoloOperator #AISystems #DigitalShelf #FacelessMarketing",
-  "first_comment": "Full system in bio. How will a faceless approach change the way you create content?",
-  "generated_at": "2027-01-01T12:44:15.529346+11:00",
+  "caption": "How to build a portfolio of digital products.\n\nMost creators launch one PDF and stop.\nThey’re missing a shelf.\n\nThe map:\n→ 01 Compact Checklist — Execute instantly\n→ 02 Guided Workbook — Fill templates\n→ 03 Repeatable Tracker — Track 30 days\n→ 04 Flat Hub — Tie everything together\n\nInside this deck:\n• 90-Minute Product Sprint Checklist\n• 90-Minute Protocol Workbook\n• 90-Minute Protocol Tracker\n• Build sprint: IDEATE (0-15) → DEV (15-30) → LAUNCH (30-45) → OPTIMIZE (45-60)\n\nFull system in bio.\n\nWhat’s the one problem you’d solve with a multi-format product shelf?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
+  "first_comment": "Full system in bio. What’s your next product idea?",
+  "generated_at": "2027-01-01T13:03:38.064672+11:00",
   "validation": {
     "passed": true,
     "attempts": 1,

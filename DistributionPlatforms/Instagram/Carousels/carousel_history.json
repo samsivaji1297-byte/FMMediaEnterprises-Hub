@@ -157,5 +157,12 @@
     "desire_asset": "FACELESS. PAID. REPEATED.",
     "slide_count": 6,
     "timestamp": "2027-01-01T12:44:15.529346+11:00"
+  },
+  {
+    "door_id": "the-product-portfolio",
+    "scene_key": "desk_terminal",
+    "desire_asset": "THE 7-ASSET PORTFOLIO",
+    "slide_count": 6,
+    "timestamp": "2027-01-01T13:03:38.064672+11:00"
   }
 ]
