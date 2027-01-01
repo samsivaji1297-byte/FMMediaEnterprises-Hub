@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2027-01-01T04:00:46+11:00",
+  "updated_at_aedt": "2027-01-02T04:10:34+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -543,7 +543,7 @@
     "overthinking-project-launch-perfectionism": {
       "slug": "overthinking-project-launch-perfectionism",
       "topic": "overthinking project launch perfectionism",
-      "last_verified_aedt": "2027-01-01T04:00:46+11:00",
+      "last_verified_aedt": "2027-01-02T04:10:34+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -557,27 +557,27 @@
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
           "Fear of failure drives endless revisions",
-          "Perfectionism stalls progress and causes burnout",
-          "Uncertainty about when a project is 'good enough' leads to paralysis"
+          "Overwhelm from endless planning stalls action",
+          "Perfectionism turns into procrastination and abandonment"
         ],
         "exact_buyer_language": [
+          "overwhelmed with wanting to do things perfectly",
           "overthinking and feeling stressed",
-          "I get overwhelmed with wanting to do things perfectly",
-          "Perfectionism is another word for procrastination"
+          "perfectionism is another word for procrastination"
         ],
         "competitor_flaws_and_gaps": [
-          "Existing guides focus on theory but lack step‑by‑step execution tools",
-          "Many products assume a full project management stack, overcomplicating simple launches"
+          "Lack of real‑time accountability or coaching",
+          "Too much theory, not enough actionable, step‑by‑step execution"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 30.0,
-          "rationale": "Typical digital launch guides range $25‑$35 AUD; $30 anchors value while remaining affordable for solo creators"
+          "suggested_anchor_aud": 47.0,
+          "rationale": "Digital guides and micro‑courses in this niche typically price $27–$97; $47 balances perceived value with affordability and aligns with similar productivity tools."
         },
         "suggested_angles": [
-          "Rapid Launch Checklist App – a mobile tool that auto‑generates a minimal viable launch plan and tracks progress in real time",
-          "Perfectionism Breaker Coaching Program – a 4‑week online course with daily micro‑tasks and accountability to eliminate over‑analysis"
+          "Micro‑commitment launch planner that forces a 7‑day MVP release",
+          "AI‑driven overthinking blocker that gives instant feedback and nudges users toward action"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -586,7 +586,7 @@
         "web": [
           "https://www.linkedin.com/pulse/done-better-than-perfect-how-launch-without-overthinking-8iy4e",
           "https://www.medium.com/@msbytedev/how-to-launch-more-projects-with-less-overthinking-446b7cc0ecbd",
-          "https://smartup.network/why-perfectionism-can-kill-your-idea/"
+          "https://www.unpluggedpsych.com/the-psychology-of-perfectionism-and-overthinking/"
         ],
         "reddit": [
           "https://www.reddit.com/r/writing/comments/14lkxe3/how_to_stop_getting_overwhelmed_by_the_idea_of/",
@@ -594,13 +594,13 @@
           "https://www.reddit.com/r/Entrepreneur/comments/1br0wl9/whats_the_best_business_advice_youve_ever_received/"
         ],
         "marketplace": [
-          "https://projectstarterguides.gumroad.com/l/chebut",
           "https://www.amazon.com/DONE-BETTER-THAN-PERFECT-Perfectionism/dp/B0HRP2S6T6",
+          "https://projectstarterguides.gumroad.com/l/chebut",
           "https://www.instagram.com/reel/DgMex_ehPOx/"
         ]
       },
       "first_seen_aedt": "2026-12-17T06:20:57+11:00",
-      "observation_count": 2,
+      "observation_count": 3,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -614,13 +614,19 @@
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2027-01-02T04:10:34+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
         }
       ]
     },
     "paralyzed-by-choice-productivity-tools": {
       "slug": "paralyzed-by-choice-productivity-tools",
       "topic": "paralyzed by choice productivity tools",
-      "last_verified_aedt": "2026-12-24T03:22:52+11:00",
+      "last_verified_aedt": "2027-01-02T04:10:31+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -633,28 +639,28 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Overwhelmed by too many productivity tools",
-          "Stuck in analysis paralysis preventing task initiation",
-          "Lack of clear, actionable decision framework"
+          "overwhelmed by too many options",
+          "obsessive planner checking",
+          "difficulty breaking tasks into actionable chunks"
         ],
         "exact_buyer_language": [
-          "Overwhelmed without even starting anything",
-          "Anyone else feel overwhelmed by all the productivity tools out there?",
-          "I have a severe case of choice paralysis."
+          "Getting paralyzed & overwhelmed instead of doing work?",
+          "I can't do anything, it's like I'm paralysed",
+          "Just Do It is the most underrated advice ever"
         ],
         "competitor_flaws_and_gaps": [
-          "Fragmented tools create more overwhelm than relief",
-          "No simple, guided decision-making framework to reduce choice overload"
+          "overly complex systems that add more choices",
+          "lack of simple, actionable frameworks to reduce decision fatigue"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical price point for a premium digital productivity template or tool that offers actionable guidance and reduces overwhelm."
+          "suggested_anchor_aud": 45.0,
+          "rationale": "Typical productivity tools range $10‑$20/month (~$120‑$240/year). A one‑time digital product priced at $45 AUD offers a compelling entry point while covering development and support costs."
         },
         "suggested_angles": [
-          "One-click decision matrix app that limits options to 3 actionable choices",
-          "AI-powered habit tracker that auto-prioritizes tasks based on user goals and past behavior"
+          "Micro‑task planner that forces 5‑minute action blocks to prevent overthinking",
+          "Decision‑quickening app that limits options to 3 per task and auto‑schedules"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
@@ -666,22 +672,28 @@
           "https://www.healthline.com/health/mental-health/analysis-paralysis"
         ],
         "reddit": [
-          "/go/v1/AdAegf8ZVkHbayv1KAFwTFqTqQpFKrAjmto94oXRgCteBwB5-v_fgb2Vp4s-humBPBUaC-jauy_JemspwOnH1z2ExUA7WfFSg8uh2jlCIjO6Avo7sn_fIFIgYWAv2R810Uvli9aegv6MNIGC7YQ0iTyTAL8y253lEc4OeKdSyEXq5AdcYrCceczkMwKvbgc50ZWgzEfVI44Lv9D5nUaz31-TEo6oh004UnWMB0dM8ak7o_MOmL9fmyyBhwtj0ZuppERCeBYJlZtJl8h_1B0S0R6ugAU",
-          "/go/v1/AdAegf8ZVkHbayv1KAFwTFqTqQpFKrAjmto94oXRgXGe6YAy0EeD9cnayK_6uyMAFDAy0hju-wpxYeG6Fg7ElPJ7f8VHz5K5-925n16aePu7vGZkqCViLlQcwCjWvWZgvIzQNDyGVQHDp2PV8bG46FpxGztWjecO5u76nL7nwDStly_dzhdnpQKtwY0_TN6HwKneZEfcHLGVdGXqNEDA_oNwrrQXrZqGWAThNdcGag-u1gA8zf6Kfhu-tI51sOPVl_EqpSwiLtPQaNpCGhjM0mYK",
-          "/go/v1/AdAegf8ZVkHbayv1KAFwTFqTqQpFKrAjmto94oXRgne4CWpnT7dhKrPHHx_C98MVr82vPaAOT_acTIR8UN4bc34ckJrUwJ5oH-AAu332wgBxQJP3vTr6U9G245Id8GxSfB8sNjsg2KPkuGNIlPHUX1wv1jlgFG_DhXjr-drovlhLyz0XVD55zUlENGDyE_Z-n4gFle-hcHjzPTpRzUDoKyZl4RCt2cfSQpLmOV2WTsQwazxzwwV4CW0P_HVTXtzjsqhhsk-4cGZ4O7_8RhUKvs-KDA"
+          "https://www.reddit.com/r/productivity/comments/9wat19/getting_paralyzed_overwhelmed_instead_of_doing/",
+          "https://www.reddit.com/r/productivity/comments/uj7ig6/i_wasted_my_entire_day_avoiding_a_huge_work_task/",
+          "https://www.reddit.com/r/productivity/comments/petl44/just_do_it_is_the_most_underrated_advice_ever/"
         ],
         "marketplace": [
-          "/go/v1/Ae6vaJA6Ce0iayv1KAGQqcVwam2oGxIXrgglb0sDgnH8nyzxV9yfPHV6OTKelC_cKpAdFOnbRn5n1YCo6K_xkkjs9xfaqKY7GsamHuzAGSdHURofydbaoSV0zkUf_IoC1wHrmgRGP6Pp2Nv9SiudAEdBKaG-GMKfenYiIK94eGbcknVQyTCHngNWrDzy2L3pAMd9zdzDCoS5DA",
-          "/go/v1/Ae6vaJA6Ce0iayv1KAGQqcVwam2oGxIXrgglb0sDg4-2PDcjuWvx4FCJIbPhXjOgm2qYk3gJMK8n_lFQELX0llVeSRXD63TOiqHGR8knzD4q-IZnkrtixgXIYIzkxVfuNz-iWoyyfob4uLhwdonKMaWifA2GF4jFr0wJg16ZXPR5rEOAnBKiDpgBLKhPlAsmhjcEEvavuZJwP50oVQLgOxjiM2E3rxQqpjTsMu03kKA7iTgy-7razke5xuLOhokBr55UIhdTAhoP",
-          "/go/v1/Ae6vaJA6Ce0iayv1KAGQqcVwam2oGxIXrgglb0sDhQMYRsmBdT4ugxAVPfONb2LPOBGg_nYP17NAGmgbXNkpJOLS6QZlou2i6hzBfXBK7y6VXvGSuhIQF-26-C4p-UBB_5wGcZXDPdYt1DkPsMzG0ghIpapjC3VDSeJMuJTEYwwexcZZdE7DFIWM1Ds00ZH0pjh-y04idd_n82-q6IelBAoG"
+          "https://www.lifehack.org/991161/how-to-overcome-analysis-paralysis",
+          "https://toggl.com/blog/best-productivity-tracker-apps",
+          "https://blog.superhuman.com/productivity-systems/"
         ]
       },
       "first_seen_aedt": "2026-12-24T03:22:52+11:00",
-      "observation_count": 1,
+      "observation_count": 2,
       "momentum_delta": 0.0,
       "history": [
         {
           "timestamp_aedt": "2026-12-24T03:22:52+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2027-01-02T04:10:31+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
