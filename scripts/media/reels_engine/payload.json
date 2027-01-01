@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "reel_id": "90-minute-execution-compression",
+    "title": "90-Minute Execution Compression",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "total_duration_s": 20.0
+  },
+  "audio_config": {
+    "voice": "en-US-AndrewNeural",
+    "ambient_bed": "obsidian_drone",
+    "foley_enabled": true
+  },
+  "beats": [
+    {
+      "id": "beat_01",
+      "start_s": 0.0,
+      "end_s": 3.5,
+      "primitive": "folio_collapse",
+      "anchor_text": "FOURTEEN OPEN LOOPS",
+      "vo_line": "Fourteen open tasks split attention before nine a.m.",
+      "nodes": [
+        "INBOX TRIAGE",
+        "SLACK PING",
+        "DECK EDITS",
+        "ADMIN QUEUE",
+        "BUG TRIAGE"
+      ]
+    },
+    {
+      "id": "beat_02",
+      "start_s": 3.5,
+      "end_s": 9.0,
+      "primitive": "sieve_wipe",
+      "anchor_text": "STRIP NON-CORE NOISE",
+      "vo_line": "Run the stack through one constraint. Strip low-leverage noise. Isolate one primary lever.",
+      "nodes": [
+        "NOISE: REACTIVE CHAT",
+        "NOISE: ADMIN",
+        "SIGNAL: CORE BUILD"
+      ]
+    },
+    {
+      "id": "beat_03",
+      "start_s": 9.0,
+      "end_s": 15.5,
+      "primitive": "conduit_couple",
+      "anchor_text": "LOCK NINETY MINUTES",
+      "vo_line": "Couple that single lever to ninety sealed minutes. Zero context switches. One finished output.",
+      "nodes": [
+        "CORE BUILD",
+        "90M LOCKED BLOCK",
+        "SHIPPED ARTIFACT"
+      ]
+    },
+    {
+      "id": "beat_04",
+      "start_s": 15.5,
+      "end_s": 20.0,
+      "primitive": "blueprint_pullback",
+      "anchor_text": "ONE PAGE PROTOCOL",
+      "vo_line": "One bottleneck. Ninety locked minutes. Compress the workday.",
+      "nodes": [
+        "01 FILTER STACK",
+        "02 SEAL 90M",
+        "03 SHIP ONE"
+      ]
+    }
+  ]
+}
