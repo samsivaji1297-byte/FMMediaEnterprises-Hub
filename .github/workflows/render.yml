@@ -1,0 +1,87 @@
+name: Reels Engine Render (Obsidian Dossier)
+
+on:
+  workflow_dispatch:
+    inputs:
+      payload_path:
+        description: "Path to payload.json"
+        required: false
+        default: "scripts/media/reels_engine/payload.json"
+  # Ready to enable once you benchmark the output and replace an older engine.
+  # Non-colliding slot vs existing :11, :23, :41 crons in REPO_MAP.md:
+  # schedule:
+  #   - cron: "53 * * * *"   # Hourly at :53 AEDT (or use "53 7 * * *" for 18:53 AEDT daily)
+
+permissions:
+  contents: read
+
+jobs:
+  render-reel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Cache pip packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/pip
+          key: pip-${{ runner.os }}-py312-reels-engine-v1
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright edge-tts
+
+      - name: Resolve Playwright version
+        id: pw
+        run: |
+          PW_VER=$(python -c "import importlib.metadata; print(importlib.metadata.version('playwright'))")
+          echo "version=${PW_VER}" >> "$GITHUB_OUTPUT"
+
+      - name: Cache Playwright Chromium browser
+        id: cache-playwright
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Playwright Chromium & system deps
+        run: |
+          if [ "${{ steps.cache-playwright.outputs.cache-hit }}" != "true" ]; then
+            playwright install chromium
+          fi
+          playwright install-deps chromium
+
+      - name: Ensure FFmpeg is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          ffmpeg -version | head -n 2
+
+      - name: Render Reel (MP4 + SRT + analytics.json)
+        run: |
+          python scripts/media/reels_engine/build_reel.py \
+            --payload "${{ inputs.payload_path || 'scripts/media/reels_engine/payload.json' }}" \
+            --template scripts/media/reels_engine/template.html \
+            --out-dir scripts/media/reels_engine/out
+
+      - name: Upload rendered Reel artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: reels-engine-${{ github.run_number }}
+          path: |
+            scripts/media/reels_engine/out/reel.mp4
+            scripts/media/reels_engine/out/reel.srt
+            scripts/media/reels_engine/out/analytics.json
+          retention-days: 14
+          if-no-files-found: error
