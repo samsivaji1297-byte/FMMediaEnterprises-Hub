@@ -41,7 +41,6 @@
       user-select: none;
     }
 
-    /* === OBSIDIAN DESK CANVAS (Lightweight CSS gradients only, zero feTurbulence) === */
     #canvas {
       position: relative;
       width: 1080px;
@@ -81,10 +80,10 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 50% 50%, transparent 48%, rgba(5, 6, 8, 0.72) 100%);
+        radial-gradient(circle at 50% 50%, transparent 48%, rgba(5, 6, 8, 0.74) 100%);
     }
 
-    /* === SYMMETRIC CENTERED SAFE ZONE (140px L/R -> center 540px, Top 220px, Bottom <= 1570px) === */
+    /* === SYMMETRIC SAFE ZONE (140px L/R -> center 540px, Top 220px, Bottom <= 1570px) === */
     #safe-frame {
       position: absolute;
       left: 140px;
@@ -103,9 +102,7 @@
       display: none;
       z-index: 999;
     }
-    #safe-debug.active {
-      display: block;
-    }
+    #safe-debug.active { display: block; }
     #safe-debug-box {
       position: absolute;
       left: 140px;
@@ -115,7 +112,7 @@
       border: 2px dashed rgba(200, 155, 60, 0.65);
     }
 
-    /* === CENTERED FRAME-0 HOOK OVERLAY (Zero Left Anchor) === */
+    /* === CENTERED FRAME-0 HOOK OVERLAY + DEEP CONTRAST SCRIM === */
     #hook-overlay {
       position: absolute;
       inset: 0;
@@ -131,12 +128,30 @@
       will-change: opacity, clip-path;
     }
 
+    .hook-scrim {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 840px;
+      height: 560px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(
+        ellipse 82% 72% at 50% 50%,
+        rgba(6, 7, 10, 0.92) 0%,
+        rgba(8, 10, 13, 0.72) 55%,
+        rgba(11, 13, 16, 0) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .hook-reticle-svg {
       position: absolute;
       inset: 0;
       width: 800px;
       height: 1350px;
       pointer-events: none;
+      z-index: 0;
     }
 
     .hook-content {
@@ -156,7 +171,7 @@
       padding: 8px 20px;
       border-radius: 999px;
       border: 1px solid rgba(200, 155, 60, 0.52);
-      background: rgba(18, 21, 26, 0.92);
+      background: rgba(14, 17, 22, 0.95);
       font-family: var(--font-mono);
       font-size: 15px;
       font-weight: 700;
@@ -170,7 +185,7 @@
       height: 8px;
       border-radius: 50%;
       background: var(--hook-crimson);
-      box-shadow: 0 0 14px rgba(224, 58, 47, 0.8);
+      box-shadow: 0 0 14px rgba(224, 58, 47, 0.85);
       will-change: transform, opacity;
     }
 
@@ -199,7 +214,9 @@
       text-align: center;
       margin: 0 auto;
       color: var(--hook-crimson);
-      text-shadow: 0 10px 38px rgba(224, 58, 47, 0.30);
+      text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.90),
+        0 10px 38px rgba(224, 58, 47, 0.32);
     }
 
     .hook-pulse-track {
@@ -335,9 +352,7 @@
       will-change: opacity;
     }
 
-    .hud-footer .accent {
-      color: var(--amber);
-    }
+    .hud-footer .accent { color: var(--amber); }
 
     /* === SHARED PAPER DOSSIER STYLES === */
     .paper-sheet {
@@ -363,9 +378,9 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 500px;
-      margin-left: -250px;
-      margin-top: -62px;
+      width: 480px;
+      margin-left: -240px;
+      margin-top: -60px;
       padding: 20px 26px 20px 34px;
       background: var(--dossier-bone);
       color: var(--ink-primary);
@@ -386,9 +401,7 @@
       background: rgba(20, 22, 25, 0.18);
     }
 
-    .folio-slip.is-bound::before {
-      background: var(--amber);
-    }
+    .folio-slip.is-bound::before { background: var(--amber); }
 
     .folio-slip-meta {
       display: flex;
@@ -404,7 +417,7 @@
 
     .folio-slip-title {
       font-family: var(--font-serif);
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
@@ -464,7 +477,7 @@
       border-top: 1px solid rgba(20, 22, 25, 0.15);
     }
 
-    /* === PRIMITIVE 2: CONTINUOUS VERTICAL LOUVER SIEVE === */
+    /* === PRIMITIVE 2: STRUCTURAL SIEVE VARIANTS === */
     #layer-sieve svg.sieve-svg {
       position: absolute;
       inset: 0;
@@ -473,6 +486,7 @@
       overflow: visible;
     }
 
+    /* Variant A: sieve_vertical */
     .sieve-louver-spine {
       position: absolute;
       left: 320px;
@@ -503,6 +517,42 @@
       will-change: transform, opacity;
     }
 
+    /* Variant B: split_ledger horizontal sweep bar */
+    .sieve-horiz-bar {
+      position: absolute;
+      left: 24px;
+      width: 752px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--amber), var(--amber-bright), var(--amber), transparent);
+      box-shadow: 0 0 24px rgba(200, 155, 60, 0.55);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* Variant C: signal_rail central lens ring */
+    .sieve-rail-line {
+      position: absolute;
+      left: 399px;
+      top: 48px;
+      width: 2px;
+      height: 920px;
+      background: rgba(243, 239, 230, 0.18);
+      pointer-events: none;
+    }
+
+    .sieve-rail-ring {
+      position: absolute;
+      left: 50%;
+      width: 560px;
+      height: 150px;
+      margin-left: -280px;
+      border-top: 2px solid var(--amber);
+      border-bottom: 2px solid var(--amber);
+      background: radial-gradient(ellipse at center, rgba(200, 155, 60, 0.12), transparent 72%);
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
     .sieve-zone-label {
       position: absolute;
       top: 14px;
@@ -515,8 +565,6 @@
 
     .sieve-frag {
       position: absolute;
-      left: 16px;
-      width: 274px;
       padding: 12px 0;
       border-bottom: 1px solid rgba(243, 239, 230, 0.22);
       will-change: transform, opacity;
@@ -552,8 +600,6 @@
 
     .sieve-signal-sheet {
       position: absolute;
-      left: 376px;
-      width: 408px;
       padding: 32px 32px 32px 40px;
       will-change: transform, opacity, clip-path;
     }
@@ -579,7 +625,7 @@
 
     .sieve-signal-title {
       font-family: var(--font-serif);
-      font-size: 40px;
+      font-size: 38px;
       line-height: 1.08;
       font-weight: 700;
       color: var(--ink-primary);
@@ -596,7 +642,6 @@
 
     .conduit-plate {
       position: absolute;
-      width: 480px;
       padding: 24px 30px;
       border-radius: 2px;
       will-change: transform, opacity;
@@ -613,7 +658,7 @@
 
     .conduit-plate-title {
       font-family: var(--font-serif);
-      font-size: 36px;
+      font-size: 34px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
@@ -790,11 +835,12 @@
     </div>
 
     <div id="safe-frame">
-      <!-- Centered Frame-0 Hook Stack -->
+      <!-- Centered Frame-0 Hook Stack with Deep Contrast Scrim -->
       <section id="hook-overlay">
+        <div class="hook-scrim"></div>
         <svg class="hook-reticle-svg" id="hook-reticle-svg" viewBox="0 0 800 1350">
-          <circle cx="400" cy="675" r="240" fill="none" stroke="rgba(200,155,60,0.16)" stroke-width="1.2" id="hook-ring-outer" />
-          <circle cx="400" cy="675" r="165" fill="none" stroke="rgba(224,58,47,0.14)" stroke-width="1" stroke-dasharray="6 8" id="hook-ring-inner" />
+          <circle cx="400" cy="675" r="245" fill="none" stroke="rgba(200,155,60,0.16)" stroke-width="1.2" id="hook-ring-outer" />
+          <circle cx="400" cy="675" r="170" fill="none" stroke="rgba(224,58,47,0.14)" stroke-width="1" stroke-dasharray="6 8" id="hook-ring-inner" />
         </svg>
         <div class="hook-content">
           <div class="hook-pill" id="hook-pill">
@@ -840,18 +886,15 @@
           </div>
         </section>
 
-        <!-- 2. VERTICAL LOUVER SIEVE WIPE -->
+        <!-- 2. SIEVE WIPE (Structurally varied across sieve_vertical | split_ledger | signal_rail) -->
         <section id="layer-sieve" class="primitive-layer">
-          <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
-          <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
-          <div class="sieve-louver-spine" id="sieve-louver-spine"></div>
-          <div class="sieve-aperture-beam" id="sieve-aperture-beam"></div>
+          <div id="sieve-chrome-host"></div>
           <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 1060"></svg>
           <div id="sieve-frags-host"></div>
           <div id="sieve-signal-host"></div>
         </section>
 
-        <!-- 3. CONDUIT COUPLE -->
+        <!-- 3. CONDUIT COUPLE (Structurally varied across sieve_vertical | split_ledger | signal_rail) -->
         <section id="layer-conduit" class="primitive-layer">
           <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 1060"></svg>
           <div id="conduit-plates-host"></div>
@@ -930,7 +973,7 @@
             end_s: 3.5,
             primitive: "folio_collapse",
             anchor_text: "FOURTEEN OPEN LOOPS",
-            vo_line: "Fourteen open tasks split attention before nine a.m.",
+            vo_line: "Fourteen open tasks fracture your morning.",
             nodes: ["INBOX TRIAGE", "SLACK PING", "DECK EDITS", "ADMIN QUEUE", "BUG TRIAGE"]
           },
           {
@@ -939,63 +982,41 @@
             end_s: 9.0,
             primitive: "sieve_wipe",
             anchor_text: "STRIP NON-CORE NOISE",
-            vo_line: "Run the stack through one constraint. Strip low-leverage noise. Isolate one primary lever.",
+            vo_line: "Pass the stack through one filter. Strip low-leverage noise.",
             nodes: ["NOISE: REACTIVE CHAT", "NOISE: ADMIN", "SIGNAL: CORE BUILD"]
           },
           {
             id: "beat_03",
             start_s: 9.0,
-            end_s: 15.5,
+            end_s: 15.0,
             primitive: "conduit_couple",
             anchor_text: "LOCK NINETY MINUTES",
-            vo_line: "Couple that single lever to ninety sealed minutes. Zero context switches. One finished output.",
+            vo_line: "Lock that single lever into ninety minutes. Ship one artifact.",
             nodes: ["CORE BUILD", "90M LOCKED BLOCK", "SHIPPED ARTIFACT"]
           },
           {
             id: "beat_04",
-            start_s: 15.5,
+            start_s: 15.0,
             end_s: 20.0,
             primitive: "blueprint_pullback",
             anchor_text: "ONE PAGE PROTOCOL",
-            vo_line: "One bottleneck. Ninety locked minutes. Compress the workday.",
+            vo_line: "One bottleneck. Ninety minutes. Compress the day.",
             nodes: ["01 FILTER STACK", "02 SEAL 90M", "03 SHIP ONE"]
           }
         ]
       };
 
-      function clamp(v, min, max) {
-        return Math.max(min, Math.min(max, v));
-      }
-
-      function lerp(a, b, t) {
-        return a + (b - a) * t;
-      }
-
-      function subRange(p, start, end) {
-        return clamp((p - start) / Math.max(1e-6, end - start), 0, 1);
-      }
-
-      function easeOutCubic(t) {
-        t = clamp(t, 0, 1);
-        return 1 - Math.pow(1 - t, 3);
-      }
-
-      function easeInOutCubic(t) {
-        t = clamp(t, 0, 1);
-        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      }
-
-      function easeOutQuart(t) {
-        t = clamp(t, 0, 1);
-        return 1 - Math.pow(1 - t, 4);
-      }
+      function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+      function lerp(a, b, t) { return a + (b - a) * t; }
+      function subRange(p, start, end) { return clamp((p - start) / Math.max(1e-6, end - start), 0, 1); }
+      function easeOutCubic(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
+      function easeInOutCubic(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+      function easeOutQuart(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 4); }
 
       function svgEl(tag, attrs) {
         const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
         if (attrs) {
-          for (const k in attrs) {
-            el.setAttribute(k, String(attrs[k]));
-          }
+          for (const k in attrs) el.setAttribute(k, String(attrs[k]));
         }
         return el;
       }
@@ -1038,17 +1059,11 @@
 
         let pill = "ONE-PAGE BLUEPRINT";
         const rid = String(meta.reel_id || "").toLowerCase();
-        if (meta.hook_pill) {
-          pill = String(meta.hook_pill).toUpperCase();
-        } else if (rid.includes("90")) {
-          pill = "90-MIN SPEC";
-        } else if (rid.includes("context")) {
-          pill = "ZERO-SWITCH SPEC";
-        } else if (rid.includes("velocity")) {
-          pill = "VELOCITY SPEC";
-        } else if (rid.includes("utility")) {
-          pill = "ASSET SPEC";
-        }
+        if (meta.hook_pill) pill = String(meta.hook_pill).toUpperCase();
+        else if (rid.includes("90")) pill = "90-MIN SPEC";
+        else if (rid.includes("context")) pill = "ZERO-SWITCH SPEC";
+        else if (rid.includes("velocity")) pill = "VELOCITY SPEC";
+        else if (rid.includes("utility")) pill = "ASSET SPEC";
         return { setup, payoff, pill };
       }
 
@@ -1082,8 +1097,8 @@
         folioCoverList: document.getElementById("folio-cover-list"),
 
         layerSieve: document.getElementById("layer-sieve"),
+        sieveChromeHost: document.getElementById("sieve-chrome-host"),
         sieveSvg: document.getElementById("sieve-svg"),
-        sieveApertureBeam: document.getElementById("sieve-aperture-beam"),
         sieveFragsHost: document.getElementById("sieve-frags-host"),
         sieveSignalHost: document.getElementById("sieve-signal-host"),
 
@@ -1107,11 +1122,12 @@
         builtKey: "",
         activeBeatSig: "",
         folio: { cards: [], lines: [], pulses: [] },
-        sieve: { frags: [], signalCards: [], paths: [] },
+        sieve: { mode: "sieve_vertical", beam: null, frags: [], signalCards: [], paths: [] },
         conduit: { plates: [], paths: [], pulses: [], rings: [] },
         blueprint: { lines: [], nodes: [], steps: [] }
       };
 
+      // === PRIMITIVE 1: FOLIO COLLAPSE (3 Structural Geometries) ===
       function buildFolioBeat(beat) {
         dom.folioSvg.innerHTML = "";
         dom.folioCardsHost.innerHTML = "";
@@ -1119,22 +1135,42 @@
         STATE.folio = { cards: [], lines: [], pulses: [] };
 
         const nodes = beat.nodes || [];
-        const flipSign = STATE.layoutVariant === "conduit_split" ? -1 : 1;
-        const scatterPresets = [
-          { x: -102 * flipSign, y: -235, r: -8.0 * flipSign, s: 0.93 },
-          { x: 102 * flipSign,  y: -125, r: 7.2 * flipSign,  s: 0.95 },
-          { x: -86 * flipSign,  y: 12,   r: -5.0 * flipSign, s: 0.97 },
-          { x: 96 * flipSign,   y: 155,  r: 8.4 * flipSign,  s: 0.94 },
-          { x: -72 * flipSign,  y: 275,  r: -6.4 * flipSign, s: 0.94 }
-        ];
-
+        const variant = STATE.layoutVariant;
         const centerX = 400;
         const centerY = 530;
 
         nodes.forEach((label, idx) => {
-          const rawPreset = scatterPresets[idx % scatterPresets.length];
-          const safeX = clamp(rawPreset.x, -105, 105);
-          const preset = { ...rawPreset, x: safeX };
+          let preset;
+          if (variant === "split_ledger") {
+            // Bilateral left/right opposing columns collapsing horizontally
+            const isLeft = idx % 2 === 0;
+            preset = {
+              x: isLeft ? -115 : 115,
+              y: (idx - (nodes.length - 1) / 2) * 140,
+              r: isLeft ? -4.5 : 4.5,
+              s: 0.94
+            };
+          } else if (variant === "signal_rail") {
+            // Central vertical telemetry cascade
+            preset = {
+              x: ((idx % 3) - 1) * 32,
+              y: (idx - (nodes.length - 1) / 2) * 165,
+              r: (idx % 2 === 0 ? -2.5 : 2.5),
+              s: 0.95 - idx * 0.01
+            };
+          } else {
+            // sieve_vertical radial scatter
+            const scatterPresets = [
+              { x: -102, y: -235, r: -8.0, s: 0.93 },
+              { x: 102,  y: -125, r: 7.2,  s: 0.95 },
+              { x: -86,  y: 12,   r: -5.0, s: 0.97 },
+              { x: 96,   y: 155,  r: 8.4,  s: 0.94 },
+              { x: -72,  y: 275,  r: -6.4, s: 0.94 }
+            ];
+            preset = scatterPresets[idx % scatterPresets.length];
+          }
+
+          preset = { ...preset, x: clamp(preset.x, -125, 125) };
 
           const line = svgEl("path", {
             d: `M ${centerX + preset.x} ${centerY + preset.y} Q ${centerX + preset.x * 0.25} ${centerY} ${centerX} ${centerY}`,
@@ -1146,18 +1182,8 @@
           dom.folioSvg.appendChild(line);
           const len = line.getTotalLength();
 
-          const pGlow = svgEl("circle", {
-            cx: centerX + preset.x,
-            cy: centerY + preset.y,
-            r: 13,
-            fill: "url(#amber-pulse-grad)"
-          });
-          const pCore = svgEl("circle", {
-            cx: centerX + preset.x,
-            cy: centerY + preset.y,
-            r: 4,
-            fill: "#FFF4D2"
-          });
+          const pGlow = svgEl("circle", { cx: centerX + preset.x, cy: centerY + preset.y, r: 13, fill: "url(#amber-pulse-grad)" });
+          const pCore = svgEl("circle", { cx: centerX + preset.x, cy: centerY + preset.y, r: 4, fill: "#FFF4D2" });
           dom.folioSvg.appendChild(pGlow);
           dom.folioSvg.appendChild(pCore);
 
@@ -1185,67 +1211,181 @@
         });
       }
 
+      // === PRIMITIVE 2: SIEVE WIPE (3 Distinct Structural Architectures) ===
       function buildSieveBeat(beat) {
+        dom.sieveChromeHost.innerHTML = "";
         dom.sieveSvg.innerHTML = "";
         dom.sieveFragsHost.innerHTML = "";
         dom.sieveSignalHost.innerHTML = "";
-        STATE.sieve = { frags: [], signalCards: [], paths: [] };
+
+        const variant = STATE.layoutVariant;
+        STATE.sieve = { mode: variant, beam: null, frags: [], signalCards: [], paths: [] };
 
         const nodes = beat.nodes || [];
         const parsed = nodes.map((n, i) => parseNodeTag(n, i, nodes.length));
-        const rowSpacing = Math.min(240, Math.floor(720 / Math.max(1, parsed.length)));
-        const startY = 120;
 
-        parsed.forEach((item, idx) => {
-          const y = startY + idx * rowSpacing;
-          const isSignal = item.kind === "signal";
-
-          const frag = document.createElement("div");
-          frag.className = "sieve-frag";
-          frag.style.top = `${y}px`;
-          frag.innerHTML = `
-            <div class="sieve-frag-tag">${isSignal ? "INCOMING // CANDIDATE" : "INCOMING // STREAM"}</div>
-            <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
-            <div class="sieve-frag-strike"></div>
+        if (variant === "split_ledger") {
+          // Structural Mode B: Bilateral Split-Ledger with Horizontal Brass Sweep Bar
+          dom.sieveChromeHost.innerHTML = `
+            <div class="sieve-zone-label" style="left: 28px;">DISCARDED NOISE</div>
+            <div class="sieve-zone-label" style="left: 420px;">LOCKED COLUMN</div>
+            <div style="position:absolute;left:388px;top:48px;width:1px;height:920px;background:rgba(243,239,230,0.16);"></div>
           `;
-          dom.sieveFragsHost.appendChild(frag);
+          const bar = document.createElement("div");
+          bar.className = "sieve-horiz-bar";
+          dom.sieveChromeHost.appendChild(bar);
+          STATE.sieve.beam = bar;
 
-          const strike = frag.querySelector(".sieve-frag-strike");
-          STATE.sieve.frags.push({ el: frag, strike, isSignal, y, idx });
+          const rowSpacing = Math.min(230, Math.floor(680 / Math.max(1, parsed.length)));
+          const startY = 120;
+          parsed.forEach((item, idx) => {
+            const y = startY + idx * rowSpacing;
+            const isSignal = item.kind === "signal";
 
-          if (isSignal) {
-            const conduit = svgEl("path", {
-              d: `M 290 ${y + 48} L 376 ${y + 48}`,
-              fill: "none",
-              stroke: "#C89B3C",
-              "stroke-width": "3",
-              "stroke-linecap": "round"
-            });
-            dom.sieveSvg.appendChild(conduit);
-            const len = conduit.getTotalLength();
-            conduit.style.strokeDasharray = `${len}`;
-            conduit.style.strokeDashoffset = `${len}`;
-            STATE.sieve.paths.push({ el: conduit, len, idx });
-
-            const sig = document.createElement("div");
-            sig.className = "paper-sheet sieve-signal-sheet";
-            sig.style.top = `${y - 14}px`;
-            sig.innerHTML = `
-              <div class="sieve-signal-seam"></div>
-              <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
-              <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
+            const frag = document.createElement("div");
+            frag.className = "sieve-frag";
+            frag.style.top = `${y}px`;
+            frag.style.left = "28px";
+            frag.style.width = "330px";
+            frag.innerHTML = `
+              <div class="sieve-frag-tag">${isSignal ? "CANDIDATE // CORE" : "QUEUE // NOISE"}</div>
+              <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
+              <div class="sieve-frag-strike"></div>
             `;
-            dom.sieveSignalHost.appendChild(sig);
-            STATE.sieve.signalCards.push({
-              el: sig,
-              seam: sig.querySelector(".sieve-signal-seam"),
-              y: y - 14,
-              idx
-            });
-          }
-        });
+            dom.sieveFragsHost.appendChild(frag);
+            STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
+
+            if (isSignal) {
+              const conduit = svgEl("path", {
+                d: `M 358 ${y + 44} L 420 ${y + 44}`,
+                fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round"
+              });
+              dom.sieveSvg.appendChild(conduit);
+              const len = conduit.getTotalLength();
+              conduit.style.strokeDasharray = `${len}`;
+              conduit.style.strokeDashoffset = `${len}`;
+              STATE.sieve.paths.push({ el: conduit, len, idx });
+
+              const sig = document.createElement("div");
+              sig.className = "paper-sheet sieve-signal-sheet";
+              sig.style.left = "420px";
+              sig.style.width = "356px";
+              sig.style.top = `${y - 16}px`;
+              sig.innerHTML = `
+                <div class="sieve-signal-seam"></div>
+                <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
+                <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
+              `;
+              dom.sieveSignalHost.appendChild(sig);
+              STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 16, idx });
+            }
+          });
+        } else if (variant === "signal_rail") {
+          // Structural Mode C: Centered Telemetry Rail + Focal Ring Gate
+          dom.sieveChromeHost.innerHTML = `
+            <div class="sieve-zone-label" style="left: 50%; transform: translateX(-50%);">CENTRAL TELEMETRY FILTER</div>
+            <div class="sieve-rail-line"></div>
+          `;
+          const ring = document.createElement("div");
+          ring.className = "sieve-rail-ring";
+          dom.sieveChromeHost.appendChild(ring);
+          STATE.sieve.beam = ring;
+
+          const rowSpacing = Math.min(230, Math.floor(680 / Math.max(1, parsed.length)));
+          const startY = 120;
+          parsed.forEach((item, idx) => {
+            const y = startY + idx * rowSpacing;
+            const isSignal = item.kind === "signal";
+
+            const frag = document.createElement("div");
+            frag.className = "sieve-frag";
+            frag.style.top = `${y}px`;
+            frag.style.left = "170px";
+            frag.style.width = "460px";
+            frag.style.textAlign = "center";
+            frag.innerHTML = `
+              <div class="sieve-frag-tag">${isSignal ? "LOCKED SIGNAL" : "NOISE // EJECTED"}</div>
+              <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
+              <div class="sieve-frag-strike"></div>
+            `;
+            dom.sieveFragsHost.appendChild(frag);
+            STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
+
+            if (isSignal) {
+              const sig = document.createElement("div");
+              sig.className = "paper-sheet sieve-signal-sheet";
+              sig.style.left = "140px";
+              sig.style.width = "520px";
+              sig.style.top = `${y - 16}px`;
+              sig.innerHTML = `
+                <div class="sieve-signal-seam"></div>
+                <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
+                <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
+              `;
+              dom.sieveSignalHost.appendChild(sig);
+              STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 16, idx });
+            }
+          });
+        } else {
+          // Structural Mode A: sieve_vertical (Continuous Vertical Louver Column)
+          dom.sieveChromeHost.innerHTML = `
+            <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
+            <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
+            <div class="sieve-louver-spine"></div>
+          `;
+          const beam = document.createElement("div");
+          beam.className = "sieve-aperture-beam";
+          dom.sieveChromeHost.appendChild(beam);
+          STATE.sieve.beam = beam;
+
+          const rowSpacing = Math.min(240, Math.floor(720 / Math.max(1, parsed.length)));
+          const startY = 120;
+          parsed.forEach((item, idx) => {
+            const y = startY + idx * rowSpacing;
+            const isSignal = item.kind === "signal";
+
+            const frag = document.createElement("div");
+            frag.className = "sieve-frag";
+            frag.style.top = `${y}px`;
+            frag.style.left = "16px";
+            frag.style.width = "274px";
+            frag.innerHTML = `
+              <div class="sieve-frag-tag">${isSignal ? "INCOMING // CANDIDATE" : "INCOMING // STREAM"}</div>
+              <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
+              <div class="sieve-frag-strike"></div>
+            `;
+            dom.sieveFragsHost.appendChild(frag);
+            STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
+
+            if (isSignal) {
+              const conduit = svgEl("path", {
+                d: `M 290 ${y + 48} L 376 ${y + 48}`,
+                fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round"
+              });
+              dom.sieveSvg.appendChild(conduit);
+              const len = conduit.getTotalLength();
+              conduit.style.strokeDasharray = `${len}`;
+              conduit.style.strokeDashoffset = `${len}`;
+              STATE.sieve.paths.push({ el: conduit, len, idx });
+
+              const sig = document.createElement("div");
+              sig.className = "paper-sheet sieve-signal-sheet";
+              sig.style.left = "376px";
+              sig.style.width = "408px";
+              sig.style.top = `${y - 14}px`;
+              sig.innerHTML = `
+                <div class="sieve-signal-seam"></div>
+                <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
+                <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
+              `;
+              dom.sieveSignalHost.appendChild(sig);
+              STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 14, idx });
+            }
+          });
+        }
       }
 
+      // === PRIMITIVE 3: CONDUIT COUPLE (3 Distinct Structural Geometries) ===
       function buildConduitBeat(beat) {
         dom.conduitSvg.innerHTML = "";
         dom.conduitPlatesHost.innerHTML = "";
@@ -1253,31 +1393,85 @@
 
         const nodes = beat.nodes || [];
         const count = nodes.length;
+        const variant = STATE.layoutVariant;
         const topStart = count <= 2 ? 200 : 100;
-        const spacing = count <= 2 ? 400 : 310;
+        const spacing = count <= 2 ? 400 : 300;
         const anchors = [];
 
-        nodes.forEach((label, idx) => {
-          let x;
-          let termX;
-          if (STATE.layoutVariant === "folio_stack") {
-            x = 160;
-            termX = idx % 2 === 0 ? x + 460 : x + 20;
-          } else if (STATE.layoutVariant === "conduit_split") {
-            const isOdd = idx % 2 === 1;
-            x = isOdd ? 24 : 296;
-            termX = isOdd ? x + 455 : x + 25;
-          } else {
-            const isEven = idx % 2 === 0;
-            x = isEven ? 24 : 296;
-            termX = isEven ? x + 455 : x + 25;
-          }
+        if (variant === "signal_rail") {
+          // Central symmetrical telemetry spine with dual flanking left + right conduits
+          dom.conduitSvg.appendChild(svgEl("line", {
+            x1: 400, y1: 60, x2: 400, y2: 960,
+            stroke: "rgba(243,239,230,0.14)", "stroke-width": "1.5"
+          }));
 
+          nodes.forEach((label, idx) => {
+            const y = topStart + idx * spacing;
+            const plate = document.createElement("div");
+            plate.className = "paper-sheet conduit-plate";
+            plate.style.left = "140px";
+            plate.style.width = "520px";
+            plate.style.top = `${y}px`;
+            plate.innerHTML = `
+              <div class="conduit-seam"></div>
+              <div class="conduit-plate-kicker">RAIL NODE // 0${idx + 1}</div>
+              <div class="conduit-plate-title">${escapeHtml(label)}</div>
+            `;
+            dom.conduitPlatesHost.appendChild(plate);
+
+            const termY = y + 58;
+            anchors.push({ leftX: 112, rightX: 688, y: termY });
+
+            [112, 688].forEach((tx) => {
+              const ring = svgEl("circle", { cx: tx, cy: termY, r: 14, fill: "#0B0D10", stroke: "#C89B3C", "stroke-width": "3" });
+              const ringLen = 2 * Math.PI * 14;
+              ring.style.strokeDasharray = `${ringLen}`;
+              ring.style.strokeDashoffset = `${ringLen}`;
+              dom.conduitSvg.appendChild(ring);
+              const dot = svgEl("circle", { cx: tx, cy: termY, r: 4.5, fill: "#E5B95C" });
+              dom.conduitSvg.appendChild(dot);
+              STATE.conduit.rings.push({ el: ring, dot, len: ringLen });
+            });
+
+            STATE.conduit.plates.push({ el: plate, seam: plate.querySelector(".conduit-seam"), idx });
+          });
+
+          for (let i = 0; i < anchors.length - 1; i++) {
+            const a = anchors[i];
+            const b = anchors[i + 1];
+            [[a.leftX, b.leftX, -42], [a.rightX, b.rightX, 42]].forEach(([x1, x2, bulge]) => {
+              const d = `M ${x1} ${a.y} Q ${x1 + bulge} ${(a.y + b.y) * 0.5} ${x2} ${b.y}`;
+              dom.conduitSvg.appendChild(svgEl("path", { d, fill: "none", stroke: "rgba(243,239,230,0.14)", "stroke-width": "2" }));
+              const activePath = svgEl("path", { d, fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round" });
+              dom.conduitSvg.appendChild(activePath);
+              const len = activePath.getTotalLength();
+              activePath.style.strokeDasharray = `${len}`;
+              activePath.style.strokeDashoffset = `${len}`;
+
+              const glow = svgEl("circle", { cx: x1, cy: a.y, r: 17, fill: "url(#amber-pulse-grad)" });
+              const core = svgEl("circle", { cx: x1, cy: a.y, r: 5, fill: "#FFF4D2" });
+              dom.conduitSvg.appendChild(glow);
+              dom.conduitSvg.appendChild(core);
+
+              STATE.conduit.paths.push({ el: activePath, len });
+              STATE.conduit.pulses.push({ glow, core, pathEl: activePath, len });
+            });
+          }
+          return;
+        }
+
+        // sieve_vertical (S-curve zig-zag) OR split_ledger (orthogonal PCB chamfered rails)
+        const isOrthogonal = variant === "split_ledger";
+
+        nodes.forEach((label, idx) => {
+          const isEven = idx % 2 === 0;
+          const x = isEven ? 24 : 296;
           const y = topStart + idx * spacing;
 
           const plate = document.createElement("div");
           plate.className = "paper-sheet conduit-plate";
           plate.style.left = `${x}px`;
+          plate.style.width = "480px";
           plate.style.top = `${y}px`;
           plate.innerHTML = `
             <div class="conduit-seam"></div>
@@ -1286,28 +1480,17 @@
           `;
           dom.conduitPlatesHost.appendChild(plate);
 
+          const termX = isEven ? x + 455 : x + 25;
           const termY = y + 60;
           anchors.push({ x: termX, y: termY });
 
-          const ring = svgEl("circle", {
-            cx: termX,
-            cy: termY,
-            r: 15,
-            fill: "#0B0D10",
-            stroke: "#C89B3C",
-            "stroke-width": "3"
-          });
+          const ring = svgEl("circle", { cx: termX, cy: termY, r: 15, fill: "#0B0D10", stroke: "#C89B3C", "stroke-width": "3" });
           const ringLen = 2 * Math.PI * 15;
           ring.style.strokeDasharray = `${ringLen}`;
           ring.style.strokeDashoffset = `${ringLen}`;
           dom.conduitSvg.appendChild(ring);
 
-          const dot = svgEl("circle", {
-            cx: termX,
-            cy: termY,
-            r: 5,
-            fill: "#E5B95C"
-          });
+          const dot = svgEl("circle", { cx: termX, cy: termY, r: 5, fill: "#E5B95C" });
           dom.conduitSvg.appendChild(dot);
 
           STATE.conduit.plates.push({ el: plate, seam: plate.querySelector(".conduit-seam"), idx });
@@ -1318,40 +1501,20 @@
           const a = anchors[i];
           const b = anchors[i + 1];
           const midY = (a.y + b.y) * 0.5;
-          const d = `M ${a.x} ${a.y} C ${a.x} ${midY + 38}, ${b.x} ${midY - 38}, ${b.x} ${b.y}`;
+          const d = isOrthogonal
+            ? `M ${a.x} ${a.y} L ${a.x} ${midY} L ${b.x} ${midY} L ${b.x} ${b.y}`
+            : `M ${a.x} ${a.y} C ${a.x} ${midY + 38}, ${b.x} ${midY - 38}, ${b.x} ${b.y}`;
 
-          const track = svgEl("path", {
-            d,
-            fill: "none",
-            stroke: "rgba(243, 239, 230, 0.14)",
-            "stroke-width": "2"
-          });
-          dom.conduitSvg.appendChild(track);
+          dom.conduitSvg.appendChild(svgEl("path", { d, fill: "none", stroke: "rgba(243,239,230,0.14)", "stroke-width": "2" }));
 
-          const activePath = svgEl("path", {
-            d,
-            fill: "none",
-            stroke: "#C89B3C",
-            "stroke-width": "3.5",
-            "stroke-linecap": "round"
-          });
+          const activePath = svgEl("path", { d, fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round" });
           dom.conduitSvg.appendChild(activePath);
           const len = activePath.getTotalLength();
           activePath.style.strokeDasharray = `${len}`;
           activePath.style.strokeDashoffset = `${len}`;
 
-          const glow = svgEl("circle", {
-            cx: a.x,
-            cy: a.y,
-            r: 18,
-            fill: "url(#amber-pulse-grad)"
-          });
-          const core = svgEl("circle", {
-            cx: a.x,
-            cy: a.y,
-            r: 5.5,
-            fill: "#FFF4D2"
-          });
+          const glow = svgEl("circle", { cx: a.x, cy: a.y, r: 18, fill: "url(#amber-pulse-grad)" });
+          const core = svgEl("circle", { cx: a.x, cy: a.y, r: 5.5, fill: "#FFF4D2" });
           dom.conduitSvg.appendChild(glow);
           dom.conduitSvg.appendChild(core);
 
@@ -1360,6 +1523,7 @@
         }
       }
 
+      // === PRIMITIVE 4: BLUEPRINT PULLBACK ===
       function buildBlueprintBeat(beat) {
         const meta = STATE.payload.meta || {};
         dom.bpReelCode.textContent = `REF // ${String(meta.reel_id || "PROTOCOL").toUpperCase()}`;
@@ -1368,12 +1532,9 @@
         dom.bpSchematic.innerHTML = "";
         STATE.blueprint = { lines: [], nodes: [], steps: [] };
 
-        const frameLine = svgEl("path", {
-          d: "M 16 80 L 636 80",
-          stroke: "rgba(20, 22, 25, 0.16)",
-          "stroke-width": "1.5"
-        });
-        dom.bpSchematic.appendChild(frameLine);
+        dom.bpSchematic.appendChild(svgEl("path", {
+          d: "M 16 80 L 636 80", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5"
+        }));
 
         let spanPathD = "M 76 80 C 195 22, 290 22, 326 80 C 362 138, 457 138, 576 80";
         if (STATE.accentMode === "crimson_crosshair") {
@@ -1382,18 +1543,13 @@
           spanPathD = "M 76 80 Q 201 18, 326 80 T 576 80";
           for (let tx = 40; tx <= 612; tx += 36) {
             dom.bpSchematic.appendChild(svgEl("line", {
-              x1: tx, y1: 74, x2: tx, y2: 86,
-              stroke: "rgba(20,22,25,0.22)", "stroke-width": "1"
+              x1: tx, y1: 74, x2: tx, y2: 86, stroke: "rgba(20,22,25,0.22)", "stroke-width": "1"
             }));
           }
         }
 
         const activeSpan = svgEl("path", {
-          d: spanPathD,
-          fill: "none",
-          stroke: "#C89B3C",
-          "stroke-width": "3",
-          "stroke-linecap": "round"
+          d: spanPathD, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round"
         });
         dom.bpSchematic.appendChild(activeSpan);
         const spanLen = activeSpan.getTotalLength();
@@ -1408,33 +1564,17 @@
         ];
         pts.forEach((pt) => {
           const g = svgEl("g");
-          const c = svgEl("circle", {
-            cx: pt.x, cy: pt.y, r: 9,
-            fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5"
-          });
-          const inner = svgEl("circle", {
-            cx: pt.x, cy: pt.y, r: 3.5,
-            fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C"
-          });
-          const t = svgEl("text", {
-            x: pt.x, y: pt.y + 32,
-            "text-anchor": "middle",
-            fill: "#525760",
-            "font-family": "monospace",
-            "font-size": "13",
-            "letter-spacing": "2"
-          });
+          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 9, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
+          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 3.5, fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C" }));
+          const t = svgEl("text", { x: pt.x, y: pt.y + 32, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
           t.textContent = pt.txt;
-          g.appendChild(c);
-          g.appendChild(inner);
           g.appendChild(t);
           dom.bpSchematic.appendChild(g);
           STATE.blueprint.nodes.push(g);
         });
 
         dom.bpSteps.innerHTML = "";
-        const nodes = beat.nodes || [];
-        nodes.forEach((raw, idx) => {
+        (beat.nodes || []).forEach((raw, idx) => {
           const row = document.createElement("div");
           row.className = "bp-step";
           row.innerHTML = `
@@ -1447,18 +1587,16 @@
         });
       }
 
+      // === DETERMINISTIC RENDERERS ===
       function renderHookOverlay(t) {
         if (t >= HOOK_END_S) {
           dom.hookOverlay.style.opacity = "0";
           return;
         }
-
         const exitT = subRange(t, HOOK_END_S - 0.25, HOOK_END_S);
         const alpha = 1 - easeInOutCubic(exitT);
         dom.hookOverlay.style.opacity = String(alpha);
-        dom.hookOverlay.style.clipPath = exitT > 0
-          ? `inset(0 0 ${(exitT * 100).toFixed(2)}% 0)`
-          : "inset(0 0 0 0)";
+        dom.hookOverlay.style.clipPath = exitT > 0 ? `inset(0 0 ${(exitT * 100).toFixed(2)}% 0)` : "inset(0 0 0 0)";
 
         const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.0);
         dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
@@ -1478,14 +1616,13 @@
       function renderFolio(p, t) {
         const revealStage = easeOutCubic(subRange(t, HOOK_END_S - 0.35, HOOK_END_S));
         const baseBackdrop = lerp(0.14, 1.0, revealStage);
-
         const bindT = easeOutCubic(subRange(p, 0.58, 0.84));
         const exitT = easeInOutCubic(subRange(p, 0.90, 1.0));
 
         const cardCount = STATE.folio.cards.length;
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
           const localCollapse = easeInOutCubic(subRange(p, 0.46 + idx * 0.025, 0.72 + idx * 0.02));
-          const x = clamp(lerp(preset.x, 0, localCollapse), -105, 105);
+          const x = clamp(lerp(preset.x, 0, localCollapse), -125, 125);
           const y = lerp(preset.y, (idx - (cardCount - 1) / 2) * 14, localCollapse);
           const rot = lerp(preset.r, 0, localCollapse);
           const zDepthScale = lerp(preset.s, 1 - idx * 0.02, localCollapse);
@@ -1530,11 +1667,14 @@
         const fragCount = STATE.sieve.frags.length;
         const firstY = fragCount ? STATE.sieve.frags[0].y : 120;
         const lastY = fragCount ? STATE.sieve.frags[fragCount - 1].y : 600;
+        const mode = STATE.sieve.mode;
 
         const gateT = easeInOutCubic(subRange(p, 0.06, 0.74));
         const gateY = lerp(firstY - 40, lastY + 10, gateT);
-        dom.sieveApertureBeam.style.transform = `translate3d(0, ${gateY}px, 0)`;
-        dom.sieveApertureBeam.style.opacity = String(clamp(subRange(p, 0.0, 0.10), 0, 1));
+        if (STATE.sieve.beam) {
+          STATE.sieve.beam.style.transform = `translate3d(0, ${gateY}px, 0)`;
+          STATE.sieve.beam.style.opacity = String(clamp(subRange(p, 0.0, 0.10), 0, 1));
+        }
 
         STATE.sieve.frags.forEach(({ el, strike, isSignal, idx }) => {
           const enterT = easeOutCubic(subRange(p, 0.02 + idx * 0.05, 0.20 + idx * 0.05));
@@ -1542,17 +1682,24 @@
           const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.20));
 
           if (isSignal) {
-            const xShift = lerp(-20, 16, enterT) + lerp(0, 8, evalT);
-            el.style.transform = `translate3d(${xShift}px, 0, 0)`;
-            el.style.opacity = String(enterT);
+            if (mode === "signal_rail") {
+              const fadeOutForSheet = 1 - subRange(p, 0.56, 0.68);
+              el.style.transform = `scale(${lerp(0.96, 1.04, evalT)})`;
+              el.style.opacity = String(enterT * fadeOutForSheet);
+            } else {
+              const xShift = lerp(-20, 16, enterT) + lerp(0, 8, evalT);
+              el.style.transform = `translate3d(${xShift}px, 0, 0)`;
+              el.style.opacity = String(enterT);
+            }
             el.style.borderBottomColor = evalT > 0.3 ? "#C89B3C" : "rgba(243,239,230,0.35)";
             strike.style.transform = "scaleX(0)";
           } else {
-            const driftX = lerp(-20, 0, enterT) + lerp(0, -56, evalT);
+            const sideDir = mode === "signal_rail" ? (idx % 2 === 0 ? -1 : 1) : -1;
+            const driftX = lerp(-20, 0, enterT) + lerp(0, 68 * sideDir, evalT);
             const driftY = lerp(0, 22, evalT);
-            const rot = lerp(0, -2.6, evalT);
-            const scale = lerp(1.0, 0.88, evalT);
-            const alpha = enterT * lerp(0.92, 0.22, evalT);
+            const rot = lerp(0, 2.8 * sideDir, evalT);
+            const scale = lerp(1.0, 0.86, evalT);
+            const alpha = enterT * lerp(0.92, 0.20, evalT);
 
             el.style.transform = `translate3d(${driftX}px, ${driftY}px, 0) rotate(${rot}deg) scale(${scale})`;
             el.style.opacity = String(alpha);
@@ -1571,7 +1718,7 @@
           const insetRight = (1 - passT) * 100;
           el.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
           el.style.opacity = String(passT * lerp(1.0, 0.78, exitT));
-          el.style.transform = `translate3d(${lerp(-20, 0, passT)}px, ${lerp(0, -18, exitT)}px, 0) scale(${lerp(0.96, 1.02, passT) * lerp(1.0, 0.96, exitT)})`;
+          el.style.transform = `translate3d(${lerp(-16, 0, passT)}px, ${lerp(0, -18, exitT)}px, 0) scale(${lerp(0.96, 1.02, passT) * lerp(1.0, 0.96, exitT)})`;
           seam.style.transform = `scaleY(${passT})`;
         });
       }
@@ -1600,14 +1747,17 @@
         });
 
         STATE.conduit.rings.forEach(({ el, dot, len }, idx) => {
-          const start = idx * 0.20 + 0.04;
+          const pairIdx = STATE.layoutVariant === "signal_rail" ? Math.floor(idx / 2) : idx;
+          const start = pairIdx * 0.20 + 0.04;
           const lockT = easeOutCubic(subRange(p, start, start + 0.16));
           el.style.strokeDashoffset = String(len * (1 - lockT));
           dot.style.opacity = String(lockT);
         });
 
         STATE.conduit.paths.forEach(({ el, len }, idx) => {
-          const segStart = 0.10 + idx * (0.42 / Math.max(1, pathCount));
+          const pairIdx = STATE.layoutVariant === "signal_rail" ? Math.floor(idx / 2) : idx;
+          const denom = Math.max(1, STATE.layoutVariant === "signal_rail" ? Math.floor(pathCount / 2) : pathCount);
+          const segStart = 0.10 + pairIdx * (0.42 / denom);
           const segEnd = segStart + 0.28;
           const drawT = easeInOutCubic(subRange(p, segStart, segEnd));
 
@@ -1615,7 +1765,7 @@
 
           const pulse = STATE.conduit.pulses[idx];
           const primaryActive = p >= segStart && p <= segEnd + 0.04;
-          const surgeStart = 0.68 + idx * 0.10;
+          const surgeStart = 0.68 + pairIdx * 0.10;
           const surgeActive = p >= surgeStart && p <= surgeStart + 0.18;
 
           if (primaryActive) {
@@ -1672,9 +1822,10 @@
 
       function findBeatAtTime(t) {
         const beats = STATE.payload.beats || [];
+        const eps = 1e-6;
         for (let i = 0; i < beats.length; i++) {
           const b = beats[i];
-          if (t >= b.start_s && (t < b.end_s || i === beats.length - 1)) {
+          if (t + eps >= b.start_s && (t + eps < b.end_s || i === beats.length - 1)) {
             return { beat: b, index: i };
           }
         }
@@ -1748,7 +1899,11 @@
 
         const globalProgress = total > 0 ? t / total : 0;
         dom.progressFill.style.transform = `scaleX(${globalProgress.toFixed(5)})`;
-        dom.hudBeatCode.textContent = `PROTOCOL // 0${index + 1}`;
+
+        // Exact protocol numbering derived cleanly from beat_0X / index + 1
+        const beatMatch = String(beat.id || "").match(/(\d+)$/);
+        const beatNum = beatMatch ? beatMatch[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
+        dom.hudBeatCode.textContent = `PROTOCOL // ${beatNum}`;
         dom.hudTimecode.textContent = `${t.toFixed(1)}s / ${total.toFixed(1)}s`;
         dom.footerPrimitive.textContent = beat.primitive.replace("_", " ").toUpperCase();
 
