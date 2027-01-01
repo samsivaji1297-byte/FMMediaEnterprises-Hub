@@ -1,13 +1,14 @@
 {
-  "door_id": "the-product-portfolio",
+  "door_id": "digital-product-empire",
   "scene_key": "desk_terminal",
+  "accent": "red",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
-    "setupLine": "HOW TO OWN",
-    "desireAsset": "THE 7-ASSET<br>PORTFOLIO",
-    "kickerText": "THE 7-ASSET PORTFOLIO",
-    "pillText": "ONE PROBLEM. REAL SHELF.",
+    "setupLine": "HOW TO BUILD",
+    "desireAsset": "A DIGITAL<br>PRODUCT EMPIRE",
+    "kickerText": "A DIGITAL PRODUCT EMPIRE",
+    "pillText": "THE 7-ASSET SHELF",
     "coverWordCount": 7
   },
   "content": {
@@ -18,65 +19,65 @@
       "nodes": [
         {
           "step": "01",
-          "title": "COMPACT CHECKLIST",
-          "sub": "Execute instantly",
+          "title": "SPRINT CHECKLIST",
+          "sub": "1-page action plan",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "GUIDED WORKBOOK",
-          "sub": "Fill templates",
+          "title": "PROTOCOL WORKBOOK",
+          "sub": "Guided templates for decisions",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "REPEATABLE TRACKER",
-          "sub": "Track 30 days",
+          "title": "PROTOCOL TRACKER",
+          "sub": "30-day scorecard",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "FLAT HUB",
-          "sub": "Tie everything together",
-          "highlight": false,
+          "title": "COMPRESS SYSTEM",
+          "sub": "Flagship hub",
+          "highlight": true,
           "last": true
         }
       ],
       "contrastLeft": {
         "title": "OLD DEFAULT",
         "items": [
-          "Launch single PDF",
-          "No follow-ups",
-          "Limited formats",
-          "Low ROI"
+          "Isolated PDF",
+          "Start over each time",
+          "No cohesion",
+          "Limited upsell"
         ]
       },
       "contrastRight": {
         "title": "THE SYSTEM",
         "items": [
-          "Multi-format shelf",
-          "Guided templates",
-          "Scorecard tracking",
-          "Compression Hub"
+          "Connected shelf",
+          "One launch fuels next",
+          "Seamless upsells",
+          "Scalable system"
         ]
       },
-      "bottomTakeaway": "Own a shelf, own success."
+      "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."
     },
     "slide3": {
       "setupLine": "ONE CORE PROBLEM",
       "redHeadline": "FOUR REAL ASSETS",
       "cards": [
         {
-          "title": "90-Minute Product Sprint Checklist",
-          "body": "One-page checklist to compress the workflow"
+          "title": "90-Minute Sprint Checklist",
+          "body": "A 90‑min sprint to create a PDF in one day."
         },
         {
-          "title": "90-Minute Protocol Workbook",
-          "body": "Guided templates that remove guesswork"
+          "title": "AI Content Team Setup Guide",
+          "body": "Build a team to generate content with AI tools."
         },
         {
-          "title": "90-Minute Protocol Tracker",
-          "body": "Scorecard to track execution over 30 days"
+          "title": "Create a Digital Product This Weekend",
+          "body": "Turn a problem into a product in 48 hours."
         }
       ],
       "bottomNote": "+ Flagship hub: The Compression System ties the entire shelf together."
@@ -87,26 +88,26 @@
       "steps": [
         {
           "badge": "0-15",
-          "title": "IDEATE",
-          "sub": "Outline your core problem"
+          "title": "Ideate",
+          "sub": "Define core problem"
         },
         {
           "badge": "15-30",
-          "title": "DEV",
-          "sub": "Create content & assets"
+          "title": "Plan",
+          "sub": "Outline asset flow"
         },
         {
           "badge": "30-45",
-          "title": "LAUNCH",
-          "sub": "Publish to Gumroad instantly"
+          "title": "Build",
+          "sub": "Create assets"
         },
         {
           "badge": "45-60",
-          "title": "OPTIMIZE",
-          "sub": "Track results & refine"
+          "title": "Launch",
+          "sub": "Deploy and promote"
         }
       ],
-      "bottomTakeaway": "Launch, iterate, repeat."
+      "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."
     },
     "slide5": {
       "setupLine": "ALREADY BUILT.",
@@ -160,18 +161,18 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Start with a single product. Scale with a shelf.",
+      "bodyText": "Pick one problem. Build one shelf.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "captionHook": "Most creators launch one PDF and stop.\nThey’re missing a shelf.",
-    "captionQuestion": "What’s the one problem you’d solve with a multi-format product shelf?",
-    "firstComment": "Full system in bio. What’s your next product idea?",
-    "caption": "How to build a portfolio of digital products.\n\nMost creators launch one PDF and stop.\nThey’re missing a shelf.\n\nThe map:\n→ 01 Compact Checklist — Execute instantly\n→ 02 Guided Workbook — Fill templates\n→ 03 Repeatable Tracker — Track 30 days\n→ 04 Flat Hub — Tie everything together\n\nInside this deck:\n• 90-Minute Product Sprint Checklist\n• 90-Minute Protocol Workbook\n• 90-Minute Protocol Tracker\n• Build sprint: IDEATE (0-15) → DEV (15-30) → LAUNCH (30-45) → OPTIMIZE (45-60)\n\nFull system in bio.\n\nWhat’s the one problem you’d solve with a multi-format product shelf?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
+    "captionHook": "Most builders ship isolated PDFs. Build a shelf instead.",
+    "captionQuestion": "What’s the one skill you could turn into a product shelf?",
+    "firstComment": "Full system in bio. What would your flagship hub look like?",
+    "caption": "How to build a digital product portfolio from one core skill.\n\nMost builders ship isolated PDFs. Build a shelf instead.\n\nThe system:\n→ 01 Sprint Checklist — 1-page action plan\n→ 02 Protocol Workbook — Guided templates for decisions\n→ 03 Protocol Tracker — 30-day scorecard\n→ 04 Compress System — Flagship hub\n\nInside this deck:\n• 90-Minute Sprint Checklist\n• AI Content Team Setup Guide\n• Create a Digital Product This Weekend\n• Build sprint: Ideate (0-15) → Plan (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the one skill you could turn into a product shelf?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic"
   },
-  "caption": "How to build a portfolio of digital products.\n\nMost creators launch one PDF and stop.\nThey’re missing a shelf.\n\nThe map:\n→ 01 Compact Checklist — Execute instantly\n→ 02 Guided Workbook — Fill templates\n→ 03 Repeatable Tracker — Track 30 days\n→ 04 Flat Hub — Tie everything together\n\nInside this deck:\n• 90-Minute Product Sprint Checklist\n• 90-Minute Protocol Workbook\n• 90-Minute Protocol Tracker\n• Build sprint: IDEATE (0-15) → DEV (15-30) → LAUNCH (30-45) → OPTIMIZE (45-60)\n\nFull system in bio.\n\nWhat’s the one problem you’d solve with a multi-format product shelf?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
-  "first_comment": "Full system in bio. What’s your next product idea?",
-  "generated_at": "2027-01-01T13:03:38.064672+11:00",
+  "caption": "How to build a digital product portfolio from one core skill.\n\nMost builders ship isolated PDFs. Build a shelf instead.\n\nThe system:\n→ 01 Sprint Checklist — 1-page action plan\n→ 02 Protocol Workbook — Guided templates for decisions\n→ 03 Protocol Tracker — 30-day scorecard\n→ 04 Compress System — Flagship hub\n\nInside this deck:\n• 90-Minute Sprint Checklist\n• AI Content Team Setup Guide\n• Create a Digital Product This Weekend\n• Build sprint: Ideate (0-15) → Plan (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the one skill you could turn into a product shelf?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic",
+  "first_comment": "Full system in bio. What would your flagship hub look like?",
+  "generated_at": "2027-01-01T13:14:47.728905+11:00",
   "validation": {
     "passed": true,
     "attempts": 1,
