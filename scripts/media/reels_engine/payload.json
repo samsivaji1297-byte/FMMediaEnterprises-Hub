@@ -8,7 +8,7 @@
     "total_duration_s": 20.0
   },
   "audio_config": {
-    "voice": "en-US-AndrewNeural",
+    "voice": "en-US-AndrewMultilingualNeural",
     "ambient_bed": "obsidian_drone",
     "foley_enabled": true
   },
@@ -65,6 +65,219 @@
         "01 FILTER STACK",
         "02 SEAL 90M",
         "03 SHIP ONE"
+      ]
+    }
+  ],
+  "payload_pool": [
+    {
+      "meta": {
+        "reel_id": "context-switch-tax-elimination",
+        "title": "Context-Switch Tax Elimination",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "total_duration_s": 20.0
+      },
+      "audio_config": {
+        "voice": "en-AU-WilliamNeural",
+        "ambient_bed": "obsidian_drone",
+        "foley_enabled": true
+      },
+      "beats": [
+        {
+          "id": "beat_01",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "primitive": "folio_collapse",
+          "anchor_text": "TWENTY DAILY INTERRUPTS",
+          "vo_line": "Twenty context switches burn three hours of cognitive recovery.",
+          "nodes": [
+            "ALERT CHECK",
+            "TAB HOPPING",
+            "STATUS PING",
+            "HALF DRAFTS",
+            "MEETING DRIFT"
+          ]
+        },
+        {
+          "id": "beat_02",
+          "start_s": 3.5,
+          "end_s": 9.0,
+          "primitive": "sieve_wipe",
+          "anchor_text": "BATCH REACTIVE SIGNALS",
+          "vo_line": "Route every incoming ping behind one time gate. Protect uninterrupted depth.",
+          "nodes": [
+            "NOISE: LIVE ALERTS",
+            "NOISE: AD-HOC CHAT",
+            "SIGNAL: BATCHED WINDOWS"
+          ]
+        },
+        {
+          "id": "beat_03",
+          "start_s": 9.0,
+          "end_s": 15.5,
+          "primitive": "conduit_couple",
+          "anchor_text": "SEAL EXECUTION LANE",
+          "vo_line": "Couple single-thread focus to one verifiable output before opening communications.",
+          "nodes": [
+            "BATCHED WINDOWS",
+            "SINGLE-THREAD LANE",
+            "ZERO-SWITCH OUTPUT"
+          ]
+        },
+        {
+          "id": "beat_04",
+          "start_s": 15.5,
+          "end_s": 20.0,
+          "primitive": "blueprint_pullback",
+          "anchor_text": "RECOVER THREE HOURS",
+          "vo_line": "Kill the switch tax. Reclaim three focused hours daily.",
+          "nodes": [
+            "01 MUTE LIVE PINGS",
+            "02 BATCH AT NOON",
+            "03 SHIP FIRST"
+          ]
+        }
+      ]
+    },
+    {
+      "meta": {
+        "reel_id": "compression-velocity-ratio",
+        "title": "Compression Velocity Ratio",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "total_duration_s": 20.0
+      },
+      "audio_config": {
+        "voice": "en-GB-RyanNeural",
+        "ambient_bed": "obsidian_drone",
+        "foley_enabled": true
+      },
+      "beats": [
+        {
+          "id": "beat_01",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "primitive": "folio_collapse",
+          "anchor_text": "HOURS LOST TO DRIFT",
+          "vo_line": "Long schedules hide zero-output motion under busyness.",
+          "nodes": [
+            "POLISH LOOP",
+            "TOOL TINKERING",
+            "DOC REWRITES",
+            "PASSIVE RESEARCH"
+          ]
+        },
+        {
+          "id": "beat_02",
+          "start_s": 3.5,
+          "end_s": 9.0,
+          "primitive": "sieve_wipe",
+          "anchor_text": "MEASURE SHIPPED ASSETS",
+          "vo_line": "Filter out preparation theater. Count only finished assets shipped.",
+          "nodes": [
+            "NOISE: PREP THEATER",
+            "NOISE: IDLE RESEARCH",
+            "SIGNAL: SHIPPED RATIO"
+          ]
+        },
+        {
+          "id": "beat_03",
+          "start_s": 9.0,
+          "end_s": 15.5,
+          "primitive": "conduit_couple",
+          "anchor_text": "HALVE CYCLE TIME",
+          "vo_line": "Bind a hard deadline to one deliverable and cut cycle time in half.",
+          "nodes": [
+            "SHIPPED RATIO",
+            "HARD TIMEBOX",
+            "2X VELOCITY"
+          ]
+        },
+        {
+          "id": "beat_04",
+          "start_s": 15.5,
+          "end_s": 20.0,
+          "primitive": "blueprint_pullback",
+          "anchor_text": "VELOCITY OVER VOLUME",
+          "vo_line": "Shorten the feedback loop. Measure output per hour.",
+          "nodes": [
+            "01 CUT PREP",
+            "02 CAP SCOPE",
+            "03 LOG OUTPUT"
+          ]
+        }
+      ]
+    },
+    {
+      "meta": {
+        "reel_id": "intent-first-micro-utility",
+        "title": "Intent-First Micro-Utility",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "total_duration_s": 20.0
+      },
+      "audio_config": {
+        "voice": "en-US-BrianNeural",
+        "ambient_bed": "obsidian_drone",
+        "foley_enabled": true
+      },
+      "beats": [
+        {
+          "id": "beat_01",
+          "start_s": 0.0,
+          "end_s": 3.5,
+          "primitive": "folio_collapse",
+          "anchor_text": "GENERIC CONTENT FAILS",
+          "vo_line": "Broad essays drown in search noise without utility.",
+          "nodes": [
+            "VAGUE TIPS",
+            "THIN THREADS",
+            "BROAD ADVICE",
+            "ZERO CONVERSION"
+          ]
+        },
+        {
+          "id": "beat_02",
+          "start_s": 3.5,
+          "end_s": 9.0,
+          "primitive": "sieve_wipe",
+          "anchor_text": "ISOLATE BUYER INTENT",
+          "vo_line": "Strip passive topics. Target high-intent diagnostic queries only.",
+          "nodes": [
+            "NOISE: BROAD ESSAYS",
+            "NOISE: VANITY CLICKS",
+            "SIGNAL: INTENT TOOL"
+          ]
+        },
+        {
+          "id": "beat_03",
+          "start_s": 9.0,
+          "end_s": 15.5,
+          "primitive": "conduit_couple",
+          "anchor_text": "COUPLE TOOL TO OFFER",
+          "vo_line": "Connect one fast calculator directly to your core paid protocol.",
+          "nodes": [
+            "INTENT TOOL",
+            "DIAGNOSTIC SCORE",
+            "DIRECT CONVERSION"
+          ]
+        },
+        {
+          "id": "beat_04",
+          "start_s": 15.5,
+          "end_s": 20.0,
+          "primitive": "blueprint_pullback",
+          "anchor_text": "ASSET ENGINE PROTOCOL",
+          "vo_line": "Solve one calculation. Route intent straight to your offer.",
+          "nodes": [
+            "01 HARVEST INTENT",
+            "02 BUILD SCORECARD",
+            "03 ROUTE OFFER"
+          ]
+        }
       ]
     }
   ]
