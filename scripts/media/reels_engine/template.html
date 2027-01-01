@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Obsidian Dossier Reels Engine</title>
+  <style>
+    :root {
+      --obsidian-deep: #0B0D10;
+      --obsidian-surface: #12151A;
+      --obsidian-elevated: #181C23;
+      --dossier-bone: #F3EFE6;
+      --dossier-warm: #EAE3D3;
+      --ink-primary: #141619;
+      --ink-muted: #525760;
+      --bone-muted: rgba(243, 239, 230, 0.56);
+      --bone-faint: rgba(243, 239, 230, 0.16);
+      --amber: #C89B3C;
+      --amber-bright: #E5B95C;
+      --amber-glow: rgba(200, 155, 60, 0.36);
+
+      --font-serif: "Georgia", "Liberation Serif", "DejaVu Serif", serif;
+      --font-sans: "Inter", "SF Pro Display", "Segoe UI", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "SFMono-Regular", "Liberation Mono", "DejaVu Sans Mono", monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--obsidian-deep);
+      color: var(--dossier-bone);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+      user-select: none;
+    }
+
+    /* === OBSIDIAN DESK CANVAS === */
+    #canvas {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background:
+        radial-gradient(960px 1100px at 46% 44%, #161A21 0%, #101318 48%, #0B0D10 100%);
+    }
+
+    /* Architectural desk drafting hairlines */
+    .desk-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 75% 70% at 48% 48%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 48% 48%, #000 35%, transparent 100%);
+    }
+
+    /* Subtle analog film grain via inline SVG filter */
+    .grain-layer {
+      position: absolute;
+      inset: -32px;
+      pointer-events: none;
+      opacity: 0.055;
+      mix-blend-mode: overlay;
+      background: transparent;
+    }
+
+    /* Deep vignette around canvas edges */
+    .vignette-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 48% 48%, transparent 48%, rgba(5, 6, 8, 0.72) 100%);
+    }
+
+    /* === INSTAGRAM REELS SAFE ZONE (Top 220px, Bottom 320px, Right 140px, Left 72px) === */
+    #safe-frame {
+      position: absolute;
+      left: 72px;
+      top: 220px;
+      width: 868px;   /* 1080 - 72 - 140 */
+      height: 1380px; /* 1920 - 220 - 320 */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Optional debug guide (?safezone=1) */
+    #safe-debug {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      display: none;
+      z-index: 999;
+    }
+    #safe-debug.active {
+      display: block;
+    }
+    #safe-debug-box {
+      position: absolute;
+      left: 72px;
+      top: 220px;
+      width: 868px;
+      height: 1380px;
+      border: 2px dashed rgba(200, 155, 60, 0.65);
+    }
+
+    /* === HEADER & BURNED-IN ANCHOR === */
+    .hud-header {
+      position: relative;
+      height: 204px;
+      padding-top: 8px;
+      z-index: 20;
+    }
+
+    .hud-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bone-muted);
+      margin-bottom: 18px;
+    }
+
+    .hud-meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 12px var(--amber-glow);
+    }
+
+    .progress-track {
+      position: relative;
+      width: 100%;
+      height: 2px;
+      background: rgba(243, 239, 230, 0.12);
+      margin-bottom: 24px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 100%;
+      transform-origin: left center;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, rgba(200, 155, 60, 0.45), var(--amber-bright));
+    }
+
+    .anchor-clip {
+      overflow: hidden;
+      padding: 4px 0;
+    }
+
+    #anchor-text {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      font-size: 54px;
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--dossier-bone);
+      will-change: transform, opacity;
+    }
+
+    .anchor-subline {
+      margin-top: 14px;
+      width: 72px;
+      height: 3px;
+      background: var(--amber);
+      transform-origin: left center;
+    }
+
+    /* === STAGE AREA === */
+    #stage {
+      position: relative;
+      width: 868px;
+      height: 1096px;
+      z-index: 10;
+    }
+
+    .primitive-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* === FOOTER TIMELINE BAR === */
+    .hud-footer {
+      position: relative;
+      height: 56px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-top: 1px solid rgba(243, 239, 230, 0.1);
+      padding-top: 14px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 230, 0.42);
+      z-index: 20;
+    }
+
+    .hud-footer .accent {
+      color: var(--amber);
+    }
+
+    /* === SHARED PAPER DOSSIER STYLES === */
+    .paper-sheet {
+      background: var(--dossier-bone);
+      color: var(--ink-primary);
+      border-radius: 3px;
+      box-shadow:
+        0 26px 60px rgba(0, 0, 0, 0.58),
+        0 2px 6px rgba(0, 0, 0, 0.35),
+        inset 0 0 0 1px rgba(20, 22, 25, 0.08);
+    }
+
+    .paper-hairline {
+      height: 1px;
+      width: 100%;
+      background: rgba(20, 22, 25, 0.14);
+    }
+
+    /* === PRIMITIVE 1: FOLIO COLLAPSE === */
+    #layer-folio svg.folio-svg {
+      position: absolute;
+      inset: 0;
+      width: 868px;
+      height: 1096px;
+      overflow: visible;
+    }
+
+    .folio-slip {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 660px;
+      margin-left: -330px;
+      margin-top: -86px;
+      padding: 28px 34px 28px 42px;
+      background: var(--dossier-bone);
+      color: var(--ink-primary);
+      border-radius: 2px;
+      box-shadow:
+        0 24px 48px rgba(0, 0, 0, 0.55),
+        inset 0 0 0 1px rgba(20, 22, 25, 0.1);
+      will-change: transform, opacity;
+    }
+
+    .folio-slip::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: rgba(20, 22, 25, 0.18);
+    }
+
+    .folio-slip.is-bound::before {
+      background: var(--amber);
+    }
+
+    .folio-slip-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .folio-slip-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .folio-cover {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 690px;
+      height: 460px;
+      margin-left: -345px;
+      margin-top: -230px;
+      padding: 44px 46px 40px 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform, opacity, clip-path;
+    }
+
+    .folio-cover-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: var(--amber);
+      transform-origin: top center;
+    }
+
+    .folio-cover-kicker {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .folio-cover-headline {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--ink-primary);
+      margin: 14px 0;
+    }
+
+    .folio-cover-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 22px;
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px solid rgba(20, 22, 25, 0.15);
+    }
+
+    /* === PRIMITIVE 2: SIEVE WIPE === */
+    #sieve-raw-zone,
+    #sieve-clean-zone {
+      position: absolute;
+      inset: 0;
+    }
+
+    .sieve-stack {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding-top: 70px;
+    }
+
+    .sieve-row {
+      position: relative;
+      width: 790px;
+      margin: 0 auto 28px auto;
+      padding: 28px 34px;
+      border-radius: 2px;
+      will-change: transform, opacity;
+    }
+
+    .sieve-row-raw {
+      background: rgba(24, 28, 35, 0.92);
+      border-left: 4px solid rgba(243, 239, 230, 0.25);
+      color: rgba(243, 239, 230, 0.72);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+    }
+
+    .sieve-row-clean-noise {
+      background: rgba(16, 19, 24, 0.55);
+      border-left: 2px solid rgba(243, 239, 230, 0.12);
+      color: rgba(243, 239, 230, 0.28);
+    }
+
+    .sieve-row-clean-signal {
+      background: var(--dossier-bone);
+      color: var(--ink-primary);
+      border-left: 8px solid var(--amber);
+      box-shadow:
+        0 30px 70px rgba(0, 0, 0, 0.65),
+        0 0 42px rgba(200, 155, 60, 0.22);
+    }
+
+    .sieve-tag {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sieve-label {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    .sieve-strike {
+      position: absolute;
+      left: 30px;
+      right: 30px;
+      top: 56%;
+      height: 2px;
+      background: rgba(243, 239, 230, 0.34);
+      transform-origin: left center;
+    }
+
+    .sieve-ruler {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, var(--amber) 14%, var(--amber-bright) 50%, var(--amber) 86%, transparent 100%);
+      box-shadow:
+        0 0 28px var(--amber-bright),
+        0 0 64px rgba(200, 155, 60, 0.45);
+      z-index: 30;
+      pointer-events: none;
+    }
+
+    .sieve-ruler-badge {
+      position: absolute;
+      right: 24px;
+      top: -34px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.18em;
+      color: var(--amber-bright);
+      background: var(--obsidian-deep);
+      padding: 4px 10px;
+      border-bottom: 1px solid var(--amber);
+    }
+
+    /* === PRIMITIVE 3: CONDUIT COUPLE === */
+    #layer-conduit svg.conduit-svg {
+      position: absolute;
+      inset: 0;
+      width: 868px;
+      height: 1096px;
+      overflow: visible;
+    }
+
+    .conduit-plate {
+      position: absolute;
+      width: 560px;
+      padding: 28px 34px;
+      border-radius: 2px;
+      will-change: transform, opacity;
+    }
+
+    .conduit-plate-kicker {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .conduit-plate-title {
+      font-family: var(--font-serif);
+      font-size: 40px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink-primary);
+    }
+
+    .conduit-seam {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 7px;
+      background: var(--amber);
+      transform-origin: top center;
+    }
+
+    /* === PRIMITIVE 4: BLUEPRINT PULLBACK === */
+    #blueprint-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      will-change: transform, opacity;
+    }
+
+    .blueprint-sheet {
+      position: relative;
+      width: 792px;
+      height: 980px;
+      padding: 48px 50px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .blueprint-corner {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      border-color: var(--amber);
+      border-style: solid;
+      opacity: 0.85;
+    }
+    .blueprint-corner.tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+    .blueprint-corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
+    .blueprint-corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
+    .blueprint-corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+
+    .bp-header {
+      border-bottom: 1.5px solid rgba(20, 22, 25, 0.22);
+      padding-bottom: 22px;
+    }
+
+    .bp-eyebrow {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .bp-title {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      line-height: 1.08;
+      font-weight: 700;
+      color: var(--ink-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .bp-schematic {
+      position: relative;
+      width: 100%;
+      height: 170px;
+      margin: 12px 0;
+    }
+
+    .bp-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .bp-step {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 18px 0 18px 20px;
+      border-left: 4px solid var(--amber);
+      border-bottom: 1px solid rgba(20, 22, 25, 0.12);
+      will-change: transform, opacity, clip-path;
+    }
+
+    .bp-step-idx {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.16em;
+      color: var(--amber);
+      font-weight: 700;
+      margin-right: 18px;
+    }
+
+    .bp-step-text {
+      flex: 1;
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .bp-step-status {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .bp-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 20px;
+      border-top: 1.5px solid rgba(20, 22, 25, 0.22);
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .bp-seal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink-primary);
+      font-weight: 700;
+    }
+
+    .bp-seal-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+  </style>
+</head>
+<body>
+  <div id="canvas">
+    <div class="desk-grid"></div>
+
+    <!-- SVG defs for subtle paper grain -->
+    <svg width="0" height="0" style="position:absolute;">
+      <defs>
+        <filter id="obsidian-grain" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="11" stitchTiles="stitch" />
+          <feColorMatrix type="saturate" values="0" />
+        </filter>
+        <radialGradient id="amber-pulse-grad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFF2CC" stop-opacity="1" />
+          <stop offset="40%" stop-color="#E5B95C" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#C89B3C" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+    </svg>
+    <div class="grain-layer" style="filter: url(#obsidian-grain); background: #808080;"></div>
+    <div class="vignette-layer"></div>
+
+    <!-- Safe Zone Debug Overlay (?safezone=1) -->
+    <div id="safe-debug">
+      <div id="safe-debug-box"></div>
+    </div>
+
+    <div id="safe-frame">
+      <!-- Top Burned-In Anchor Header -->
+      <header class="hud-header">
+        <div class="hud-meta-row">
+          <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">DOSSIER // 01</span></span>
+          <span id="hud-timecode">00.0S / 20.0S</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="anchor-clip">
+          <div id="anchor-text">LOADING PROTOCOL</div>
+        </div>
+        <div class="anchor-subline" id="anchor-subline"></div>
+      </header>
+
+      <!-- Main Motion Stage -->
+      <main id="stage">
+        <!-- 1. FOLIO COLLAPSE -->
+        <section id="layer-folio" class="primitive-layer">
+          <svg class="folio-svg" id="folio-svg" viewBox="0 0 868 1096"></svg>
+          <div id="folio-cards-host"></div>
+          <div id="folio-cover" class="paper-sheet folio-cover">
+            <div class="folio-cover-spine" id="folio-cover-spine"></div>
+            <div>
+              <div class="folio-cover-kicker">BOUND INPUT STACK</div>
+              <div class="folio-cover-headline" id="folio-cover-title">DOSSIER READY</div>
+            </div>
+            <div class="folio-cover-list" id="folio-cover-list"></div>
+          </div>
+        </section>
+
+        <!-- 2. SIEVE WIPE -->
+        <section id="layer-sieve" class="primitive-layer">
+          <div id="sieve-raw-zone">
+            <div class="sieve-stack" id="sieve-raw-stack"></div>
+          </div>
+          <div id="sieve-clean-zone">
+            <div class="sieve-stack" id="sieve-clean-stack"></div>
+          </div>
+          <div class="sieve-ruler" id="sieve-ruler">
+            <span class="sieve-ruler-badge">CONSTRAINT FILTER</span>
+          </div>
+        </section>
+
+        <!-- 3. CONDUIT COUPLE -->
+        <section id="layer-conduit" class="primitive-layer">
+          <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 868 1096"></svg>
+          <div id="conduit-plates-host"></div>
+        </section>
+
+        <!-- 4. BLUEPRINT PULLBACK -->
+        <section id="layer-blueprint" class="primitive-layer">
+          <div id="blueprint-wrap">
+            <div class="paper-sheet blueprint-sheet" id="blueprint-sheet">
+              <div class="blueprint-corner tl"></div>
+              <div class="blueprint-corner tr"></div>
+              <div class="blueprint-corner bl"></div>
+              <div class="blueprint-corner br"></div>
+
+              <div class="bp-header">
+                <div class="bp-eyebrow">
+                  <span>EXECUTION BLUEPRINT</span>
+                  <span id="bp-reel-code">REF // PROTOCOL</span>
+                </div>
+                <div class="bp-title" id="bp-title">90-Minute Execution Compression</div>
+              </div>
+
+              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 692 170"></svg>
+
+              <div class="bp-steps" id="bp-steps"></div>
+
+              <div class="bp-footer">
+                <span class="bp-seal"><span class="bp-seal-mark"></span>LOCKED SYSTEM</span>
+                <span>SAVE FOR REFERENCE</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Bottom Safe-Zone Ledger Footer -->
+      <footer class="hud-footer">
+        <span id="footer-title">THE FINALMINDSET</span>
+        <span class="accent" id="footer-primitive">READY</span>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      // Fallback payload for direct file preview if no external payload is injected
+      const DEFAULT_PAYLOAD = {
+        meta: {
+          reel_id: "90-minute-execution-compression",
+          title: "90-Minute Execution Compression",
+          fps: 30,
+          width: 1080,
+          height: 1920,
+          total_duration_s: 20.0
+        },
+        audio_config: {
+          voice: "en-US-AndrewNeural",
+          ambient_bed: "obsidian_drone",
+          foley_enabled: true
+        },
+        beats: [
+          {
+            id: "beat_01",
+            start_s: 0.0,
+            end_s: 3.5,
+            primitive: "folio_collapse",
+            anchor_text: "FOURTEEN OPEN LOOPS",
+            vo_line: "Fourteen open tasks split attention before nine a.m.",
+            nodes: ["INBOX TRIAGE", "SLACK PING", "DECK EDITS", "ADMIN QUEUE", "BUG TRIAGE"]
+          },
+          {
+            id: "beat_02",
+            start_s: 3.5,
+            end_s: 9.0,
+            primitive: "sieve_wipe",
+            anchor_text: "STRIP NON-CORE NOISE",
+            vo_line: "Run the stack through one constraint. Strip low-leverage noise. Isolate one primary lever.",
+            nodes: ["NOISE: REACTIVE CHAT", "NOISE: ADMIN", "SIGNAL: CORE BUILD"]
+          },
+          {
+            id: "beat_03",
+            start_s: 9.0,
+            end_s: 15.5,
+            primitive: "conduit_couple",
+            anchor_text: "LOCK NINETY MINUTES",
+            vo_line: "Couple that single lever to ninety sealed minutes. Zero context switches. One finished output.",
+            nodes: ["CORE BUILD", "90M LOCKED BLOCK", "SHIPPED ARTIFACT"]
+          },
+          {
+            id: "beat_04",
+            start_s: 15.5,
+            end_s: 20.0,
+            primitive: "blueprint_pullback",
+            anchor_text: "ONE PAGE PROTOCOL",
+            vo_line: "One bottleneck. Ninety locked minutes. Compress the workday.",
+            nodes: ["01 FILTER STACK", "02 SEAL 90M", "03 SHIP ONE"]
+          }
+        ]
+      };
+
+      // Deterministic math helpers
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function subRange(p, start, end) {
+        return clamp((p - start) / Math.max(1e-6, end - start), 0, 1);
+      }
+
+      function easeOutCubic(t) {
+        t = clamp(t, 0, 1);
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function easeInOutCubic(t) {
+        t = clamp(t, 0, 1);
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function easeOutQuart(t) {
+        t = clamp(t, 0, 1);
+        return 1 - Math.pow(1 - t, 4);
+      }
+
+      function svgEl(tag, attrs) {
+        const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        if (attrs) {
+          for (const k in attrs) {
+            el.setAttribute(k, String(attrs[k]));
+          }
+        }
+        return el;
+      }
+
+      function parseNodeTag(raw, index, total) {
+        const upper = String(raw || "").trim();
+        if (upper.startsWith("NOISE:")) {
+          return { kind: "noise", tag: "NOISE // FILTERED", label: upper.slice(6).trim() };
+        }
+        if (upper.startsWith("SIGNAL:")) {
+          return { kind: "signal", tag: "SIGNAL // ISOLATED", label: upper.slice(7).trim() };
+        }
+        const isLast = index === total - 1;
+        return {
+          kind: isLast ? "signal" : "noise",
+          tag: isLast ? "SIGNAL // ISOLATED" : "NOISE // FILTERED",
+          label: upper
+        };
+      }
+
+      // DOM refs
+      const dom = {
+        safeDebug: document.getElementById("safe-debug"),
+        hudBeatCode: document.getElementById("hud-beat-code"),
+        hudTimecode: document.getElementById("hud-timecode"),
+        progressFill: document.getElementById("progress-fill"),
+        anchorText: document.getElementById("anchor-text"),
+        anchorSubline: document.getElementById("anchor-subline"),
+        footerTitle: document.getElementById("footer-title"),
+        footerPrimitive: document.getElementById("footer-primitive"),
+
+        layerFolio: document.getElementById("layer-folio"),
+        folioSvg: document.getElementById("folio-svg"),
+        folioCardsHost: document.getElementById("folio-cards-host"),
+        folioCover: document.getElementById("folio-cover"),
+        folioCoverSpine: document.getElementById("folio-cover-spine"),
+        folioCoverTitle: document.getElementById("folio-cover-title"),
+        folioCoverList: document.getElementById("folio-cover-list"),
+
+        layerSieve: document.getElementById("layer-sieve"),
+        sieveRawZone: document.getElementById("sieve-raw-zone"),
+        sieveCleanZone: document.getElementById("sieve-clean-zone"),
+        sieveRawStack: document.getElementById("sieve-raw-stack"),
+        sieveCleanStack: document.getElementById("sieve-clean-stack"),
+        sieveRuler: document.getElementById("sieve-ruler"),
+
+        layerConduit: document.getElementById("layer-conduit"),
+        conduitSvg: document.getElementById("conduit-svg"),
+        conduitPlatesHost: document.getElementById("conduit-plates-host"),
+
+        layerBlueprint: document.getElementById("layer-blueprint"),
+        blueprintWrap: document.getElementById("blueprint-wrap"),
+        blueprintSheet: document.getElementById("blueprint-sheet"),
+        bpReelCode: document.getElementById("bp-reel-code"),
+        bpTitle: document.getElementById("bp-title"),
+        bpSchematic: document.getElementById("bp-schematic"),
+        bpSteps: document.getElementById("bp-steps")
+      };
+
+      let STATE = {
+        payload: null,
+        totalDuration: 20.0,
+        builtKey: "",
+        folio: { cards: [], lines: [] },
+        sieve: { rawRows: [], cleanRows: [] },
+        conduit: { plates: [], paths: [], pulses: [], rings: [] },
+        blueprint: { lines: [], nodes: [], steps: [] }
+      };
+
+      // === BUILD DOM FOR EACH PRIMITIVE BASED ON ACTIVE BEAT ===
+      function buildFolioBeat(beat) {
+        dom.folioSvg.innerHTML = "";
+        dom.folioCardsHost.innerHTML = "";
+        dom.folioCoverList.innerHTML = "";
+        STATE.folio = { cards: [], lines: [] };
+
+        const nodes = beat.nodes || [];
+        const scatterPresets = [
+          { x: -165, y: -310, r: -11.5, s: 0.92 },
+          { x: 175,  y: -195, r: 9.2,   s: 0.95 },
+          { x: -135, y: 12,   r: -6.4,  s: 0.97 },
+          { x: 160,  y: 175,  r: 12.0,  s: 0.93 },
+          { x: -95,  y: 325,  r: -8.5,  s: 0.94 }
+        ];
+
+        const centerX = 434;
+        const centerY = 548;
+
+        nodes.forEach((label, idx) => {
+          const preset = scatterPresets[idx % scatterPresets.length];
+
+          // Tension line from scattered card toward center axis
+          const line = svgEl("path", {
+            d: `M ${centerX + preset.x} ${centerY + preset.y} Q ${centerX + preset.x * 0.25} ${centerY} ${centerX} ${centerY}`,
+            fill: "none",
+            stroke: "#C89B3C",
+            "stroke-width": "1.75",
+            "stroke-opacity": "0.65"
+          });
+          dom.folioSvg.appendChild(line);
+          const len = line.getTotalLength();
+          line.style.strokeDasharray = `${len}`;
+          line.style.strokeDashoffset = `${len}`;
+
+          // Paper slip card
+          const card = document.createElement("div");
+          card.className = "folio-slip";
+          card.innerHTML = `
+            <div class="folio-slip-meta">
+              <span>INPUT // 0${idx + 1}</span>
+              <span>UNBOUND</span>
+            </div>
+            <div class="folio-slip-title">${escapeHtml(label)}</div>
+          `;
+          dom.folioCardsHost.appendChild(card);
+
+          STATE.folio.cards.push({ el: card, preset, idx });
+          STATE.folio.lines.push({ el: line, len });
+        });
+
+        dom.folioCoverTitle.textContent = `${nodes.length} LOOPS COLLAPSED`;
+        nodes.forEach((label, idx) => {
+          const span = document.createElement("span");
+          span.textContent = `0${idx + 1} ${label}`;
+          dom.folioCoverList.appendChild(span);
+        });
+      }
+
+      function buildSieveBeat(beat) {
+        dom.sieveRawStack.innerHTML = "";
+        dom.sieveCleanStack.innerHTML = "";
+        STATE.sieve = { rawRows: [], cleanRows: [] };
+
+        const nodes = beat.nodes || [];
+        const parsed = nodes.map((n, i) => parseNodeTag(n, i, nodes.length));
+
+        parsed.forEach((item) => {
+          // Raw row
+          const raw = document.createElement("div");
+          raw.className = "sieve-row sieve-row-raw";
+          raw.innerHTML = `
+            <div class="sieve-tag">UNFILTERED STREAM</div>
+            <div class="sieve-label">${escapeHtml(item.label)}</div>
+          `;
+          dom.sieveRawStack.appendChild(raw);
+          STATE.sieve.rawRows.push(raw);
+
+          // Clean row
+          const clean = document.createElement("div");
+          const isSignal = item.kind === "signal";
+          clean.className = `sieve-row ${isSignal ? "sieve-row-clean-signal" : "sieve-row-clean-noise"}`;
+          clean.innerHTML = `
+            <div class="sieve-tag" style="color:${isSignal ? "#9B731D" : "rgba(243,239,230,0.34)"}">${escapeHtml(item.tag)}</div>
+            <div class="sieve-label">${escapeHtml(item.label)}</div>
+            ${isSignal ? "" : '<div class="sieve-strike"></div>'}
+          `;
+          dom.sieveCleanStack.appendChild(clean);
+          STATE.sieve.cleanRows.push({ el: clean, isSignal });
+        });
+      }
+
+      function buildConduitBeat(beat) {
+        dom.conduitSvg.innerHTML = "";
+        dom.conduitPlatesHost.innerHTML = "";
+        STATE.conduit = { plates: [], paths: [], pulses: [], rings: [] };
+
+        const nodes = beat.nodes || [];
+        const count = nodes.length;
+        const topStart = count <= 2 ? 220 : 120;
+        const spacing = count <= 2 ? 420 : 325;
+
+        const anchors = [];
+
+        nodes.forEach((label, idx) => {
+          const isEven = idx % 2 === 0;
+          const x = isEven ? 48 : 256;
+          const y = topStart + idx * spacing;
+
+          const plate = document.createElement("div");
+          plate.className = "paper-sheet conduit-plate";
+          plate.style.left = `${x}px`;
+          plate.style.top = `${y}px`;
+          plate.innerHTML = `
+            <div class="conduit-seam"></div>
+            <div class="conduit-plate-kicker">STAGE // 0${idx + 1}</div>
+            <div class="conduit-plate-title">${escapeHtml(label)}</div>
+          `;
+          dom.conduitPlatesHost.appendChild(plate);
+
+          const termX = isEven ? x + 520 : x + 40;
+          const termY = y + 66;
+          anchors.push({ x: termX, y: termY });
+
+          // Terminal lock ring SVG
+          const ring = svgEl("circle", {
+            cx: termX,
+            cy: termY,
+            r: 16,
+            fill: "#0B0D10",
+            stroke: "#C89B3C",
+            "stroke-width": "3"
+          });
+          const ringLen = 2 * Math.PI * 16;
+          ring.style.strokeDasharray = `${ringLen}`;
+          ring.style.strokeDashoffset = `${ringLen}`;
+          dom.conduitSvg.appendChild(ring);
+
+          const dot = svgEl("circle", {
+            cx: termX,
+            cy: termY,
+            r: 5,
+            fill: "#E5B95C"
+          });
+          dom.conduitSvg.appendChild(dot);
+
+          STATE.conduit.plates.push({ el: plate, seam: plate.querySelector(".conduit-seam"), idx });
+          STATE.conduit.rings.push({ el: ring, dot, len: ringLen });
+        });
+
+        // Connect adjacent anchors with curved SVG conduits + traveling amber pulses
+        for (let i = 0; i < anchors.length - 1; i++) {
+          const a = anchors[i];
+          const b = anchors[i + 1];
+          const midY = (a.y + b.y) * 0.5;
+          const d = `M ${a.x} ${a.y} C ${a.x} ${midY + 40}, ${b.x} ${midY - 40}, ${b.x} ${b.y}`;
+
+          const track = svgEl("path", {
+            d,
+            fill: "none",
+            stroke: "rgba(243, 239, 230, 0.14)",
+            "stroke-width": "2"
+          });
+          dom.conduitSvg.appendChild(track);
+
+          const activePath = svgEl("path", {
+            d,
+            fill: "none",
+            stroke: "#C89B3C",
+            "stroke-width": "3.5",
+            "stroke-linecap": "round"
+          });
+          dom.conduitSvg.appendChild(activePath);
+          const len = activePath.getTotalLength();
+          activePath.style.strokeDasharray = `${len}`;
+          activePath.style.strokeDashoffset = `${len}`;
+
+          const glow = svgEl("circle", {
+            cx: a.x,
+            cy: a.y,
+            r: 18,
+            fill: "url(#amber-pulse-grad)"
+          });
+          const core = svgEl("circle", {
+            cx: a.x,
+            cy: a.y,
+            r: 5.5,
+            fill: "#FFF4D2"
+          });
+          dom.conduitSvg.appendChild(glow);
+          dom.conduitSvg.appendChild(core);
+
+          STATE.conduit.paths.push({ el: activePath, len });
+          STATE.conduit.pulses.push({ glow, core, pathEl: activePath, len });
+        }
+      }
+
+      function buildBlueprintBeat(beat) {
+        const meta = STATE.payload.meta || {};
+        dom.bpReelCode.textContent = `REF // ${String(meta.reel_id || "PROTOCOL").toUpperCase().slice(0, 22)}`;
+        dom.bpTitle.textContent = meta.title || "Execution Blueprint";
+
+        // Build clean inline vector schematic on the paper sheet
+        dom.bpSchematic.innerHTML = "";
+        STATE.blueprint = { lines: [], nodes: [], steps: [] };
+
+        const frameLine = svgEl("path", {
+          d: "M 16 85 L 676 85",
+          stroke: "rgba(20, 22, 25, 0.16)",
+          "stroke-width": "1.5"
+        });
+        dom.bpSchematic.appendChild(frameLine);
+
+        const activeSpan = svgEl("path", {
+          d: "M 86 85 C 210 24, 310 24, 346 85 C 382 146, 482 146, 606 85",
+          fill: "none",
+          stroke: "#C89B3C",
+          "stroke-width": "3",
+          "stroke-linecap": "round"
+        });
+        dom.bpSchematic.appendChild(activeSpan);
+        const spanLen = activeSpan.getTotalLength();
+        activeSpan.style.strokeDasharray = `${spanLen}`;
+        activeSpan.style.strokeDashoffset = `${spanLen}`;
+        STATE.blueprint.lines.push({ el: activeSpan, len: spanLen });
+
+        const pts = [
+          { x: 86, y: 85, txt: "INPUT" },
+          { x: 346, y: 85, txt: "FILTER" },
+          { x: 606, y: 85, txt: "OUTPUT" }
+        ];
+        pts.forEach((pt) => {
+          const g = svgEl("g");
+          const c = svgEl("circle", {
+            cx: pt.x, cy: pt.y, r: 9,
+            fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5"
+          });
+          const inner = svgEl("circle", {
+            cx: pt.x, cy: pt.y, r: 3.5, fill: "#C89B3C"
+          });
+          const t = svgEl("text", {
+            x: pt.x, y: pt.y + 34,
+            "text-anchor": "middle",
+            fill: "#525760",
+            "font-family": "monospace",
+            "font-size": "13",
+            "letter-spacing": "2"
+          });
+          t.textContent = pt.txt;
+          g.appendChild(c);
+          g.appendChild(inner);
+          g.appendChild(t);
+          dom.bpSchematic.appendChild(g);
+          STATE.blueprint.nodes.push(g);
+        });
+
+        // Protocol rows
+        dom.bpSteps.innerHTML = "";
+        const nodes = beat.nodes || [];
+        nodes.forEach((raw, idx) => {
+          const row = document.createElement("div");
+          row.className = "bp-step";
+          row.innerHTML = `
+            <span class="bp-step-idx">0${idx + 1}</span>
+            <span class="bp-step-text">${escapeHtml(raw)}</span>
+            <span class="bp-step-status">VERIFIED</span>
+          `;
+          dom.bpSteps.appendChild(row);
+          STATE.blueprint.steps.push(row);
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // === PRIMITIVE RENDER FUNCTIONS (PURELY DETERMINISTIC FROM p IN [0,1]) ===
+
+      function renderFolio(p) {
+        const collapseT = easeInOutCubic(subRange(p, 0.18, 0.64));
+        const bindT = easeOutCubic(subRange(p, 0.56, 0.86));
+        const settleT = easeOutCubic(subRange(p, 0.72, 1.0));
+
+        const cardCount = STATE.folio.cards.length;
+        STATE.folio.cards.forEach(({ el, preset, idx }) => {
+          // Each slip pulls magnetically from scattered offset into stacked folio alignment
+          const localCollapse = easeInOutCubic(subRange(p, 0.14 + idx * 0.03, 0.58 + idx * 0.02));
+          const x = lerp(preset.x, 0, localCollapse);
+          const y = lerp(preset.y, (idx - (cardCount - 1) / 2) * 14, localCollapse);
+          const rot = lerp(preset.r, 0, localCollapse);
+          const zDepthScale = lerp(preset.s, 1 - idx * 0.02, localCollapse);
+          const fadeOutIntoCover = 1 - subRange(p, 0.60, 0.72);
+
+          el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${zDepthScale})`;
+          el.style.opacity = String(clamp(fadeOutIntoCover, 0, 1));
+          el.classList.toggle("is-bound", localCollapse > 0.85);
+        });
+
+        // Tension lines draw in at 0->0.24 then retract on collapse
+        STATE.folio.lines.forEach(({ el, len }) => {
+          const drawIn = easeOutCubic(subRange(p, 0.0, 0.24));
+          const clearOut = 1 - subRange(p, 0.48, 0.66);
+          el.style.strokeDashoffset = String(len * (1 - drawIn));
+          el.style.opacity = String(clearOut * 0.75);
+        });
+
+        // Bound dossier cover snaps into place
+        const coverAlpha = easeOutCubic(subRange(p, 0.56, 0.72));
+        const coverScale = lerp(0.92, 1.0, bindT) * lerp(1.0, 0.985, settleT * 0.3);
+        const coverY = lerp(24, 0, bindT);
+        dom.folioCover.style.opacity = String(coverAlpha);
+        dom.folioCover.style.transform = `translate3d(0, ${coverY}px, 0) scale(${coverScale})`;
+        dom.folioCoverSpine.style.transform = `scaleY(${bindT})`;
+      }
+
+      function renderSieve(p) {
+        const sweepT = easeInOutCubic(subRange(p, 0.14, 0.74));
+        const sweepPct = sweepT * 100;
+
+        // Ruler sweeps cleanly from top (8%) to bottom (92%) of stage
+        const rulerY = lerp(60, 980, sweepT);
+        const rulerAlpha = p < 0.08
+          ? subRange(p, 0, 0.08)
+          : (p > 0.82 ? 1 - subRange(p, 0.82, 0.95) : 1);
+
+        dom.sieveRuler.style.top = `${rulerY}px`;
+        dom.sieveRuler.style.opacity = String(clamp(rulerAlpha, 0, 1));
+
+        // Split-lens clip-path wipe synchronized to exact ruler Y
+        const splitPx = rulerY;
+        dom.sieveRawZone.style.clipPath = `inset(${splitPx}px 0 0 0)`;
+        dom.sieveCleanZone.style.clipPath = `inset(0 0 ${1096 - splitPx}px 0)`;
+
+        // Z-depth separation after pass
+        const lockT = easeOutCubic(subRange(p, 0.55, 0.92));
+        STATE.sieve.cleanRows.forEach(({ el, isSignal }) => {
+          if (isSignal) {
+            const s = lerp(1.0, 1.045, lockT);
+            el.style.transform = `translate3d(0, ${lerp(0, -10, lockT)}px, 0) scale(${s})`;
+            el.style.opacity = "1";
+          } else {
+            const s = lerp(1.0, 0.92, lockT);
+            el.style.transform = `scale(${s})`;
+            el.style.opacity = String(lerp(0.85, 0.34, lockT));
+          }
+        });
+      }
+
+      function renderConduit(p) {
+        const plateCount = STATE.conduit.plates.length;
+        const pathCount = STATE.conduit.paths.length;
+
+        STATE.conduit.plates.forEach(({ el, seam, idx }) => {
+          const enterT = easeOutCubic(subRange(p, idx * 0.14, idx * 0.14 + 0.24));
+          const focusCenter = (idx / Math.max(1, plateCount - 1)) * 0.62 + 0.16;
+          const isReached = p >= focusCenter - 0.14;
+          const reachT = easeOutCubic(subRange(p, focusCenter - 0.14, focusCenter + 0.08));
+
+          // Z-depth spotlight: active/reached plates come sharp & slightly scaled up; unreached recede
+          const scale = lerp(0.93, 1.0, reachT);
+          const yOffset = lerp(26, 0, enterT);
+          const opacity = enterT * (isReached ? 1.0 : 0.48);
+
+          el.style.opacity = String(opacity);
+          el.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
+          el.style.boxShadow = reachT > 0.7
+            ? "0 28px 66px rgba(0,0,0,0.62), 0 0 38px rgba(200,155,60,0.22)"
+            : "0 18px 40px rgba(0,0,0,0.45)";
+          seam.style.transform = `scaleY(${reachT})`;
+        });
+
+        STATE.conduit.rings.forEach(({ el, dot, len }, idx) => {
+          const start = idx * 0.24 + 0.06;
+          const lockT = easeOutCubic(subRange(p, start, start + 0.22));
+          el.style.strokeDashoffset = String(len * (1 - lockT));
+          dot.style.opacity = String(lockT);
+        });
+
+        STATE.conduit.paths.forEach(({ el, len }, idx) => {
+          const segStart = 0.14 + idx * (0.48 / Math.max(1, pathCount));
+          const segEnd = segStart + 0.34;
+          const drawT = easeInOutCubic(subRange(p, segStart, segEnd));
+
+          el.style.strokeDashoffset = String(len * (1 - drawT));
+
+          // Traveling amber signal pulse along path
+          const pulse = STATE.conduit.pulses[idx];
+          const pulseVisible = p >= segStart && p <= segEnd + 0.06;
+          if (pulseVisible) {
+            const pt = pulse.pathEl.getPointAtLength(len * drawT);
+            pulse.glow.setAttribute("cx", pt.x.toFixed(2));
+            pulse.glow.setAttribute("cy", pt.y.toFixed(2));
+            pulse.core.setAttribute("cx", pt.x.toFixed(2));
+            pulse.core.setAttribute("cy", pt.y.toFixed(2));
+            pulse.glow.style.opacity = "1";
+            pulse.core.style.opacity = "1";
+          } else {
+            pulse.glow.style.opacity = "0";
+            pulse.core.style.opacity = "0";
+          }
+        });
+      }
+
+      function renderBlueprint(p) {
+        // Pullback camera physics: close inspection -> clean save-worthy 1-page sheet
+        const pullT = easeOutQuart(subRange(p, 0.0, 0.44));
+        const scale = lerp(1.18, 1.0, pullT);
+        const yShift = lerp(42, 0, pullT);
+        const alpha = easeOutCubic(subRange(p, 0.0, 0.18));
+
+        dom.blueprintWrap.style.opacity = String(alpha);
+        dom.blueprintWrap.style.transform = `translate3d(0, ${yShift}px, 0) scale(${scale})`;
+
+        // Schematic path draw
+        const drawT = easeInOutCubic(subRange(p, 0.16, 0.56));
+        STATE.blueprint.lines.forEach(({ el, len }) => {
+          el.style.strokeDashoffset = String(len * (1 - drawT));
+        });
+
+        STATE.blueprint.nodes.forEach((g, idx) => {
+          const nt = easeOutCubic(subRange(p, 0.22 + idx * 0.12, 0.36 + idx * 0.12));
+          g.style.opacity = String(nt);
+        });
+
+        // Staggered clip-path wipe reveal for each blueprint row
+        STATE.blueprint.steps.forEach((row, idx) => {
+          const st = easeOutCubic(subRange(p, 0.34 + idx * 0.13, 0.54 + idx * 0.13));
+          const insetRight = (1 - st) * 100;
+          row.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
+          row.style.opacity = String(st);
+          row.style.transform = `translate3d(${lerp(-18, 0, st)}px, 0, 0)`;
+        });
+      }
+
+      // === DETERMINISTIC TIME SEEKER ===
+      function findBeatAtTime(t) {
+        const beats = STATE.payload.beats || [];
+        for (let i = 0; i < beats.length; i++) {
+          const b = beats[i];
+          if (t >= b.start_s && (t < b.end_s || i === beats.length - 1)) {
+            return { beat: b, index: i };
+          }
+        }
+        return { beat: beats[0], index: 0 };
+      }
+
+      function ensurePayloadBuilt(payload) {
+        const key = JSON.stringify(payload);
+        if (STATE.builtKey === key) return;
+
+        STATE.payload = payload;
+        STATE.builtKey = key;
+        STATE.totalDuration = Number(payload.meta?.total_duration_s || 20.0);
+
+        dom.footerTitle.textContent = String(payload.meta?.title || "THE FINALMINDSET").toUpperCase();
+
+        // Pre-build each primitive present in beats
+        const byPrim = {};
+        (payload.beats || []).forEach((b) => {
+          if (!byPrim[b.primitive]) byPrim[b.primitive] = b;
+        });
+        if (byPrim.folio_collapse) buildFolioBeat(byPrim.folio_collapse);
+        if (byPrim.sieve_wipe) buildSieveBeat(byPrim.sieve_wipe);
+        if (byPrim.conduit_couple) buildConduitBeat(byPrim.conduit_couple);
+        if (byPrim.blueprint_pullback) buildBlueprintBeat(byPrim.blueprint_pullback);
+      }
+
+      window.loadPayload = function (payloadObj) {
+        ensurePayloadBuilt(payloadObj);
+        window.setTime(0);
+        window.__ENGINE_READY__ = true;
+      };
+
+      window.getMeta = function () {
+        return STATE.payload ? STATE.payload.meta : null;
+      };
+
+      window.setTime = function (seconds) {
+        if (!STATE.payload) {
+          ensurePayloadBuilt(window.__REEL_PAYLOAD__ || DEFAULT_PAYLOAD);
+        }
+
+        const total = STATE.totalDuration;
+        const t = clamp(Number(seconds) || 0, 0, total);
+        const { beat, index } = findBeatAtTime(t);
+        const beatDur = Math.max(1e-6, beat.end_s - beat.start_s);
+        const p = clamp((t - beat.start_s) / beatDur, 0, 1);
+
+        // Rebuild if multiple beats share the same primitive with different nodes
+        const beatSig = `${beat.id}:${(beat.nodes || []).join("|")}`;
+        if (STATE.activeBeatSig !== beatSig) {
+          STATE.activeBeatSig = beatSig;
+          if (beat.primitive === "folio_collapse") buildFolioBeat(beat);
+          if (beat.primitive === "sieve_wipe") buildSieveBeat(beat);
+          if (beat.primitive === "conduit_couple") buildConduitBeat(beat);
+          if (beat.primitive === "blueprint_pullback") buildBlueprintBeat(beat);
+        }
+
+        // HUD updates
+        const globalProgress = total > 0 ? t / total : 0;
+        dom.progressFill.style.transform = `scaleX(${globalProgress.toFixed(5)})`;
+        dom.hudBeatCode.textContent = `PROTOCOL // 0${index + 1}`;
+        dom.hudTimecode.textContent = `${t.toFixed(1).padStart(4, "0")}S / ${total.toFixed(1)}S`;
+        dom.footerPrimitive.textContent = beat.primitive.replace("_", " ").toUpperCase();
+
+        // Anchor text crisp entrance physics
+        dom.anchorText.textContent = beat.anchor_text || "";
+        const anchorIn = easeOutCubic(subRange(p, 0.0, 0.16));
+        dom.anchorText.style.transform = `translate3d(0, ${lerp(34, 0, anchorIn)}px, 0)`;
+        dom.anchorText.style.opacity = String(lerp(0.15, 1.0, anchorIn));
+        dom.anchorSubline.style.transform = `scaleX(${easeOutCubic(subRange(p, 0.04, 0.24))})`;
+
+        // Activate only current primitive layer
+        dom.layerFolio.style.opacity = beat.primitive === "folio_collapse" ? "1" : "0";
+        dom.layerSieve.style.opacity = beat.primitive === "sieve_wipe" ? "1" : "0";
+        dom.layerConduit.style.opacity = beat.primitive === "conduit_couple" ? "1" : "0";
+        dom.layerBlueprint.style.opacity = beat.primitive === "blueprint_pullback" ? "1" : "0";
+
+        // Render active primitive deterministically
+        if (beat.primitive === "folio_collapse") renderFolio(p);
+        else if (beat.primitive === "sieve_wipe") renderSieve(p);
+        else if (beat.primitive === "conduit_couple") renderConduit(p);
+        else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
+      };
+
+      // === INIT ===
+      async function boot() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get("safezone") === "1") {
+          dom.safeDebug.classList.add("active");
+        }
+
+        let payload = window.__REEL_PAYLOAD__ || null;
+        if (!payload) {
+          const payloadUrl = params.get("payload") || "./payload.json";
+          try {
+            const resp = await fetch(payloadUrl, { cache: "no-store" });
+            if (resp.ok) payload = await resp.json();
+          } catch (_) {
+            // file:// CORS or standalone preview falls back cleanly to DEFAULT_PAYLOAD
+          }
+        }
+
+        window.loadPayload(payload || DEFAULT_PAYLOAD);
+
+        // Optional ?t=seconds query param for quick frame inspection in a browser
+        if (params.has("t")) {
+          window.setTime(parseFloat(params.get("t")) || 0);
+        }
+      }
+
+      boot();
+    })();
+  </script>
+</body>
+</html>
