@@ -47,5 +47,11 @@
     "slot_key": "2027-01-02-H03-AEDT",
     "slug": "fast-digital-product-build",
     "hook": "Launch a profitable digital asset today without showing your face"
+  },
+  {
+    "aedt_timestamp": "2027-01-02T09:42:26+11:00",
+    "slot_key": "2027-01-02-H09-AEDT",
+    "slug": "claude-gumroad-zero-to-one",
+    "hook": "The absolute beginner blueprint to launching on Gumroad using Claude."
   }
 ]

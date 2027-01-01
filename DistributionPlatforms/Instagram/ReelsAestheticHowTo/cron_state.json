@@ -42,6 +42,12 @@
       "aedt_timestamp": "2027-01-02T03:43:28+11:00",
       "slug": "fast-digital-product-build",
       "content_hash": "1f926b0c4ffac2202fe03d8877333b7fc37ccea44272c404c449431d299ceb46"
+    },
+    "2027-01-02-H09-AEDT": {
+      "status": "completed",
+      "aedt_timestamp": "2027-01-02T09:42:26+11:00",
+      "slug": "claude-gumroad-zero-to-one",
+      "content_hash": "13e8f37196be3e5000626ca845ffed7eebf6b26a42acd1c0b97e24de0ffbb3cb"
     }
   }
 }
