@@ -13,6 +13,7 @@ import argparse
 import asyncio
 from datetime import datetime
 import hashlib
+import inspect
 import json
 import logging
 import os
@@ -33,7 +34,7 @@ ALLOWED_PRIMITIVES = {
     "sieve_wipe",
     "blueprint_pullback",
 }
-LAYOUT_VARIANTS = ["sieve_vertical", "conduit_split", "folio_stack"]
+LAYOUT_VARIANTS = ["sieve_vertical", "split_ledger", "signal_rail"]
 ACCENT_MODES = ["gold_orbital", "crimson_crosshair", "brass_telemetry"]
 VOICE_POOL = [
     "en-US-AndrewMultilingualNeural",
@@ -41,8 +42,9 @@ VOICE_POOL = [
     "en-GB-RyanNeural",
     "en-US-BrianNeural",
 ]
-RATE_POOL = ["+2%", "+5%", "+8%"]
+RATE_POOL = ["+0%", "-3%", "-5%"]
 PIPER_VOICE_POOL = ["en_US-john-medium", "en_US-joe-medium"]
+BEAT_LEAD_IN_PAD_S = 0.32  # ~320ms silence pad at beat start so VO clears boundary foley
 
 logging.basicConfig(
     stream=sys.stdout,
@@ -189,7 +191,7 @@ def resolve_seed_and_variant(
 
     if seed_source.isdigit() and int(seed_source) == 0:
         voice = VOICE_POOL[base_voice_idx]
-        tts_rate = "+5%"
+        tts_rate = "+0%"
     else:
         voice = VOICE_POOL[(base_voice_idx + (seed_int >> 8)) % len(VOICE_POOL)]
         tts_rate = RATE_POOL[(seed_int >> 12) % len(RATE_POOL)]
@@ -245,7 +247,7 @@ def write_srt(beats: list[dict[str, Any]], srt_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Audio Synthesis + Retry & Fallback Pool TTS
+# Audio Synthesis + Natural Cadence Pad + Retry & Fallback Pool TTS
 # ---------------------------------------------------------------------------
 
 def synthesize_ambient_bed(bed_type: str, duration_s: float, out_wav: Path) -> None:
@@ -330,22 +332,30 @@ def _assemble_vo_track(
 
     for idx, (beat, clip_path) in enumerate(beat_clips, start=1):
         start_s = float(beat["start_s"])
-        beat_dur = float(beat["end_s"]) - start_s
-        avail = max(0.35, beat_dur - 0.06)
+        end_s = float(beat["end_s"])
+        beat_dur = end_s - start_s
         clip_dur = probe_duration(clip_path)
 
-        tempo = 1.0
-        if clip_dur > avail:
-            tempo = min(1.30, clip_dur / avail)
+        # Keep natural un-accelerated cadence (zero atempo), padded ~320ms inside beat start
+        placed_start_s = start_s + BEAT_LEAD_IN_PAD_S
+        max_window = max(0.45, beat_dur - 0.15)
+        keep_dur = min(clip_dur, max_window)
+        tail_pad_s = (end_s - (placed_start_s + keep_dur)) + BEAT_LEAD_IN_PAD_S
+        log.info(
+            "VO cadence | %s clip=%.2fs placed_at=%.2fs trailing_gap=%.2fs",
+            beat["id"], clip_dur, placed_start_s, tail_pad_s,
+        )
 
+        fade_out_start = max(0.0, keep_dur - 0.035)
         af_steps = [
-            f"atempo={tempo:.4f}" if tempo > 1.001 else "anull",
             "highpass=f=85",
-            "acompressor=threshold=-18dB:ratio=2.5:attack=10:release=120",
+            "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=140",
             "aformat=sample_rates=48000:channel_layouts=stereo",
-            f"atrim=0:{avail:.3f}",
+            f"atrim=0:{keep_dur:.3f}",
+            "afade=t=in:st=0:d=0.020",
+            f"afade=t=out:st={fade_out_start:.3f}:d=0.035",
         ]
-        delay_ms = int(round(start_s * 1000))
+        delay_ms = int(round(placed_start_s * 1000))
         if delay_ms > 0:
             af_steps.append(f"adelay={delay_ms}|{delay_ms}")
 
@@ -382,7 +392,7 @@ def _edge_tts_synth_beat(
         if not out_mp3.is_file() or out_mp3.stat().st_size == 0:
             raise RuntimeError("edge-tts generated empty audio file")
         tts_dur = probe_duration(out_mp3)
-        print(f"[TTS] OK beat_id={beat_id} voice={voice} duration={tts_dur:.2f}s", flush=True)
+        print(f"[TTS] OK beat_id={beat_id} voice={voice} rate={tts_rate} duration={tts_dur:.2f}s", flush=True)
         return True, None
     except Exception as exc:
         err = f"{type(exc).__name__}: {exc}"
@@ -418,7 +428,6 @@ def _synthesize_edge_tts_with_rotation(
         raw_mp3 = work_dir / f"{beat_id}_edge.mp3"
         ok, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
 
-        # Retry once on ConnectionClosedBeforeAudio / transient failure after short backoff
         if not ok:
             last_err = f"beat_id={beat_id}: {err}"
             if "ConnectionClosedBeforeAudio" in (err or "") or "1006" in (err or ""):
@@ -428,7 +437,6 @@ def _synthesize_edge_tts_with_rotation(
                 if not ok:
                     last_err = f"beat_id={beat_id}: {err}"
 
-        # Rotate through fallback neural voice pool if active voice still fails
         if not ok:
             for candidate in rotated_pool:
                 time.sleep(0.75)
@@ -452,6 +460,7 @@ def _synthesize_edge_tts_with_rotation(
 def _synthesize_piper_tts(
     beats: list[dict[str, Any]],
     piper_voice: str,
+    tts_rate: str,
     work_dir: Path,
 ) -> tuple[list[tuple[dict[str, Any], Path]] | None, str | None]:
     try:
@@ -477,6 +486,18 @@ def _synthesize_piper_tts(
     except Exception as exc:
         return None, f"piper model load failed: {exc}"
 
+    # Map -5%..0% rate gently to Piper length_scale (1.00..1.05) if SynthesisConfig is available
+    syn_kwargs: dict[str, Any] = {}
+    try:
+        from piper.config import SynthesisConfig  # type: ignore
+
+        pct = int(tts_rate.replace("%", "").replace("+", ""))
+        length_scale = 1.0 + max(0, -pct) / 100.0
+        if "syn_config" in inspect.signature(voice_obj.synthesize_wav).parameters:
+            syn_kwargs["syn_config"] = SynthesisConfig(length_scale=length_scale)
+    except Exception:
+        pass
+
     clips: list[tuple[dict[str, Any], Path]] = []
     for beat in beats:
         beat_id = str(beat["id"])
@@ -488,7 +509,7 @@ def _synthesize_piper_tts(
         try:
             with wave.open(str(raw_wav), "wb") as wav_f:
                 if hasattr(voice_obj, "synthesize_wav"):
-                    voice_obj.synthesize_wav(vo_line, wav_f)
+                    voice_obj.synthesize_wav(vo_line, wav_f, **syn_kwargs)
                 else:
                     voice_obj.synthesize(vo_line, wav_f)
             dur = probe_duration(raw_wav)
@@ -543,7 +564,7 @@ def build_audio_master(
         if vo_assembled:
             audio_mode = "edge_tts"
     else:
-        piper_clips, piper_err = _synthesize_piper_tts(beats, piper_voice, work_dir)
+        piper_clips, piper_err = _synthesize_piper_tts(beats, piper_voice, tts_rate, work_dir)
         if piper_clips:
             vo_assembled = _assemble_vo_track(piper_clips, duration_s, vo_wav)
             if vo_assembled:
