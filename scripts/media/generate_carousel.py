@@ -1,10 +1,12 @@
 import argparse
 import html
 import json
+import os
 import random
 import re
+import shutil
+import subprocess
 import sys
-import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -15,6 +17,11 @@ try:
     SYDNEY_TZ = ZoneInfo("Australia/Sydney")
 except Exception:
     SYDNEY_TZ = timezone(timedelta(hours=11))
+
+try:
+    from google.genai import types as genai_types
+except Exception:
+    genai_types = None
 
 
 def resolve_project_root() -> Path:
@@ -35,228 +42,85 @@ for p in (str(PROJECT_ROOT), str(SCRIPTS_DIR)):
 from config import get_client, get_groq_client, call_with_fallback, DEFAULT_HYBRID_CASCADE
 
 CAROUSEL_DIR = PROJECT_ROOT / "DistributionPlatforms" / "Instagram" / "Carousels"
+ASSETS_DIR = CAROUSEL_DIR / "assets" / "scenes"
+INVENTORY_PATH = CAROUSEL_DIR / "carousel_inventory.json"
 TEMPLATE_PATH = CAROUSEL_DIR / "template.html"
 METADATA_PATH = CAROUSEL_DIR / "carousel_metadata.json"
 HISTORY_PATH = CAROUSEL_DIR / "carousel_history.json"
 METRICS_PATH = CAROUSEL_DIR / "carousel_metrics.json"
-QUEUE_PATH = CAROUSEL_DIR / "carousel_queue.json"
 
-BRAND_HANDLE = "@THE_FINALMINDSET"
+CANVAS_W = 1080
+CANVAS_H = 1350
+LOOP_SECONDS = 4
+LOOP_FPS = 30
 
-# Moody dark/faceless architectural & atmospheric photos for 'faceless_editorial' (Screenshot 2 style)
-FACELESS_BG_POOL = [
-    "https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1080&auto=format&fit=crop",  # Moody dark city street
-    "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=1080&auto=format&fit=crop",  # Dark brutalist architecture
-    "https://images.unsplash.com/photo-1518458028785-8fbcd101ebb9?q=80&w=1080&auto=format&fit=crop",  # Minimal dark desk shadow
-    "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?q=80&w=1080&auto=format&fit=crop",  # Moody monochrome interior
-    "https://images.unsplash.com/photo-1534447677768-be436bb09401?q=80&w=1080&auto=format&fit=crop",  # Dark moody silhouette atmosphere
+IMAGE_GEN_MODELS = [
+    "gemini-2.5-flash-image",
+    "gemini-3.1-flash-image-preview",
+    "gemini-3-pro-image-preview",
 ]
 
-# Weighted visual style rotation (all options active, scroll-stopping covers favored)
-STYLE_ROTATION_WEIGHTS = {
-    "editorial_chart": 0.35,      # Screenshot 1: Dark serif + glowing SVG curve
-    "faceless_editorial": 0.35,   # Screenshot 2: Moody faceless photo + mixed tight sans & italic serif
-    "harvest": 0.20,              # Raw paper utility + enlarged tension word
-    "origin_bw": 0.10,            # Pure black & white flagship
+SCENE_PROMPTS = {
+    "crowd_cube": (
+        "Premium monochrome black-and-white editorial illustration, 4:5 vertical frame. "
+        "Deep pitch-black negative space filling the entire top 42 percent of the frame. "
+        "In the lower half, a faceless illuminated silhouette operator in a sharp tailored dark suit "
+        "stands elevated before a dark crowd holding faint glowing smartphones, holding a bright "
+        "glowing white geometric cube hovering in front of his chest with subtle light arcs from his hands. "
+        "High-contrast silver, grey, and pure black cinematic lighting. Zero text, zero letters, zero logos, no face."
+    ),
+    "screen_wall": (
+        "Premium monochrome black-and-white editorial illustration, 4:5 vertical frame. "
+        "Deep pitch-black negative space filling the entire top 42 percent of the frame. "
+        "In the lower half, a lone faceless silhouette operator in a dark suit stands from behind "
+        "in a minimalist dark gallery facing curved glowing monochrome glass screens and terminal panels. "
+        "Cinematic floor reflections, moody grayscale contrast. Zero text, zero readable characters, zero logos, no face."
+    ),
+    "timer_ring": (
+        "Premium monochrome black-and-white editorial illustration, 4:5 vertical frame. "
+        "Deep pitch-black negative space filling the entire top 42 percent of the frame. "
+        "In the lower half, a lone faceless silhouette operator in a dark suit stands centered inside "
+        "a giant illuminated circular chronometer ring with fine radial tick marks glowing softly in white-grey light. "
+        "Minimalist cinematic lighting, deep shadows. Zero text, zero numbers, zero logos, no face."
+    ),
+    "monolith_vault": (
+        "Premium monochrome black-and-white editorial illustration, 4:5 vertical frame. "
+        "Deep pitch-black negative space filling the entire top 42 percent of the frame. "
+        "In the lower half, a faceless silhouette operator in a tailored dark coat stands before a tall "
+        "glowing vertical doorway monolith emitting crisp silver-white vertical light beams across wet dark concrete. "
+        "High-contrast editorial minimalism. Zero text, zero letters, zero logos, no face."
+    ),
+    "desk_terminal": (
+        "Premium monochrome black-and-white editorial illustration, 4:5 vertical frame. "
+        "Deep pitch-black negative space filling the entire top 42 percent of the frame. "
+        "In the lower half, a faceless silhouette operator seated in side-three-quarter shadow at a sleek dark desk "
+        "with a subtle glowing minimalist light slab and crisp silver rim light. "
+        "Minimalist monochrome editorial tone. Zero text, zero letters, zero logos, no face."
+    ),
+    "infinite_doors": (
+        "Premium monochrome black-and-white editorial illustration, 4:5 vertical frame. "
+        "Deep pitch-black negative space filling the entire top 42 percent of the frame. "
+        "In the lower half, a faceless silhouette operator stands at the threshold of repeating geometric "
+        "lit architectural archways receding into fog with glowing silver edges. "
+        "Minimalist monochrome cinema contrast. Zero text, zero letters, zero logos, no face."
+    ),
 }
-
-SEARCH_PHRASES = [
-    "make money with AI without showing your face",
-    "know if your reel will work before you post it",
-    "how to run a one-person business with AI",
-]
-
-COMPRESSION_CLOSERS = [
-    "Full operating breakdown inside Compression System — IG bio #5 / Threads #1.",
-    "Want the quiet system behind this? Compression System is at IG bio #5 / Threads #1.",
-    "Built to ship without noise — start at Compression System (IG bio #5 / Threads #1).",
-]
-
-HOOK_FAMILIES = {
-    "A": {
-        "name": "Steal-my-system",
-        "variants": [
-            ("STEAL MY SYSTEM", "SYSTEM", "The 6AM System Behind This Faceless Page.", ("Here's the", "6AM AI system", "running this page")),
-            ("MY PAGE STUDIES WINNERS AT 6AM", "WINNERS", "The 6AM Loop That Studies Winners Daily.", ("How my page", "studies outliers", "every single morning")),
-            ("THE 6AM SYSTEM", "6AM", "The 4-Step Formula To Ship Without Filming.", ("Inside the", "4-step AI system", "that ships daily")),
-        ],
-        "format": "pipeline",
-        "search_phrase": "how to run a one-person business with AI",
-    },
-    "B": {
-        "name": "Predict-before-posting",
-        "variants": [
-            ("WILL IT WORK?", "WORK", "The 3-Check Formula To Predict Before Posting.", ("Know if your", "next carousel works", "before you post")),
-            ("SCORE IT BEFORE YOU POST", "SCORE", "The Pre-Post Scorecard That Stops Dead Decks.", ("Score every", "faceless carousel", "before hitting publish")),
-            ("3 CHECKS BEFORE POSTING", "CHECKS", "3 Checks That Keep Viewers Swiping Past Slide 1.", ("3 checks to", "keep viewers hooked", "before you post")),
-        ],
-        "format": "checklist",
-        "search_phrase": "know if your reel will work before you post it",
-    },
-    "C": {
-        "name": "Runs-while-you-sleep",
-        "variants": [
-            ("RUNS WHILE I SLEEP", "SLEEP", "How a Faceless AI System Runs Around the Clock.", ("Here's how a", "faceless digital system", "actually works")),
-            ("AI POSTED. I WALKED.", "WALKED", "The No-Camera Workflow That Posts While You Walk.", ("AI drafted it.", "The queue posted it.", "zero filming")),
-            ("FACELESS. ASLEEP. POSTING.", "FACELESS", "The Quiet Pipeline Behind 24/7 Faceless Output.", ("Zero camera.", "Zero retakes.", "just a system")),
-        ],
-        "format": "pipeline",
-        "search_phrase": "make money with AI without showing your face",
-    },
-    "D": {
-        "name": "Stop-trading-time",
-        "variants": [
-            ("STOP TRADING TIME", "TIME", "Why One Digital Asset Beats 60 Hours of Overtime.", ("Stop selling", "your best hours", "build an asset")),
-            ("YOU OWN A JOB", "JOB", "The Math Difference Between Hours and Digital Assets.", ("Why overtime", "keeps you capped", "and assets compound")),
-            ("CREATE ONCE. SELL REPEATEDLY.", "REPEATEDLY", "The 1-Asset Model That Compounds Without More Hours.", ("Build it once.", "Let the asset", "work repeatedly")),
-        ],
-        "format": "pipeline",
-        "search_phrase": "make money with AI without showing your face",
-    },
-    "E": {
-        "name": "Real-numbers",
-        "variants": [
-            ("REAL NUMBERS. NO ONE TELLS YOU.", "NUMBERS", "The Real Telemetry No One Shows at Day Zero.", ("Here are the", "real system numbers", "honest zeros included")),
-            ("REAL STATS. HONEST ZEROS.", "ZEROS", "Why Starting at Zero Views Still Builds a Winner.", ("Real numbers.", "Dated logs.", "zero fake hype")),
-        ],
-        "format": "telemetry",
-        "search_phrase": "how to run a one-person business with AI",
-    },
-    "F": {
-        "name": "One-asset-clock",
-        "variants": [
-            ("ONE ASSET THIS MONTH", "ASSET", "The 90-Minute Sprint To Ship Your First Asset.", ("90 minutes to", "ship one real", "digital asset")),
-            ("90 MINUTES. ONE ASSET.", "90", "The 90-Minute Formula To Finish What You Started.", ("One bottleneck.", "90 focused minutes.", "one shipped file")),
-            ("BUILD IT THIS WEEKEND", "BUILD", "How To Build a Faceless Digital Guide This Weekend.", ("Build one", "faceless asset", "this weekend")),
-        ],
-        "format": "checklist",
-        "search_phrase": "make money with AI without showing your face",
-    },
-    "G": {
-        "name": "Saved-folder-swap",
-        "variants": [
-            ("YOUR SAVED FOLDER ISN'T A BUSINESS", "BUSINESS", "Why Your Saved Folder Earns Zero Until You Ship.", ("Your saved folder", "isn't a business", "until you ship")),
-            ("10 IDEAS. ZERO ASSETS.", "ZERO", "The 15-Minute Rule To Turn Bookmarks Into Assets.", ("10 saved ideas.", "Zero assets shipped.", "fix it today")),
-        ],
-        "format": "checklist",
-        "search_phrase": "how to run a one-person business with AI",
-    },
-}
-
-# 42 Faceless Digital Products Lane topics (7 families x 6 angles)
-FACELESS_TOPIC_MATRIX = [
-    {"id": "faceless-a1-6am-scan", "lane": "faceless", "family": "A", "variant_idx": 0, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "Walk through the exact 6am outlier scan, hook bank, draft render, and post log that runs a faceless page daily."},
-    {"id": "faceless-a2-winner-study", "lane": "faceless", "family": "A", "variant_idx": 1, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "How studying breakout formats at 6am beats guessing topics from scratch before building a digital product."},
-    {"id": "faceless-a3-same-door-loop", "lane": "faceless", "family": "A", "variant_idx": 2, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "One proven hook door tested across rotated slide bodies so distribution finds the winner instead of restarting daily."},
-    {"id": "faceless-a4-named-jobs", "lane": "faceless", "family": "A", "variant_idx": 0, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "Why breaking a one-person AI content workflow into timed named jobs eliminates burnout and missed days."},
-    {"id": "faceless-a5-hook-bank-queue", "lane": "faceless", "family": "A", "variant_idx": 1, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "Inside a structured hook bank: turning demand signals into queued 6-slide decks without showing your face."},
-    {"id": "faceless-a6-verdict-remake", "lane": "faceless", "family": "A", "variant_idx": 2, "pillar": "FACELESS SYSTEMS", "archetype": "Steal-my-system", "angle": "How a 7-day verdict and remake loop turns low-view experiments into compounding digital product traffic."},
-
-    {"id": "faceless-b1-prepost-score", "lane": "faceless", "family": "B", "variant_idx": 0, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Score your faceless carousel before hitting publish: cover tension gap, search header clarity, and save trigger."},
-    {"id": "faceless-b2-3-checks", "lane": "faceless", "family": "B", "variant_idx": 2, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Three fast pre-post checks that catch weak covers, cluttered text, and dead CTAs before distribution sees them."},
-    {"id": "faceless-b3-withheld-gap", "lane": "faceless", "family": "B", "variant_idx": 1, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Never answer the cover question on slide 1: how scoring the curiosity gap doubles swipe-through."},
-    {"id": "faceless-b4-save-trigger", "lane": "faceless", "family": "B", "variant_idx": 0, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Why checklists and summary boards on slide 5 outperform vague motivation when buyers search for fixes."},
-    {"id": "faceless-b5-overflow-qa", "lane": "faceless", "family": "B", "variant_idx": 1, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Visual clutter kills faceless carousels silently: checking negative space, clean typography, and zero overlap."},
-    {"id": "faceless-b6-stop-posting-blind", "lane": "faceless", "family": "B", "variant_idx": 2, "pillar": "PRE-POST QA", "archetype": "Predict-before-posting", "angle": "Posting blind wastes good ideas; use a repeatable checkpoint card before shipping any AI-assisted deck."},
-
-    {"id": "faceless-c1-quiet-cadence", "lane": "faceless", "family": "C", "variant_idx": 0, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "How scheduled faceless decks stay visible around the clock while you stay off camera and guard your focus."},
-    {"id": "faceless-c2-ai-posted-walked", "lane": "faceless", "family": "C", "variant_idx": 1, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Build the pipeline once and let the schedule publish clean digital-asset education while you step away."},
-    {"id": "faceless-c3-no-camera-stack", "lane": "faceless", "family": "C", "variant_idx": 2, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Zero studio lighting, zero filming, zero talking-head retakes: the plain-text faceless asset workflow."},
-    {"id": "faceless-c4-one-person-ops", "lane": "faceless", "family": "C", "variant_idx": 0, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Running a solo digital product pipeline with automated quality gates instead of 24/7 phone babysitting."},
-    {"id": "faceless-c5-clean-comment-loop", "lane": "faceless", "family": "C", "variant_idx": 2, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Replacing spammy comment-token funnels with an honest two-option fork and clean bio bridge."},
-    {"id": "faceless-c6-evergreen-shelf", "lane": "faceless", "family": "C", "variant_idx": 1, "pillar": "AI AUTOMATION", "archetype": "Runs-while-you-sleep", "angle": "Why evergreen checklist decks keep collecting saves days after publishing without manual boosting."},
-
-    {"id": "faceless-d1-create-once", "lane": "faceless", "family": "D", "variant_idx": 2, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Packaging one recurring problem into a digital checklist or template so effort compounds instead of resetting."},
-    {"id": "faceless-d2-own-a-job", "lane": "faceless", "family": "D", "variant_idx": 1, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Freelancing and overtime cap your ceiling; building faceless digital assets decouples delivery from hours."},
-    {"id": "faceless-d3-hours-to-assets", "lane": "faceless", "family": "D", "variant_idx": 0, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Turning the questions people already ask you into a structured faceless product others can download anytime."},
-    {"id": "faceless-d4-zero-inventory", "lane": "faceless", "family": "D", "variant_idx": 2, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Digital files carry zero shipping overhead and infinite shelf life when built around a concrete bottleneck."},
-    {"id": "faceless-d5-quiet-distribution", "lane": "faceless", "family": "D", "variant_idx": 0, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "Search-first captions and saveable carousels act as quiet storefronts without loud sales tactics."},
-    {"id": "faceless-d6-weekend-shift", "lane": "faceless", "family": "D", "variant_idx": 1, "pillar": "ASSET LEVERAGE", "archetype": "Stop-trading-time", "angle": "The math difference between selling another week of hours versus shipping one repeatable digital solution."},
-
-    {"id": "faceless-e1-honest-telemetry", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Show dated queue counts, hook bank totals, and honest zero-metric rows to prove how real testing starts."},
-    {"id": "faceless-e2-honest-zeros", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Why low initial views and honest zeros are normal early data—and why judging at 7 days beats quitting on day 1."},
-    {"id": "faceless-e3-saves-per-1k", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Tracking saves and profile visits per 1,000 impressions instead of chasing empty vanity reach."},
-    {"id": "faceless-e4-three-deck-rule", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Never kill a hook family on one slow post: the 3-deck judgment floor backed by real dated queue logs."},
-    {"id": "faceless-e5-zero-fake-claims", "lane": "faceless", "family": "E", "variant_idx": 0, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Why transparent process receipts build deeper buyer trust than inflated screenshot hype."},
-    {"id": "faceless-e6-daily-packet-math", "lane": "faceless", "family": "E", "variant_idx": 1, "pillar": "PUBLIC TELEMETRY", "archetype": "Real-numbers", "angle": "Inside the daily review ledger: counting shipped slides, saved decks, and retired hooks in public."},
-
-    {"id": "faceless-f1-90min-asset", "lane": "faceless", "family": "F", "variant_idx": 1, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "A focused 90-minute sprint to outline, format, and package one simple faceless digital guide."},
-    {"id": "faceless-f2-one-this-month", "lane": "faceless", "family": "F", "variant_idx": 0, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Twelve months of finishing one real digital asset a month beats twelve months of unfinished big ideas."},
-    {"id": "faceless-f3-weekend-build", "lane": "faceless", "family": "F", "variant_idx": 2, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Friday problem pick, Saturday checklist build, Sunday carousel launch: one weekend asset loop."},
-    {"id": "faceless-f4-narrow-fix", "lane": "faceless", "family": "F", "variant_idx": 1, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Why small, narrow templates ship in 90 minutes while bloated courses sit in drafts for months."},
-    {"id": "faceless-f5-ai-draft-human-edit", "lane": "faceless", "family": "F", "variant_idx": 2, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Using AI to draft structure in 20 minutes and spending 70 minutes making the logic sharp and human."},
-    {"id": "faceless-f6-ship-before-polish", "lane": "faceless", "family": "F", "variant_idx": 0, "pillar": "SHIPPING CADENCE", "archetype": "One-asset-clock", "angle": "Putting a deadline on one minimum viable asset so real audience saves guide version 2."},
-
-    {"id": "faceless-g1-saved-not-biz", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "Your saved folder feels productive until you audit how many actual assets you shipped from it this quarter."},
-    {"id": "faceless-g2-10-ideas-zero", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "Ten bookmarked AI prompts earn nothing sitting idle; pick one and turn it into a working checklist today."},
-    {"id": "faceless-g3-bookmark-audit", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "A 15-minute rule for emptying your saved folder: build from it, archive it, or delete it."},
-    {"id": "faceless-g4-viewer-to-builder", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "The shift from collecting faceless business tips to publishing your own tested workflow."},
-    {"id": "faceless-g5-one-folder-one-file", "lane": "faceless", "family": "G", "variant_idx": 0, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "Convert your top 5 saved lessons on one topic into a clean 1-page PDF people can actually use."},
-    {"id": "faceless-g6-stop-collecting", "lane": "faceless", "family": "G", "variant_idx": 1, "pillar": "CONSUMPTION TO ASSET", "archetype": "Saved-folder-swap", "angle": "More tutorials only add friction once you already know the next 90-minute step."},
-]
-
-# Original 18 Mindset Topics (minority share in mixed 60-topic matrix)
-MINDSET_TOPIC_MATRIX = [
-    {"id": "salary-ceiling-trap", "lane": "mindset", "family": "M", "variant_idx": 0, "pillar": "WEALTH & OWNERSHIP", "archetype": "Loss Aversion", "angle": "Why trading all your best morning hours for a capped paycheck leaves zero assets you own—and how 90 morning minutes flips the math."},
-    {"id": "unpaid-expertise-bleed", "lane": "mindset", "family": "M", "variant_idx": 1, "pillar": "WEALTH & OWNERSHIP", "archetype": "Loss Aversion", "angle": "You already solve problems people pay to fix; giving shortcuts away free while waiting to feel qualified costs years of leverage."},
-    {"id": "morning-focus-theft", "lane": "mindset", "family": "M", "variant_idx": 2, "pillar": "GETTING AHEAD", "archetype": "Loss Aversion", "angle": "Giving your sharpest morning hours to inboxes and feeds guarantees exhausted afternoons and zero personal assets built."},
-    {"id": "eighty-percent-graveyard", "lane": "mindset", "family": "M", "variant_idx": 3, "pillar": "EXECUTION & SHIPPING", "archetype": "Loss Aversion", "angle": "An 80%-finished product or goal earns nothing and steals months of focus. Perfectionism at the finish line is fear in a suit."},
-    {"id": "credentials-vs-proof", "lane": "mindset", "family": "M", "variant_idx": 4, "pillar": "STATUS & AUTHORITY", "archetype": "Industry Lie", "angle": "Extra certificates and courses prove compliance; shipped public proof commands instant trust and authority."},
-    {"id": "zero-follower-income", "lane": "mindset", "family": "M", "variant_idx": 5, "pillar": "WEALTH & OWNERSHIP", "archetype": "Industry Lie", "angle": "You don't need 10,000 followers to build independent leverage—people searching for a real fix only care if your solution works."},
-    {"id": "motivation-myth", "lane": "mindset", "family": "M", "variant_idx": 6, "pillar": "SELF-RESPECT", "archetype": "Industry Lie", "angle": "Motivation gives 3-day bursts followed by 2 weeks of guilt. Unbreakable self-trust comes from one non-negotiable daily rule."},
-    {"id": "six-week-launch-lie", "lane": "mindset", "family": "M", "variant_idx": 7, "pillar": "EXECUTION & SHIPPING", "archetype": "Industry Lie", "angle": "Complex 6-week launch calendars exist to sell bloat. Solo operators validate real demand in one 90-minute sprint."},
-    {"id": "quiet-proof-vs-loud-talk", "lane": "mindset", "family": "M", "variant_idx": 8, "pillar": "STATUS & AUTHORITY", "archetype": "Asymmetric Contrast", "angle": "Announcing big goals gives cheap applause now and quiet embarrassment later. Quiet daily shipping builds real authority."},
-    {"id": "owned-asset-vs-overtime", "lane": "mindset", "family": "M", "variant_idx": 9, "pillar": "WEALTH & OWNERSHIP", "archetype": "Asymmetric Contrast", "angle": "Grinding 60 hours a week hits a physical wall; one useful digital asset packaged once works every hour you don't."},
-    {"id": "zero-overhead-vs-bloat", "lane": "mindset", "family": "M", "variant_idx": 10, "pillar": "WEALTH & OWNERSHIP", "archetype": "Asymmetric Contrast", "angle": "Paying monthly software rent before making your first sale puts you behind. Lean execution makes asset #1 pure upside."},
-    {"id": "ninety-day-135-hours", "lane": "mindset", "family": "M", "variant_idx": 11, "pillar": "GETTING AHEAD", "archetype": "Asymmetric Contrast", "angle": "90 focused minutes every morning for 90 days = 135 hours of deep asset building—more than most distracted adults do in 3 years."},
-    {"id": "busywork-comfort-trap", "lane": "mindset", "family": "M", "variant_idx": 12, "pillar": "GETTING AHEAD", "archetype": "Audit Callout", "angle": "Feeling exhausted for 10 hours a day while moving zero personal needles means low-risk busywork replaced real leverage."},
-    {"id": "consumption-dopamine-loop", "lane": "mindset", "family": "M", "variant_idx": 13, "pillar": "SELF-RESPECT", "archetype": "Audit Callout", "angle": "Bingeing podcasts, threads, and videos mimics progress with zero risk. Freeze consumption and ship for 90 minutes."},
-    {"id": "fifteen-min-fragmentation", "lane": "mindset", "family": "M", "variant_idx": 14, "pillar": "DEEP FOCUS", "archetype": "Audit Callout", "angle": "Checking feeds every 15 minutes destroys working memory for 20 minutes after. High-value output lives past minute 30 of sealed focus."},
-    {"id": "workspace-switching-avoidance", "lane": "mindset", "family": "M", "variant_idx": 15, "pillar": "EXECUTION & SHIPPING", "archetype": "Audit Callout", "angle": "Rebuilding Notion, apps, or planners twice a month feels disciplined while hiding fear of publishing real work."},
-    {"id": "binary-kept-promises", "lane": "mindset", "family": "M", "variant_idx": 16, "pillar": "SELF-RESPECT", "archetype": "Binary Ultimatum", "angle": "Every morning you bargain out of your standard teaches your brain your word is optional. Make one 90-min block strictly binary: pass or 0."},
-    {"id": "ninety-min-ship-or-kill", "lane": "mindset", "family": "M", "variant_idx": 17, "pillar": "EXECUTION & SHIPPING", "archetype": "Binary Ultimatum", "angle": "Half-finished ideas charge mental rent every day. Put your best draft on a 90-minute clock: go live today or archive it permanently."},
-]
-
-TOPIC_MATRIX_60 = FACELESS_TOPIC_MATRIX + MINDSET_TOPIC_MATRIX
 
 HASHTAG_POOL = [
-    ["#FacelessBusiness", "#DigitalProducts", "#OnePersonBusiness", "#AIWorkflow", "#BuildInPublic"],
-    ["#DigitalAssets", "#SoloOperator", "#FacelessMarketing", "#ContentSystems", "#DeepWork"],
-    ["#AISystems", "#Execution", "#AssetOwnership", "#90MinuteRule", "#CreatorSystems"],
+    ["#DigitalProducts", "#FacelessBusiness", "#AIWorkflow", "#OnePersonBusiness"],
+    ["#DigitalAssets", "#ProductCreation", "#CreatorSystems", "#BuildInPublic"],
+    ["#SoloOperator", "#AISystems", "#DigitalShelf", "#FacelessMarketing"],
 ]
 
-HARVEST_ORIGIN_THEMES = {
-    "harvest": {
-        "bg": "#F2EFE9",
-        "ink": "#111111",
-        "muted": "#52524E",
-        "accent": "#C83E2B",
-        "panel_bg": "#E7E2D8",
-        "panel_border": "#111111",
-        "card_bg": "#FAF8F4",
-        "badge_bg": "#111111",
-        "badge_ink": "#F2EFE9",
-    },
-    "origin_bw": {
-        "bg": "#0A0A0A",
-        "ink": "#FFFFFF",
-        "muted": "#A3A3A3",
-        "accent": "#FFFFFF",
-        "panel_bg": "#141414",
-        "panel_border": "#3A3A3A",
-        "card_bg": "#111111",
-        "badge_bg": "#FFFFFF",
-        "badge_ink": "#0A0A0A",
-    },
-}
-
+# Allows real accessible tools/platforms (Claude, ChatGPT, Gumroad).
+# Strictly blocks internal model/script codenames, prices, income claims, raw URLs, and comment-token bait.
 BANNED_PATTERNS = [
     (re.compile(r"\bdiagnostic\b", re.IGNORECASE), "Contains banned word 'Diagnostic'"),
     (re.compile(r"\bcomment\s+[\"']?[a-z0-9_-]{2,}[\"']?(?:\s+(?:below|to get|for))?", re.IGNORECASE), "Contains banned comment-token CTA"),
     (re.compile(r"\b(?:dm|message)\s+me\s+[\"']?[a-z0-9_-]{2,}[\"']?", re.IGNORECASE), "Contains banned DM-token funnel"),
     (re.compile(r"\b(?:drop|type)\s+[\"'][a-z0-9_-]+[\"']", re.IGNORECASE), "Contains banned keyword-drop token"),
     (re.compile(r"https?://|www\.", re.IGNORECASE), "Contains raw URL"),
-    (re.compile(r"\b(?:tier\s*[ab]|packet\.md|muse|generate_carousel|publish_carousel|groq|gemini)\b", re.IGNORECASE), "Contains internal-only name"),
+    (re.compile(r"\b(?:tier\s*[ab]|packet\.md|muse|generate_carousel|publish_carousel|groq|gemini|llama|gpt-oss)\b", re.IGNORECASE), "Contains internal-only name"),
     (re.compile(r"\b(?:synergy|game-changer|systemic leverage|operational blind spots|autonomous pipeline)\b", re.IGNORECASE), "Contains banned AI buzzword"),
     (re.compile(r"(?:make|earn|made|revenue|income|profit)\s*(?:of\s*)?\$\s*\d+|\b(?:six|seven|6|7)[-\s]figures?\b|\b\d+k\s*/\s*mo(?:nth)?\b|\bguaranteed\s+income\b", re.IGNORECASE), "Contains banned income claim"),
     (re.compile(r"(?:only|just|for|price|cost|buy|join)\s+\$\s*\d+|\$\s*\d+(?:\.\d{2})?\s*(?:/mo|per\s+month|usd|aud)\b|[£€]\s*\d+", re.IGNORECASE), "Contains banned price reference"),
@@ -265,12 +129,6 @@ BANNED_PATTERNS = [
 
 def now_aedt() -> datetime:
     return datetime.now(SYDNEY_TZ)
-
-
-def normalize_hook(text: str) -> str:
-    cleaned = re.sub(r"<br\s*/?>", " ", text or "", flags=re.IGNORECASE)
-    cleaned = re.sub(r"[^a-z0-9\s]", "", cleaned.lower())
-    return re.sub(r"\s+", " ", cleaned).strip()
 
 
 def load_json_safe(path: Path, default):
@@ -282,24 +140,18 @@ def load_json_safe(path: Path, default):
         return default
 
 
+def load_inventory() -> dict:
+    inv = load_json_safe(INVENTORY_PATH, {})
+    if not isinstance(inv, dict) or not inv.get("cover_doors"):
+        raise FileNotFoundError(f"Valid carousel inventory not found at {INVENTORY_PATH}")
+    return inv
+
+
 def load_history() -> list[dict]:
     raw = load_json_safe(HISTORY_PATH, [])
     if not isinstance(raw, list):
         return []
-    entries = []
-    for item in raw:
-        if isinstance(item, str):
-            entries.append({"topic_id": item, "family": "M", "variant": "", "hook": "", "timestamp": "", "style": ""})
-        elif isinstance(item, dict):
-            entries.append({
-                "topic_id": str(item.get("topic_id", "")),
-                "family": str(item.get("family", "")),
-                "variant": str(item.get("variant", "")),
-                "hook": str(item.get("hook", "")),
-                "timestamp": str(item.get("timestamp", "")),
-                "style": str(item.get("style", "")),
-            })
-    return entries
+    return [item for item in raw if isinstance(item, dict)]
 
 
 def save_history(entry: dict, history: list[dict]) -> None:
@@ -307,179 +159,47 @@ def save_history(entry: dict, history: list[dict]) -> None:
     HISTORY_PATH.write_text(json.dumps(updated, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
-def collect_real_fm_telemetry(history: list[dict]) -> dict:
-    current = now_aedt()
-    cutoff_7d = current - timedelta(days=7)
+def normalize_text(text: str) -> str:
+    cleaned = re.sub(r"<br\s*/?>", " ", text or "", flags=re.IGNORECASE)
+    cleaned = re.sub(r"[^a-z0-9\s]", "", cleaned.lower())
+    return re.sub(r"\s+", " ", cleaned).strip()
 
-    decks_7d = 0
-    for item in history:
-        ts_str = item.get("timestamp")
-        if not ts_str:
-            continue
-        try:
-            ts = datetime.fromisoformat(ts_str)
-            if ts.tzinfo is None:
-                ts = ts.replace(tzinfo=timezone.utc)
-            if ts >= cutoff_7d:
-                decks_7d += 1
-        except Exception:
-            pass
+
+def count_words(text: str) -> int:
+    plain = re.sub(r"<br\s*/?>", " ", text or "", flags=re.IGNORECASE)
+    plain = re.sub(r"<[^>]+>", " ", plain)
+    return len(re.findall(r"[A-Za-z0-9']+", plain))
+
+
+def sanitize_html_lines(text: str) -> str:
+    normalized = re.sub(r"<br\s*/?>", "[[BR]]", text or "", flags=re.IGNORECASE)
+    escaped = html.escape(normalized, quote=False)
+    return escaped.replace("[[BR]]", "<br>")
+
+
+def pick_next_door(inventory: dict, history: list[dict], force_door: str | None = None) -> dict:
+    doors = inventory["cover_doors"]
+    if force_door:
+        for d in doors:
+            if d["id"] == force_door:
+                return d
+        raise ValueError(f"Unknown door id '{force_door}'. Available: {[d['id'] for d in doors]}")
 
     metrics = load_json_safe(METRICS_PATH, {})
-    queue = load_json_safe(QUEUE_PATH, [])
-    queue_count = len(queue) if isinstance(queue, list) else int(queue.get("queued", 0) if isinstance(queue, dict) else 0)
-    family_stats = metrics.get("families", {}) if isinstance(metrics, dict) else {}
+    door_stats = metrics.get("doors", {}) if isinstance(metrics, dict) else {}
+    recent_ids = [h.get("door_id") for h in history[-4:] if h.get("door_id")]
 
-    return {
-        "date_aedt": current.strftime("%Y-%m-%d"),
-        "clock_aedt": current.strftime("%H:%M AEDT"),
-        "hook_bank_topics": len(TOPIC_MATRIX_60),
-        "faceless_topics": len(FACELESS_TOPIC_MATRIX),
-        "logged_decks_total": len(history),
-        "logged_decks_7d": decks_7d,
-        "queue_rows": queue_count,
-        "saves_per_1k": metrics.get("saves_per_1k", 0) if isinstance(metrics, dict) else 0,
-        "profile_per_1k": metrics.get("profile_per_1k", 0) if isinstance(metrics, dict) else 0,
-        "verdict_score": metrics.get("last_verdict_score", 0) if isinstance(metrics, dict) else 0,
-        "family_stats": family_stats,
-    }
-
-
-def get_family_weights(telemetry: dict) -> dict[str, float]:
-    weights = {f: 1.0 for f in HOOK_FAMILIES}
-    stats = telemetry.get("family_stats") or {}
-    if not isinstance(stats, dict) or not stats:
-        return weights
-
-    judged = []
-    for fam, info in stats.items():
-        if fam not in weights or not isinstance(info, dict):
-            continue
-        decks = int(info.get("decks_judged", 0))
-        score = float(info.get("saves_plus_profile_per_1k", 0.0))
-        if info.get("retired"):
-            weights[fam] = 0.0
-        elif decks >= 3:
-            judged.append((fam, score))
-
-    if len(judged) >= 3:
-        judged.sort(key=lambda x: x[1], reverse=True)
-        top_fam = judged[0][0]
-        bottom_fam = judged[-1][0]
-        if weights[top_fam] > 0:
-            weights[top_fam] = 2.0
-        weights[bottom_fam] = 0.0
-
-    return weights
-
-
-def pick_visual_style(history: list[dict], forced_style: str | None = None) -> str:
-    if forced_style and forced_style in STYLE_ROTATION_WEIGHTS:
-        return forced_style
-    last_style = history[-1].get("style") if history else ""
-    styles = list(STYLE_ROTATION_WEIGHTS.keys())
-    weights = [
-        STYLE_ROTATION_WEIGHTS[s] * (0.25 if s == last_style else 1.0)
-        for s in styles
-    ]
-    return random.choices(styles, weights=weights, k=1)[0]
-
-
-def pick_next_topic(lane: str = "mixed", force_family: str | None = None) -> tuple[dict, list[dict], dict]:
-    history = load_history()
-    telemetry = collect_real_fm_telemetry(history)
-    weights = get_family_weights(telemetry)
-
-    cutoff_7d = now_aedt() - timedelta(days=7)
-    recent_topic_ids = {h["topic_id"] for h in history[-15:] if h.get("topic_id")}
-    recent_7d_variants: set[tuple[str, str]] = set()
-
-    for h in history:
-        ts_str = h.get("timestamp")
-        if not ts_str:
-            continue
-        try:
-            ts = datetime.fromisoformat(ts_str)
-            if ts.tzinfo is None:
-                ts = ts.replace(tzinfo=timezone.utc)
-            if ts >= cutoff_7d and h.get("family") and h.get("variant"):
-                recent_7d_variants.add((h["family"], h["variant"]))
-        except Exception:
-            pass
-
-    if lane == "faceless":
-        pool = list(FACELESS_TOPIC_MATRIX)
-    elif lane == "mindset":
-        pool = list(MINDSET_TOPIC_MATRIX)
-    else:
-        pool = list(TOPIC_MATRIX_60)
-
-    if force_family:
-        fam_pool = [t for t in pool if t["family"] == force_family.upper()]
-        if fam_pool:
-            pool = fam_pool
-
-    candidates = []
-    for t in pool:
-        fam = t["family"]
-        if fam in weights and weights[fam] <= 0.0 and not force_family:
-            continue
-        if t["id"] in recent_topic_ids:
-            continue
-        if fam in HOOK_FAMILIES:
-            variants = HOOK_FAMILIES[fam]["variants"]
-            variant_text = variants[t["variant_idx"] % len(variants)][0]
-            if (fam, variant_text) in recent_7d_variants and not force_family:
-                continue
-        candidates.append(t)
-
+    candidates = [d for d in doors if d["id"] not in recent_ids]
     if not candidates:
-        candidates = [
-            t for t in pool
-            if (t["family"] not in weights or weights[t["family"]] > 0.0 or force_family)
-            and t["id"] not in recent_topic_ids
-        ]
+        candidates = list(doors)
 
-    if not candidates:
-        candidates = [t for t in pool if weights.get(t["family"], 1.0) > 0.0] or pool
+    weights = []
+    for d in candidates:
+        stat = door_stats.get(d["id"], {}) if isinstance(door_stats, dict) else {}
+        score = float(stat.get("saves_plus_profile_per_1k", 1.0)) if isinstance(stat, dict) else 1.0
+        weights.append(max(0.4, min(3.0, score if score > 0 else 1.0)))
 
-    if lane == "mixed":
-        faceless_cands = [t for t in candidates if t["lane"] == "faceless"]
-        mindset_cands = [t for t in candidates if t["lane"] == "mindset"]
-        if faceless_cands and mindset_cands:
-            candidates = faceless_cands if random.random() < 0.70 else mindset_cands
-
-    cand_weights = [weights.get(t["family"], 1.0) for t in candidates]
-    selected = random.choices(candidates, weights=cand_weights, k=1)[0]
-    return selected, history, telemetry
-
-
-def resolve_door_spec(topic: dict) -> dict:
-    fam = topic["family"]
-    if fam in HOOK_FAMILIES:
-        fam_info = HOOK_FAMILIES[fam]
-        variants = fam_info["variants"]
-        caps_hook, tension_word, title_hook, trio = variants[topic["variant_idx"] % len(variants)]
-        return {
-            "family": fam,
-            "family_name": fam_info["name"],
-            "caps_hook": caps_hook,
-            "tension_word": tension_word,
-            "title_hook": title_hook,
-            "trio": trio,
-            "format": fam_info["format"],
-            "search_phrase": fam_info["search_phrase"],
-        }
-    return {
-        "family": "M",
-        "family_name": topic["archetype"],
-        "caps_hook": "",
-        "tension_word": "",
-        "title_hook": "",
-        "trio": ("", "", ""),
-        "format": "pipeline",
-        "search_phrase": SEARCH_PHRASES[2],
-    }
+    return random.choices(candidates, weights=weights, k=1)[0]
 
 
 def extract_json_object(raw_text: str) -> dict:
@@ -500,215 +220,199 @@ def extract_json_object(raw_text: str) -> dict:
         return json.loads(match.group(0))
 
 
-def sanitize_main_text(text: str) -> str:
-    normalized = re.sub(r"<br\s*/?>", "[[BR]]", text or "", flags=re.IGNORECASE)
-    escaped = html.escape(normalized, quote=False)
-    return escaped.replace("[[BR]]", "<br>")
-
-
-def apply_tension_word(sanitized_html: str, tension_word: str) -> str:
-    word = (tension_word or "").strip()
-    if not word:
-        plain = re.sub(r"<[^>]+>", " ", sanitized_html)
-        candidates = [w for w in re.findall(r"[A-Za-z0-9]+", plain) if len(w) >= 4]
-        word = candidates[-1] if candidates else ""
-    if not word:
-        return sanitized_html
-
-    pattern = re.compile(rf"\b({re.escape(html.escape(word))})\b", re.IGNORECASE)
-    if pattern.search(sanitized_html):
-        return pattern.sub(r'<span class="tension-word">\1</span>', sanitized_html, count=1)
-    return sanitized_html
-
-
-def count_words(text: str) -> int:
-    plain = re.sub(r"<br\s*/?>", " ", text or "", flags=re.IGNORECASE)
-    plain = re.sub(r"<[^>]+>", " ", plain)
-    return len(re.findall(r"[A-Za-z0-9']+", plain))
-
-
-def auto_repair_deck(deck: dict) -> dict:
-    slides = deck.get("slides") or []
-    if len(slides) == 6:
-        slides[5]["ctaLabel"] = "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"
-
-    caption = str(deck.get("caption") or "").strip()
-    if caption and "compression system" not in caption.lower():
-        caption = f"{caption}\n\n{random.choice(COMPRESSION_CLOSERS)}"
-        deck["caption"] = caption
-
-    first_comment = str(deck.get("first_comment") or "").strip()
-    if not first_comment:
-        first_comment = (
-            "Full system map sits inside Compression System (IG bio #5 / Threads #1). "
-            "Which bottleneck hits you harder: (A) finding hooks or (B) shipping daily?"
-        )
-    elif "?" not in first_comment:
-        first_comment = f"{first_comment} Which option fits best right now: (A) clarity or (B) consistency?"
-    deck["first_comment"] = first_comment
-    return deck
-
-
-def validate_deck(deck: dict, history: list[dict]) -> tuple[bool, list[str]]:
-    errors: list[str] = []
-    slides = deck.get("slides") or []
-
-    if len(slides) != 6:
-        errors.append(f"Expected exactly 6 slides, got {len(slides)}")
-        return False, errors
-
-    slide_nums = [int(s.get("slideNumber", 0)) for s in slides]
-    if slide_nums != [1, 2, 3, 4, 5, 6]:
-        errors.append(f"Slide numbers must be 1..6, got {slide_nums}")
-
-    cover = slides[0]
-    cover_words = count_words(str(cover.get("mainText", "")))
-    if cover_words == 0 or cover_words > 10:
-        errors.append(f"Cover headline word count {cover_words} outside 1..10 limit")
-
-    cover_norm = normalize_hook(str(cover.get("mainText", "")))
-    if deck.get("lane") == "mindset":
-        recent_mindset_hooks = {
-            normalize_hook(h.get("hook", ""))
-            for h in history[-15:]
-            if h.get("family") == "M" and h.get("hook")
-        }
-        if cover_norm and cover_norm in recent_mindset_hooks:
-            errors.append(f"Duplicate mindset cover hook in last 15 runs: '{cover.get('mainText')}'")
-
-    text_chunks = [
-        ("caption", str(deck.get("caption", ""))),
-        ("first_comment", str(deck.get("first_comment", ""))),
-    ]
-    for idx, slide in enumerate(slides, start=1):
-        for field in ("kicker", "pinnedSearch", "mainText", "leadIn", "boldCore", "serifPunch", "subText", "receiptHeader", "ctaLabel"):
-            val = slide.get(field)
-            if val:
-                text_chunks.append((f"slide {idx} {field}", str(val)))
-        for row in slide.get("receiptRows") or []:
-            text_chunks.append((f"slide {idx} receipt", f"{row.get('label', '')} {row.get('value', '')}"))
-        for chk in slide.get("checkpoints") or []:
-            text_chunks.append((f"slide {idx} checkpoint", str(chk)))
-
-    for location, txt in text_chunks:
-        for pattern, msg in BANNED_PATTERNS:
-            if pattern.search(txt):
-                errors.append(f"{msg} in {location}: '{txt[:80]}'")
-
-    if "compression system" not in str(deck.get("caption", "")).lower():
-        errors.append("Caption missing Compression System bridge")
-    if "?" not in str(deck.get("first_comment", "")):
-        errors.append("First comment missing open-question fork")
-
-    return len(errors) == 0, errors
-
-
-def build_prompt(topic: dict, door: dict, telemetry: dict, visual_style: str, retry_feedback: list[str] | None = None) -> str:
-    closer_line = random.choice(COMPRESSION_CLOSERS)
-    pinned_search = door["search_phrase"]
-    is_faceless = topic["lane"] == "faceless"
-
-    if visual_style == "editorial_chart" and door["title_hook"]:
-        cover_guidance = f'Slide 1 mainText MUST be "{door["title_hook"]}" (keep Title Case, crisp editorial tone).'
-    elif visual_style == "faceless_editorial" and door["trio"][0]:
-        lead, core, punch = door["trio"]
-        cover_guidance = (
-            f'Slide 1 MUST use leadIn="{lead}", boldCore="{core}", serifPunch="{punch}", '
-            f'and mainText="{lead} {core} {punch}".'
-        )
-    elif door["caps_hook"]:
-        cover_guidance = f'Slide 1 mainText MUST be "{door["caps_hook"]}" with tensionWord="{door["tension_word"]}".'
-    else:
-        cover_guidance = (
-            "Write a <=8-word scroll-stopping Slide 1 hook: include mainText, tensionWord (1 word), "
-            'AND editorial split fields leadIn (2-3 words), boldCore (2-4 lowercase tight words), serifPunch (2-3 italic punch words).'
-        )
-
-    lane_context = (
-        "crafting a 6-slide faceless Instagram carousel about AI-assisted digital product systems"
-        if is_faceless
-        else "crafting a 6-slide Instagram carousel about personal leverage, deep focus, and asset ownership"
+def build_prompt(
+    door: dict,
+    inventory: dict,
+    slide_count: int,
+    retry_feedback: list[str] | None = None,
+) -> str:
+    artefact = inventory["artefact_banks"][door["artefact_key"]]
+    products = inventory["products"]
+    product_lines = "\n".join(
+        f"- {p['name']} ({p.get('platform', 'Gumroad')}, {'FLAGSHIP' if p.get('flagship') else 'shelf'})"
+        for p in products
+    )
+    artefact_lines = "\n".join(
+        f"- {c['title']}: {c['body']}" for c in artefact["cards"]
     )
     feedback_block = ""
     if retry_feedback:
         feedback_block = "\nFIX THESE PREVIOUS VALIDATION ERRORS:\n- " + "\n- ".join(retry_feedback) + "\n"
 
     return f"""
-You are a sharp, plain-spoken editorial strategist {lane_context}.
+You are a sharp editorial strategist crafting a {slide_count}-slide faceless Instagram carousel for {inventory['brand_handle']}.
 
-ASSIGNED TOPIC & VISUAL STYLE ({visual_style}):
-- Pillar: {topic['pillar']}
-- Hook Family: {door['family']} ({door['family_name']})
-- Format Bias: {door['format']}
-- Core Angle: {topic['angle']}
-- Pinned Search Phrase: "{pinned_search}"
-- {cover_guidance}
+LOCKED FRONT DOOR (SLIDE 1):
+- Setup Line: "{door['setup_line']}"
+- Red Desire Asset: "{normalize_text(door['desire_asset']).upper()}"
+- Countable Pill: "{door['pill_text']}"
+- Search Query Hook: "{door['search_query']}"
+- Core Angle: {door['angle']}
+- Slide 2 Visual Mode: "{door['slide2_mode']}"
 
-VERIFIED REAL TELEMETRY (DATED {telemetry['date_aedt']} — USE ONLY THESE REAL NUMBERS, HONEST ZEROS INCLUDED):
-- Date: {telemetry['date_aedt']} ({telemetry['clock_aedt']})
-- Hook-bank topic slots: {telemetry['hook_bank_topics']} ({telemetry['faceless_topics']} faceless)
-- Logged decks total: {telemetry['logged_decks_total']}
-- Logged decks last 7d: {telemetry['logged_decks_7d']}
-- Queue rows ready: {telemetry['queue_rows']}
-- Saves per 1k: {telemetry['saves_per_1k']}
-- Profile visits per 1k: {telemetry['profile_per_1k']}
-- Verdict score: {telemetry['verdict_score']}
+VERIFIED VERBATIM ARTEFACT BANK (DO NOT INVENT FAKE PROMPTS — USE OR LIGHTLY TIGHTEN THESE):
+{artefact_lines}
+Remainder line: {artefact['remainder_line']}
+
+REAL LIVE PRODUCT SHELF (DO NOT INVENT ANY PRODUCT NAMES — ONLY USE THESE REAL ITEMS):
+{product_lines}
 
 STRICT COMPLIANCE RULES (ZERO EXCEPTIONS):
 1. NEVER use the word "Diagnostic" anywhere.
-2. NEVER include prices ($29, $97, etc.), income claims ($10k/mo, made $500, 6-figures), or fake metrics.
-3. NEVER use comment-token CTAs (NO "comment SYSTEM", NO "DM me", NO "drop a keyword").
+2. NEVER include prices ($29, $97, etc.) or income claims ($10k/mo, 6-figures, guaranteed income).
+3. NEVER use comment-token CTAs (no "comment X", no "DM me X", no "drop a keyword").
 4. NEVER put raw URLs (no https://, no www.).
-5. NEVER mention internal names (no "Tier A", "Tier B", "PACKET.md", "Muse", "generate_carousel", "publish_carousel", "Groq", "Gemini").
-6. Slide 1 MUST withhold the payoff (create a scroll-stopping curiosity gap, never answer it on Slide 1).
+5. NEVER mention internal system/model names ("Muse", "Tier A", "Tier B", "Groq", "Gemini", "generate_carousel", "publish_carousel").
+6. Tools like "Claude", "ChatGPT", and "Gumroad" ARE allowed where relevant.
+7. Slide 2 MUST show a visual mechanism/map/contrast/artefact—NEVER abstract philosophy or a text-only quote.
+8. Short, scannable lines only. Every page does ONE job.
 
-SLIDE ARCHITECTURE (EXACTLY 6 SLIDES):
-- Slide 1 (Cover/door): slideNumber 1, pinnedSearch ("HOW TO: {pinned_search}"), mainText (<=8 words), tensionWord, leadIn, boldCore, serifPunch, subText (3-6 words, e.g. "No camera. Just a system").
-- Slide 2 (The pain/fork): slideNumber 2, kicker "01 // THE FORK", mainText (want vs don't-have in one punchy line), subText (name the wrong default habit clearly).
-- Slide 3 (System beat 1): slideNumber 3, kicker "02 // SYSTEM BEAT 01", mainText (named job + clock time e.g. "06:00 // OUTLIER SCAN" or concrete execution rule), subText (1 crisp sentence), receiptHeader ("SYSTEM LOG • {telemetry['date_aedt']}"), receiptRows (3 key/value pairs with real clock times or real counts).
-- Slide 4 (System beat 2 / Checkpoint): slideNumber 4, kicker "03 // {'CHECKLIST' if door['format'] == 'checklist' else 'SYSTEM BEAT 02'}", mainText (next job or pre-post check), subText (concise explanation), checkpoints (array of 3 short actionable checks or steps).
-- Slide 5 (Proof / Verdict / Summary board): slideNumber 5, kicker "04 // {'SUMMARY BOARD' if door['format'] == 'checklist' else 'DATED TELEMETRY'}", mainText (verdict or summary headline), subText (honest interpretation—if counts are 0, state that testing starts at 0 and gets judged at day 7), receiptHeader ("FM LEDGER • {telemetry['date_aedt']}"), receiptRows (3 real dated rows from Verified Real Telemetry above).
-- Slide 6 (Bridge): slideNumber 6, kicker "NEXT MOVE", mainText "ONE PROBLEM.<br>ONE CHECKLIST.<br>ONE DECISION.", subText "Save this deck before your next build. Pick your side below.", ctaLabel "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1".
-
-CAPTION & FIRST COMMENT RULES:
-- Natural sentence case (never ALL-CAPS).
-- Line 1 (search query): "{pinned_search.capitalize()} — here is the exact 6-step breakdown." (or natural variation keeping the search phrase upfront).
-- Paragraph 2: Payoff + real dated proof/next move.
-- Paragraph 3: Open-question fork giving TWO clear named options to pick (no comment token!).
-- Paragraph 4: Follow reason ("New system breakdown tested daily and judged in public.") + "{closer_line}"
-- firstComment: Restate the Compression System bio pointer (IG bio #5 / Threads #1, price-neutral) + restate the two-option fork question.
+REQUIRED SLIDE SCHEMA ({slide_count} SLIDES):
+Return JSON with:
+- "slide2": {{
+    "mode": "{door['slide2_mode']}",
+    "setupLine": "short uppercase setup e.g. THE SYSTEM:",
+    "redHeadline": "short uppercase red serif payoff e.g. ONE PRODUCT.",
+    "nodes": [4 objects with {{"step": "01", "title": "SHORT CAPS TITLE", "sub": "4-6 word subline", "highlight": true/false}} — only last node highlight=true],
+    "contrastLeft": {{"title": "...", "items": ["...", "..."]}},
+    "contrastRight": {{"title": "...", "items": ["...", "..."]}},
+    "bottomTakeaway": "One crisp possession line in red."
+  }}
+- "slide3": {{
+    "setupLine": "{artefact['setup_line']}",
+    "redHeadline": "{artefact['red_headline']}",
+    "cards": [3 objects using the VERIFIED VERBATIM ARTEFACT BANK above with {{"title": "...", "body": "..."}}],
+    "bottomNote": "{artefact['remainder_line']}"
+  }}
+- "slide4": {{
+    "setupLine": "e.g. THEN BUILD IT IN",
+    "redHeadline": "e.g. 90 MINUTES",
+    "steps": [4 objects with {{"badge": "0-15" or "01", "title": "1-2 word title", "sub": "concise 5-8 word action line"}}],
+    "bottomTakeaway": "One crisp mechanism/possession line in red."
+  }}
+{"- \"slide5\": {\"setupLine\": \"ALREADY BUILT.\", \"redHeadline\": \"ALREADY LIVE.\", \"bottomNote\": \"Real products. Real shelf. No fake proof.\"}," if slide_count == 6 else ""}
+- "slideClose": {{
+    "setupLine": "e.g. START WITH ONE.",
+    "redHeadline": "e.g. MAKE IT PAY.",
+    "bodyText": "2 short plain sentences telling them the exact next step.",
+    "ctaPill": "{inventory['cta_label']}",
+    "subNote": "Save this. Send it to someone sitting on an idea."
+  }}
+- "caption": String following this exact 5-part flow (natural sentence case, NO hashtags inside body):
+  1) Line 1: "{door['search_query']}"
+  2) One-line possession doctrine (e.g. "People don't pay for information. They pay to have what they didn't have.")
+  3) Mechanism in one breath (4 short sentences max).
+  4) "Full system in bio."
+  5) One open-ended question (no comment-token bait!).
+- "firstComment": Short, genuine follow-up echoing "Full system in bio." + one thoughtful open question (zero comment-token bait).
 {feedback_block}
-Return ONLY one valid JSON object with keys: "slides" (array of 6 objects), "caption" (string), "firstComment" (string).
+Return ONLY one valid JSON object.
 """.strip()
 
 
-def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry: dict, visual_style: str) -> dict:
-    door = resolve_door_spec(selected_topic)
+def auto_repair_payload(data: dict, door: dict, inventory: dict, slide_count: int) -> dict:
+    close = data.setdefault("slideClose", {})
+    close["ctaPill"] = inventory.get("cta_label", "FULL SYSTEM IN BIO")
 
+    artefact = inventory["artefact_banks"][door["artefact_key"]]
+    s3 = data.setdefault("slide3", {})
+    if not s3.get("cards") or len(s3["cards"]) < 3:
+        s3["setupLine"] = artefact["setup_line"]
+        s3["redHeadline"] = artefact["red_headline"]
+        s3["cards"] = artefact["cards"][:3]
+        s3["bottomNote"] = artefact["remainder_line"]
+
+    if slide_count == 6:
+        s5 = data.setdefault("slide5", {})
+        s5.setdefault("setupLine", "ALREADY BUILT.")
+        s5.setdefault("redHeadline", "ALREADY LIVE.")
+        s5.setdefault("bottomNote", "Real products. Real shelf. No fake proof.")
+        s5["products"] = inventory["products"]
+
+    caption = str(data.get("caption") or "").strip()
+    if caption and "full system in bio" not in caption.lower():
+        caption = f"{caption}\n\nFull system in bio."
+    if caption and "?" not in caption:
+        caption = f"{caption}\n\nWhat product have you been sitting on?"
+    data["caption"] = caption
+
+    first_comment = str(data.get("firstComment") or "").strip()
+    if not first_comment:
+        first_comment = "Full system in bio. Which part slows you down more right now: picking the gap or shipping?"
+    elif "?" not in first_comment:
+        first_comment = f"{first_comment} Which step are you building first?"
+    data["firstComment"] = first_comment
+    return data
+
+
+def validate_payload(data: dict, slide_count: int) -> tuple[bool, list[str]]:
+    errors: list[str] = []
+
+    required_keys = ["slide2", "slide3", "slide4", "slideClose", "caption", "firstComment"]
+    if slide_count == 6:
+        required_keys.append("slide5")
+    for k in required_keys:
+        if k not in data or not data[k]:
+            errors.append(f"Missing required section '{k}'")
+
+    s2 = data.get("slide2") or {}
+    if len(s2.get("nodes") or []) < 3 and not (s2.get("contrastLeft") and s2.get("contrastRight")):
+        errors.append("Slide 2 must provide visual diagram nodes or contrast blocks")
+
+    s3 = data.get("slide3") or {}
+    if len(s3.get("cards") or []) < 2:
+        errors.append("Slide 3 must contain at least 2 verbatim artefact cards")
+
+    s4 = data.get("slide4") or {}
+    if len(s4.get("steps") or []) < 3:
+        errors.append("Slide 4 must contain 3-4 numbered/timed process steps")
+
+    def walk_strings(obj, loc="root"):
+        if isinstance(obj, str):
+            yield loc, obj
+        elif isinstance(obj, dict):
+            for k, v in obj.items():
+                yield from walk_strings(v, f"{loc}.{k}")
+        elif isinstance(obj, list):
+            for i, v in enumerate(obj):
+                yield from walk_strings(v, f"{loc}[{i}]")
+
+    for loc, txt in walk_strings(data):
+        for pattern, msg in BANNED_PATTERNS:
+            if pattern.search(txt):
+                errors.append(f"{msg} at {loc}: '{txt[:70]}'")
+
+    caption = str(data.get("caption") or "")
+    if "full system in bio" not in caption.lower():
+        errors.append("Caption missing 'Full system in bio.'")
+    if "?" not in caption:
+        errors.append("Caption missing open-ended question")
+
+    return len(errors) == 0, errors
+
+
+def generate_deck_content(door: dict, inventory: dict, slide_count: int) -> dict:
     def gemini_builder(model_name: str):
         def execute():
             client = get_client()
-            response = client.models.generate_content(model=model_name, contents=current_prompt)
-            return response.text
+            resp = client.models.generate_content(model=model_name, contents=current_prompt)
+            return resp.text
         return execute
 
     def groq_builder(model_name: str):
         def execute():
             client = get_groq_client()
             messages = [
-                {
-                    "role": "system",
-                    "content": "You are a JSON API. Return ONLY one valid JSON object with no markdown fences.",
-                },
+                {"role": "system", "content": "Return ONLY one valid JSON object. No markdown fences."},
                 {"role": "user", "content": current_prompt},
             ]
             try:
-                response = client.chat.completions.create(
+                resp = client.chat.completions.create(
                     model=model_name,
                     messages=messages,
                     response_format={"type": "json_object"},
                 )
-                content = (response.choices[0].message.content or "").strip()
+                content = (resp.choices[0].message.content or "").strip()
                 if content:
                     extract_json_object(content)
                     return content
@@ -718,569 +422,566 @@ def generate_carousel_deck(selected_topic: dict, history: list[dict], telemetry:
                     raise
 
             fallback_model = "llama-3.3-70b-versatile" if model_name != "llama-3.3-70b-versatile" else "openai/gpt-oss-120b"
-            response = client.chat.completions.create(
+            resp = client.chat.completions.create(
                 model=fallback_model,
                 messages=messages,
                 response_format={"type": "json_object"},
             )
-            return response.choices[0].message.content or ""
+            return resp.choices[0].message.content or ""
         return execute
 
     last_errors: list[str] = []
     for attempt in range(1, 4):
-        current_prompt = build_prompt(selected_topic, door, telemetry, visual_style, retry_feedback=last_errors or None)
-        raw_response = call_with_fallback(
+        current_prompt = build_prompt(door, inventory, slide_count, retry_feedback=last_errors or None)
+        raw = call_with_fallback(
             gemini_api_func_builder=gemini_builder,
             groq_api_func_builder=groq_builder,
             model_chain=DEFAULT_HYBRID_CASCADE,
         )
-        data = extract_json_object(raw_response)
-
-        raw_slides = data.get("slides", [])
-        sorted_slides = sorted(raw_slides, key=lambda x: int(x.get("slideNumber", 1)))[:6]
-
-        if sorted_slides:
-            s1 = sorted_slides[0]
-            if visual_style in ("harvest", "origin_bw") and door["caps_hook"]:
-                s1["mainText"] = door["caps_hook"]
-                s1["tensionWord"] = door["tension_word"]
-            elif visual_style == "editorial_chart" and door["title_hook"]:
-                s1["mainText"] = door["title_hook"]
-            elif visual_style == "faceless_editorial" and door["trio"][0]:
-                s1["leadIn"], s1["boldCore"], s1["serifPunch"] = door["trio"]
-                s1["mainText"] = " ".join(door["trio"])
-            s1.setdefault("pinnedSearch", f"HOW TO: {door['search_phrase'].upper()}")
-
-        tags = random.choice(HASHTAG_POOL)
-        caption_body = (data.get("caption") or "").strip()
-        full_caption = f"{caption_body}\n\n{' '.join(tags)}" if caption_body else ""
-        first_comment = (data.get("firstComment") or "").strip()
-
-        deck_candidate = {
-            "topic_id": selected_topic["id"],
-            "lane": selected_topic["lane"],
-            "family": door["family"],
-            "family_name": door["family_name"],
-            "hook_variant": door["caps_hook"] or (sorted_slides[0].get("mainText", "") if sorted_slides else ""),
-            "visual_variant": visual_style,
-            "pillar": selected_topic["pillar"],
-            "archetype": selected_topic["archetype"],
-            "generated_at": now_aedt().isoformat(),
-            "telemetry_snapshot": telemetry,
-            "slides": sorted_slides,
-            "caption": full_caption,
-            "first_comment": first_comment,
-        }
-        deck_candidate = auto_repair_deck(deck_candidate)
-
-        is_valid, last_errors = validate_deck(deck_candidate, history)
-        if is_valid:
-            deck_candidate["validation"] = {"passed": True, "attempts": attempt, "errors": []}
-            return deck_candidate
-
+        parsed = extract_json_object(raw)
+        repaired = auto_repair_payload(parsed, door, inventory, slide_count)
+        ok, last_errors = validate_payload(repaired, slide_count)
+        if ok:
+            tags = random.choice(HASHTAG_POOL)[:4]
+            full_caption = f"{repaired['caption'].strip()}\n\n{' '.join(tags)}"
+            return {
+                "door_id": door["id"],
+                "scene_key": door["scene_key"],
+                "slide_count": slide_count,
+                "brand_handle": inventory["brand_handle"],
+                "cover": {
+                    "setupLine": door["setup_line"],
+                    "desireAsset": door["desire_asset"],
+                    "kickerText": door["kicker_text"],
+                    "pillText": door["pill_text"],
+                    "coverWordCount": count_words(f"{door['setup_line']} {door['desire_asset']}"),
+                },
+                "content": repaired,
+                "caption": full_caption,
+                "first_comment": repaired["firstComment"].strip(),
+                "generated_at": now_aedt().isoformat(),
+                "validation": {"passed": True, "attempts": attempt, "errors": []},
+            }
         print(f"[VALIDATION] Attempt {attempt}/3 failed: {last_errors}")
 
-    raise ValueError(f"Deck failed validation after 3 attempts: {last_errors}")
+    raise ValueError(f"Carousel generation failed validation after 3 attempts: {last_errors}")
 
 
-def build_editorial_chart_svg(chart_variant: str = "retention_spike") -> str:
-    """Renders Screenshot 1 style glowing retention/growth curve + faceless timeline strip."""
-    if chart_variant == "compounding_curve":
-        path_d = "M 60 250 C 180 245, 320 230, 440 205 C 540 185, 610 130, 680 62 C 740 48, 810 42, 870 36"
-        peak_x, peak_y = 680, 62
-        active_idx = 4
-    elif chart_variant == "step_breakout":
-        path_d = "M 60 235 L 220 228 L 280 185 L 440 180 L 520 120 L 675 56 L 760 95 L 870 72"
-        peak_x, peak_y = 675, 56
-        active_idx = 4
-    else:  # retention_spike (closest to Screenshot 1)
-        path_d = "M 60 72 Q 210 140, 360 198 T 565 205 Q 615 190, 650 88 Q 685 188, 745 218 T 870 252"
-        peak_x, peak_y = 650, 88
-        active_idx = 4
+def normalize_scene_to_monochrome_canvas(raw_img: Path, out_img: Path) -> bool:
+    """Normalizes any generated scene to exact 1080x1350 pure monochrome with dark upper void."""
+    if not shutil.which("ffmpeg"):
+        shutil.copyfile(raw_img, out_img)
+        return True
 
-    area_d = f"{path_d} L 870 280 L 60 280 Z"
-    dots_x = [100, 235, 370, 510, 650, 785]
-    timeline_dots = "".join(
-        f'<circle cx="{x}" cy="312" r="{8 if i == active_idx else 5}" '
-        f'fill="{"#FACC15" if i == active_idx else "#52525B"}" />'
-        for i, x in enumerate(dots_x)
+    vf = (
+        f"scale={CANVAS_W}:{CANVAS_H}:force_original_aspect_ratio=increase,"
+        f"crop={CANVAS_W}:{CANVAS_H},"
+        "format=gray,eq=contrast=1.18:brightness=-0.06,"
+        "format=rgb24"
     )
-    ticks = "".join(
-        f'<line x1="12" y1="{y}" x2="34" y2="{y}" stroke="#3F3F46" stroke-width="3" />'
-        for y in (65, 115, 165, 215, 265)
-    )
+    cmd = ["ffmpeg", "-y", "-i", str(raw_img), "-vf", vf, "-frames:v", "1", str(out_img)]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    return res.returncode == 0 and out_img.exists()
 
-    frames = []
-    for i in range(6):
-        is_active = i == active_idx
-        border_cls = "thumb-card active" if is_active else "thumb-card"
-        frames.append(
-            f'<div class="{border_cls}">'
-            f'<div class="thumb-num">0{i+1}</div>'
-            f'<div class="thumb-bar"></div>'
-            f'<div class="thumb-bar short"></div>'
-            f'</div>'
-        )
 
-    return f"""
-    <div class="chart-wrap">
-      <svg viewBox="0 0 920 335" class="retention-svg" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#FACC15" stop-opacity="0.28"/>
-            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.09"/>
-            <stop offset="100%" stop-color="#050505" stop-opacity="0"/>
-          </linearGradient>
-          <filter id="goldGlow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="8" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
-        </defs>
-        {ticks}
-        <path d="{area_d}" fill="url(#curveFill)" />
-        <path d="{path_d}" fill="none" stroke="#F4F4F5" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="{peak_x}" cy="{peak_y}" r="22" fill="#FACC15" fill-opacity="0.32" filter="url(#goldGlow)" />
-        <circle cx="{peak_x}" cy="{peak_y}" r="9" fill="#FFFFFF" stroke="#FACC15" stroke-width="4" />
-        <line x1="60" y1="312" x2="870" y2="312" stroke="#3F3F46" stroke-width="3" />
-        {timeline_dots}
-      </svg>
-      <div class="thumb-strip">{"".join(frames)}</div>
-    </div>
+def ensure_scene_image(scene_key: str, page, force_regen: bool = False) -> Path:
     """
+    Returns path to cached 1080x1350 monochrome base visual.
+    1. Reuses cached ASSETS_DIR/<scene_key>.png unless force_regen=True.
+    2. Attempts bespoke Gemini image generation (`aspect_ratio='4:5'`).
+    3. Falls back cleanly to deterministic Playwright procedural monochrome visual.
+    """
+    ASSETS_DIR.mkdir(parents=True, exist_ok=True)
+    target_path = ASSETS_DIR / f"{scene_key}.png"
+    if target_path.exists() and not force_regen:
+        print(f"Using cached monochrome scene visual: {target_path.name}")
+        return target_path
+
+    prompt = SCENE_PROMPTS.get(scene_key, SCENE_PROMPTS["crowd_cube"])
+    raw_tmp = ASSETS_DIR / f"_{scene_key}_raw.png"
+
+    if genai_types is not None:
+        client = get_client()
+        for model_name in IMAGE_GEN_MODELS:
+            try:
+                print(f"Generating bespoke monochrome base visual ({scene_key}) via {model_name}...")
+                resp = client.models.generate_content(
+                    model=model_name,
+                    contents=prompt,
+                    config=genai_types.GenerateContentConfig(
+                        response_modalities=["IMAGE"],
+                        image_config=genai_types.ImageConfig(aspect_ratio="4:5"),
+                    ),
+                )
+                for candidate in getattr(resp, "candidates", []) or []:
+                    for part in getattr(candidate.content, "parts", []) or []:
+                        inline = getattr(part, "inline_data", None)
+                        if inline and getattr(inline, "data", None):
+                            raw_tmp.write_bytes(inline.data)
+                            if normalize_scene_to_monochrome_canvas(raw_tmp, target_path):
+                                raw_tmp.unlink(missing_ok=True)
+                                print(f"Saved monochrome scene visual: {target_path.name}")
+                                return target_path
+            except Exception as exc:
+                print(f"[SCENE GEN] {model_name} skipped ({exc})")
+
+    raw_tmp.unlink(missing_ok=True)
+    print(f"Rendering procedural monochrome fallback scene for '{scene_key}'...")
+    fallback_html = build_procedural_scene_html(scene_key)
+    TEMPLATE_PATH.write_text(fallback_html, encoding="utf-8")
+    page.goto(f"file://{TEMPLATE_PATH.resolve()}", wait_until="load")
+    page.wait_for_timeout(80)
+    page.screenshot(path=str(target_path), type="png")
+    return target_path
 
 
-def split_trio_from_main(main_text: str) -> tuple[str, str, str]:
-    words = re.sub(r"<br\s*/?>", " ", main_text or "", flags=re.IGNORECASE).split()
-    if len(words) >= 5:
-        return " ".join(words[:2]), " ".join(words[2:-2]), " ".join(words[-2:])
-    if len(words) >= 3:
-        return words[0], " ".join(words[1:-1]), words[-1]
-    return "Here's how", main_text or "a faceless system", "actually works"
+def build_procedural_scene_html(scene_key: str) -> str:
+    """Pure code-rendered monochrome fallback art if image generation is unavailable."""
+    svg_map = {
+        "timer_ring": """
+          <svg viewBox="0 0 1080 1350" width="1080" height="1350">
+            <defs>
+              <radialGradient id="g1" cx="50%" cy="68%" r="42%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28"/>
+                <stop offset="55%" stop-color="#A1A1AA" stop-opacity="0.08"/>
+                <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="1080" height="1350" fill="#050507"/>
+            <rect width="1080" height="1350" fill="url(#g1)"/>
+            <circle cx="540" cy="920" r="290" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="3" stroke-dasharray="6 18"/>
+            <circle cx="540" cy="920" r="250" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2"/>
+            <ellipse cx="540" cy="835" rx="22" ry="26" fill="#0D0D10" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+            <path d="M490 1030 L504 885 Q540 870 576 885 L590 1030 Z" fill="#0A0A0C" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+          </svg>
+        """,
+        "screen_wall": """
+          <svg viewBox="0 0 1080 1350" width="1080" height="1350">
+            <rect width="1080" height="1350" fill="#050507"/>
+            <g fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)" stroke-width="2">
+              <rect x="110" y="650" width="240" height="340" rx="8"/>
+              <rect x="420" y="620" width="240" height="390" rx="8"/>
+              <rect x="730" y="650" width="240" height="340" rx="8"/>
+            </g>
+            <ellipse cx="540" cy="915" rx="22" ry="26" fill="#0B0B0D" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+            <path d="M494 1140 L506 965 Q540 950 574 965 L586 1140 Z" fill="#09090B" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+          </svg>
+        """,
+    }
+    default_svg = """
+      <svg viewBox="0 0 1080 1350" width="1080" height="1350">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="66%" r="38%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.34"/>
+            <stop offset="45%" stop-color="#A1A1AA" stop-opacity="0.1"/>
+            <stop offset="100%" stop-color="#050507" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1080" height="1350" fill="#050507"/>
+        <rect width="1080" height="1350" fill="url(#glow)"/>
+        <polygon points="540,770 610,810 610,890 540,930 470,890 470,810" fill="rgba(255,255,255,0.16)" stroke="#FFFFFF" stroke-width="3"/>
+        <line x1="540" y1="770" x2="540" y2="850" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="540" y1="850" x2="610" y2="810" stroke="#FFFFFF" stroke-width="2"/>
+        <line x1="540" y1="850" x2="470" y2="810" stroke="#FFFFFF" stroke-width="2"/>
+        <ellipse cx="540" cy="690" rx="28" ry="34" fill="#0A0A0D" stroke="rgba(255,255,255,0.6)" stroke-width="2"/>
+        <path d="M450 1060 L485 755 Q540 735 595 755 L630 1060 Z" fill="#08080A" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+      </svg>
+    """
+    svg = svg_map.get(scene_key, default_svg)
+    return f"<!DOCTYPE html><html><body style='margin:0;background:#050507;overflow:hidden;'>{svg}</body></html>"
 
 
-def build_editorial_chart_slide(slide: dict, index: int, total: int, deck: dict, chart_variant: str) -> str:
-    """Screenshot 1 dark editorial + glowing SVG chart aesthetic."""
-    is_cover = index == 1
-    is_cta = index == total
-    css = """
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=JetBrains+Mono:wght@500;700&display=swap');
+def shared_fonts_and_base_css() -> str:
+    return """
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&display=swap');
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --fit-scale: 1; }
 html, body {
-  width: 1080px; height: 1350px; background: #050505; color: #F5F5F5; overflow: hidden;
-  font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
-}
-.slide-frame {
-  width: 1080px; height: 1350px; padding: 72px 76px;
-  display: flex; flex-direction: column; justify-content: space-between;
-}
-.subtle-meta {
-  display: flex; justify-content: space-between; align-items: center;
-  font-family: 'JetBrains Mono', monospace; font-size: 17px; letter-spacing: 0.18em;
-  color: rgba(255,255,255,0.42); text-transform: uppercase; flex-shrink: 0;
-}
-.body-stage {
-  flex: 1; display: flex; flex-direction: column; justify-content: center;
-  align-items: center; text-align: center; gap: calc(34px * var(--fit-scale)); min-height: 0;
-}
-.body-stage.left-align { align-items: flex-start; text-align: left; }
-.serif-cover {
-  font-family: 'Playfair Display', Georgia, serif; font-weight: 500;
-  font-size: calc(86px * var(--fit-scale)); line-height: 1.07; letter-spacing: -0.025em;
-  color: #FAFAFA; max-width: 900px;
-}
-.kicker {
-  font-family: 'JetBrains Mono', monospace; font-size: calc(19px * var(--fit-scale));
-  letter-spacing: 0.18em; text-transform: uppercase; color: #FACC15; font-weight: 700;
-}
-.body-title {
-  font-family: 'Playfair Display', Georgia, serif; font-weight: 700;
-  font-size: calc(64px * var(--fit-scale)); line-height: 1.1; letter-spacing: -0.02em; color: #FFFFFF;
-}
-.sub-copy {
-  font-size: calc(30px * var(--fit-scale)); line-height: 1.45; color: rgba(244,244,245,0.84);
-  font-weight: 500; max-width: 880px;
-}
-.chart-wrap { width: 100%; display: flex; flex-direction: column; gap: 22px; margin-top: 8px; }
-.retention-svg { width: 100%; height: auto; display: block; }
-.thumb-strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; width: 100%; }
-.thumb-card {
-  height: 122px; background: #101012; border: 2px solid #27272A; border-radius: 10px;
-  padding: 14px; display: flex; flex-direction: column; justify-content: space-between;
-}
-.thumb-card.active {
-  border-color: #FACC15; box-shadow: 0 0 24px rgba(250, 204, 21, 0.42); background: #17150C;
-}
-.thumb-num { font-family: 'JetBrains Mono', monospace; font-size: 16px; color: #A1A1AA; font-weight: 700; }
-.thumb-card.active .thumb-num { color: #FACC15; }
-.thumb-bar { height: 8px; width: 100%; background: #27272A; border-radius: 4px; }
-.thumb-bar.short { width: 62%; }
-.thumb-card.active .thumb-bar { background: rgba(250, 204, 21, 0.65); }
-.data-panel {
-  width: 100%; background: #0E0E11; border: 1px solid #27272A; border-radius: 14px;
-  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale));
-  font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 14px;
-}
-.data-head { font-size: 17px; color: #FACC15; letter-spacing: 0.14em; border-bottom: 1px solid #27272A; padding-bottom: 10px; }
-.data-row { display: flex; justify-content: space-between; font-size: calc(23px * var(--fit-scale)); gap: 18px; }
-.data-k { color: #A1A1AA; }
-.data-v { color: #FFFFFF; font-weight: 700; text-align: right; }
-.check-item {
-  width: 100%; background: #0E0E11; border-left: 4px solid #FACC15; padding: 18px 22px;
-  font-size: calc(25px * var(--fit-scale)); font-weight: 600; color: #F4F4F5; text-align: left;
-}
-.cta-pill {
-  margin-top: 8px; padding: 22px 30px; border-radius: 12px; background: #FACC15; color: #050505;
-  font-family: 'JetBrains Mono', monospace; font-size: calc(22px * var(--fit-scale));
-  font-weight: 700; letter-spacing: 0.08em; width: 100%; text-align: center;
-}
-.bottom-cue {
-  display: flex; justify-content: space-between; font-size: 19px;
-  color: rgba(255,255,255,0.52); letter-spacing: 0.08em; flex-shrink: 0;
+  width: 1080px; height: 1350px; overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 """
-    main_html = sanitize_main_text(str(slide.get("mainText") or ""))
-    sub_html = html.escape(str(slide.get("subText") or ""))
-    kicker = html.escape(str(slide.get("kicker") or deck["pillar"]).upper())
-
-    if is_cover:
-        stage_cls = "body-stage"
-        blocks = [
-            f'<div class="serif-cover">{main_html}</div>',
-            build_editorial_chart_svg(chart_variant),
-        ]
-        bottom_left = html.escape(str(slide.get("subText") or "Swipe to break it down"))
-        bottom_right = "→"
-    else:
-        stage_cls = "body-stage left-align"
-        blocks = [
-            f'<div class="kicker">{kicker}</div>',
-            f'<div class="body-title">{main_html}</div>',
-        ]
-        if sub_html:
-            blocks.append(f'<div class="sub-copy">{sub_html}</div>')
-        rows = slide.get("receiptRows") or []
-        if rows:
-            hdr = html.escape(str(slide.get("receiptHeader") or "SYSTEM LOG"))
-            r_html = "".join(
-                f'<div class="data-row"><span class="data-k">{html.escape(str(r.get("label","")))}</span>'
-                f'<span class="data-v">{html.escape(str(r.get("value","")))}</span></div>'
-                for r in rows[:4]
-            )
-            blocks.append(f'<div class="data-panel"><div class="data-head">{hdr}</div>{r_html}</div>')
-        for chk in (slide.get("checkpoints") or [])[:3]:
-            blocks.append(f'<div class="check-item">{html.escape(str(chk))}</div>')
-        if is_cta:
-            cta_label = html.escape(str(slide.get("ctaLabel") or "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"))
-            blocks.append(f'<div class="cta-pill">{cta_label}</div>')
-        bottom_left = "SAVE THIS BREAKDOWN" if is_cta else "KEEP SWIPING"
-        bottom_right = "PICK BELOW" if is_cta else f"{index}/{total} →"
-
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"><style>{css}</style></head>
-<body>
-  <div class="slide-frame" id="slide-frame">
-    <div class="subtle-meta"><span>{BRAND_HANDLE}</span><span>{index}/{total}</span></div>
-    <div class="{stage_cls}" id="body-stage">{"".join(blocks)}</div>
-    <div class="bottom-cue"><span>{bottom_left}</span><span>{bottom_right}</span></div>
-  </div>
-</body>
-</html>"""
 
 
-def build_faceless_editorial_slide(slide: dict, index: int, total: int, deck: dict, bg_url: str) -> str:
-    """Screenshot 2 moody faceless photo + mixed tight-sans & italic-serif aesthetic."""
-    is_cover = index == 1
-    is_cta = index == total
-    bg_filter = "grayscale(35%) contrast(114%) brightness(46%)" if is_cover else "grayscale(60%) contrast(118%) brightness(26%)"
+def build_cover_html(deck: dict, scene_uri: str, transparent_mode: bool = False) -> str:
+    cover = deck["cover"]
+    setup = html.escape(cover["setupLine"].upper())
+    desire_html = sanitize_html_lines(cover["desireAsset"].upper())
+    pill = html.escape(cover["pillText"].upper())
+    handle = html.escape(deck["brand_handle"])
+
+    bg_css = "background: transparent;" if transparent_mode else "background: #050507;"
+    bg_layers = "" if transparent_mode else f"""
+      <div class="bg-scene" style="background-image: url('{scene_uri}');"></div>
+      <div class="bg-vignette"></div>
+    """
+
     css = f"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,400;1,600&family=JetBrains+Mono:wght@500;700&display=swap');
-* {{ box-sizing: border-box; margin: 0; padding: 0; }}
-:root {{ --fit-scale: 1; }}
-html, body {{
-  width: 1080px; height: 1350px; background: #070709; color: #FFFFFF; overflow: hidden;
-  font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; position: relative;
-}}
-.bg-photo {{
-  position: absolute; inset: 0; background-size: cover; background-position: center;
-  filter: {bg_filter}; z-index: 1;
+{shared_fonts_and_base_css()}
+html, body {{ {bg_css} position: relative; color: #FFFFFF; }}
+.bg-scene {{
+  position: absolute; inset: 0; background-size: cover; background-position: center bottom;
+  filter: grayscale(100%) contrast(116%) brightness(90%); z-index: 1;
 }}
 .bg-vignette {{
   position: absolute; inset: 0; z-index: 2;
-  background: linear-gradient(180deg, rgba(6,6,8,0.50) 0%, rgba(6,6,8,0.28) 38%, rgba(5,5,7,0.92) 82%, #040406 100%);
+  background: linear-gradient(180deg,
+    rgba(5,5,7,0.98) 0%,
+    rgba(5,5,7,0.92) 34%,
+    rgba(5,5,7,0.34) 56%,
+    rgba(5,5,7,0.22) 78%,
+    rgba(5,5,7,0.88) 100%);
 }}
-.slide-frame {{
-  position: relative; z-index: 3; width: 1080px; height: 1350px; padding: 68px 74px;
-  display: flex; flex-direction: column; justify-content: space-between;
+.cover-frame {{
+  position: relative; z-index: 3; width: 1080px; height: 1350px;
+  padding: 84px 64px 36px; display: flex; flex-direction: column;
+  justify-content: space-between; align-items: center; text-align: center;
 }}
-.top-meta {{
-  display: flex; justify-content: space-between; font-family: 'JetBrains Mono', monospace;
-  font-size: 17px; letter-spacing: 0.18em; color: rgba(255,255,255,0.48); flex-shrink: 0;
+.cover-stage {{
+  width: 100%; max-height: 640px; display: flex; flex-direction: column;
+  align-items: center; gap: calc(20px * var(--fit-scale));
 }}
-.body-stage {{
-  flex: 1; display: flex; flex-direction: column; justify-content: center;
-  align-items: center; text-align: center; gap: calc(20px * var(--fit-scale)); min-height: 0;
+.setup-chrome {{
+  font-family: 'Inter', sans-serif; font-weight: 800;
+  font-size: calc(46px * var(--fit-scale)); letter-spacing: 0.22em;
+  text-transform: uppercase; line-height: 1.1;
+  background: linear-gradient(180deg, #FFFFFF 0%, #E5E7EB 55%, #9CA3AF 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(255,255,255,0.18));
 }}
-.body-stage.left-align {{ align-items: flex-start; text-align: left; gap: calc(26px * var(--fit-scale)); }}
-.lead-in {{
-  font-size: calc(40px * var(--fit-scale)); font-weight: 500; letter-spacing: -0.02em;
-  color: rgba(255,255,255,0.92);
+.desire-red {{
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-style: italic;
+  font-size: calc(114px * var(--fit-scale)); line-height: 0.98; letter-spacing: -0.015em;
+  color: rgb(255, 28, 28);
+  text-shadow: 0 0 32px rgba(255, 28, 28, 0.42), 0 4px 16px rgba(0, 0, 0, 0.85);
+  max-width: 960px;
 }}
-.bold-core {{
-  font-size: calc(90px * var(--fit-scale)); font-weight: 700; line-height: 0.96;
-  letter-spacing: -0.048em; color: #FFFFFF; max-width: 900px;
-}}
-.serif-punch {{
-  font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 400;
-  font-size: calc(56px * var(--fit-scale)); line-height: 1.15; color: rgba(255,255,255,0.95);
-  margin-top: 6px;
+.system-pill {{
+  margin-top: calc(10px * var(--fit-scale));
+  padding: 13px 32px; border-radius: 999px;
+  border: 1.8px solid rgba(255, 255, 255, 0.72);
+  background: rgba(8, 8, 12, 0.58);
+  font-family: 'Inter', sans-serif; font-weight: 600;
+  font-size: calc(27px * var(--fit-scale)); letter-spacing: 0.14em;
+  color: #FFFFFF; text-transform: uppercase;
 }}
 .cover-footer {{
-  display: flex; flex-direction: column; align-items: center; gap: 22px; flex-shrink: 0;
-}}
-.swipe-line {{
-  font-size: 25px; font-weight: 500; color: rgba(255,255,255,0.78); letter-spacing: -0.01em;
-}}
-.mark-circle {{
-  width: 52px; height: 52px; border-radius: 999px; border: 2px solid rgba(255,255,255,0.75);
-  display: flex; align-items: center; justify-content: center;
-  font-family: 'Playfair Display', serif; font-style: italic; font-size: 20px; font-weight: 600;
-}}
-.kicker {{
-  font-family: 'JetBrains Mono', monospace; font-size: 18px; letter-spacing: 0.18em;
-  color: rgba(255,255,255,0.62); text-transform: uppercase;
-}}
-.body-headline {{
-  font-size: calc(64px * var(--fit-scale)); font-weight: 800; line-height: 1.04;
-  letter-spacing: -0.035em; color: #FFFFFF;
-}}
-.sub-copy {{
-  font-size: calc(30px * var(--fit-scale)); line-height: 1.42; color: rgba(244,244,245,0.88);
-  font-weight: 500; max-width: 880px;
-}}
-.glass-panel {{
-  width: 100%; background: rgba(18, 18, 22, 0.78); border: 1px solid rgba(255,255,255,0.22);
-  border-radius: 14px; padding: calc(26px * var(--fit-scale)) calc(30px * var(--fit-scale));
-  font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 14px;
-}}
-.glass-head {{ font-size: 17px; color: rgba(255,255,255,0.65); letter-spacing: 0.14em; border-bottom: 1px solid rgba(255,255,255,0.16); padding-bottom: 10px; }}
-.glass-row {{ display: flex; justify-content: space-between; font-size: calc(23px * var(--fit-scale)); gap: 18px; }}
-.glass-k {{ color: rgba(255,255,255,0.64); }}
-.glass-v {{ color: #FFFFFF; font-weight: 700; text-align: right; }}
-.check-card {{
-  width: 100%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2);
-  border-radius: 12px; padding: 18px 24px; font-size: calc(25px * var(--fit-scale)); font-weight: 600;
-}}
-.cta-bar {{
-  width: 100%; background: #FFFFFF; color: #050507; border-radius: 10px; padding: 22px 28px;
-  font-family: 'JetBrains Mono', monospace; font-size: calc(21px * var(--fit-scale));
-  font-weight: 700; text-align: center; letter-spacing: 0.08em;
+  font-size: 23px; font-weight: 400; color: rgba(190, 195, 205, 0.85);
+  letter-spacing: 0.01em; padding-bottom: 6px;
 }}
 """
-    if is_cover:
-        lead = html.escape(str(slide.get("leadIn") or ""))
-        core = html.escape(str(slide.get("boldCore") or ""))
-        punch = html.escape(str(slide.get("serifPunch") or ""))
-        if not (lead and core and punch):
-            l, c, p = split_trio_from_main(str(slide.get("mainText") or ""))
-            lead, core, punch = html.escape(l), html.escape(c), html.escape(p)
-        sub_cue = html.escape(str(slide.get("subText") or "No camera. Just a system"))
-        return f"""<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="UTF-8"><style>{css}</style></head>
-<body>
-  <div class="bg-photo" style="background-image: url('{bg_url}');"></div>
-  <div class="bg-vignette"></div>
-  <div class="slide-frame" id="slide-frame">
-    <div class="top-meta"><span>{BRAND_HANDLE}</span><span>1/{total}</span></div>
-    <div class="body-stage" id="body-stage">
-      <div class="lead-in">{lead}</div>
-      <div class="bold-core">{core}</div>
-      <div class="serif-punch">{punch}</div>
-    </div>
-    <div class="cover-footer">
-      <div class="swipe-line">{sub_cue} &rarr;</div>
-      <div class="mark-circle">FM</div>
-    </div>
-  </div>
-</body>
-</html>"""
-
-    main_html = sanitize_main_text(str(slide.get("mainText") or ""))
-    sub_html = html.escape(str(slide.get("subText") or ""))
-    kicker = html.escape(str(slide.get("kicker") or deck["pillar"]).upper())
-
-    blocks = [
-        f'<div class="kicker">{kicker}</div>',
-        f'<div class="body-headline">{main_html}</div>',
-    ]
-    if sub_html:
-        blocks.append(f'<div class="sub-copy">{sub_html}</div>')
-    rows = slide.get("receiptRows") or []
-    if rows:
-        hdr = html.escape(str(slide.get("receiptHeader") or "SYSTEM LOG"))
-        r_html = "".join(
-            f'<div class="glass-row"><span class="glass-k">{html.escape(str(r.get("label","")))}</span>'
-            f'<span class="glass-v">{html.escape(str(r.get("value","")))}</span></div>'
-            for r in rows[:4]
-        )
-        blocks.append(f'<div class="glass-panel"><div class="glass-head">{hdr}</div>{r_html}</div>')
-    for chk in (slide.get("checkpoints") or [])[:3]:
-        blocks.append(f'<div class="check-card">{html.escape(str(chk))}</div>')
-    if is_cta:
-        cta_label = html.escape(str(slide.get("ctaLabel") or "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"))
-        blocks.append(f'<div class="cta-bar">{cta_label}</div>')
-
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><style>{css}</style></head>
 <body>
-  <div class="bg-photo" style="background-image: url('{bg_url}');"></div>
-  <div class="bg-vignette"></div>
-  <div class="slide-frame" id="slide-frame">
-    <div class="top-meta"><span>{BRAND_HANDLE}</span><span>{index}/{total}</span></div>
-    <div class="body-stage left-align" id="body-stage">{"".join(blocks)}</div>
-    <div class="top-meta"><span>{"SAVE + PICK BELOW" if is_cta else "NEXT"}</span><span>{"→" if not is_cta else "BIO #5"}</span></div>
+  {bg_layers}
+  <div class="cover-frame" id="slide-frame">
+    <div class="cover-stage" id="body-stage">
+      <div class="setup-chrome">{setup}</div>
+      <div class="desire-red">{desire_html}</div>
+      <div class="system-pill">{pill}</div>
+    </div>
+    <div class="cover-footer">{handle}</div>
   </div>
 </body>
 </html>"""
 
 
-def build_harvest_origin_slide(slide: dict, index: int, total: int, deck: dict, theme_name: str) -> str:
-    """Muse Harvest / Origin Black & White utility aesthetic."""
-    theme = HARVEST_ORIGIN_THEMES.get(theme_name, HARVEST_ORIGIN_THEMES["harvest"])
+def build_cover_pulse_html(scene_key: str) -> str:
+    """Transparent RGBA ambient light-pulse layer overlaid in the lower half during the 4s loop."""
+    if scene_key == "timer_ring":
+        glow = """
+          <div style="position:absolute;left:50%;top:64%;width:640px;height:640px;transform:translate(-50%,-50%);
+               border-radius:50%;border:3px solid rgba(255,255,255,0.22);
+               box-shadow:0 0 80px rgba(255,255,255,0.24), inset 0 0 60px rgba(255,40,40,0.16);"></div>
+        """
+    elif scene_key == "screen_wall":
+        glow = """
+          <div style="position:absolute;left:50%;top:64%;width:760px;height:360px;transform:translate(-50%,-50%);
+               background:radial-gradient(ellipse at center, rgba(255,255,255,0.26) 0%, rgba(255,35,35,0.08) 45%, rgba(0,0,0,0) 75%);
+               filter:blur(16px);"></div>
+        """
+    else:
+        glow = """
+          <div style="position:absolute;left:50%;top:63%;width:520px;height:520px;transform:translate(-50%,-50%);
+               background:radial-gradient(circle, rgba(255,255,255,0.30) 0%, rgba(255,28,28,0.10) 42%, rgba(0,0,0,0) 72%);
+               filter:blur(14px);"></div>
+        """
+    return f"""<!DOCTYPE html>
+<html><body style="margin:0;width:1080px;height:1350px;background:transparent;position:relative;overflow:hidden;">
+{glow}
+</body></html>"""
+
+
+def build_interior_slide_html(deck: dict, slide_index: int, total_slides: int, scene_uri: str) -> str:
+    content = deck["content"]
+    kicker = html.escape(deck["cover"]["kickerText"].upper())
+    handle = html.escape(deck["brand_handle"])
+    is_close = slide_index == total_slides
+
+    if slide_index == 2:
+        s = content["slide2"]
+        setup = html.escape(str(s.get("setupLine", "THE SYSTEM:")).upper())
+        red_hl = sanitize_html_lines(str(s.get("redHeadline", "ONE PRODUCT.")).upper())
+        mode = s.get("mode", "diagram")
+        if mode == "contrast" and s.get("contrastLeft") and s.get("contrastRight"):
+            left = s["contrastLeft"]
+            right = s["contrastRight"]
+            l_items = "".join(f"<div class='contrast-item muted'>{html.escape(str(x))}</div>" for x in left.get("items", [])[:4])
+            r_items = "".join(f"<div class='contrast-item'>{html.escape(str(x))}</div>" for x in right.get("items", [])[:4])
+            body_html = f"""
+              <div class="contrast-grid">
+                <div class="dark-card">
+                  <div class="card-title muted-head">{html.escape(str(left.get('title', 'OLD DEFAULT')))}</div>
+                  {l_items}
+                </div>
+                <div class="dark-card highlight-card">
+                  <div class="card-title red-head">{html.escape(str(right.get('title', 'THE SYSTEM')))}</div>
+                  {r_items}
+                </div>
+              </div>
+              <div class="bottom-red-note">{html.escape(str(s.get('bottomTakeaway', '')))}</div>
+            """
+        else:
+            nodes = s.get("nodes", [])[:4]
+            node_blocks = []
+            for idx, n in enumerate(nodes):
+                is_hi = bool(n.get("highlight")) or idx == len(nodes) - 1
+                cls = "diagram-card highlight-card" if is_hi else "diagram-card"
+                step = html.escape(str(n.get("step", f"0{idx+1}")))
+                title = html.escape(str(n.get("title", "")).upper())
+                sub = html.escape(str(n.get("sub", "")))
+                node_blocks.append(
+                    f'<div class="{cls}"><div class="diag-title">{step} {title}</div>'
+                    f'<div class="diag-sub">{sub}</div></div>'
+                )
+                if idx < len(nodes) - 1:
+                    node_blocks.append('<div class="diag-arrow">&darr;</div>')
+            body_html = f"""
+              <div class="diagram-stack">{"".join(node_blocks)}</div>
+              <div class="bottom-red-note">{html.escape(str(s.get('bottomTakeaway', '')))}</div>
+            """
+
+    elif slide_index == 3:
+        s = content["slide3"]
+        setup = html.escape(str(s.get("setupLine", "")).upper())
+        red_hl = sanitize_html_lines(str(s.get("redHeadline", "")).upper())
+        cards_html = "".join(
+            f'<div class="dark-card artefact-card">'
+            f'<div class="artefact-title">{html.escape(str(c.get("title", "")))}</div>'
+            f'<div class="artefact-body">{html.escape(str(c.get("body", "")))}</div>'
+            f'</div>'
+            for c in (s.get("cards") or [])[:3]
+        )
+        body_html = f"""
+          <div class="cards-stack">{cards_html}</div>
+          <div class="bottom-red-note">{html.escape(str(s.get('bottomNote', '')))}</div>
+        """
+
+    elif slide_index == 4:
+        s = content["slide4"]
+        setup = html.escape(str(s.get("setupLine", "")).upper())
+        red_hl = sanitize_html_lines(str(s.get("redHeadline", "")).upper())
+        steps_html = "".join(
+            f'<div class="timeline-row">'
+            f'  <div class="step-badge">{html.escape(str(st.get("badge", "")))}</div>'
+            f'  <div class="step-copy">'
+            f'    <div class="step-title">{html.escape(str(st.get("title", "")))}</div>'
+            f'    <div class="step-sub">{html.escape(str(st.get("sub", "")))}</div>'
+            f'  </div>'
+            f'</div>'
+            for st in (s.get("steps") or [])[:4]
+        )
+        body_html = f"""
+          <div class="timeline-list">{steps_html}</div>
+          <div class="bottom-red-note">{html.escape(str(s.get('bottomTakeaway', '')))}</div>
+        """
+
+    elif slide_index == 5 and not is_close:
+        s = content["slide5"]
+        setup = html.escape(str(s.get("setupLine", "ALREADY BUILT.")).upper())
+        red_hl = sanitize_html_lines(str(s.get("redHeadline", "ALREADY LIVE.")).upper())
+        products = s.get("products") or []
+        shelf_items = [p for p in products if not p.get("flagship")][:6]
+        flagship_items = [p for p in products if p.get("flagship")]
+        grid_html = "".join(
+            f'<div class="shelf-card">{html.escape(str(p.get("name", "")))}</div>'
+            for p in shelf_items
+        )
+        flagship_html = ""
+        if flagship_items:
+            flagship_html = (
+                f'<div class="shelf-flagship">{html.escape(str(flagship_items[0].get("name", "")))}</div>'
+            )
+        body_html = f"""
+          <div class="shelf-grid">{grid_html}</div>
+          {flagship_html}
+          <div class="bottom-red-note">{html.escape(str(s.get('bottomNote', 'Real products. Real shelf. No fake proof.')))}</div>
+        """
+
+    else:
+        s = content["slideClose"]
+        setup = html.escape(str(s.get("setupLine", "START WITH ONE.")).upper())
+        red_hl = sanitize_html_lines(str(s.get("redHeadline", "MAKE IT PAY.")).upper())
+        body_txt = sanitize_html_lines(str(s.get("bodyText", "")))
+        cta_pill = html.escape(str(s.get("ctaPill", "FULL SYSTEM IN BIO")).upper())
+        sub_note = html.escape(str(s.get("subNote", "Save this. Send it to someone sitting on an idea.")))
+        body_html = f"""
+          <div class="close-body">{body_txt}</div>
+          <div class="close-pill-wrap"><div class="close-pill">{cta_pill}</div></div>
+          <div class="close-sub">{sub_note}</div>
+        """
+
+    strip_opacity = "0.42" if is_close or slide_index in (2, 4, 5) else "0.24"
     css = f"""
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap');
-* {{ box-sizing: border-box; margin: 0; padding: 0; }}
-:root {{ --fit-scale: 1; }}
-html, body {{
-  width: 1080px; height: 1350px; background: {theme['bg']}; color: {theme['ink']}; overflow: hidden;
-  font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased;
+{shared_fonts_and_base_css()}
+html, body {{ background: #060608; color: #FFFFFF; position: relative; }}
+.ambient-red {{
+  position: absolute; inset: 0; z-index: 1;
+  background: radial-gradient(ellipse 90% 34% at 50% 0%, rgba(255, 28, 28, 0.16) 0%, rgba(6, 6, 8, 0) 70%);
+}}
+.bottom-scene {{
+  position: absolute; left: 0; right: 0; bottom: 0; height: 520px; z-index: 1;
+  background-size: cover; background-position: center bottom;
+  filter: grayscale(100%) contrast(115%) brightness(65%); opacity: {strip_opacity};
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 55%, rgba(0,0,0,1) 100%);
+  mask-image: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.9) 55%, rgba(0,0,0,1) 100%);
 }}
 .slide-frame {{
-  width: 1080px; height: 1350px; padding: 68px 74px;
-  display: flex; flex-direction: column; justify-content: space-between; gap: 28px;
+  position: relative; z-index: 3; width: 1080px; height: 1350px;
+  padding: 58px 72px 36px; display: flex; flex-direction: column;
+  justify-content: space-between;
 }}
 .top-bar {{
-  display: flex; justify-content: space-between; border-bottom: 2px solid {theme['panel_border']};
-  padding-bottom: 20px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; flex-shrink: 0;
+  display: flex; justify-content: space-between; align-items: center; flex-shrink: 0;
 }}
-.body-stage {{
-  flex: 1; display: flex; flex-direction: column; justify-content: center;
-  align-items: flex-start; gap: calc(28px * var(--fit-scale)); min-height: 0;
+.kicker-red {{
+  font-size: 21px; font-weight: 600; color: rgb(255, 70, 70);
+  letter-spacing: 0.04em; text-transform: uppercase;
 }}
-.pinned-search {{
-  font-family: 'JetBrains Mono', monospace; font-size: calc(21px * var(--fit-scale)); font-weight: 700;
-  text-transform: uppercase; letter-spacing: 0.08em; color: {theme['badge_ink']};
-  background: {theme['badge_bg']}; padding: 12px 18px; border: 2px solid {theme['panel_border']};
+.page-counter {{
+  font-size: 21px; font-weight: 500; color: rgb(170, 175, 185);
 }}
-.kicker-label {{
-  font-family: 'JetBrains Mono', monospace; font-size: calc(20px * var(--fit-scale));
-  font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: {theme['accent']};
+.content-stage {{
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  justify-content: flex-start; padding-top: calc(44px * var(--fit-scale));
+  gap: calc(28px * var(--fit-scale));
 }}
-.hook-main {{
-  font-weight: 900; font-size: calc(84px * var(--fit-scale)); line-height: 1.03;
-  letter-spacing: -0.03em; text-transform: uppercase; color: {theme['ink']}; word-break: break-word;
+.header-block {{ display: flex; flex-direction: column; gap: 6px; flex-shrink: 0; }}
+.setup-white {{
+  font-size: calc(40px * var(--fit-scale)); font-weight: 800; line-height: 1.15;
+  letter-spacing: 0.02em; color: #FFFFFF; text-transform: uppercase;
 }}
-.hook-main.body-headline {{ font-size: calc(64px * var(--fit-scale)); line-height: 1.08; }}
-.tension-word {{
-  display: inline-block; font-size: 1.24em; line-height: 0.95; color: {theme['accent']};
-  border-bottom: 6px solid {theme['accent']}; padding-bottom: 2px;
+.headline-red {{
+  font-family: 'Playfair Display', Georgia, serif; font-weight: 800; font-style: italic;
+  font-size: calc(86px * var(--fit-scale)); line-height: 1.02; color: rgb(255, 28, 28);
+  text-shadow: 0 0 26px rgba(255, 28, 28, 0.28);
 }}
-.sub-copy {{ font-size: calc(32px * var(--fit-scale)); font-weight: 700; line-height: 1.38; max-width: 900px; }}
-.sub-copy.muted {{ color: {theme['muted']}; font-weight: 600; font-size: calc(28px * var(--fit-scale)); }}
-.receipt-panel {{
-  width: 100%; background: {theme['panel_bg']}; border: 2px solid {theme['panel_border']};
-  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale));
-  font-family: 'JetBrains Mono', monospace; display: flex; flex-direction: column; gap: 14px;
+.diagram-stack {{ display: flex; flex-direction: column; align-items: center; gap: calc(8px * var(--fit-scale)); width: 100%; }}
+.diagram-card {{
+  width: 100%; background: rgba(14, 15, 20, 0.88);
+  border: 1.5px solid rgba(255, 255, 255, 0.20); border-radius: 14px;
+  padding: calc(22px * var(--fit-scale)) calc(28px * var(--fit-scale));
+  display: flex; flex-direction: column; gap: 6px;
 }}
-.receipt-header {{
-  font-size: calc(18px * var(--fit-scale)); font-weight: 700; letter-spacing: 0.14em;
-  color: {theme['muted']}; border-bottom: 2px dashed {theme['panel_border']}; padding-bottom: 10px;
+.diagram-card.highlight-card, .dark-card.highlight-card {{
+  border-color: rgb(255, 48, 48);
+  box-shadow: 0 0 24px rgba(255, 28, 28, 0.16);
 }}
-.receipt-row {{ display: flex; justify-content: space-between; gap: 20px; font-size: calc(24px * var(--fit-scale)); font-weight: 700; }}
-.receipt-key {{ color: {theme['muted']}; }}
-.receipt-val {{ color: {theme['ink']}; text-align: right; }}
-.checkpoint-card {{
-  width: 100%; background: {theme['card_bg']}; border: 3px solid {theme['panel_border']};
-  padding: calc(26px * var(--fit-scale)) calc(30px * var(--fit-scale)); display: flex; flex-direction: column; gap: 14px;
+.diag-title {{
+  font-size: calc(30px * var(--fit-scale)); font-weight: 700; color: #FFFFFF; letter-spacing: 0.01em;
 }}
-.checkpoint-item {{
-  font-family: 'JetBrains Mono', monospace; font-size: calc(24px * var(--fit-scale));
-  font-weight: 700; border-left: 6px solid {theme['accent']}; padding-left: 16px;
+.diagram-card.highlight-card .diag-title {{ color: rgb(255, 70, 70); }}
+.diag-sub {{
+  font-size: calc(25px * var(--fit-scale)); color: rgb(195, 200, 210); font-weight: 400;
 }}
-.bridge-box {{
-  width: 100%; background: {theme['badge_bg']}; color: {theme['badge_ink']};
-  padding: calc(28px * var(--fit-scale)) calc(32px * var(--fit-scale)); display: flex; flex-direction: column; gap: 10px;
+.diag-arrow {{
+  font-size: calc(28px * var(--fit-scale)); font-weight: 800; color: rgb(255, 48, 48); line-height: 0.95;
 }}
-.bridge-title {{ font-family: 'JetBrains Mono', monospace; font-size: calc(24px * var(--fit-scale)); font-weight: 700; letter-spacing: 0.1em; }}
-.bridge-sub {{ font-size: calc(26px * var(--fit-scale)); font-weight: 700; }}
-.bottom-bar {{
-  display: flex; justify-content: space-between; border-top: 2px solid {theme['panel_border']};
-  padding-top: 20px; font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700;
-  letter-spacing: 0.14em; text-transform: uppercase; flex-shrink: 0;
+.contrast-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 20px; width: 100%; }}
+.dark-card {{
+  background: rgba(14, 15, 20, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.20);
+  border-radius: 14px; padding: calc(24px * var(--fit-scale)) calc(26px * var(--fit-scale));
+  display: flex; flex-direction: column; gap: 14px;
+}}
+.card-title {{ font-size: calc(26px * var(--fit-scale)); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }}
+.muted-head {{ color: rgb(170, 175, 185); }}
+.red-head {{ color: rgb(255, 70, 70); }}
+.contrast-item {{ font-size: calc(28px * var(--fit-scale)); line-height: 1.38; color: rgb(232, 236, 242); }}
+.contrast-item.muted {{ color: rgb(170, 175, 185); }}
+.cards-stack {{ display: flex; flex-direction: column; gap: calc(18px * var(--fit-scale)); width: 100%; }}
+.artefact-card {{ gap: 10px; }}
+.artefact-title {{ font-size: calc(30px * var(--fit-scale)); font-weight: 700; color: #FFFFFF; }}
+.artefact-body {{ font-size: calc(26px * var(--fit-scale)); line-height: 1.42; color: rgb(210, 215, 224); font-style: italic; }}
+.timeline-list {{ display: flex; flex-direction: column; gap: calc(28px * var(--fit-scale)); margin-top: 8px; }}
+.timeline-row {{ display: flex; align-items: flex-start; gap: 22px; }}
+.step-badge {{
+  min-width: 64px; height: 64px; border-radius: 999px;
+  border: 2px solid rgb(255, 48, 48); background: rgba(255, 28, 28, 0.08);
+  display: flex; align-items: center; justify-content: center;
+  font-size: calc(19px * var(--fit-scale)); font-weight: 700; color: rgb(255, 70, 70);
+  flex-shrink: 0; margin-top: 2px;
+}}
+.step-copy {{ display: flex; flex-direction: column; gap: 6px; }}
+.step-title {{ font-size: calc(38px * var(--fit-scale)); font-weight: 700; color: #FFFFFF; line-height: 1.15; }}
+.step-sub {{ font-size: calc(31px * var(--fit-scale)); color: rgb(205, 210, 220); line-height: 1.38; }}
+.shelf-grid {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; width: 100%; }}
+.shelf-card {{
+  background: rgba(14, 15, 20, 0.88); border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px; padding: calc(24px * var(--fit-scale)) calc(24px * var(--fit-scale));
+  font-size: calc(28px * var(--fit-scale)); font-weight: 600; line-height: 1.28; color: #FFFFFF;
+  display: flex; align-items: center;
+}}
+.shelf-flagship {{
+  align-self: center; width: 54%; text-align: center;
+  background: rgba(24, 10, 12, 0.90); border: 1.8px solid rgb(255, 48, 48);
+  border-radius: 14px; padding: calc(26px * var(--fit-scale)) 28px;
+  font-size: calc(29px * var(--fit-scale)); font-weight: 700; color: rgb(255, 70, 70);
+}}
+.bottom-red-note {{
+  font-size: calc(29px * var(--fit-scale)); font-weight: 500; line-height: 1.4;
+  color: rgb(255, 70, 70); margin-top: 4px;
+}}
+.close-body {{
+  font-size: calc(36px * var(--fit-scale)); line-height: 1.45;
+  color: rgb(225, 230, 238); max-width: 936px; margin-top: 10px;
+}}
+.close-pill-wrap {{ display: flex; justify-content: center; width: 100%; margin: 22px 0 8px; }}
+.close-pill {{
+  padding: 20px 48px; border-radius: 999px;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  background: rgba(12, 12, 16, 0.72);
+  font-size: calc(28px * var(--fit-scale)); font-weight: 600;
+  letter-spacing: 0.08em; color: #FFFFFF; text-transform: uppercase;
+}}
+.close-sub {{
+  font-size: calc(27px * var(--fit-scale)); color: rgb(200, 206, 216); line-height: 1.4;
+}}
+.slide-footer {{
+  text-align: center; font-size: 23px; font-weight: 400;
+  color: rgba(175, 180, 190, 0.85); flex-shrink: 0; padding-top: 10px;
 }}
 """
-    is_cover = index == 1
-    is_cta = index == total
-    kicker = html.escape(str(slide.get("kicker") or deck["pillar"]).upper())
-    main_html = sanitize_main_text(str(slide.get("mainText") or ""))
-    if is_cover:
-        main_html = apply_tension_word(main_html, str(slide.get("tensionWord") or ""))
-    sub_html = html.escape(str(slide.get("subText") or ""))
-
-    blocks = []
-    if is_cover:
-        pinned = html.escape(str(slide.get("pinnedSearch") or "HOW TO: BUILD FACELESS DIGITAL ASSETS"))
-        blocks.append(f'<div class="pinned-search">{pinned}</div>')
-        blocks.append(f'<div class="hook-main">{main_html}</div>')
-        if sub_html:
-            blocks.append(f'<div class="sub-copy muted">{sub_html}</div>')
-    else:
-        blocks.append(f'<div class="kicker-label">{kicker}</div>')
-        blocks.append(f'<div class="hook-main body-headline">{main_html}</div>')
-        if sub_html:
-            blocks.append(f'<div class="sub-copy">{sub_html}</div>')
-
-    receipt_rows = slide.get("receiptRows") or []
-    if receipt_rows:
-        r_header = html.escape(str(slide.get("receiptHeader") or "SYSTEM RECEIPT"))
-        rows_html = "".join(
-            f'<div class="receipt-row"><span class="receipt-key">{html.escape(str(r.get("label", "")))}</span>'
-            f'<span class="receipt-val">{html.escape(str(r.get("value", "")))}</span></div>'
-            for r in receipt_rows[:5]
-        )
-        blocks.append(f'<div class="receipt-panel"><div class="receipt-header">{r_header}</div>{rows_html}</div>')
-
-    checkpoints = slide.get("checkpoints") or []
-    if checkpoints:
-        items_html = "".join(
-            f'<div class="checkpoint-item">{html.escape(str(item))}</div>'
-            for item in checkpoints[:4]
-        )
-        blocks.append(f'<div class="checkpoint-card">{items_html}</div>')
-
-    if is_cta:
-        cta_label = html.escape(str(slide.get("ctaLabel") or "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"))
-        blocks.append(
-            f'<div class="bridge-box"><div class="bridge-title">{cta_label}</div>'
-            f'<div class="bridge-sub">Save this checklist. Pick your option in the comments.</div></div>'
-        )
-
-    bottom_right = "SAVE + PICK IN COMMENTS" if is_cta else "SWIPE →"
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="UTF-8"><style>{css}</style></head>
 <body>
+  <div class="ambient-red"></div>
+  <div class="bottom-scene" style="background-image: url('{scene_uri}');"></div>
   <div class="slide-frame" id="slide-frame">
-    <div class="top-bar"><span>{BRAND_HANDLE}</span><span>{index}/{total}</span></div>
-    <div class="body-stage" id="body-stage">{"".join(blocks)}</div>
-    <div class="bottom-bar"><span>{html.escape(deck['family_name'].upper())}</span><span>{bottom_right}</span></div>
+    <div class="top-bar">
+      <div class="kicker-red">{kicker}</div>
+      <div class="page-counter">{slide_index} / {total_slides}</div>
+    </div>
+    <div class="content-stage" id="body-stage">
+      <div class="header-block">
+        <div class="setup-white">{setup}</div>
+        <div class="headline-red">{red_hl}</div>
+      </div>
+      {body_html}
+    </div>
+    <div class="slide-footer">{handle}</div>
   </div>
 </body>
 </html>"""
@@ -1311,95 +1012,179 @@ def autofit_and_check_overflow(page) -> dict:
       return { ok: !overflow && !overlap, overflow, overlap };
     }
     """
-    scales = [1.0, 0.92, 0.85, 0.78, 0.72, 0.66]
-    last_result = {"ok": False, "overflow": True, "overlap": False}
+    scales = [1.0, 0.94, 0.88, 0.82, 0.76, 0.70]
+    last_res = {"ok": False, "overflow": True, "overlap": False}
     used_scale = 1.0
-
     for scale in scales:
         used_scale = scale
         page.evaluate(f"document.documentElement.style.setProperty('--fit-scale', '{scale}');")
         page.wait_for_timeout(40)
-        last_result = page.evaluate(js_check)
-        if last_result["ok"]:
+        last_res = page.evaluate(js_check)
+        if last_res["ok"]:
             break
-
     return {
-        "passed": bool(last_result["ok"]),
-        "overflow": bool(last_result["overflow"]),
-        "overlap": bool(last_result["overlap"]),
+        "passed": bool(last_res["ok"]),
+        "overflow": bool(last_res["overflow"]),
+        "overlap": bool(last_res["overlap"]),
         "fit_scale": used_scale,
     }
 
 
-def render_carousel(deck: dict) -> dict:
-    CAROUSEL_DIR.mkdir(parents=True, exist_ok=True)
-    for old_png in CAROUSEL_DIR.glob("output-slide-*.png"):
-        old_png.unlink()
+def render_animated_cover_mp4(
+    scene_path: Path,
+    typo_overlay_path: Path,
+    pulse_layer_path: Path,
+    out_mp4_path: Path,
+) -> bool:
+    """
+    Composites locked crisp typography over the monochrome scene with subtle 30fps
+    4-second seamless light pulses and flicker.
+    """
+    if not shutil.which("ffmpeg"):
+        print("[WARNING] ffmpeg not installed; skipping MP4 cover export (static PNG still saved).")
+        return False
 
-    slides = deck["slides"]
-    total = len(slides)
-    style_name = deck.get("visual_variant", "editorial_chart")
-    bg_url = f"{random.choice(FACELESS_BG_POOL)}&cb={int(time.time())}"
-    chart_variant = random.choice(["retention_spike", "compounding_curve", "step_breakout"])
+    filter_complex = (
+        f"[0:v]scale={CANVAS_W}:{CANVAS_H},format=rgb24,"
+        f"eq=brightness='0.03*sin(2*PI*t/2)+0.014*sin(2*PI*t/0.5)':"
+        f"contrast='1+0.06*sin(2*PI*t/4)':eval=frame[bg];"
+        f"[1:v]scale={CANVAS_W}:{CANVAS_H},format=rgba[pulse];"
+        f"[bg][pulse]overlay=x='70*sin(2*PI*t/4)':y='22*cos(2*PI*t/2)':shortest=1[lit];"
+        f"[2:v]scale={CANVAS_W}:{CANVAS_H},format=rgba[typo];"
+        f"[lit][typo]overlay=0:0:shortest=1,format=yuv420p[out]"
+    )
+    cmd = [
+        "ffmpeg", "-y",
+        "-loop", "1", "-framerate", str(LOOP_FPS), "-t", str(LOOP_SECONDS), "-i", str(scene_path),
+        "-loop", "1", "-framerate", str(LOOP_FPS), "-t", str(LOOP_SECONDS), "-i", str(pulse_layer_path),
+        "-loop", "1", "-framerate", str(LOOP_FPS), "-t", str(LOOP_SECONDS), "-i", str(typo_overlay_path),
+        "-filter_complex", filter_complex,
+        "-map", "[out]",
+        "-r", str(LOOP_FPS),
+        "-t", str(LOOP_SECONDS),
+        "-c:v", "libx264",
+        "-preset", "medium",
+        "-crf", "18",
+        "-pix_fmt", "yuv420p",
+        "-movflags", "+faststart",
+        str(out_mp4_path),
+    ]
+    res = subprocess.run(cmd, capture_output=True, text=True)
+    if res.returncode != 0:
+        print(f"[ERROR] ffmpeg failed: {res.stderr[-400:]}")
+        return False
+    print(f"Exported animated 4s cover loop: {out_mp4_path.name}")
+    return True
+
+
+def render_carousel(deck: dict, force_regen_bg: bool = False, skip_video: bool = False) -> dict:
+    CAROUSEL_DIR.mkdir(parents=True, exist_ok=True)
+    for old in list(CAROUSEL_DIR.glob("output-slide-*.png")) + list(CAROUSEL_DIR.glob("output-slide-*.mp4")):
+        old.unlink()
+
+    total_slides = int(deck["slide_count"])
+    scene_key = deck["scene_key"]
     qa_logs: list[dict] = []
 
-    print(f"Rendering {total} slides (family={deck['family']}, style={style_name}, topic={deck['topic_id']})...")
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--no-sandbox", "--disable-setuid-sandbox"])
-        page = browser.new_page(viewport={"width": 1080, "height": 1350})
+        page = browser.new_page(viewport={"width": CANVAS_W, "height": CANVAS_H})
 
-        for index, slide in enumerate(slides, start=1):
-            if style_name == "editorial_chart":
-                slide_html = build_editorial_chart_slide(slide, index, total, deck, chart_variant)
-            elif style_name == "faceless_editorial":
-                slide_html = build_faceless_editorial_slide(slide, index, total, deck, bg_url)
-            else:
-                slide_html = build_harvest_origin_slide(slide, index, total, deck, style_name)
+        scene_path = ensure_scene_image(scene_key, page, force_regen=force_regen_bg)
+        scene_uri = scene_path.resolve().as_uri()
 
-            TEMPLATE_PATH.write_text(slide_html, encoding="utf-8")
-            page.goto(f"file://{TEMPLATE_PATH.resolve()}", wait_until="networkidle")
+        # 1. Static Slide 1 Cover PNG + QA
+        cover_html = build_cover_html(deck, scene_uri, transparent_mode=False)
+        TEMPLATE_PATH.write_text(cover_html, encoding="utf-8")
+        page.goto(TEMPLATE_PATH.resolve().as_uri(), wait_until="networkidle")
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(120)
+
+        qa1 = autofit_and_check_overflow(page)
+        qa1["slide"] = 1
+        qa_logs.append(qa1)
+        slide1_png = CAROUSEL_DIR / "output-slide-1.png"
+        page.screenshot(path=str(slide1_png), type="png")
+        print(f"Saved {slide1_png.name} (fit_scale={qa1['fit_scale']}, passed={qa1['passed']})")
+
+        # 2. Animated Slide 1 MP4 (locked RGBA typography + pulsing light overlay)
+        slide1_mp4 = CAROUSEL_DIR / "output-slide-1.mp4"
+        video_exported = False
+        if not skip_video:
+            typo_tmp = CAROUSEL_DIR / "_cover_typo_overlay.png"
+            pulse_tmp = CAROUSEL_DIR / "_cover_pulse_layer.png"
+
+            typo_html = build_cover_html(deck, scene_uri, transparent_mode=True)
+            TEMPLATE_PATH.write_text(typo_html, encoding="utf-8")
+            page.goto(TEMPLATE_PATH.resolve().as_uri(), wait_until="networkidle")
             page.evaluate("document.fonts.ready")
-            page.wait_for_timeout(150)
+            page.evaluate(f"document.documentElement.style.setProperty('--fit-scale', '{qa1['fit_scale']}');")
+            page.wait_for_timeout(80)
+            page.screenshot(path=str(typo_tmp), type="png", omit_background=True)
+
+            TEMPLATE_PATH.write_text(build_cover_pulse_html(scene_key), encoding="utf-8")
+            page.goto(TEMPLATE_PATH.resolve().as_uri(), wait_until="load")
+            page.wait_for_timeout(40)
+            page.screenshot(path=str(pulse_tmp), type="png", omit_background=True)
+
+            video_exported = render_animated_cover_mp4(scene_path, typo_tmp, pulse_tmp, slide1_mp4)
+            typo_tmp.unlink(missing_ok=True)
+            pulse_tmp.unlink(missing_ok=True)
+
+        # 3. Static Interior Slides 2..N
+        for idx in range(2, total_slides + 1):
+            slide_html = build_interior_slide_html(deck, idx, total_slides, scene_uri)
+            TEMPLATE_PATH.write_text(slide_html, encoding="utf-8")
+            page.goto(TEMPLATE_PATH.resolve().as_uri(), wait_until="networkidle")
+            page.evaluate("document.fonts.ready")
+            page.wait_for_timeout(120)
 
             qa = autofit_and_check_overflow(page)
-            qa["slide"] = index
+            qa["slide"] = idx
             qa_logs.append(qa)
             if not qa["passed"]:
-                print(f"[QA WARNING] Slide {index} overflow/overlap remained at scale {qa['fit_scale']}")
+                print(f"[QA WARNING] Slide {idx} overflow/overlap remained at scale {qa['fit_scale']}")
 
-            output_path = CAROUSEL_DIR / f"output-slide-{index}.png"
-            page.screenshot(path=str(output_path), type="png")
-            print(f"Saved {output_path.name} (fit_scale={qa['fit_scale']}, passed={qa['passed']})")
+            out_png = CAROUSEL_DIR / f"output-slide-{idx}.png"
+            page.screenshot(path=str(out_png), type="png")
+            print(f"Saved {out_png.name} (fit_scale={qa['fit_scale']}, passed={qa['passed']})")
 
         browser.close()
 
     deck["render_qa"] = qa_logs
+    deck["assets"] = {
+        "cover_mp4": slide1_mp4.name if video_exported else None,
+        "slides": [
+            (slide1_mp4.name if (i == 1 and video_exported) else f"output-slide-{i}.png")
+            for i in range(1, total_slides + 1)
+        ],
+    }
     METADATA_PATH.write_text(json.dumps(deck, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"Rendered {total} slides and wrote {METADATA_PATH.name}.")
+    print(f"Rendered {total_slides} slides and wrote {METADATA_PATH.name}.")
     return deck
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Autonomous Multi-Style Carousel Engine")
-    parser.add_argument("--lane", choices=["faceless", "mindset", "mixed"], default="mixed")
-    parser.add_argument("--family", choices=list(HOOK_FAMILIES.keys()), default=None)
-    parser.add_argument("--style", choices=list(STYLE_ROTATION_WEIGHTS.keys()), default=None)
+    parser = argparse.ArgumentParser(description="Faceless Luxury Editorial Carousel Engine")
+    parser.add_argument("--door", default=None, help="Force a specific cover door id from carousel_inventory.json")
+    parser.add_argument("--slides", type=int, choices=[5, 6], default=6, help="Carousel length (5 or 6 slides)")
+    parser.add_argument("--regen-bg", action="store_true", help="Regenerate cached monochrome base scene visual")
+    parser.add_argument("--skip-video", action="store_true", help="Skip Slide 1 MP4 export (PNGs only)")
     args = parser.parse_args()
 
-    print(f"Initializing Autonomous Carousel Engine (lane={args.lane})...")
-    topic, history, telemetry = pick_next_topic(lane=args.lane, force_family=args.family)
-    visual_style = pick_visual_style(history, forced_style=args.style)
-    print(f"Selected '{topic['id']}' (family={topic['family']}, style={visual_style})")
+    inventory = load_inventory()
+    history = load_history()
+    selected_door = pick_next_door(inventory, history, force_door=args.door)
+    print(f"Selected door '{selected_door['id']}' (scene={selected_door['scene_key']}, slides={args.slides})")
 
-    deck_payload = generate_carousel_deck(topic, history, telemetry, visual_style)
-    render_carousel(deck_payload)
+    deck_payload = generate_deck_content(selected_door, inventory, slide_count=args.slides)
+    render_carousel(deck_payload, force_regen_bg=args.regen_bg, skip_video=args.skip_video)
     save_history(
         {
-            "topic_id": topic["id"],
-            "family": deck_payload["family"],
-            "variant": deck_payload["hook_variant"],
-            "hook": deck_payload["hook_variant"],
-            "style": visual_style,
+            "door_id": selected_door["id"],
+            "scene_key": selected_door["scene_key"],
+            "desire_asset": selected_door["kicker_text"],
+            "slide_count": args.slides,
             "timestamp": deck_payload["generated_at"],
         },
         history,
