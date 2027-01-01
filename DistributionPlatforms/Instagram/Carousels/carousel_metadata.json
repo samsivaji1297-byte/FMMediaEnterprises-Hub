@@ -1,81 +1,82 @@
 {
-  "door_id": "turns-viewers-into-buyers",
-  "scene_key": "screen_wall",
+  "door_id": "strangers-buy-on-sight",
+  "scene_key": "infinite_doors",
   "accent": "red",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
-    "setupLine": "THE FRAMEWORK THAT",
-    "desireAsset": "TURNS VIEWERS<br>INTO BUYERS",
-    "kickerText": "TURNS VIEWERS INTO BUYERS",
-    "pillText": "THE 4-STEP SYSTEM",
+    "setupLine": "HOW TO MAKE",
+    "desireAsset": "STRANGERS<br>BUY ON SIGHT",
+    "kickerText": "STRANGERS BUY ON SIGHT",
+    "pillText": "THE FRONT-DOOR SYSTEM",
     "coverWordCount": 7
   },
   "content": {
     "slide2": {
-      "mode": "artefact",
+      "mode": "contrast",
       "setupLine": "THE SYSTEM:",
       "redHeadline": "ONE PRODUCT.",
       "nodes": [
         {
           "step": "01",
-          "title": "IDEA",
-          "sub": "Identify the gap",
+          "title": "START WITH A FRAME",
+          "sub": "Build a single focus",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "PLAN",
-          "sub": "Outline the promise",
+          "title": "DEFINE THE GOAL",
+          "sub": "Set a clear outcome",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "PROTOTYPE",
-          "sub": "Create the minimal",
+          "title": "MAP THE STEPS",
+          "sub": "Outline quick actions",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "LAUNCH",
-          "sub": "Sell the first batch",
-          "highlight": true
+          "title": "VALIDATE THE PLAN",
+          "sub": "Test before launch",
+          "highlight": false,
+          "last": true
         }
       ],
       "contrastLeft": {
         "title": "OLD DEFAULT",
         "items": [
-          "...",
-          "..."
+          "Feature lists",
+          "Long sales copy"
         ]
       },
       "contrastRight": {
         "title": "THE SYSTEM",
         "items": [
-          "...",
-          "..."
+          "1-page checklist",
+          "Guided workbook"
         ]
       },
       "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."
     },
     "slide3": {
-      "setupLine": "THE EXACT PROMPTS",
-      "redHeadline": "STEAL THESE",
+      "setupLine": "ONE CORE PROBLEM",
+      "redHeadline": "FOUR REAL ASSETS",
       "cards": [
         {
-          "title": "PROMPT 1: FIND THE GAP",
-          "body": "List 10 problems people already pay to solve. Rank them by urgency, clarity and how fast I can build the answer."
+          "title": "Sprint Checklist",
+          "body": "Compress the entire workflow into a 1-page execution checklist buyers can run immediately."
         },
         {
-          "title": "PROMPT 2: MAKE THE PROMISE",
-          "body": "Turn the best problem into one promise: who it helps, what they get, and what changes when they have it."
+          "title": "Protocol Workbook",
+          "body": "Expand the checklist into guided fill-in templates that remove guesswork at every decision."
         },
         {
-          "title": "PROMPT 3: SHRINK IT",
-          "body": "Cut this to the smallest product that still delivers the promise. One outcome. No filler."
+          "title": "Protocol Tracker",
+          "body": "Give buyers a repeatable scorecard to track execution across 30 days without starting over."
         }
       ],
-      "bottomNote": "+ 7 more prompts: contents, draft, name, sell, launch, stack."
+      "bottomNote": "+ Flagship hub: The Compression System ties the entire shelf together."
     },
     "slide4": {
       "setupLine": "THEN BUILD IT IN",
@@ -83,23 +84,23 @@
       "steps": [
         {
           "badge": "0-15",
-          "title": "IDEA",
-          "sub": "30‑second brainstorm"
+          "title": "Idea",
+          "sub": "Quickly define your product idea"
         },
         {
           "badge": "15-30",
-          "title": "PLAN",
-          "sub": "Create a 3‑step roadmap"
+          "title": "Outline",
+          "sub": "Create a single-page execution plan"
         },
         {
           "badge": "30-45",
-          "title": "PROTOTYPE",
-          "sub": "Build a core feature"
+          "title": "Build",
+          "sub": "Craft the guided templates and scorecard"
         },
         {
           "badge": "45-60",
-          "title": "LAUNCH",
-          "sub": "Publish to Gumroad"
+          "title": "Launch",
+          "sub": "Publish and test your first product"
         }
       ],
       "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."
@@ -156,18 +157,18 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Launch now. Sell fast.",
+      "bodyText": "Grab the system from the bio link. Start building your first product today.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "captionHook": "Most creators share tips, none sell.\nTurn insights into income.",
-    "captionQuestion": "What’s one product idea you’d launch in 90 minutes?",
-    "firstComment": "Full system in bio. What’s stopping you from starting?",
-    "caption": "How to turn social media viewers into buyers.\n\nMost creators share tips, none sell.\nTurn insights into income.\n\nThe system:\n→ 01 Idea — Identify the gap\n→ 02 Plan — Outline the promise\n→ 03 Prototype — Create the minimal\n→ 04 Launch — Sell the first batch\n\nInside this deck:\n• PROMPT 1: FIND THE GAP\n• PROMPT 2: MAKE THE PROMISE\n• PROMPT 3: SHRINK IT\n• Build sprint: IDEA (0-15) → PLAN (15-30) → PROTOTYPE (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s one product idea you’d launch in 90 minutes?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
+    "captionHook": "Most sellers brag about features.\nWe open the front door.\nGet the checklist that sells on sight.",
+    "captionQuestion": "What’s the biggest obstacle stopping you from launching today?",
+    "firstComment": "Full system in bio. What’s your main product idea right now?",
+    "caption": "How to make strangers buy your digital product without hard selling.\n\nMost sellers brag about features.\nWe open the front door.\nGet the checklist that sells on sight.\n\nThe system:\n→ 1-page checklist\n→ Guided workbook\n\nInside this deck:\n• Sprint Checklist\n• Protocol Workbook\n• Protocol Tracker\n• Build sprint: Idea (0-15) → Outline (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching today?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic"
   },
-  "caption": "How to turn social media viewers into buyers.\n\nMost creators share tips, none sell.\nTurn insights into income.\n\nThe system:\n→ 01 Idea — Identify the gap\n→ 02 Plan — Outline the promise\n→ 03 Prototype — Create the minimal\n→ 04 Launch — Sell the first batch\n\nInside this deck:\n• PROMPT 1: FIND THE GAP\n• PROMPT 2: MAKE THE PROMISE\n• PROMPT 3: SHRINK IT\n• Build sprint: IDEA (0-15) → PLAN (15-30) → PROTOTYPE (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s one product idea you’d launch in 90 minutes?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
-  "first_comment": "Full system in bio. What’s stopping you from starting?",
-  "generated_at": "2027-01-01T19:39:53.225788+11:00",
+  "caption": "How to make strangers buy your digital product without hard selling.\n\nMost sellers brag about features.\nWe open the front door.\nGet the checklist that sells on sight.\n\nThe system:\n→ 1-page checklist\n→ Guided workbook\n\nInside this deck:\n• Sprint Checklist\n• Protocol Workbook\n• Protocol Tracker\n• Build sprint: Idea (0-15) → Outline (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching today?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic",
+  "first_comment": "Full system in bio. What’s your main product idea right now?",
+  "generated_at": "2027-01-02T04:43:38.008349+11:00",
   "validation": {
     "passed": true,
     "attempts": 1,

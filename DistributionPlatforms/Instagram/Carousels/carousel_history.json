@@ -178,5 +178,12 @@
     "desire_asset": "TURNS VIEWERS INTO BUYERS",
     "slide_count": 6,
     "timestamp": "2027-01-01T19:39:53.225788+11:00"
+  },
+  {
+    "door_id": "strangers-buy-on-sight",
+    "scene_key": "infinite_doors",
+    "desire_asset": "STRANGERS BUY ON SIGHT",
+    "slide_count": 6,
+    "timestamp": "2027-01-02T04:43:38.008349+11:00"
   }
 ]
