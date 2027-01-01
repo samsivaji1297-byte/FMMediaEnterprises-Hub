@@ -10,11 +10,9 @@
       --obsidian-surface: #12151A;
       --obsidian-elevated: #181C23;
       --dossier-bone: #F3EFE6;
-      --dossier-warm: #EAE3D3;
       --ink-primary: #141619;
       --ink-muted: #525760;
       --bone-muted: rgba(243, 239, 230, 0.56);
-      --bone-faint: rgba(243, 239, 230, 0.16);
       --amber: #C89B3C;
       --amber-bright: #E5B95C;
       --amber-glow: rgba(200, 155, 60, 0.36);
@@ -50,7 +48,7 @@
       height: 1920px;
       overflow: hidden;
       background:
-        radial-gradient(960px 1100px at 46% 44%, #161A21 0%, #101318 48%, #0B0D10 100%);
+        radial-gradient(960px 1100px at 50% 46%, #161A21 0%, #101318 48%, #0B0D10 100%);
     }
 
     .desk-grid {
@@ -62,8 +60,8 @@
         linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
       background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 75% 70% at 48% 48%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 48% 48%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
     }
 
     .grain-layer {
@@ -80,16 +78,16 @@
       inset: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 48% 48%, transparent 48%, rgba(5, 6, 8, 0.72) 100%);
+        radial-gradient(circle at 50% 50%, transparent 48%, rgba(5, 6, 8, 0.72) 100%);
     }
 
-    /* === INSTAGRAM REELS SAFE ZONE (Top >= 220px, Bottom <= 1570px (< 1600px), Right <= 940px) === */
+    /* === SYMMETRIC CENTERED SAFE ZONE (140px L/R -> center 540px, Top 220px, Bottom <= 1570px) === */
     #safe-frame {
       position: absolute;
-      left: 72px;
+      left: 140px;
       top: 220px;
-      width: 868px;   /* 1080 - 72 - 140 */
-      height: 1350px; /* 220 + 1350 = 1570px */
+      width: 800px;   /* 1080 - 140 - 140: centered on 540px, clears right 140px */
+      height: 1350px; /* 220 + 1350 = 1570px < 1600px (clears bottom 320px) */
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -107,39 +105,61 @@
     }
     #safe-debug-box {
       position: absolute;
-      left: 72px;
+      left: 140px;
       top: 220px;
-      width: 868px;
-      height: 1380px;
+      width: 800px;
+      height: 1350px;
       border: 2px dashed rgba(200, 155, 60, 0.65);
     }
 
-    /* === FRAME-0 TWO-TONE HOOK STACK (Inside Safe Frame, Top 220px+) === */
+    /* === CENTERED FRAME-0 HOOK OVERLAY (Zero Left Anchor) === */
     #hook-overlay {
       position: absolute;
-      left: 0;
-      top: 0;
-      width: 868px;
+      inset: 0;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0 24px;
       z-index: 30;
       pointer-events: none;
       will-change: opacity, clip-path;
     }
 
+    .hook-reticle-svg {
+      position: absolute;
+      inset: 0;
+      width: 800px;
+      height: 1350px;
+      pointer-events: none;
+    }
+
+    .hook-content {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto;
+      text-align: center;
+      width: 100%;
+    }
+
     .hook-pill {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
-      padding: 7px 16px;
+      margin: 0 auto 26px auto;
+      padding: 8px 20px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 155, 60, 0.48);
+      border: 1px solid rgba(200, 155, 60, 0.52);
       background: rgba(18, 21, 26, 0.92);
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--dossier-bone);
-      margin-bottom: 18px;
     }
 
     .hook-pill-dot {
@@ -147,40 +167,43 @@
       height: 8px;
       border-radius: 50%;
       background: var(--hook-crimson);
-      box-shadow: 0 0 12px rgba(224, 58, 47, 0.75);
+      box-shadow: 0 0 14px rgba(224, 58, 47, 0.8);
       will-change: transform, opacity;
     }
 
     .hook-setup {
       font-family: var(--font-sans);
       font-weight: 800;
-      font-size: 56px;
-      line-height: 1.06;
-      letter-spacing: 0.09em;
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      text-align: center;
+      margin: 0 auto 14px auto;
       background: linear-gradient(180deg, #FFFFFF 0%, #D9DEE6 52%, #8A93A2 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin-bottom: 8px;
     }
 
     .hook-payoff {
       font-family: var(--font-sans);
-      font-weight: 800;
-      font-size: 58px;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
+      font-weight: 900;
+      font-size: 72px;
+      line-height: 1.02;
+      letter-spacing: -0.025em;
       text-transform: uppercase;
+      text-align: center;
+      margin: 0 auto;
       color: var(--hook-crimson);
-      text-shadow: 0 8px 32px rgba(224, 58, 47, 0.25);
+      text-shadow: 0 10px 38px rgba(224, 58, 47, 0.30);
     }
 
     .hook-pulse-track {
       position: relative;
-      width: 100%;
+      width: 440px;
       height: 2px;
-      margin-top: 20px;
+      margin: 30px auto 0 auto;
       background: rgba(243, 239, 230, 0.14);
       overflow: hidden;
     }
@@ -189,9 +212,9 @@
       position: absolute;
       top: -1px;
       left: 0;
-      width: 180px;
+      width: 150px;
       height: 4px;
-      background: linear-gradient(90deg, transparent 0%, var(--amber-bright) 55%, var(--hook-crimson) 100%);
+      background: linear-gradient(90deg, transparent 0%, var(--amber-bright) 50%, var(--hook-crimson) 100%);
       will-change: transform;
     }
 
@@ -201,6 +224,7 @@
       height: 196px;
       padding-top: 4px;
       z-index: 20;
+      text-align: center;
       will-change: opacity;
     }
 
@@ -209,7 +233,7 @@
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--bone-muted);
@@ -258,27 +282,29 @@
     #anchor-text {
       font-family: var(--font-sans);
       font-weight: 700;
-      font-size: 52px;
+      font-size: 48px;
       line-height: 1.06;
-      letter-spacing: -0.025em;
+      letter-spacing: -0.02em;
       text-transform: uppercase;
+      text-align: center;
       color: var(--dossier-bone);
       will-change: transform, opacity;
     }
 
     .anchor-subline {
-      margin-top: 12px;
-      width: 72px;
+      margin: 12px auto 0 auto;
+      width: 84px;
       height: 3px;
       background: var(--amber);
-      transform-origin: left center;
+      transform-origin: center center;
     }
 
-    /* === STAGE AREA === */
+    /* === CENTERED STAGE AREA (800 x 1060) === */
     #stage {
       position: relative;
-      width: 868px;
+      width: 800px;
       height: 1060px;
+      margin: 0 auto;
       z-index: 10;
     }
 
@@ -289,7 +315,7 @@
       pointer-events: none;
     }
 
-    /* === FOOTER LEDGER BAR (Strictly <= 1570px) === */
+    /* === FOOTER LEDGER BAR (Strictly <= 1570px, suppressed during Hook Window) === */
     .hud-footer {
       position: relative;
       height: 50px;
@@ -298,8 +324,8 @@
       justify-content: space-between;
       border-top: 1px solid rgba(243, 239, 230, 0.12);
       font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.13em;
+      font-size: 14px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: rgba(243, 239, 230, 0.48);
       z-index: 20;
@@ -321,11 +347,11 @@
         inset 0 0 0 1px rgba(20, 22, 25, 0.08);
     }
 
-    /* === PRIMITIVE 1: FOLIO COLLAPSE (Clamped inside 868px safe stage) === */
+    /* === PRIMITIVE 1: FOLIO COLLAPSE (Centered inside 800px stage) === */
     #layer-folio svg.folio-svg {
       position: absolute;
       inset: 0;
-      width: 868px;
+      width: 800px;
       height: 1060px;
       overflow: visible;
     }
@@ -334,10 +360,10 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 560px;
-      margin-left: -280px;
-      margin-top: -60px;
-      padding: 22px 28px 22px 36px;
+      width: 500px;
+      margin-left: -250px;
+      margin-top: -62px;
+      padding: 20px 26px 20px 34px;
       background: var(--dossier-bone);
       color: var(--ink-primary);
       border-radius: 2px;
@@ -366,16 +392,16 @@
       justify-content: space-between;
       align-items: center;
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.14em;
       color: var(--ink-muted);
-      margin-bottom: 8px;
+      margin-bottom: 6px;
       text-transform: uppercase;
     }
 
     .folio-slip-title {
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
@@ -385,11 +411,11 @@
       position: absolute;
       left: 50%;
       top: 50%;
-      width: 680px;
-      height: 440px;
-      margin-left: -340px;
-      margin-top: -220px;
-      padding: 42px 44px 38px 52px;
+      width: 640px;
+      height: 430px;
+      margin-left: -320px;
+      margin-top: -215px;
+      padding: 40px 42px 36px 50px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -408,7 +434,7 @@
 
     .folio-cover-kicker {
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -416,37 +442,37 @@
 
     .folio-cover-headline {
       font-family: var(--font-serif);
-      font-size: 48px;
+      font-size: 46px;
       line-height: 1.08;
       font-weight: 700;
       color: var(--ink-primary);
-      margin: 12px 0;
+      margin: 10px 0;
     }
 
     .folio-cover-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 20px;
+      gap: 10px 18px;
       font-family: var(--font-mono);
-      font-size: 16px;
+      font-size: 15px;
       letter-spacing: 0.08em;
       color: var(--ink-muted);
       padding-top: 16px;
       border-top: 1px solid rgba(20, 22, 25, 0.15);
     }
 
-    /* === PRIMITIVE 2: CONTINUOUS VERTICAL LOUVER SIEVE === */
+    /* === PRIMITIVE 2: CONTINUOUS VERTICAL LOUVER SIEVE (Centered inside 800px) === */
     #layer-sieve svg.sieve-svg {
       position: absolute;
       inset: 0;
-      width: 868px;
+      width: 800px;
       height: 1060px;
       overflow: visible;
     }
 
     .sieve-louver-spine {
       position: absolute;
-      left: 340px;
+      left: 320px;
       top: 48px;
       width: 22px;
       height: 920px;
@@ -464,7 +490,7 @@
 
     .sieve-aperture-beam {
       position: absolute;
-      left: 336px;
+      left: 316px;
       width: 30px;
       height: 120px;
       border-left: 3px solid var(--amber-bright);
@@ -478,16 +504,16 @@
       position: absolute;
       top: 14px;
       font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.18em;
+      font-size: 13px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: rgba(243, 239, 230, 0.44);
     }
 
     .sieve-frag {
       position: absolute;
-      left: 24px;
-      width: 292px;
+      left: 16px;
+      width: 274px;
       padding: 12px 0;
       border-bottom: 1px solid rgba(243, 239, 230, 0.22);
       will-change: transform, opacity;
@@ -495,7 +521,7 @@
 
     .sieve-frag-tag {
       font-family: var(--font-mono);
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: rgba(243, 239, 230, 0.46);
@@ -504,7 +530,7 @@
 
     .sieve-frag-text {
       font-family: var(--font-serif);
-      font-size: 30px;
+      font-size: 28px;
       font-weight: 700;
       color: var(--dossier-bone);
       line-height: 1.15;
@@ -523,9 +549,9 @@
 
     .sieve-signal-sheet {
       position: absolute;
-      left: 404px;
-      width: 440px;
-      padding: 34px 36px 34px 44px;
+      left: 376px;
+      width: 408px;
+      padding: 32px 32px 32px 40px;
       will-change: transform, opacity, clip-path;
     }
 
@@ -541,8 +567,8 @@
 
     .sieve-signal-kicker {
       font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.18em;
+      font-size: 14px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #9B731D;
       margin-bottom: 10px;
@@ -550,32 +576,32 @@
 
     .sieve-signal-title {
       font-family: var(--font-serif);
-      font-size: 44px;
+      font-size: 40px;
       line-height: 1.08;
       font-weight: 700;
       color: var(--ink-primary);
     }
 
-    /* === PRIMITIVE 3: CONDUIT COUPLE === */
+    /* === PRIMITIVE 3: CONDUIT COUPLE (Centered inside 800px) === */
     #layer-conduit svg.conduit-svg {
       position: absolute;
       inset: 0;
-      width: 868px;
+      width: 800px;
       height: 1060px;
       overflow: visible;
     }
 
     .conduit-plate {
       position: absolute;
-      width: 520px;
-      padding: 26px 32px;
+      width: 480px;
+      padding: 24px 30px;
       border-radius: 2px;
       will-change: transform, opacity;
     }
 
     .conduit-plate-kicker {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -584,7 +610,7 @@
 
     .conduit-plate-title {
       font-family: var(--font-serif);
-      font-size: 38px;
+      font-size: 36px;
       font-weight: 700;
       letter-spacing: -0.015em;
       color: var(--ink-primary);
@@ -600,7 +626,7 @@
       transform-origin: top center;
     }
 
-    /* === PRIMITIVE 4: BLUEPRINT PULLBACK === */
+    /* === PRIMITIVE 4: BLUEPRINT PULLBACK (Centered inside 800px) === */
     #blueprint-wrap {
       position: absolute;
       inset: 0;
@@ -612,9 +638,10 @@
 
     .blueprint-sheet {
       position: relative;
-      width: 792px;
-      height: 920px;
-      padding: 44px 48px;
+      width: 740px;
+      height: 900px;
+      margin: 0 auto;
+      padding: 42px 44px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -645,7 +672,7 @@
       align-items: center;
       gap: 16px;
       font-family: var(--font-mono);
-      font-size: 13px;
+      font-size: 12.5px;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--ink-muted);
@@ -655,7 +682,7 @@
 
     .bp-title {
       font-family: var(--font-serif);
-      font-size: 44px;
+      font-size: 42px;
       line-height: 1.08;
       font-weight: 700;
       color: var(--ink-primary);
@@ -666,7 +693,7 @@
       position: relative;
       width: 100%;
       height: 160px;
-      margin: 8px 0;
+      margin: 6px 0;
     }
 
     .bp-steps {
@@ -679,7 +706,7 @@
       display: flex;
       align-items: baseline;
       justify-content: space-between;
-      padding: 16px 0 16px 20px;
+      padding: 15px 0 15px 18px;
       border-left: 4px solid var(--amber);
       border-bottom: 1px solid rgba(20, 22, 25, 0.12);
       will-change: transform, opacity, clip-path;
@@ -687,24 +714,24 @@
 
     .bp-step-idx {
       font-family: var(--font-mono);
-      font-size: 18px;
+      font-size: 17px;
       letter-spacing: 0.16em;
       color: var(--amber);
       font-weight: 700;
-      margin-right: 18px;
+      margin-right: 16px;
     }
 
     .bp-step-text {
       flex: 1;
       font-family: var(--font-serif);
-      font-size: 35px;
+      font-size: 33px;
       font-weight: 700;
       color: var(--ink-primary);
     }
 
     .bp-step-status {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 14px;
       letter-spacing: 0.14em;
       color: var(--ink-muted);
       text-transform: uppercase;
@@ -717,8 +744,8 @@
       padding-top: 18px;
       border-top: 1.5px solid rgba(20, 22, 25, 0.22);
       font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.13em;
+      font-size: 14px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--ink-muted);
     }
@@ -764,20 +791,26 @@
     </div>
 
     <div id="safe-frame">
-      <!-- Frame-0 Rock-Still Two-Tone Hook Stack (t = 0.0s .. ~2.5s) -->
+      <!-- Centered Frame-0 Hook Stack (Zero Left Anchor, Vertically & Horizontally Centered) -->
       <section id="hook-overlay">
-        <div class="hook-pill" id="hook-pill">
-          <span class="hook-pill-dot" id="hook-pill-dot"></span>
-          <span id="hook-pill-text">90-MIN SPEC</span>
-        </div>
-        <div class="hook-setup" id="hook-setup">FOURTEEN OPEN LOOPS</div>
-        <div class="hook-payoff" id="hook-payoff">90-MINUTE EXECUTION COMPRESSION</div>
-        <div class="hook-pulse-track">
-          <div class="hook-pulse-runner" id="hook-pulse-runner"></div>
+        <svg class="hook-reticle-svg" id="hook-reticle-svg" viewBox="0 0 800 1350">
+          <circle cx="400" cy="675" r="240" fill="none" stroke="rgba(200,155,60,0.16)" stroke-width="1.2" id="hook-ring-outer" />
+          <circle cx="400" cy="675" r="165" fill="none" stroke="rgba(224,58,47,0.14)" stroke-width="1" stroke-dasharray="6 8" id="hook-ring-inner" />
+        </svg>
+        <div class="hook-content">
+          <div class="hook-pill" id="hook-pill">
+            <span class="hook-pill-dot" id="hook-pill-dot"></span>
+            <span id="hook-pill-text">90-MIN SPEC</span>
+          </div>
+          <div class="hook-setup" id="hook-setup">FOURTEEN OPEN LOOPS</div>
+          <div class="hook-payoff" id="hook-payoff">90-MINUTE EXECUTION COMPRESSION</div>
+          <div class="hook-pulse-track">
+            <div class="hook-pulse-runner" id="hook-pulse-runner"></div>
+          </div>
         </div>
       </section>
 
-      <!-- Top Burned-In Anchor Header (Suppressed during initial Hook Window) -->
+      <!-- Top Burned-In Anchor Header (Suppressed during Hook Window) -->
       <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
@@ -792,11 +825,11 @@
         <div class="anchor-subline" id="anchor-subline"></div>
       </header>
 
-      <!-- Main Motion Stage -->
+      <!-- Main Centered Motion Stage -->
       <main id="stage">
         <!-- 1. FOLIO COLLAPSE -->
         <section id="layer-folio" class="primitive-layer">
-          <svg class="folio-svg" id="folio-svg" viewBox="0 0 868 1060"></svg>
+          <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 1060"></svg>
           <div id="folio-cards-host"></div>
           <div id="folio-cover" class="paper-sheet folio-cover">
             <div class="folio-cover-spine" id="folio-cover-spine"></div>
@@ -810,18 +843,18 @@
 
         <!-- 2. VERTICAL LOUVER SIEVE WIPE -->
         <section id="layer-sieve" class="primitive-layer">
-          <div class="sieve-zone-label" style="left: 24px;">INCOMING STACK</div>
-          <div class="sieve-zone-label" style="left: 404px;">ISOLATED LEVER</div>
-          <div class="sieve-louver-spine"></div>
+          <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
+          <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
+          <div class="sieve-louver-spine" id="sieve-louver-spine"></div>
           <div class="sieve-aperture-beam" id="sieve-aperture-beam"></div>
-          <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 868 1060"></svg>
+          <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 1060"></svg>
           <div id="sieve-frags-host"></div>
           <div id="sieve-signal-host"></div>
         </section>
 
         <!-- 3. CONDUIT COUPLE -->
         <section id="layer-conduit" class="primitive-layer">
-          <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 868 1060"></svg>
+          <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 1060"></svg>
           <div id="conduit-plates-host"></div>
         </section>
 
@@ -842,7 +875,7 @@
                 <div class="bp-title" id="bp-title">90-Minute Execution Compression</div>
               </div>
 
-              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 692 160"></svg>
+              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 652 160"></svg>
 
               <div class="bp-steps" id="bp-steps"></div>
 
@@ -883,6 +916,11 @@
           ambient_bed: "obsidian_drone",
           foley_enabled: true
         },
+        variant_config: {
+          variant_seed: "default",
+          layout_variant: "sieve_vertical",
+          accent_mode: "gold_orbital"
+        },
         beats: [
           {
             id: "beat_01",
@@ -903,7 +941,7 @@
             nodes: ["NOISE: REACTIVE CHAT", "NOISE: ADMIN", "SIGNAL: CORE BUILD"]
           },
           {
-            id: "beat_03",
+            id": "beat_03",
             start_s: 9.0,
             end_s: 15.5,
             primitive: "conduit_couple",
@@ -988,18 +1026,26 @@
         const meta = payload.meta || {};
         const beats = payload.beats || [];
         const firstAnchor = String(beats[0]?.anchor_text || "SYSTEM OVERLOAD").trim();
-        const setupWords = firstAnchor.split(/\s+/).slice(0, 4).join(" ").toUpperCase();
+        const setup = meta.hook_setup
+          ? String(meta.hook_setup).toUpperCase()
+          : firstAnchor.split(/\s+/).slice(0, 4).join(" ").toUpperCase();
 
-        const setup = meta.hook_setup ? String(meta.hook_setup).toUpperCase() : setupWords;
         const payoff = meta.hook_payoff
           ? String(meta.hook_payoff).toUpperCase()
           : String(meta.title || beats[beats.length - 1]?.anchor_text || "EXECUTION COMPRESSION").toUpperCase();
 
         let pill = "ONE-PAGE BLUEPRINT";
+        const rid = String(meta.reel_id || "").toLowerCase();
         if (meta.hook_pill) {
           pill = String(meta.hook_pill).toUpperCase();
-        } else if (String(meta.reel_id || "").includes("90")) {
+        } else if (rid.includes("90")) {
           pill = "90-MIN SPEC";
+        } else if (rid.includes("context")) {
+          pill = "ZERO-SWITCH SPEC";
+        } else if (rid.includes("velocity")) {
+          pill = "VELOCITY SPEC";
+        } else if (rid.includes("utility")) {
+          pill = "ASSET SPEC";
         }
         return { setup, payoff, pill };
       }
@@ -1007,6 +1053,8 @@
       const dom = {
         safeDebug: document.getElementById("safe-debug"),
         hookOverlay: document.getElementById("hook-overlay"),
+        hookRingOuter: document.getElementById("hook-ring-outer"),
+        hookRingInner: document.getElementById("hook-ring-inner"),
         hookPillDot: document.getElementById("hook-pill-dot"),
         hookPillText: document.getElementById("hook-pill-text"),
         hookSetup: document.getElementById("hook-setup"),
@@ -1052,6 +1100,8 @@
       let STATE = {
         payload: null,
         totalDuration: 20.0,
+        layoutVariant: "sieve_vertical",
+        accentMode: "gold_orbital",
         builtKey: "",
         activeBeatSig: "",
         folio: { cards: [], lines: [], pulses: [] },
@@ -1069,21 +1119,21 @@
         STATE.folio = { cards: [], lines: [], pulses: [] };
 
         const nodes = beat.nodes || [];
-        // Positioned below the Frame-0 hook block while clamped safely inside [0..868]
+        const flipSign = STATE.layoutVariant === "conduit_split" ? -1 : 1;
         const scatterPresets = [
-          { x: -108, y: -210, r: -8.5, s: 0.93 },
-          { x: 108,  y: -115, r: 7.4,  s: 0.95 },
-          { x: -92,  y: 25,   r: -5.2, s: 0.97 },
-          { x: 104,  y: 165,  r: 8.8,  s: 0.94 },
-          { x: -76,  y: 280,  r: -6.8, s: 0.94 }
+          { x: -102 * flipSign, y: -235, r: -8.0 * flipSign, s: 0.93 },
+          { x: 102 * flipSign,  y: -125, r: 7.2 * flipSign,  s: 0.95 },
+          { x: -86 * flipSign,  y: 12,   r: -5.0 * flipSign, s: 0.97 },
+          { x: 96 * flipSign,   y: 155,  r: 8.4 * flipSign,  s: 0.94 },
+          { x: -72 * flipSign,  y: 275,  r: -6.4 * flipSign, s: 0.94 }
         ];
 
-        const centerX = 434;
-        const centerY = 580;
+        const centerX = 400;
+        const centerY = 530;
 
         nodes.forEach((label, idx) => {
           const rawPreset = scatterPresets[idx % scatterPresets.length];
-          const safeX = clamp(rawPreset.x, -110, 110);
+          const safeX = clamp(rawPreset.x, -105, 105);
           const preset = { ...rawPreset, x: safeX };
 
           const line = svgEl("path", {
@@ -1096,7 +1146,6 @@
           dom.folioSvg.appendChild(line);
           const len = line.getTotalLength();
 
-          // Frame-0 conduit pulse node traveling immediately from t = 0.0s
           const pGlow = svgEl("circle", {
             cx: centerX + preset.x,
             cy: centerY + preset.y,
@@ -1166,7 +1215,7 @@
 
           if (isSignal) {
             const conduit = svgEl("path", {
-              d: `M 316 ${y + 48} L 404 ${y + 48}`,
+              d: `M 290 ${y + 48} L 376 ${y + 48}`,
               fill: "none",
               stroke: "#C89B3C",
               "stroke-width": "3",
@@ -1209,8 +1258,22 @@
         const anchors = [];
 
         nodes.forEach((label, idx) => {
-          const isEven = idx % 2 === 0;
-          const x = isEven ? 36 : 312;
+          let x;
+          let termX;
+          if (STATE.layoutVariant === "folio_stack") {
+            // Centered symmetric spine stack
+            x = 160;
+            termX = idx % 2 === 0 ? x + 460 : x + 20;
+          } else if (STATE.layoutVariant === "conduit_split") {
+            const isOdd = idx % 2 === 1;
+            x = isOdd ? 24 : 296;
+            termX = isOdd ? x + 455 : x + 25;
+          } else {
+            const isEven = idx % 2 === 0;
+            x = isEven ? 24 : 296;
+            termX = isEven ? x + 455 : x + 25;
+          }
+
           const y = topStart + idx * spacing;
 
           const plate = document.createElement("div");
@@ -1224,8 +1287,7 @@
           `;
           dom.conduitPlatesHost.appendChild(plate);
 
-          const termX = isEven ? x + 485 : x + 35;
-          const termY = y + 62;
+          const termY = y + 60;
           anchors.push({ x: termX, y: termY });
 
           const ring = svgEl("circle", {
@@ -1308,14 +1370,28 @@
         STATE.blueprint = { lines: [], nodes: [], steps: [] };
 
         const frameLine = svgEl("path", {
-          d: "M 16 80 L 676 80",
+          d: "M 16 80 L 636 80",
           stroke: "rgba(20, 22, 25, 0.16)",
           "stroke-width": "1.5"
         });
         dom.bpSchematic.appendChild(frameLine);
 
+        // Secondary schematic geometry varies deterministically by accent_mode
+        let spanPathD = "M 76 80 C 195 22, 290 22, 326 80 C 362 138, 457 138, 576 80";
+        if (STATE.accentMode === "crimson_crosshair") {
+          spanPathD = "M 76 80 L 200 32 L 326 80 L 452 128 L 576 80";
+        } else if (STATE.accentMode === "brass_telemetry") {
+          spanPathD = "M 76 80 Q 201 18, 326 80 T 576 80";
+          for (let tx = 40; tx <= 612; tx += 36) {
+            dom.bpSchematic.appendChild(svgEl("line", {
+              x1: tx, y1: 74, x2: tx, y2: 86,
+              stroke: "rgba(20,22,25,0.22)", "stroke-width": "1"
+            }));
+          }
+        }
+
         const activeSpan = svgEl("path", {
-          d: "M 86 80 C 210 22, 310 22, 346 80 C 382 138, 482 138, 606 80",
+          d: spanPathD,
           fill: "none",
           stroke: "#C89B3C",
           "stroke-width": "3",
@@ -1328,9 +1404,9 @@
         STATE.blueprint.lines.push({ el: activeSpan, len: spanLen });
 
         const pts = [
-          { x: 86, y: 80, txt: "INPUT" },
-          { x: 346, y: 80, txt: "FILTER" },
-          { x: 606, y: 80, txt: "OUTPUT" }
+          { x: 76, y: 80, txt: "INPUT" },
+          { x: 326, y: 80, txt: "FILTER" },
+          { x: 576, y: 80, txt: "OUTPUT" }
         ];
         pts.forEach((pt) => {
           const g = svgEl("g");
@@ -1339,7 +1415,8 @@
             fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5"
           });
           const inner = svgEl("circle", {
-            cx: pt.x, cy: pt.y, r: 3.5, fill: "#C89B3C"
+            cx: pt.x, cy: pt.y, r: 3.5,
+            fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C"
           });
           const t = svgEl("text", {
             x: pt.x, y: pt.y + 32,
@@ -1372,59 +1449,67 @@
         });
       }
 
-      // === DETERMINISTIC PRIMITIVE RENDERERS ===
+      // === DETERMINISTIC RENDERERS ===
 
       function renderHookOverlay(t) {
-        const active = t < HOOK_END_S;
-        if (!active) {
+        if (t >= HOOK_END_S) {
           dom.hookOverlay.style.opacity = "0";
           return;
         }
 
-        // Rock-still typography on frame 0; crisp exit wipe in final 0.28s of hook window
-        const exitT = subRange(t, HOOK_END_S - 0.28, HOOK_END_S);
+        // Rock-still typography at t = 0.0s; fast clean exit wipe at end of hook window
+        const exitT = subRange(t, HOOK_END_S - 0.25, HOOK_END_S);
         const alpha = 1 - easeInOutCubic(exitT);
         dom.hookOverlay.style.opacity = String(alpha);
         dom.hookOverlay.style.clipPath = exitT > 0
           ? `inset(0 0 ${(exitT * 100).toFixed(2)}% 0)`
           : "inset(0 0 0 0)";
 
-        // Micro-pulses drive attention without moving text
         const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.0);
         dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
         dom.hookPillDot.style.transform = `scale(${lerp(0.85, 1.25, beatWave).toFixed(3)})`;
 
-        const travelPhase = (t * 0.72) % 1.0;
-        const runnerX = lerp(-180, 868, easeInOutCubic(travelPhase));
+        const travelPhase = (t * 0.78) % 1.0;
+        const runnerX = lerp(-150, 440, easeInOutCubic(travelPhase));
         dom.hookPulseRunner.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0)`;
+
+        // Subtle reticle micro-pulse centered behind hook
+        const ringPulse = 1 + 0.025 * Math.sin(t * Math.PI * 2.2);
+        dom.hookRingOuter.style.transformOrigin = "400px 675px";
+        dom.hookRingOuter.style.transform = `scale(${ringPulse.toFixed(4)})`;
+        dom.hookRingInner.style.transformOrigin = "400px 675px";
+        dom.hookRingInner.style.transform = `rotate(${(t * 14).toFixed(2)}deg)`;
       }
 
       function renderFolio(p, t) {
-        const bindT = easeOutCubic(subRange(p, 0.52, 0.80));
-        const exitT = easeInOutCubic(subRange(p, 0.88, 1.0));
+        // Keep stage subdued behind centered Frame-0 hook until t ~ 2.15s, then snap into focus
+        const revealStage = easeOutCubic(subRange(t, HOOK_END_S - 0.35, HOOK_END_S));
+        const baseBackdrop = lerp(0.14, 1.0, revealStage);
+
+        const bindT = easeOutCubic(subRange(p, 0.58, 0.84));
+        const exitT = easeInOutCubic(subRange(p, 0.90, 1.0));
 
         const cardCount = STATE.folio.cards.length;
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
-          const localCollapse = easeInOutCubic(subRange(p, 0.34 + idx * 0.03, 0.64 + idx * 0.02));
-          const x = clamp(lerp(preset.x, 0, localCollapse), -110, 110);
+          const localCollapse = easeInOutCubic(subRange(p, 0.46 + idx * 0.025, 0.72 + idx * 0.02));
+          const x = clamp(lerp(preset.x, 0, localCollapse), -105, 105);
           const y = lerp(preset.y, (idx - (cardCount - 1) / 2) * 14, localCollapse);
           const rot = lerp(preset.r, 0, localCollapse);
           const zDepthScale = lerp(preset.s, 1 - idx * 0.02, localCollapse);
-          const fadeOutIntoCover = 1 - subRange(p, 0.60, 0.70);
+          const fadeOutIntoCover = 1 - subRange(p, 0.66, 0.76);
 
           el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${zDepthScale})`;
-          el.style.opacity = String(clamp(fadeOutIntoCover, 0, 1));
+          el.style.opacity = String(clamp(fadeOutIntoCover * baseBackdrop, 0, 1));
           el.classList.toggle("is-bound", localCollapse > 0.82);
         });
 
-        // Lines already visible on frame 0; pulses travel continuously from t = 0.0s
         STATE.folio.lines.forEach(({ el }) => {
-          const clearOut = 1 - subRange(p, 0.54, 0.68);
-          el.style.opacity = String(clearOut * 0.72);
+          const clearOut = 1 - subRange(p, 0.58, 0.70);
+          el.style.opacity = String(clearOut * 0.72 * lerp(0.45, 1.0, revealStage));
         });
 
         STATE.folio.pulses.forEach(({ glow, core, pathEl, len, idx }) => {
-          const clearOut = 1 - subRange(p, 0.52, 0.66);
+          const clearOut = 1 - subRange(p, 0.56, 0.68);
           if (clearOut <= 0.01) {
             glow.style.opacity = "0";
             core.style.opacity = "0";
@@ -1436,11 +1521,11 @@
           glow.setAttribute("cy", pt.y.toFixed(2));
           core.setAttribute("cx", pt.x.toFixed(2));
           core.setAttribute("cy", pt.y.toFixed(2));
-          glow.style.opacity = String(clearOut);
-          core.style.opacity = String(clearOut);
+          glow.style.opacity = String(clearOut * lerp(0.55, 1.0, revealStage));
+          core.style.opacity = String(clearOut * lerp(0.55, 1.0, revealStage));
         });
 
-        const coverAlpha = easeOutCubic(subRange(p, 0.54, 0.68)) * lerp(1.0, 0.78, exitT);
+        const coverAlpha = easeOutCubic(subRange(p, 0.62, 0.74)) * lerp(1.0, 0.78, exitT);
         const coverScale = lerp(0.92, 1.0, bindT) * lerp(1.0, 0.96, exitT);
         const coverY = lerp(24, 0, bindT) + lerp(0, -18, exitT);
         dom.folioCover.style.opacity = String(coverAlpha);
@@ -1464,13 +1549,13 @@
           const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.20));
 
           if (isSignal) {
-            const xShift = lerp(-24, 18, enterT) + lerp(0, 8, evalT);
+            const xShift = lerp(-20, 16, enterT) + lerp(0, 8, evalT);
             el.style.transform = `translate3d(${xShift}px, 0, 0)`;
             el.style.opacity = String(enterT);
             el.style.borderBottomColor = evalT > 0.3 ? "#C89B3C" : "rgba(243,239,230,0.35)";
             strike.style.transform = "scaleX(0)";
           } else {
-            const driftX = lerp(-24, 0, enterT) + lerp(0, -68, evalT);
+            const driftX = lerp(-20, 0, enterT) + lerp(0, -56, evalT);
             const driftY = lerp(0, 22, evalT);
             const rot = lerp(0, -2.6, evalT);
             const scale = lerp(1.0, 0.88, evalT);
@@ -1493,7 +1578,7 @@
           const insetRight = (1 - passT) * 100;
           el.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
           el.style.opacity = String(passT * lerp(1.0, 0.78, exitT));
-          el.style.transform = `translate3d(${lerp(-24, 0, passT)}px, ${lerp(0, -18, exitT)}px, 0) scale(${lerp(0.96, 1.03, passT) * lerp(1.0, 0.96, exitT)})`;
+          el.style.transform = `translate3d(${lerp(-20, 0, passT)}px, ${lerp(0, -18, exitT)}px, 0) scale(${lerp(0.96, 1.02, passT) * lerp(1.0, 0.96, exitT)})`;
           seam.style.transform = `scaleY(${passT})`;
         });
       }
@@ -1566,7 +1651,7 @@
 
       function renderBlueprint(p) {
         const pullT = easeOutQuart(subRange(p, 0.0, 0.36));
-        const scale = lerp(1.16, 1.0, pullT);
+        const scale = lerp(1.15, 1.0, pullT);
         const yShift = lerp(34, 0, pullT);
         const alpha = easeOutCubic(subRange(p, 0.0, 0.14));
 
@@ -1612,6 +1697,10 @@
         STATE.builtKey = key;
         STATE.totalDuration = Number(payload.meta?.total_duration_s || 20.0);
 
+        const vc = payload.variant_config || {};
+        STATE.layoutVariant = vc.layout_variant || "sieve_vertical";
+        STATE.accentMode = vc.accent_mode || "gold_orbital";
+
         const hook = deriveHookCopy(payload);
         dom.hookPillText.textContent = hook.pill;
         dom.hookSetup.textContent = hook.setup;
@@ -1647,13 +1736,12 @@
         const total = Number(STATE.payload.meta?.total_duration_s || STATE.totalDuration);
         STATE.totalDuration = total;
 
-        // Bind HUD clock strictly to clamped t in [0, total_duration_s]
         const t = clamp(Number(seconds) || 0, 0, total);
         const { beat, index } = findBeatAtTime(t);
         const beatDur = Math.max(1e-6, beat.end_s - beat.start_s);
         const p = clamp((t - beat.start_s) / beatDur, 0, 1);
 
-        const beatSig = `${beat.id}:${(beat.nodes || []).join("|")}`;
+        const beatSig = `${beat.id}:${(beat.nodes || []).join("|")}:${STATE.layoutVariant}:${STATE.accentMode}`;
         if (STATE.activeBeatSig !== beatSig) {
           STATE.activeBeatSig = beatSig;
           if (beat.primitive === "folio_collapse") buildFolioBeat(beat);
@@ -1662,7 +1750,6 @@
           if (beat.primitive === "blueprint_pullback") buildBlueprintBeat(beat);
         }
 
-        // Hook window suppresses competing top/bottom HUD chrome during [0.0s .. HOOK_END_S)
         renderHookOverlay(t);
         const hudVisible = easeOutCubic(subRange(t, HOOK_END_S - 0.15, HOOK_END_S + 0.15));
         dom.hudHeader.style.opacity = String(hudVisible);
