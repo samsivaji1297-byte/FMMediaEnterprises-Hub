@@ -1,103 +1,175 @@
 {
-  "topic_id": "owned-asset-vs-overtime",
-  "lane": "mindset",
-  "family": "M",
-  "family_name": "Asymmetric Contrast",
-  "hook_variant": "Grinding 60 hours? One digital asset flips",
-  "visual_variant": "faceless_editorial",
-  "pillar": "WEALTH & OWNERSHIP",
-  "archetype": "Asymmetric Contrast",
-  "generated_at": "2026-12-31T12:14:08.430717+11:00",
-  "telemetry_snapshot": {
-    "date_aedt": "2026-12-31",
-    "clock_aedt": "12:14 AEDT",
-    "hook_bank_topics": 60,
-    "faceless_topics": 42,
-    "logged_decks_total": 18,
-    "logged_decks_7d": 3,
-    "queue_rows": 0,
-    "saves_per_1k": 0,
-    "profile_per_1k": 0,
-    "verdict_score": 0,
-    "family_stats": {}
+  "door_id": "faceless-paid-repeated",
+  "scene_key": "monolith_vault",
+  "slide_count": 6,
+  "brand_handle": "@the_finalmindset",
+  "cover": {
+    "setupLine": "HOW TO BUILD",
+    "desireAsset": "FACELESS. PAID.<br>REPEATED.",
+    "kickerText": "FACELESS. PAID. REPEATED.",
+    "pillText": "THE ZERO-CAMERA SYSTEM",
+    "coverWordCount": 6
   },
-  "slides": [
-    {
-      "slideNumber": 1,
-      "pinnedSearch": "HOW TO: how to run a one-person business with AI",
-      "mainText": "Grinding 60 hours? One digital asset flips",
-      "tensionWord": "stagnation",
-      "leadIn": "Time wasted",
-      "boldCore": "digital asset",
-      "serifPunch": "*effortless* *returns*",
-      "subText": "No camera. Just a system"
-    },
-    {
-      "slideNumber": 2,
-      "kicker": "01 // THE FORK",
-      "mainText": "Want 60-hour grind but lack passive flow",
-      "subText": "Working nonstop without automation"
-    },
-    {
-      "slideNumber": 3,
-      "kicker": "02 // SYSTEM BEAT 01",
-      "mainText": "06:00 // OUTLIER SCAN",
-      "subText": "Identify outliers in data before tasks",
-      "receiptHeader": "SYSTEM LOG • 2026-12-31",
-      "receiptRows": [
+  "content": {
+    "slide2": {
+      "mode": "contrast",
+      "setupLine": "THE SYSTEM:",
+      "redHeadline": "ONE PRODUCT",
+      "nodes": [
         {
-          "Logged decks total": 18
+          "step": "01",
+          "title": "DEMAND",
+          "sub": "Pull proven questions",
+          "highlight": false
         },
         {
-          "Logged decks last 7d": 3
+          "step": "02",
+          "title": "ARTIFACT",
+          "sub": "Create 1-page matrix",
+          "highlight": false
         },
         {
-          "Queue rows ready": 0
+          "step": "03",
+          "title": "STORAGE",
+          "sub": "Link to storefront",
+          "highlight": false
+        },
+        {
+          "step": "04",
+          "title": "SHELF",
+          "sub": "Track saves, iterate",
+          "highlight": true
+        }
+      ],
+      "contrastLeft": {
+        "title": "WHAT YOU DO",
+        "items": [
+          "Pull questions",
+          "Turn into matrix",
+          "Ship to shelf"
+        ]
+      },
+      "contrastRight": {
+        "title": "WHAT IT LOOKS LIKE",
+        "items": [
+          "Demand signals",
+          "Clean artefact",
+          "Live storefront"
+        ]
+      },
+      "bottomTakeaway": "Get more sales with less camera."
+    },
+    "slide3": {
+      "setupLine": "THE DAILY LOOP",
+      "redHeadline": "NO CAMERA NEEDED",
+      "cards": [
+        {
+          "title": "Step 1 — Pull proven demand",
+          "body": "Extract 5 real questions buyers search before purchasing a digital template in this niche."
+        },
+        {
+          "title": "Step 2 — Package the artefact",
+          "body": "Turn the sharpest question into a clean 1-page decision matrix inside ChatGPT or Claude."
+        },
+        {
+          "title": "Step 3 — Ship the storefront",
+          "body": "Connect one 6-slide proof carousel directly to the live Gumroad shelf. Track saves after 7 days."
+        }
+      ],
+      "bottomNote": "+ Repeats daily: study winners, package proof, ship clean."
+    },
+    "slide4": {
+      "setupLine": "THEN BUILD IT IN",
+      "redHeadline": "90 MINUTES",
+      "steps": [
+        {
+          "badge": "01",
+          "title": "LIST",
+          "sub": "Identify 5 buyer questions fast"
+        },
+        {
+          "badge": "02",
+          "title": "DESIGN",
+          "sub": "Build matrix layout efficiently in minutes"
+        },
+        {
+          "badge": "03",
+          "title": "WRITE",
+          "sub": "Draft a clean decision sheet"
+        },
+        {
+          "badge": "04",
+          "title": "PROVE",
+          "sub": "Launch and track saves daily"
+        }
+      ],
+      "bottomTakeaway": "Zero camera, zero hype, pure results."
+    },
+    "slide5": {
+      "setupLine": "ALREADY BUILT.",
+      "redHeadline": "ALREADY LIVE.",
+      "bottomNote": "Real products. Real shelf. No fake proof.",
+      "products": [
+        {
+          "name": "90-Minute Product Sprint Checklist",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": false
+        },
+        {
+          "name": "AI Content Team Setup Guide",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": false
+        },
+        {
+          "name": "Create a Digital Product This Weekend",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": false
+        },
+        {
+          "name": "Mental Sovereignty Framework",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": false
+        },
+        {
+          "name": "90-Minute Protocol Workbook",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": false
+        },
+        {
+          "name": "90-Minute Protocol Tracker",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": false
+        },
+        {
+          "name": "The Compression System",
+          "platform": "Gumroad",
+          "status": "live",
+          "flagship": true
         }
       ]
     },
-    {
-      "slideNumber": 4,
-      "kicker": "03 // SYSTEM BEAT 02",
-      "mainText": "10:00 // CHECK IN",
-      "subText": "Validate asset performance before scaling",
-      "checkpoints": [
-        "Review asset metrics",
-        "Confirm revenue flow",
-        "Adjust pricing tier"
-      ]
+    "slideClose": {
+      "setupLine": "START WITH ONE.",
+      "redHeadline": "MAKE IT PAY.",
+      "bodyText": "Grab a free template today. Link in bio.",
+      "ctaPill": "FULL SYSTEM IN BIO",
+      "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    {
-      "slideNumber": 5,
-      "kicker": "04 // DATED TELEMETRY",
-      "mainText": "Verdict: Testing Begins at Zero",
-      "subText": "Initial counts show baseline; progress measured after 7 days",
-      "receiptHeader": "FM LEDGER • 2026-12-31",
-      "receiptRows": [
-        {
-          "Saves per 1k": 0
-        },
-        {
-          "Profile visits per 1k": 0
-        },
-        {
-          "Verdict score": 0
-        }
-      ]
-    },
-    {
-      "slideNumber": 6,
-      "kicker": "NEXT MOVE",
-      "mainText": "ONE PROBLEM.<br>ONE CHECKLIST.<br>ONE DECISION.",
-      "subText": "Save this deck before your next build. Pick your side below.",
-      "ctaLabel": "COMPRESSION SYSTEM • IG BIO #5 / THREADS #1"
-    }
-  ],
-  "caption": "How to run a one-person business with ai — here is the exact 6-step breakdown.\nOne digital asset can replace 60-hour workweeks. On 2026-12-31, our system logged zero saves and visits—proof that starting at zero is fine.\nWill you keep grinding or automate? Pick a or b.\nNew system breakdown tested daily and judged in public. Want the quiet system behind this? Compression System is at IG bio #5 / Threads #1.\n\n#DigitalAssets #SoloOperator #FacelessMarketing #ContentSystems #DeepWork",
-  "first_comment": "Compression System is at IG bio #5 / Threads #1. Will you keep grinding or automate? Pick a or b.",
+    "caption": "How to build a faceless digital product system. People don't pay for information. They pay to have what they didn't have. Pull real buyer questions. Turn them into a clean decision matrix. Link that to a live storefront. Track and iterate daily. Full system in bio. What’s the biggest hurdle you face in launching a faceless product?",
+    "firstComment": "Full system in bio. How will a faceless approach change the way you create content?"
+  },
+  "caption": "How to build a faceless digital product system. People don't pay for information. They pay to have what they didn't have. Pull real buyer questions. Turn them into a clean decision matrix. Link that to a live storefront. Track and iterate daily. Full system in bio. What’s the biggest hurdle you face in launching a faceless product?\n\n#SoloOperator #AISystems #DigitalShelf #FacelessMarketing",
+  "first_comment": "Full system in bio. How will a faceless approach change the way you create content?",
+  "generated_at": "2027-01-01T12:44:15.529346+11:00",
   "validation": {
     "passed": true,
-    "attempts": 2,
+    "attempts": 1,
     "errors": []
   },
   "render_qa": [
@@ -143,5 +215,16 @@
       "fit_scale": 1.0,
       "slide": 6
     }
-  ]
+  ],
+  "assets": {
+    "cover_mp4": "output-slide-1.mp4",
+    "slides": [
+      "output-slide-1.mp4",
+      "output-slide-2.png",
+      "output-slide-3.png",
+      "output-slide-4.png",
+      "output-slide-5.png",
+      "output-slide-6.png"
+    ]
+  }
 }

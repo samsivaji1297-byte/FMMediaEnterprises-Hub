@@ -150,5 +150,12 @@
     "hook": "Grinding 60 hours? One digital asset flips",
     "style": "faceless_editorial",
     "timestamp": "2026-12-31T12:14:08.430717+11:00"
+  },
+  {
+    "door_id": "faceless-paid-repeated",
+    "scene_key": "monolith_vault",
+    "desire_asset": "FACELESS. PAID. REPEATED.",
+    "slide_count": 6,
+    "timestamp": "2027-01-01T12:44:15.529346+11:00"
   }
 ]
