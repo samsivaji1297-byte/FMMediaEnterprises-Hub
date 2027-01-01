@@ -7,10 +7,6 @@ on:
         description: "Path to payload.json"
         required: false
         default: "scripts/media/reels_engine/payload.json"
-  # Ready to enable once you benchmark the output and replace an older engine.
-  # Non-colliding slot vs existing :11, :23, :41 crons in REPO_MAP.md:
-  # schedule:
-  #   - cron: "53 * * * *"   # Hourly at :53 AEDT (or use "53 7 * * *" for 18:53 AEDT daily)
 
 permissions:
   contents: read
@@ -33,12 +29,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-${{ runner.os }}-py312-reels-engine-v1
+          key: pip-${{ runner.os }}-py312-reels-engine-v3
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install playwright edge-tts
+          pip install --upgrade playwright edge-tts
+
+      - name: Pre-flight edge-tts check
+        run: |
+          python -c "import edge_tts, sys; print('edge-tts version:', getattr(edge_tts, '__version__', 'installed'))"
 
       - name: Resolve Playwright version
         id: pw
