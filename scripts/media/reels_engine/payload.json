@@ -19,7 +19,7 @@
       "end_s": 3.5,
       "primitive": "folio_collapse",
       "anchor_text": "FOURTEEN OPEN LOOPS",
-      "vo_line": "Fourteen open tasks split attention before nine a.m.",
+      "vo_line": "Fourteen open tasks fracture your morning.",
       "nodes": [
         "INBOX TRIAGE",
         "SLACK PING",
@@ -34,7 +34,7 @@
       "end_s": 9.0,
       "primitive": "sieve_wipe",
       "anchor_text": "STRIP NON-CORE NOISE",
-      "vo_line": "Run the stack through one constraint. Strip low-leverage noise. Isolate one primary lever.",
+      "vo_line": "Pass the stack through one filter. Strip low-leverage noise.",
       "nodes": [
         "NOISE: REACTIVE CHAT",
         "NOISE: ADMIN",
@@ -44,10 +44,10 @@
     {
       "id": "beat_03",
       "start_s": 9.0,
-      "end_s": 15.5,
+      "end_s": 15.0,
       "primitive": "conduit_couple",
       "anchor_text": "LOCK NINETY MINUTES",
-      "vo_line": "Couple that single lever to ninety sealed minutes. Zero context switches. One finished output.",
+      "vo_line": "Lock that single lever into ninety minutes. Ship one artifact.",
       "nodes": [
         "CORE BUILD",
         "90M LOCKED BLOCK",
@@ -56,11 +56,11 @@
     },
     {
       "id": "beat_04",
-      "start_s": 15.5,
+      "start_s": 15.0,
       "end_s": 20.0,
       "primitive": "blueprint_pullback",
       "anchor_text": "ONE PAGE PROTOCOL",
-      "vo_line": "One bottleneck. Ninety locked minutes. Compress the workday.",
+      "vo_line": "One bottleneck. Ninety minutes. Compress the day.",
       "nodes": [
         "01 FILTER STACK",
         "02 SEAL 90M",
@@ -90,7 +90,7 @@
           "end_s": 3.5,
           "primitive": "folio_collapse",
           "anchor_text": "TWENTY DAILY INTERRUPTS",
-          "vo_line": "Twenty context switches burn three hours of cognitive recovery.",
+          "vo_line": "Twenty context switches drain three hours.",
           "nodes": [
             "ALERT CHECK",
             "TAB HOPPING",
@@ -105,7 +105,7 @@
           "end_s": 9.0,
           "primitive": "sieve_wipe",
           "anchor_text": "BATCH REACTIVE SIGNALS",
-          "vo_line": "Route every incoming ping behind one time gate. Protect uninterrupted depth.",
+          "vo_line": "Route incoming pings behind one gate. Protect uninterrupted depth.",
           "nodes": [
             "NOISE: LIVE ALERTS",
             "NOISE: AD-HOC CHAT",
@@ -115,10 +115,10 @@
         {
           "id": "beat_03",
           "start_s": 9.0,
-          "end_s": 15.5,
+          "end_s": 15.0,
           "primitive": "conduit_couple",
           "anchor_text": "SEAL EXECUTION LANE",
-          "vo_line": "Couple single-thread focus to one verifiable output before opening communications.",
+          "vo_line": "Couple single-thread focus to one output before opening chat.",
           "nodes": [
             "BATCHED WINDOWS",
             "SINGLE-THREAD LANE",
@@ -127,11 +127,11 @@
         },
         {
           "id": "beat_04",
-          "start_s": 15.5,
+          "start_s": 15.0,
           "end_s": 20.0,
           "primitive": "blueprint_pullback",
           "anchor_text": "RECOVER THREE HOURS",
-          "vo_line": "Kill the switch tax. Reclaim three focused hours daily.",
+          "vo_line": "Kill the switch tax. Reclaim three hours.",
           "nodes": [
             "01 MUTE LIVE PINGS",
             "02 BATCH AT NOON",
@@ -161,7 +161,7 @@
           "end_s": 3.5,
           "primitive": "folio_collapse",
           "anchor_text": "HOURS LOST TO DRIFT",
-          "vo_line": "Long schedules hide zero-output motion under busyness.",
+          "vo_line": "Long schedules disguise zero-output drift.",
           "nodes": [
             "POLISH LOOP",
             "TOOL TINKERING",
@@ -185,10 +185,10 @@
         {
           "id": "beat_03",
           "start_s": 9.0,
-          "end_s": 15.5,
+          "end_s": 15.0,
           "primitive": "conduit_couple",
           "anchor_text": "HALVE CYCLE TIME",
-          "vo_line": "Bind a hard deadline to one deliverable and cut cycle time in half.",
+          "vo_line": "Bind a hard deadline to one deliverable. Cut cycle time.",
           "nodes": [
             "SHIPPED RATIO",
             "HARD TIMEBOX",
@@ -197,11 +197,11 @@
         },
         {
           "id": "beat_04",
-          "start_s": 15.5,
+          "start_s": 15.0,
           "end_s": 20.0,
           "primitive": "blueprint_pullback",
           "anchor_text": "VELOCITY OVER VOLUME",
-          "vo_line": "Shorten the feedback loop. Measure output per hour.",
+          "vo_line": "Shorten the loop. Measure output per hour.",
           "nodes": [
             "01 CUT PREP",
             "02 CAP SCOPE",
@@ -231,7 +231,7 @@
           "end_s": 3.5,
           "primitive": "folio_collapse",
           "anchor_text": "GENERIC CONTENT FAILS",
-          "vo_line": "Broad essays drown in search noise without utility.",
+          "vo_line": "Broad essays drown in search noise.",
           "nodes": [
             "VAGUE TIPS",
             "THIN THREADS",
@@ -255,7 +255,7 @@
         {
           "id": "beat_03",
           "start_s": 9.0,
-          "end_s": 15.5,
+          "end_s": 15.0,
           "primitive": "conduit_couple",
           "anchor_text": "COUPLE TOOL TO OFFER",
           "vo_line": "Connect one fast calculator directly to your core paid protocol.",
@@ -267,11 +267,11 @@
         },
         {
           "id": "beat_04",
-          "start_s": 15.5,
+          "start_s": 15.0,
           "end_s": 20.0,
           "primitive": "blueprint_pullback",
           "anchor_text": "ASSET ENGINE PROTOCOL",
-          "vo_line": "Solve one calculation. Route intent straight to your offer.",
+          "vo_line": "Solve one calculation. Route intent straight to offer.",
           "nodes": [
             "01 HARVEST INTENT",
             "02 BUILD SCORECARD",
