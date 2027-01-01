@@ -4,7 +4,7 @@ Standalone Reels Explainer Engine Builder (the_finalmindset)
 Reads payload.json + template.html and renders:
   - out/reel.mp4       (1080x1920, 30fps, H.264 yuv420p, +faststart)
   - out/reel.srt       (beat-synced captions from payload.json vo_line)
-  - out/analytics.json (execution manifest with audio_mode, tts_error, generated_at)
+  - out/analytics.json (execution manifest with variant telemetry, audio_mode, tts_error)
 """
 
 from __future__ import annotations
@@ -12,8 +12,10 @@ from __future__ import annotations
 import argparse
 import asyncio
 from datetime import datetime
+import hashlib
 import json
 import logging
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -23,13 +25,21 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 AEDT_TZ = ZoneInfo("Australia/Sydney")
-DEFAULT_VOICE = "en-US-AndrewMultilingualNeural"
 ALLOWED_PRIMITIVES = {
     "folio_collapse",
     "conduit_couple",
     "sieve_wipe",
     "blueprint_pullback",
 }
+LAYOUT_VARIANTS = ["sieve_vertical", "conduit_split", "folio_stack"]
+ACCENT_MODES = ["gold_orbital", "crimson_crosshair", "brass_telemetry"]
+VOICE_POOL = [
+    "en-US-AndrewMultilingualNeural",
+    "en-AU-WilliamNeural",
+    "en-GB-RyanNeural",
+    "en-US-BrianNeural",
+]
+RATE_POOL = ["+2%", "+5%", "+8%"]
 
 logging.basicConfig(
     stream=sys.stdout,
@@ -83,12 +93,7 @@ def probe_duration(media_path: Path) -> float:
     return float(proc.stdout.strip())
 
 
-def load_and_validate_payload(payload_path: Path) -> dict[str, Any]:
-    if not payload_path.is_file():
-        raise FileNotFoundError(f"Payload not found: {payload_path}")
-
-    data = json.loads(payload_path.read_text(encoding="utf-8"))
-
+def validate_single_payload(data: dict[str, Any]) -> dict[str, Any]:
     for key in ("meta", "audio_config", "beats"):
         if key not in data:
             raise ValueError(f"Missing top-level key in payload.json: '{key}'")
@@ -141,6 +146,73 @@ def load_and_validate_payload(payload_path: Path) -> dict[str, Any]:
         )
 
     return data
+
+
+def resolve_seed_and_variant(
+    raw_json: dict[str, Any],
+    cli_seed: str | None,
+    no_rotate: bool,
+) -> tuple[dict[str, Any], dict[str, str]]:
+    primary = {
+        "meta": raw_json["meta"],
+        "audio_config": raw_json["audio_config"],
+        "beats": raw_json["beats"],
+    }
+    pool = [primary]
+    if not no_rotate and isinstance(raw_json.get("payload_pool"), list):
+        for entry in raw_json["payload_pool"]:
+            if isinstance(entry, dict) and {"meta", "audio_config", "beats"} <= entry.keys():
+                pool.append(entry)
+
+    seed_source = cli_seed or os.environ.get("GITHUB_RUN_NUMBER") or str(primary["meta"]["reel_id"])
+
+    if seed_source.isdigit():
+        seed_num = int(seed_source)
+        topic_idx = seed_num % len(pool)
+    else:
+        digest_int = int(hashlib.sha256(seed_source.encode("utf-8")).hexdigest()[:8], 16)
+        topic_idx = 0 if no_rotate else (digest_int % len(pool))
+
+    chosen = validate_single_payload(pool[topic_idx])
+    reel_id = str(chosen["meta"]["reel_id"])
+    variant_seed = hashlib.sha256(f"{reel_id}:{seed_source}".encode("utf-8")).hexdigest()[:12]
+    seed_int = int(variant_seed, 16)
+
+    layout_variant = LAYOUT_VARIANTS[seed_int % len(LAYOUT_VARIANTS)]
+    accent_mode = ACCENT_MODES[(seed_int >> 4) % len(ACCENT_MODES)]
+
+    # Deterministic voice & slight rate variation around curated neural pool
+    configured_voice = str(chosen["audio_config"].get("voice") or "").strip()
+    if configured_voice in VOICE_POOL:
+        base_voice_idx = VOICE_POOL.index(configured_voice)
+    else:
+        base_voice_idx = 0
+
+    if seed_source.isdigit() and int(seed_source) == 0:
+        voice = VOICE_POOL[base_voice_idx]
+        tts_rate = "+5%"
+    else:
+        voice = VOICE_POOL[(base_voice_idx + (seed_int >> 8)) % len(VOICE_POOL)]
+        tts_rate = RATE_POOL[(seed_int >> 12) % len(RATE_POOL)]
+
+    variant_config = {
+        "variant_seed": variant_seed,
+        "layout_variant": layout_variant,
+        "accent_mode": accent_mode,
+        "voice": voice,
+        "tts_rate": tts_rate,
+    }
+    chosen["variant_config"] = {
+        "variant_seed": variant_seed,
+        "layout_variant": layout_variant,
+        "accent_mode": accent_mode,
+    }
+
+    log.info(
+        "Resolved variant | reel_id=%s seed=%s layout=%s accent=%s voice=%s rate=%s",
+        reel_id, variant_seed, layout_variant, accent_mode, voice, tts_rate,
+    )
+    return chosen, variant_config
 
 
 # ---------------------------------------------------------------------------
@@ -242,16 +314,17 @@ def synthesize_foley_track(beats: list[dict[str, Any]], duration_s: float, out_w
     run_cmd(cmd, "foley transients")
 
 
-async def _edge_tts_save(text: str, voice: str, out_mp3: Path) -> None:
+async def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: Path) -> None:
     import edge_tts  # type: ignore
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+5%")
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
     await asyncio.wait_for(communicate.save(str(out_mp3)), timeout=20.0)
 
 
 def synthesize_edge_tts_track(
     beats: list[dict[str, Any]],
     voice: str,
+    tts_rate: str,
     duration_s: float,
     work_dir: Path,
     out_wav: Path,
@@ -273,7 +346,7 @@ def synthesize_edge_tts_track(
 
         raw_mp3 = work_dir / f"{beat_id}.mp3"
         try:
-            asyncio.run(_edge_tts_save(vo_line, voice, raw_mp3))
+            asyncio.run(_edge_tts_save(vo_line, voice, tts_rate, raw_mp3))
             if not raw_mp3.is_file() or raw_mp3.stat().st_size == 0:
                 raise RuntimeError("edge-tts generated empty audio file")
             tts_dur = probe_duration(raw_mp3)
@@ -315,6 +388,7 @@ def synthesize_edge_tts_track(
 
 def build_audio_master(
     payload: dict[str, Any],
+    variant_config: dict[str, str],
     work_dir: Path,
     out_m4a: Path,
 ) -> tuple[str, str | None]:
@@ -328,7 +402,8 @@ def build_audio_master(
 
     bed_type = str(audio_cfg.get("ambient_bed", "obsidian_drone"))
     foley_enabled = bool(audio_cfg.get("foley_enabled", True))
-    voice = str(audio_cfg.get("voice") or DEFAULT_VOICE).strip()
+    voice = variant_config["voice"]
+    tts_rate = variant_config["tts_rate"]
 
     synthesize_ambient_bed(bed_type, duration_s, bed_wav)
 
@@ -337,7 +412,9 @@ def build_audio_master(
     else:
         synthesize_ambient_bed("none", duration_s, foley_wav)
 
-    tts_ok, tts_error = synthesize_edge_tts_track(beats, voice, duration_s, work_dir, vo_wav)
+    tts_ok, tts_error = synthesize_edge_tts_track(
+        beats, voice, tts_rate, duration_s, work_dir, vo_wav
+    )
 
     if tts_ok:
         audio_mode = "edge_tts"
@@ -483,6 +560,7 @@ def render_video_with_playwright(
 
 def write_analytics(
     payload: dict[str, Any],
+    variant_config: dict[str, str],
     audio_mode: str,
     tts_error: str | None,
     analytics_path: Path,
@@ -493,6 +571,11 @@ def write_analytics(
         "title": meta["title"],
         "duration_s": meta["total_duration_s"],
         "beats_count": len(payload["beats"]),
+        "variant_seed": variant_config["variant_seed"],
+        "layout_variant": variant_config["layout_variant"],
+        "accent_mode": variant_config["accent_mode"],
+        "voice": variant_config["voice"],
+        "tts_rate": variant_config["tts_rate"],
         "audio_mode": audio_mode,
         "tts_error": tts_error,
         "generated_at": datetime.now(AEDT_TZ).isoformat(timespec="seconds"),
@@ -511,17 +594,22 @@ def main() -> int:
     parser.add_argument("--payload", type=Path, default=base_dir / "payload.json")
     parser.add_argument("--template", type=Path, default=base_dir / "template.html")
     parser.add_argument("--out-dir", type=Path, default=base_dir / "out")
+    parser.add_argument("--seed", type=str, default=None, help="Optional variant seed (defaults to GITHUB_RUN_NUMBER or reel_id)")
+    parser.add_argument("--no-rotate", action="store_true", help="Always render primary payload instead of rotating payload_pool")
     args = parser.parse_args()
 
     require_binary("ffmpeg")
     require_binary("ffprobe")
 
+    if not args.payload.is_file():
+        raise FileNotFoundError(f"Payload not found: {args.payload}")
     if not args.template.is_file():
         raise FileNotFoundError(f"Template not found: {args.template}")
 
-    payload = load_and_validate_payload(args.payload)
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    raw_json = json.loads(args.payload.read_text(encoding="utf-8"))
+    payload, variant_config = resolve_seed_and_variant(raw_json, args.seed, args.no_rotate)
 
+    args.out_dir.mkdir(parents=True, exist_ok=True)
     out_mp4 = args.out_dir / "reel.mp4"
     out_srt = args.out_dir / "reel.srt"
     out_analytics = args.out_dir / "analytics.json"
@@ -531,10 +619,10 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="reels_engine_") as tmp:
         work_dir = Path(tmp)
         audio_m4a = work_dir / "master_audio.m4a"
-        audio_mode, tts_error = build_audio_master(payload, work_dir, audio_m4a)
+        audio_mode, tts_error = build_audio_master(payload, variant_config, work_dir, audio_m4a)
         render_video_with_playwright(payload, args.template, audio_m4a, out_mp4, work_dir)
 
-    write_analytics(payload, audio_mode, tts_error, out_analytics)
+    write_analytics(payload, variant_config, audio_mode, tts_error, out_analytics)
     log.info("Build complete -> %s", args.out_dir)
     return 0
 
