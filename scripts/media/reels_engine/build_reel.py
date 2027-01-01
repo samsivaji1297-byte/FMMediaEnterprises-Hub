@@ -456,7 +456,7 @@ def render_video_with_playwright(
                 page.wait_for_function("() => window.__ENGINE_READY__ === true", timeout=15000)
 
                 for frame_idx in range(total_frames):
-                    t = frame_idx / fps
+                    t = min(total_dur, frame_idx / fps)
                     page.evaluate("(sec) => window.setTime(sec)", t)
                     png_bytes = page.screenshot(type="png")
                     ff_proc.stdin.write(png_bytes)
