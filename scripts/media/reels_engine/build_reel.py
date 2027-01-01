@@ -4,7 +4,7 @@ Standalone Reels Explainer Engine Builder (the_finalmindset)
 Reads payload.json + template.html and renders:
   - out/reel.mp4       (1080x1920, 30fps, H.264 yuv420p, +faststart)
   - out/reel.srt       (beat-synced captions from payload.json vo_line)
-  - out/analytics.json (execution manifest with AEDT timestamp)
+  - out/analytics.json (execution manifest with audio_mode, tts_error, generated_at)
 """
 
 from __future__ import annotations
@@ -23,6 +23,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 AEDT_TZ = ZoneInfo("Australia/Sydney")
+DEFAULT_VOICE = "en-US-AndrewMultilingualNeural"
 ALLOWED_PRIMITIVES = {
     "folio_collapse",
     "conduit_couple",
@@ -31,6 +32,7 @@ ALLOWED_PRIMITIVES = {
 }
 
 logging.basicConfig(
+    stream=sys.stdout,
     level=logging.INFO,
     format="[reels_engine] %(levelname)s | %(message)s",
 )
@@ -169,14 +171,14 @@ def write_srt(beats: list[dict[str, Any]], srt_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Audio Synthesis & TTS (Zero Paid APIs + Graceful Degradation)
+# Audio Synthesis + Hardened Per-Beat edge-tts
 # ---------------------------------------------------------------------------
 
 def synthesize_ambient_bed(bed_type: str, duration_s: float, out_wav: Path) -> None:
     if bed_type == "none":
         cmd = [
             "ffmpeg", "-y",
-            "-f", "lavfi", "-i", f"anullsrc=channel_layout=stereo:sample_rate=48000",
+            "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
             "-t", f"{duration_s:.3f}",
             "-c:a", "pcm_s16le", str(out_wav),
         ]
@@ -190,7 +192,7 @@ def synthesize_ambient_bed(bed_type: str, duration_s: float, out_wav: Path) -> N
         f"[2:a]lowpass=frequency=210,volume=0.65[air];"
         f"[sub][oct][air]amix=inputs=3:duration=first:normalize=0,"
         f"aformat=sample_rates=48000:channel_layouts=stereo,"
-        f"volume=0.14,"
+        f"volume=-22dB,"
         f"afade=t=in:st=0:d=0.4,"
         f"afade=t=out:st={fade_out_start:.3f}:d=0.6,"
         f"atrim=0:{duration_s:.3f}[aout]"
@@ -212,12 +214,11 @@ def synthesize_foley_track(beats: list[dict[str, Any]], duration_s: float, out_w
     inputs = [
         "-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000",
     ]
-    filter_parts: list[str] = ["[0:a]atrim=0:{:.3f}[base]".format(duration_s)]
+    filter_parts: list[str] = [f"[0:a]atrim=0:{duration_s:.3f}[base]"]
     mix_labels = ["[base]"]
 
     for i, beat in enumerate(beats, start=1):
-        # Place opening tactile click slightly after 0.00s so it never clips at sample 0
-        trigger_s = max(0.04, float(beat["start_s"]))
+        trigger_s = max(0.02, float(beat["start_s"]))
         delay_ms = int(round(trigger_s * 1000))
         inputs.extend([
             "-f", "lavfi",
@@ -232,10 +233,9 @@ def synthesize_foley_track(beats: list[dict[str, Any]], duration_s: float, out_w
         )
         mix_labels.append(lbl)
 
-    total_inputs = len(mix_labels)
     filter_parts.append(
-        f"{''.join(mix_labels)}amix=inputs={total_inputs}:duration=first:normalize=0,"
-        f"volume=0.60,atrim=0:{duration_s:.3f}[aout]"
+        f"{''.join(mix_labels)}amix=inputs={len(mix_labels)}:duration=first:normalize=0,"
+        f"volume=-20dB,atrim=0:{duration_s:.3f}[aout]"
     )
 
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filter_parts), "-map", "[aout]", "-c:a", "pcm_s16le", str(out_wav)]
@@ -245,68 +245,51 @@ def synthesize_foley_track(beats: list[dict[str, Any]], duration_s: float, out_w
 async def _edge_tts_save(text: str, voice: str, out_mp3: Path) -> None:
     import edge_tts  # type: ignore
 
-    communicate = edge_tts.Communicate(text=text, voice=voice)
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate="+5%")
     await asyncio.wait_for(communicate.save(str(out_mp3)), timeout=20.0)
 
 
-def synthesize_tts_track(
+def synthesize_edge_tts_track(
     beats: list[dict[str, Any]],
     voice: str,
     duration_s: float,
     work_dir: Path,
     out_wav: Path,
-) -> bool:
+) -> tuple[bool, str | None]:
     try:
         import edge_tts  # noqa: F401
-    except ImportError:
-        log.warning("edge-tts is not installed; falling back to ambient/foley audio.")
-        return False
+    except Exception as exc:
+        err = f"{type(exc).__name__}: {exc}"
+        print(f"[TTS] FAIL beat_id=ALL error={err}", flush=True)
+        return False, err
 
     beat_clips: list[tuple[int, Path]] = []
 
     for beat in beats:
+        beat_id = str(beat["id"])
         vo_line = str(beat["vo_line"]).strip()
         if not vo_line:
             continue
 
-        raw_mp3 = work_dir / f"{beat['id']}_raw.mp3"
-        aligned_wav = work_dir / f"{beat['id']}_aligned.wav"
-
+        raw_mp3 = work_dir / f"{beat_id}.mp3"
         try:
             asyncio.run(_edge_tts_save(vo_line, voice, raw_mp3))
+            if not raw_mp3.is_file() or raw_mp3.stat().st_size == 0:
+                raise RuntimeError("edge-tts generated empty audio file")
             tts_dur = probe_duration(raw_mp3)
+            print(f"[TTS] OK beat_id={beat_id} duration={tts_dur:.2f}s", flush=True)
         except Exception as exc:
-            log.warning("TTS failed on %s (%s); falling back to ambient/foley.", beat["id"], exc)
-            return False
+            err = f"beat_id={beat_id}: {type(exc).__name__}: {exc}"
+            print(f"[TTS] FAIL beat_id={beat_id} error={type(exc).__name__}: {exc}", flush=True)
+            return False, err
 
-        start_s = float(beat["start_s"])
-        beat_dur = float(beat["end_s"]) - start_s
-        lead_in = 0.12
-        avail = max(0.35, beat_dur - lead_in - 0.08)
-
-        tempo = 1.0
-        if tts_dur > avail:
-            tempo = min(1.38, tts_dur / avail)
-
-        af_chain = [
-            f"atempo={tempo:.4f}" if tempo > 1.001 else "anull",
-            "aformat=sample_rates=48000:channel_layouts=stereo",
-            f"atrim=0:{avail:.3f}",
-            f"afade=t=out:st={max(0.0, avail - 0.025):.3f}:d=0.025",
-        ]
-        cmd = [
-            "ffmpeg", "-y",
-            "-i", str(raw_mp3),
-            "-af", ",".join(af_chain),
-            "-c:a", "pcm_s16le",
-            str(aligned_wav),
-        ]
-        run_cmd(cmd, f"align TTS {beat['id']}")
-        delay_ms = int(round((start_s + lead_in) * 1000))
-        beat_clips.append((delay_ms, aligned_wav))
+        start_ms = int(round(float(beat["start_s"]) * 1000))
+        beat_clips.append((start_ms, raw_mp3))
 
     if not beat_clips:
-        return False
+        err = "No non-empty vo_line entries found in beats"
+        print(f"[TTS] FAIL beat_id=ALL error={err}", flush=True)
+        return False, err
 
     inputs = ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=48000"]
     filter_parts = [f"[0:a]atrim=0:{duration_s:.3f}[base]"]
@@ -315,7 +298,10 @@ def synthesize_tts_track(
     for idx, (delay_ms, clip_path) in enumerate(beat_clips, start=1):
         inputs.extend(["-i", str(clip_path)])
         lbl = f"[v{idx}]"
-        filter_parts.append(f"[{idx}:a]adelay={delay_ms}|{delay_ms}{lbl}")
+        delay_filter = f"adelay={delay_ms}|{delay_ms}," if delay_ms > 0 else ""
+        filter_parts.append(
+            f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=stereo,{delay_filter}anull{lbl}"
+        )
         mix_labels.append(lbl)
 
     filter_parts.append(
@@ -324,10 +310,14 @@ def synthesize_tts_track(
     )
     cmd = ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(filter_parts), "-map", "[aout]", "-c:a", "pcm_s16le", str(out_wav)]
     run_cmd(cmd, "assemble VO track")
-    return True
+    return True, None
 
 
-def build_audio_master(payload: dict[str, Any], work_dir: Path, out_m4a: Path) -> str:
+def build_audio_master(
+    payload: dict[str, Any],
+    work_dir: Path,
+    out_m4a: Path,
+) -> tuple[str, str | None]:
     audio_cfg = payload["audio_config"]
     beats = payload["beats"]
     duration_s = float(payload["meta"]["total_duration_s"])
@@ -338,7 +328,7 @@ def build_audio_master(payload: dict[str, Any], work_dir: Path, out_m4a: Path) -
 
     bed_type = str(audio_cfg.get("ambient_bed", "obsidian_drone"))
     foley_enabled = bool(audio_cfg.get("foley_enabled", True))
-    voice = str(audio_cfg.get("voice", "en-US-AndrewNeural"))
+    voice = str(audio_cfg.get("voice") or DEFAULT_VOICE).strip()
 
     synthesize_ambient_bed(bed_type, duration_s, bed_wav)
 
@@ -347,14 +337,15 @@ def build_audio_master(payload: dict[str, Any], work_dir: Path, out_m4a: Path) -
     else:
         synthesize_ambient_bed("none", duration_s, foley_wav)
 
-    has_tts = synthesize_tts_track(beats, voice, duration_s, work_dir, vo_wav)
+    tts_ok, tts_error = synthesize_edge_tts_track(beats, voice, duration_s, work_dir, vo_wav)
 
-    if has_tts:
-        audio_mode = "tts_ambient_foley" if foley_enabled else "tts_ambient"
+    if tts_ok:
+        audio_mode = "edge_tts"
         filter_complex = (
-            f"[0:a][2:a]sidechaincompress=threshold=0.015:ratio=5:attack=35:release=320[bed_ducked];"
-            f"[bed_ducked][1:a][2:a]amix=inputs=3:duration=first:normalize=0,"
-            f"loudnorm=I=-14:TP=-1.5:LRA=11,"
+            f"[0:a][1:a]amix=inputs=2:duration=first:normalize=0[bg];"
+            f"[bg][2:a]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=320[bg_ducked];"
+            f"[bg_ducked][2:a]amix=inputs=2:duration=first:normalize=0,"
+            f"loudnorm=I=-16:TP=-1.5:LRA=11,"
             f"atrim=0:{duration_s:.3f}[aout]"
         )
         cmd = [
@@ -368,16 +359,10 @@ def build_audio_master(payload: dict[str, Any], work_dir: Path, out_m4a: Path) -
             str(out_m4a),
         ]
     else:
-        if foley_enabled:
-            audio_mode = "ambient_foley_only"
-        elif bed_type != "none":
-            audio_mode = "ambient_only"
-        else:
-            audio_mode = "silent"
-
+        audio_mode = "foley_only_fallback"
         filter_complex = (
             f"[0:a][1:a]amix=inputs=2:duration=first:normalize=0,"
-            f"loudnorm=I=-18:TP=-1.5:LRA=11,"
+            f"loudnorm=I=-16:TP=-1.5:LRA=11,"
             f"atrim=0:{duration_s:.3f}[aout]"
         )
         cmd = [
@@ -391,8 +376,8 @@ def build_audio_master(payload: dict[str, Any], work_dir: Path, out_m4a: Path) -
         ]
 
     run_cmd(cmd, f"master audio mix ({audio_mode})")
-    log.info("Audio master built: mode=%s", audio_mode)
-    return audio_mode
+    log.info("Audio master built: audio_mode=%s tts_error=%s", audio_mode, tts_error)
+    return audio_mode, tts_error
 
 
 # ---------------------------------------------------------------------------
@@ -499,6 +484,7 @@ def render_video_with_playwright(
 def write_analytics(
     payload: dict[str, Any],
     audio_mode: str,
+    tts_error: str | None,
     analytics_path: Path,
 ) -> None:
     meta = payload["meta"]
@@ -508,6 +494,7 @@ def write_analytics(
         "duration_s": meta["total_duration_s"],
         "beats_count": len(payload["beats"]),
         "audio_mode": audio_mode,
+        "tts_error": tts_error,
         "generated_at": datetime.now(AEDT_TZ).isoformat(timespec="seconds"),
     }
     analytics_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -544,10 +531,10 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="reels_engine_") as tmp:
         work_dir = Path(tmp)
         audio_m4a = work_dir / "master_audio.m4a"
-        audio_mode = build_audio_master(payload, work_dir, audio_m4a)
+        audio_mode, tts_error = build_audio_master(payload, work_dir, audio_m4a)
         render_video_with_playwright(payload, args.template, audio_m4a, out_mp4, work_dir)
 
-    write_analytics(payload, audio_mode, out_analytics)
+    write_analytics(payload, audio_mode, tts_error, out_analytics)
     log.info("Build complete -> %s", args.out_dir)
     return 0
 
