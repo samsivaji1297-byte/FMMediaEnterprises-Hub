@@ -1,86 +1,81 @@
 {
-  "door_id": "digital-product-empire",
-  "scene_key": "desk_terminal",
+  "door_id": "turns-viewers-into-buyers",
+  "scene_key": "screen_wall",
   "accent": "red",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
-    "setupLine": "HOW TO BUILD",
-    "desireAsset": "A DIGITAL<br>PRODUCT EMPIRE",
-    "kickerText": "A DIGITAL PRODUCT EMPIRE",
-    "pillText": "THE 7-ASSET SHELF",
+    "setupLine": "THE FRAMEWORK THAT",
+    "desireAsset": "TURNS VIEWERS<br>INTO BUYERS",
+    "kickerText": "TURNS VIEWERS INTO BUYERS",
+    "pillText": "THE 4-STEP SYSTEM",
     "coverWordCount": 7
   },
   "content": {
     "slide2": {
-      "mode": "diagram",
+      "mode": "artefact",
       "setupLine": "THE SYSTEM:",
       "redHeadline": "ONE PRODUCT.",
       "nodes": [
         {
           "step": "01",
-          "title": "SPRINT CHECKLIST",
-          "sub": "1-page action plan",
+          "title": "IDEA",
+          "sub": "Identify the gap",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "PROTOCOL WORKBOOK",
-          "sub": "Guided templates for decisions",
+          "title": "PLAN",
+          "sub": "Outline the promise",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "PROTOCOL TRACKER",
-          "sub": "30-day scorecard",
+          "title": "PROTOTYPE",
+          "sub": "Create the minimal",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "COMPRESS SYSTEM",
-          "sub": "Flagship hub",
-          "highlight": true,
-          "last": true
+          "title": "LAUNCH",
+          "sub": "Sell the first batch",
+          "highlight": true
         }
       ],
       "contrastLeft": {
         "title": "OLD DEFAULT",
         "items": [
-          "Isolated PDF",
-          "Start over each time",
-          "No cohesion",
-          "Limited upsell"
+          "...",
+          "..."
         ]
       },
       "contrastRight": {
         "title": "THE SYSTEM",
         "items": [
-          "Connected shelf",
-          "One launch fuels next",
-          "Seamless upsells",
-          "Scalable system"
+          "...",
+          "..."
         ]
       },
       "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."
     },
     "slide3": {
-      "setupLine": "ONE CORE PROBLEM",
-      "redHeadline": "FOUR REAL ASSETS",
+      "setupLine": "THE EXACT PROMPTS",
+      "redHeadline": "STEAL THESE",
       "cards": [
         {
-          "title": "90-Minute Sprint Checklist",
-          "body": "A 90‑min sprint to create a PDF in one day."
+          "title": "PROMPT 1: FIND THE GAP",
+          "body": "List 10 problems people already pay to solve. Rank them by urgency, clarity and how fast I can build the answer."
         },
         {
-          "title": "AI Content Team Setup Guide",
-          "body": "Build a team to generate content with AI tools."
+          "title": "PROMPT 2: MAKE THE PROMISE",
+          "body": "Turn the best problem into one promise: who it helps, what they get, and what changes when they have it."
         },
         {
-          "title": "Create a Digital Product This Weekend",
-          "body": "Turn a problem into a product in 48 hours."
+          "title": "PROMPT 3: SHRINK IT",
+          "body": "Cut this to the smallest product that still delivers the promise. One outcome. No filler."
         }
       ],
-      "bottomNote": "+ Flagship hub: The Compression System ties the entire shelf together."
+      "bottomNote": "+ 7 more prompts: contents, draft, name, sell, launch, stack."
     },
     "slide4": {
       "setupLine": "THEN BUILD IT IN",
@@ -88,23 +83,23 @@
       "steps": [
         {
           "badge": "0-15",
-          "title": "Ideate",
-          "sub": "Define core problem"
+          "title": "IDEA",
+          "sub": "30‑second brainstorm"
         },
         {
           "badge": "15-30",
-          "title": "Plan",
-          "sub": "Outline asset flow"
+          "title": "PLAN",
+          "sub": "Create a 3‑step roadmap"
         },
         {
           "badge": "30-45",
-          "title": "Build",
-          "sub": "Create assets"
+          "title": "PROTOTYPE",
+          "sub": "Build a core feature"
         },
         {
           "badge": "45-60",
-          "title": "Launch",
-          "sub": "Deploy and promote"
+          "title": "LAUNCH",
+          "sub": "Publish to Gumroad"
         }
       ],
       "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."
@@ -161,18 +156,18 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Pick one problem. Build one shelf.",
+      "bodyText": "Launch now. Sell fast.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "captionHook": "Most builders ship isolated PDFs. Build a shelf instead.",
-    "captionQuestion": "What’s the one skill you could turn into a product shelf?",
-    "firstComment": "Full system in bio. What would your flagship hub look like?",
-    "caption": "How to build a digital product portfolio from one core skill.\n\nMost builders ship isolated PDFs. Build a shelf instead.\n\nThe system:\n→ 01 Sprint Checklist — 1-page action plan\n→ 02 Protocol Workbook — Guided templates for decisions\n→ 03 Protocol Tracker — 30-day scorecard\n→ 04 Compress System — Flagship hub\n\nInside this deck:\n• 90-Minute Sprint Checklist\n• AI Content Team Setup Guide\n• Create a Digital Product This Weekend\n• Build sprint: Ideate (0-15) → Plan (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the one skill you could turn into a product shelf?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic"
+    "captionHook": "Most creators share tips, none sell.\nTurn insights into income.",
+    "captionQuestion": "What’s one product idea you’d launch in 90 minutes?",
+    "firstComment": "Full system in bio. What’s stopping you from starting?",
+    "caption": "How to turn social media viewers into buyers.\n\nMost creators share tips, none sell.\nTurn insights into income.\n\nThe system:\n→ 01 Idea — Identify the gap\n→ 02 Plan — Outline the promise\n→ 03 Prototype — Create the minimal\n→ 04 Launch — Sell the first batch\n\nInside this deck:\n• PROMPT 1: FIND THE GAP\n• PROMPT 2: MAKE THE PROMISE\n• PROMPT 3: SHRINK IT\n• Build sprint: IDEA (0-15) → PLAN (15-30) → PROTOTYPE (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s one product idea you’d launch in 90 minutes?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
   },
-  "caption": "How to build a digital product portfolio from one core skill.\n\nMost builders ship isolated PDFs. Build a shelf instead.\n\nThe system:\n→ 01 Sprint Checklist — 1-page action plan\n→ 02 Protocol Workbook — Guided templates for decisions\n→ 03 Protocol Tracker — 30-day scorecard\n→ 04 Compress System — Flagship hub\n\nInside this deck:\n• 90-Minute Sprint Checklist\n• AI Content Team Setup Guide\n• Create a Digital Product This Weekend\n• Build sprint: Ideate (0-15) → Plan (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the one skill you could turn into a product shelf?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic",
-  "first_comment": "Full system in bio. What would your flagship hub look like?",
-  "generated_at": "2027-01-01T13:14:47.728905+11:00",
+  "caption": "How to turn social media viewers into buyers.\n\nMost creators share tips, none sell.\nTurn insights into income.\n\nThe system:\n→ 01 Idea — Identify the gap\n→ 02 Plan — Outline the promise\n→ 03 Prototype — Create the minimal\n→ 04 Launch — Sell the first batch\n\nInside this deck:\n• PROMPT 1: FIND THE GAP\n• PROMPT 2: MAKE THE PROMISE\n• PROMPT 3: SHRINK IT\n• Build sprint: IDEA (0-15) → PLAN (15-30) → PROTOTYPE (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s one product idea you’d launch in 90 minutes?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
+  "first_comment": "Full system in bio. What’s stopping you from starting?",
+  "generated_at": "2027-01-01T19:39:53.225788+11:00",
   "validation": {
     "passed": true,
     "attempts": 1,
