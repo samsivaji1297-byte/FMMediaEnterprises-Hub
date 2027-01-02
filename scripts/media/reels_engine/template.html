@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Obsidian Dossier Reels Engine v7</title>
+  <title>Obsidian Dossier Reels Engine v7.1</title>
   <style>
     :root {
       --obsidian-deep: #0B0D10;
@@ -88,6 +88,193 @@
       background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(5, 6, 8, 0.80) 100%);
     }
 
+    /* === KALLAWAY EDITORIAL FRAME-0 HOOK (Full-Canvas, Zero Scrim Seam) === */
+    #hook-overlay {
+      position: absolute;
+      inset: 0;
+      padding: 230px 140px 440px 140px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      z-index: 30;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, #13161D 0%, #0B0D10 68%, #07080A 100%);
+      will-change: opacity, transform;
+    }
+
+    .hook-headline-block {
+      width: 100%;
+      margin-top: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hook-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 28px auto;
+      padding: 7px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(224, 58, 47, 0.45);
+      background: rgba(224, 58, 47, 0.08);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 230, 0.82);
+    }
+
+    .hook-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--hook-crimson);
+      box-shadow: 0 0 14px rgba(224, 58, 47, 0.95);
+      will-change: transform, opacity;
+    }
+
+    .hook-setup {
+      font-family: var(--font-sans);
+      font-weight: 800;
+      font-size: 46px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      text-align: center;
+      text-wrap: balance;
+      max-width: 740px;
+      margin: 0 auto 8px auto;
+      color: #FFFFFF;
+      will-change: transform, opacity;
+    }
+
+    .hook-payoff-wrap {
+      position: relative;
+      display: inline-block;
+      max-width: 780px;
+      margin: 0 auto;
+      padding-bottom: 14px;
+      will-change: transform, opacity;
+    }
+
+    .hook-payoff {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: 76px;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--dossier-bone);
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9), 0 0 38px rgba(224, 58, 47, 0.22);
+    }
+
+    .hook-underline {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 0;
+      height: 4px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, rgba(224, 58, 47, 0.35), #E03A2F 50%, rgba(229, 185, 92, 0.75));
+      box-shadow: 0 0 18px rgba(224, 58, 47, 0.65);
+      transform-origin: left center;
+      will-change: transform;
+    }
+
+    /* Moody Crimson Focal Showcase Card (Below Hook Text, Zero Dots Behind Text) */
+    .hook-showcase {
+      position: relative;
+      width: 680px;
+      height: 490px;
+      margin-top: 64px;
+      border-radius: 10px;
+      border: 1px solid rgba(224, 58, 47, 0.36);
+      background:
+        radial-gradient(480px 340px at 50% 42%, rgba(224, 58, 47, 0.26) 0%, rgba(120, 20, 18, 0.14) 52%, rgba(14, 17, 22, 0.95) 100%);
+      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.75), inset 0 0 54px rgba(224, 58, 47, 0.14);
+      padding: 34px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      will-change: transform, opacity;
+    }
+
+    .hook-showcase-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(243, 239, 230, 0.62);
+    }
+
+    .hook-showcase-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .hook-mini-card {
+      height: 180px;
+      border-radius: 6px;
+      border: 1px solid rgba(224, 58, 47, 0.28);
+      background: linear-gradient(180deg, rgba(224, 58, 47, 0.20) 0%, rgba(20, 14, 16, 0.85) 100%);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .hook-mini-card.center {
+      border-color: rgba(229, 185, 92, 0.72);
+      background: linear-gradient(180deg, rgba(243, 239, 230, 0.96) 0%, rgba(228, 221, 206, 0.94) 100%);
+      color: var(--ink-primary);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    .hook-mini-idx {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      opacity: 0.65;
+    }
+
+    .hook-mini-lbl {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.12;
+    }
+
+    .hook-showcase-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid rgba(243, 239, 230, 0.14);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--amber-bright);
+      text-transform: uppercase;
+    }
+
     #safe-frame {
       position: absolute;
       left: 140px;
@@ -97,119 +284,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-    }
-
-    /* === PURE DARK KALLAWAY FRAME-0 HOOK === */
-    #hook-overlay {
-      position: absolute;
-      inset: 0;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 12px;
-      z-index: 30;
-      pointer-events: none;
-      will-change: opacity, transform;
-    }
-
-    .hook-scrim {
-      position: fixed;
-      inset: 0;
-      background: radial-gradient(circle at 50% 48%, rgba(8, 10, 13, 0.96) 0%, rgba(8, 10, 13, 0.86) 65%, rgba(8, 10, 13, 0.96) 100%);
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .hook-content {
-      position: relative;
-      z-index: 2;
-      margin: 0 auto;
-      text-align: center;
-      width: 100%;
-    }
-
-    .hook-pill {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      margin: 0 auto 32px auto;
-      padding: 10px 24px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(200, 155, 60, 0.58);
-      background: rgba(14, 17, 22, 0.98);
-      font-family: var(--font-mono);
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: var(--dossier-bone);
-    }
-
-    .hook-pill-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--hook-crimson);
-      box-shadow: 0 0 16px rgba(224, 58, 47, 0.95);
-      will-change: transform, opacity;
-    }
-
-    .hook-setup {
-      font-family: var(--font-sans);
-      font-weight: 800;
-      font-size: 46px;
-      line-height: 1.14;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      text-align: center;
-      text-wrap: balance;
-      max-width: 750px;
-      margin: 0 auto 20px auto;
-      background: linear-gradient(180deg, #FFFFFF 0%, #E1E6EE 58%, #9AA4B4 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      will-change: transform, opacity;
-    }
-
-    .hook-payoff {
-      font-family: var(--font-sans);
-      font-weight: 900;
-      font-size: 82px;
-      line-height: 0.98;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      text-align: center;
-      text-wrap: balance;
-      max-width: 770px;
-      margin: 0 auto;
-      color: var(--hook-crimson);
-      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 14px 48px rgba(224, 58, 47, 0.42);
-      will-change: transform, opacity;
-    }
-
-    .hook-pulse-track {
-      position: relative;
-      width: 480px;
-      height: 3px;
-      margin: 38px auto 0 auto;
-      background: rgba(243, 239, 230, 0.16);
-      overflow: hidden;
-      border-radius: 2px;
-    }
-
-    .hook-pulse-runner {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 170px;
-      height: 3px;
-      background: linear-gradient(90deg, transparent 0%, var(--amber-bright) 50%, var(--hook-crimson) 100%);
-      will-change: transform;
     }
 
     /* === HUD HEADER & FOOTER === */
@@ -292,30 +366,30 @@
       will-change: transform, opacity;
     }
 
-    /* === LIVE SYNCED KINETIC CAPTION BAR === */
+    /* === LIVE SYNCED KINETIC CAPTION BAR (Active from t = 0.08s across Hook + Body) === */
     #caption-bar {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 18px;
-      min-height: 84px;
+      position: fixed;
+      left: 156px;
+      width: 768px;
+      bottom: 404px;
+      min-height: 82px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      z-index: 25;
+      z-index: 40;
       pointer-events: none;
       will-change: opacity, transform;
     }
 
     .caption-pill {
       display: inline-block;
-      max-width: 760px;
-      padding: 14px 26px;
+      max-width: 750px;
+      padding: 13px 26px;
       border-radius: 6px;
-      background: rgba(11, 13, 16, 0.88);
+      background: rgba(11, 13, 16, 0.90);
       border: 1px solid rgba(243, 239, 230, 0.16);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.60);
       font-family: var(--font-sans);
       font-size: 31px;
       font-weight: 700;
@@ -354,7 +428,7 @@
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(20, 22, 25, 0.08);
     }
 
-    /* === 1. FOLIO COLLAPSE (Clean Deck Crush -> Target Stamp) === */
+    /* === 1. FOLIO COLLAPSE === */
     #layer-folio svg.folio-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
     .folio-slip {
       position: absolute; left: 50%; top: 50%; width: 590px; margin-left: -295px; margin-top: -72px;
@@ -373,7 +447,7 @@
     .folio-target-kicker { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.2em; color: var(--ink-muted); margin-bottom: 12px; text-transform: uppercase; font-weight: 700; }
     .folio-target-headline { font-family: var(--font-serif); font-size: 56px; font-weight: 700; color: var(--ink-primary); line-height: 1.06; }
 
-    /* === 2. SHATTER DRAIN (Full-Stage Fracture + Live Drain Bar) === */
+    /* === 2. SHATTER DRAIN === */
     .shatter-container { position: relative; width: 100%; height: 100%; padding-top: 76px; display: flex; flex-direction: column; }
     .shatter-header-row {
       display: flex; justify-content: space-between; align-items: baseline;
@@ -389,9 +463,7 @@
       background: linear-gradient(90deg, var(--amber) 0%, var(--hook-crimson) 100%);
       will-change: transform;
     }
-    .shatter-bar-track {
-      position: relative; width: 100%; height: 220px; display: flex; gap: 12px; align-items: stretch;
-    }
+    .shatter-bar-track { position: relative; width: 100%; height: 220px; display: flex; gap: 12px; align-items: stretch; }
     .shatter-shard {
       flex: 1; background: var(--dossier-bone); color: var(--ink-primary); border-radius: 3px;
       padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between;
@@ -407,13 +479,12 @@
     .shatter-drop-meter {
       margin-top: 170px; padding: 34px 40px; border-left: 6px solid var(--hook-crimson);
       background: linear-gradient(90deg, rgba(224, 58, 47, 0.16) 0%, rgba(224, 58, 47, 0.04) 100%);
-      border-radius: 0 4px 4px 0;
-      will-change: transform, opacity;
+      border-radius: 0 4px 4px 0; will-change: transform, opacity;
     }
     .shatter-drop-kicker { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.18em; color: #FF786E; margin-bottom: 12px; text-transform: uppercase; }
     .shatter-drop-val { font-family: var(--font-sans); font-size: 52px; font-weight: 900; color: var(--dossier-bone); letter-spacing: -0.02em; }
 
-    /* === 3. SIEVE WIPE (Full-Width Laser Filter, Zero Text Clip) === */
+    /* === 3. SIEVE WIPE === */
     #layer-sieve svg.sieve-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
     .sieve-louver-spine {
       position: absolute; left: 326px; top: 54px; width: 22px; height: 850px;
@@ -435,7 +506,7 @@
     .sieve-signal-kicker { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9B731D; margin-bottom: 12px; }
     .sieve-signal-title { font-family: var(--font-serif); font-size: 42px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); }
 
-    /* === 4. COMPRESSION RATIO (Hydraulic Squeeze + Ratio Chamber) === */
+    /* === 4. COMPRESSION RATIO === */
     .comp-wrap { position: relative; width: 100%; height: 100%; padding-top: 48px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
     .comp-chamber {
       position: relative; width: 100%; padding: 26px 24px;
@@ -453,36 +524,21 @@
       border: 1px solid rgba(229, 185, 92, 0.45);
       color: var(--amber-bright); background: rgba(200, 155, 60, 0.12);
     }
-    .comp-jaw-track {
-      position: relative; width: 100%; height: 112px; display: flex; align-items: center; justify-content: center;
-      overflow: hidden;
-    }
-    .comp-jaw {
-      position: absolute; top: 8px; bottom: 8px; width: 12px; background: var(--amber-bright);
-      box-shadow: 0 0 18px var(--amber-glow); will-change: transform;
-    }
+    .comp-jaw-track { position: relative; width: 100%; height: 112px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .comp-jaw { position: absolute; top: 8px; bottom: 8px; width: 12px; background: var(--amber-bright); box-shadow: 0 0 18px var(--amber-glow); will-change: transform; }
     .comp-jaw.left { left: 0; }
     .comp-jaw.right { right: 0; }
     .comp-block-before {
       width: 92%; height: 92px; display: flex; align-items: center; justify-content: center;
       border: 1.5px dashed rgba(243, 239, 230, 0.30);
-      background: rgba(30, 35, 44, 0.85); border-radius: 3px;
-      will-change: transform, opacity;
+      background: rgba(30, 35, 44, 0.85); border-radius: 3px; will-change: transform, opacity;
     }
     .comp-val-dim { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: rgba(243, 239, 230, 0.82); text-align: center; }
-
-    .comp-arrow-row {
-      display: flex; align-items: center; justify-content: center; gap: 16px;
-      font-family: var(--font-mono); font-size: 16px; font-weight: 700;
-      letter-spacing: 0.2em; color: var(--amber-bright);
-    }
-    .comp-block-after {
-      width: 100%; padding: 40px 44px 40px 54px; position: relative; will-change: transform, opacity;
-    }
+    .comp-arrow-row { display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.2em; color: var(--amber-bright); }
+    .comp-block-after { width: 100%; padding: 40px 44px 40px 54px; position: relative; will-change: transform, opacity; }
     .comp-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 11px; background: var(--accent-primary); }
     .comp-kicker { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 10px; text-transform: uppercase; }
     .comp-val-bright { font-family: var(--font-serif); font-size: 50px; font-weight: 700; color: var(--ink-primary); line-height: 1.06; }
-
     .comp-outcome {
       padding: 32px 38px; border-left: 8px solid var(--amber-bright);
       background: linear-gradient(90deg, rgba(200, 155, 60, 0.20) 0%, rgba(200, 155, 60, 0.06) 100%);
@@ -490,7 +546,7 @@
     }
     .comp-outcome-val { font-family: var(--font-sans); font-size: 56px; font-weight: 900; color: var(--amber-bright); letter-spacing: -0.02em; }
 
-    /* === 5. BLUEPRINT PULLBACK (Zero Text Clip, Live Orb) === */
+    /* === 5. BLUEPRINT PULLBACK === */
     #blueprint-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
     .blueprint-sheet { position: relative; width: 760px; height: 890px; margin: 0 auto; padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .blueprint-corner { position: absolute; width: 22px; height: 22px; border-color: var(--accent-primary); border-style: solid; opacity: 0.9; }
@@ -535,23 +591,34 @@
     <div class="grain-layer"></div>
     <div class="vignette-layer"></div>
 
-    <div id="safe-frame">
-      <!-- Pure Dark Centered Kallaway Frame-0 Hook -->
-      <section id="hook-overlay">
-        <div class="hook-scrim"></div>
-        <div class="hook-content">
-          <div class="hook-pill" id="hook-pill">
-            <span class="hook-pill-dot" id="hook-pill-dot"></span>
-            <span id="hook-pill-text">OPERATOR PROTOCOL</span>
-          </div>
-          <div class="hook-setup" id="hook-setup">NOBODY READS GENERIC POSTS</div>
-          <div class="hook-payoff" id="hook-payoff">1 TOOL BEATS 100 THREADS</div>
-          <div class="hook-pulse-track">
-            <div class="hook-pulse-runner" id="hook-pulse-runner"></div>
-          </div>
+    <!-- Full-Canvas Kallaway Frame-0 Hook -->
+    <section id="hook-overlay">
+      <div class="hook-headline-block">
+        <div class="hook-pill" id="hook-pill">
+          <span class="hook-pill-dot" id="hook-pill-dot"></span>
+          <span id="hook-pill-text">FOCUS PROTOCOL</span>
         </div>
-      </section>
+        <div class="hook-setup" id="hook-setup">How to reclaim</div>
+        <div class="hook-payoff-wrap" id="hook-payoff-wrap">
+          <div class="hook-payoff" id="hook-payoff">3 hours of deep focus</div>
+          <div class="hook-underline" id="hook-underline"></div>
+        </div>
+      </div>
 
+      <div class="hook-showcase" id="hook-showcase">
+        <div class="hook-showcase-top">
+          <span id="hook-case-left">LIVE AUDIT // BRIEF</span>
+          <span style="color:#FF786E;" id="hook-case-right">SYSTEM LEAK</span>
+        </div>
+        <div class="hook-showcase-grid" id="hook-showcase-grid"></div>
+        <div class="hook-showcase-foot">
+          <span id="hook-foot-left">TARGET LOCKED</span>
+          <span id="hook-foot-right">PROTOCOL INSIDE</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="safe-frame">
       <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
@@ -665,17 +732,17 @@
             </div>
           </div>
         </section>
-
-        <!-- Live Synced Kinetic Caption Bar -->
-        <div id="caption-bar">
-          <div class="caption-pill" id="caption-text"></div>
-        </div>
       </main>
 
       <footer class="hud-footer" id="hud-footer">
         <span id="footer-title">THE FINALMINDSET</span>
         <span class="accent" id="footer-step">STEP 01 OF 05</span>
       </footer>
+    </div>
+
+    <!-- Live Synced Kinetic Caption Bar -->
+    <div id="caption-bar">
+      <div class="caption-pill" id="caption-text"></div>
     </div>
   </div>
 
@@ -688,21 +755,21 @@
 
       const DEFAULT_PAYLOAD = {
         meta: {
-          reel_id: "intent-first-micro-utility",
-          title: "Build Micro-Tools That Sell",
-          hook_pill: "ASSET PROTOCOL",
-          hook_setup: "NOBODY READS GENERIC POSTS",
-          hook_payoff: "1 TOOL BEATS 100 THREADS",
+          reel_id: "context-switch-tax-elimination",
+          title: "The Zero-Switch Deep Focus Protocol",
+          hook_pill: "FOCUS PROTOCOL",
+          hook_setup: "How to reclaim",
+          hook_payoff: "3 hours of deep focus",
           fps: 30, width: 1080, height: 1920, total_duration_s: 30.0
         },
         audio_config: { voice: "en-US-AndrewMultilingualNeural", ambient_bed: "obsidian_drone", foley_enabled: true },
         variant_config: { variant_seed: "default", layout_variant: "sieve_vertical", blueprint_variant: "flow_schematic", accent_mode: "gold_orbital" },
         beats: [
-          { id: "beat_01", start_s: 0.0, end_s: 5.0, primitive: "folio_collapse", anchor_text: "BUILD TOOLS THAT SELL", vo_line: "Nobody reads generic posts anymore. One diagnostic tool beats a hundred threads.", nodes: ["BROAD ESSAYS", "THIN THREADS", "ZERO CLICKS", "MICRO-UTILITY"] },
-          { id: "beat_02", start_s: 5.0, end_s: 11.2, primitive: "shatter_drain", anchor_text: "PASSIVE CONTENT FAILS", vo_line: "Broad advice gets scrolled past in two seconds because it never diagnoses the user's numbers.", nodes: ["VAGUE ADVICE", "LOW INTENT", "2S SCROLL", "ZERO SALES"], cost_label: "ZERO BUYER LEADS" },
-          { id: "beat_03", start_s: 11.2, end_s: 17.5, primitive: "sieve_wipe", anchor_text: "TARGET BUYER INTENT", vo_line: "Skip vanity topics and build calculators buyers search right before purchasing.", nodes: ["NOISE: BROAD ESSAYS", "NOISE: VANITY VIEWS", "SIGNAL: INTENT TOOL"] },
-          { id: "beat_04", start_s: 17.5, end_s: 24.0, primitive: "compression_ratio", anchor_text: "SCORE TO OFFER", vo_line: "Quantify their exact bottleneck in ten seconds and route that gap straight to your offer.", nodes: ["1000 COLD VIEWS", "1 SCORECARD", "DIRECT CONVERSION"] },
-          { id: "beat_05", start_s: 24.0, end_s: 30.0, primitive: "blueprint_pullback", anchor_text: "ASSET ENGINE PROTOCOL", vo_line: "Solve one real calculation first. Route verified intent straight to your offer.", nodes: ["01 HARVEST INTENT", "02 BUILD SCORECARD", "03 ROUTE OFFER"] }
+          { id: "beat_01", start_s: 0.0, end_s: 4.8, primitive: "folio_collapse", anchor_text: "RECLAIM 3 HOURS DAILY", vo_line: "Every ping steals twenty minutes of focus. Lock one gate to reclaim three hours daily.", nodes: ["CHAT PINGS", "INBOX TABS", "LIVE ALERTS", "SEALED FOCUS"] },
+          { id: "beat_02", start_s: 4.8, end_s: 11.2, primitive: "shatter_drain", anchor_text: "THE RECOVERY PENALTY", vo_line: "One quick glance at messages shatters working memory and leaves you starting from zero.", nodes: ["100% DEPTH", "1 PING", "20M LOST", "BRAIN RESET"], cost_label: "2.5 HRS LOST DAILY" },
+          { id: "beat_03", start_s: 11.2, end_s: 17.5, primitive: "sieve_wipe", anchor_text: "BATCH REACTIVE NOISE", vo_line: "Kill live notifications completely and route every message behind two fixed check-in windows.", nodes: ["NOISE: LIVE ALERTS", "NOISE: OPEN INBOX", "SIGNAL: BATCHED GATE"] },
+          { id: "beat_04", start_s: 17.5, end_s: 24.0, primitive: "compression_ratio", anchor_text: "COMPRESS INTO 90 MINUTES", vo_line: "One uninterrupted ninety-minute block beats six fragmented hours of shallow switching.", nodes: ["6 HRS FRAGMENTED", "90 MIN SEALED", "3X OUTPUT"] },
+          { id: "beat_05", start_s: 24.0, end_s: 30.0, primitive: "blueprint_pullback", anchor_text: "SAVE THIS PROTOCOL", vo_line: "Mute alerts. Batch your inbox. Ship one asset before noon.", nodes: ["01 MUTE LIVE PINGS", "02 BATCH AT NOON", "03 SHIP BEFORE CHAT"] }
         ]
       };
 
@@ -724,12 +791,22 @@
         return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
+      function toEditorialCase(str) {
+        const raw = String(str || "").trim();
+        if (!raw) return "";
+        if (raw === raw.toUpperCase()) {
+          const lower = raw.toLowerCase();
+          return lower.charAt(0).toUpperCase() + lower.slice(1);
+        }
+        return raw;
+      }
+
       function highlightCaptionHtml(phrase) {
         const words = String(phrase || "").trim().split(/\s+/).filter(Boolean);
         return words.map((w) => {
           const clean = w.replace(/[^a-zA-Z0-9%]/g, "");
           const isNumeric = /\d/.test(clean);
-          const isStrong = /^(stop|never|zero|one|first|cut|seal|ship|route|lock|solve|beats|steals|kills|reclaim|double|twice|direct|intent|scorecard|protocol)$/i.test(clean);
+          const isStrong = /^(stop|never|zero|one|first|cut|seal|ship|route|lock|solve|beats|steals|kills|reclaim|double|twice|direct|intent|scorecard|protocol|every|minute|minutes|hours|focus)$/i.test(clean);
           return (isNumeric || isStrong) ? `<span class="kw">${escapeHtml(w)}</span>` : escapeHtml(w);
         }).join(" ");
       }
@@ -742,7 +819,7 @@
         for (let i = 0; i < words.length; i += 4) chunks.push(words.slice(i, i + 4).join(" "));
         const dur = Math.max(1.0, (beat.end_s - beat.start_s) - 0.35);
         const totalChars = chunks.reduce((a, c) => a + c.length, 0) || 1;
-        let cur = 0.14;
+        let cur = 0.08;
         return chunks.map((txt) => {
           const span = dur * (txt.length / totalChars);
           const obj = { text: txt, start_offset: cur, end_offset: cur + span };
@@ -762,8 +839,8 @@
         const meta = payload.meta || {};
         const beats = payload.beats || [];
         return {
-          setup: String(meta.hook_setup || beats[0]?.anchor_text || "NOBODY READS GENERIC POSTS").toUpperCase(),
-          payoff: String(meta.hook_payoff || meta.title || "1 TOOL BEATS 100 THREADS").toUpperCase(),
+          setup: toEditorialCase(meta.hook_setup || beats[0]?.anchor_text || "How to reclaim"),
+          payoff: toEditorialCase(meta.hook_payoff || meta.title || "3 hours of deep focus"),
           pill: String(meta.hook_pill || "OPERATOR PROTOCOL").toUpperCase()
         };
       }
@@ -773,8 +850,12 @@
         hookPillDot: document.getElementById("hook-pill-dot"),
         hookPillText: document.getElementById("hook-pill-text"),
         hookSetup: document.getElementById("hook-setup"),
+        hookPayoffWrap: document.getElementById("hook-payoff-wrap"),
         hookPayoff: document.getElementById("hook-payoff"),
-        hookPulseRunner: document.getElementById("hook-pulse-runner"),
+        hookUnderline: document.getElementById("hook-underline"),
+        hookShowcase: document.getElementById("hook-showcase"),
+        hookShowcaseGrid: document.getElementById("hook-showcase-grid"),
+        hookFootLeft: document.getElementById("hook-foot-left"),
 
         hudHeader: document.getElementById("hud-header"),
         hudBeatCode: document.getElementById("hud-beat-code"),
@@ -838,6 +919,29 @@
         conduit: { plates: [], paths: [], pulses: [], rings: [] },
         blueprint: { lines: [], nodes: [], steps: [], orbGlow: null, orbCore: null, spanPath: null, spanLen: 0 }
       };
+
+      function buildHookShowcase(payload) {
+        const b1 = payload.beats?.[0]?.nodes || ["FRICTION", "NOISE", "LEAK", "LOCKED SYSTEM"];
+        const b2 = payload.beats?.[1];
+        const leftLbl = b1[0] || "FRICTION";
+        const centerLbl = b1[b1.length - 1] || "LOCKED SYSTEM";
+        const rightLbl = b2?.cost_label || b1[1] || "LOST TIME";
+        dom.hookShowcaseGrid.innerHTML = `
+          <div class="hook-mini-card">
+            <div class="hook-mini-idx">01 // LEAK</div>
+            <div class="hook-mini-lbl">${escapeHtml(leftLbl)}</div>
+          </div>
+          <div class="hook-mini-card center">
+            <div class="hook-mini-idx">02 // LEVER</div>
+            <div class="hook-mini-lbl">${escapeHtml(centerLbl)}</div>
+          </div>
+          <div class="hook-mini-card">
+            <div class="hook-mini-idx">03 // COST</div>
+            <div class="hook-mini-lbl">${escapeHtml(rightLbl)}</div>
+          </div>
+        `;
+        dom.hookFootLeft.textContent = `LOCKED: ${centerLbl}`;
+      }
 
       function buildFolioBeat(beat) {
         dom.folioSvg.innerHTML = "";
@@ -1003,9 +1107,10 @@
         STATE.blueprint.orbCore = orbCore;
 
         (beat.nodes || []).forEach((raw, idx) => {
+          const cleanText = String(raw || "").replace(/^0?\d+\s+/, "").trim();
           const row = document.createElement("div");
           row.className = "bp-step";
-          row.innerHTML = `<span class="bp-step-idx">0${idx + 1}</span><span class="bp-step-text">${escapeHtml(raw)}</span><span class="bp-step-status"><span class="bp-step-dot"></span>LOCKED</span>`;
+          row.innerHTML = `<span class="bp-step-idx">0${idx + 1}</span><span class="bp-step-text">${escapeHtml(cleanText)}</span><span class="bp-step-status"><span class="bp-step-dot"></span>LOCKED</span>`;
           dom.bpSteps.appendChild(row);
           STATE.blueprint.steps.push(row);
         });
@@ -1016,39 +1121,45 @@
         const hookEnd = STATE.hookEndS;
         if (t >= hookEnd) { dom.hookOverlay.style.opacity = "0"; return; }
         const punchIn = easeOutBack(subRange(t, 0.0, 0.22));
+        const underlineT = easeOutQuart(subRange(t, 0.08, 0.42));
+        const showcaseIn = easeOutCubic(subRange(t, 0.10, 0.36));
         const exitT = easeInOutCubic(subRange(t, hookEnd - 0.22, hookEnd));
+
         dom.hookOverlay.style.opacity = String(1 - exitT);
-        dom.hookOverlay.style.transform = `translate3d(0, ${lerp(0, -34, exitT).toFixed(1)}px, 0) scale(${lerp(1.0, 1.04, exitT).toFixed(4)})`;
-        dom.hookSetup.style.transform = `translate3d(0, ${lerp(14, 0, punchIn).toFixed(1)}px, 0)`;
-        dom.hookPayoff.style.transform = `scale(${lerp(1.06, 1.0, punchIn).toFixed(4)})`;
+        dom.hookOverlay.style.transform = `translate3d(0, ${lerp(0, -28, exitT).toFixed(1)}px, 0) scale(${lerp(1.0, 1.03, exitT).toFixed(4)})`;
+        dom.hookSetup.style.transform = `translate3d(0, ${lerp(10, 0, punchIn).toFixed(1)}px, 0)`;
+        dom.hookPayoffWrap.style.transform = `scale(${lerp(1.05, 1.0, punchIn).toFixed(4)})`;
+        dom.hookUnderline.style.transform = `scaleX(${underlineT.toFixed(4)})`;
+
+        const drift = lerp(0.98, 1.02, subRange(t, 0.10, hookEnd));
+        dom.hookShowcase.style.opacity = String(showcaseIn);
+        dom.hookShowcase.style.transform = `translate3d(0, ${lerp(18, 0, showcaseIn).toFixed(1)}px, 0) scale(${drift.toFixed(4)})`;
 
         const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.5);
         dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
         dom.hookPillDot.style.transform = `scale(${lerp(0.85, 1.30, beatWave).toFixed(3)})`;
-        const runnerX = lerp(-170, 480, easeInOutCubic((t * 0.95) % 1.0));
-        dom.hookPulseRunner.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0)`;
       }
 
-      function renderFolio(p, t) {
+      function renderFolio(p) {
         const hookEnd = STATE.hookEndS;
         const enterStart = Math.max(0.28, (hookEnd - 0.22) / Math.max(1e-6, STATE.payload.beats[0].end_s));
         const slipEnter = easeOutCubic(subRange(p, enterStart, enterStart + 0.14));
-        const collapseT = easeInOutCubic(subRange(p, enterStart + 0.28, enterStart + 0.48));
-        // Clean cross-fade BEFORE cards stack completely onto one spot -> zero text overlap
-        const slipFadeOut = 1 - easeInOutCubic(subRange(p, enterStart + 0.36, enterStart + 0.46));
+        const collapseT = easeInOutCubic(subRange(p, enterStart + 0.26, enterStart + 0.46));
+        // Fade slips out BEFORE they collide at center (no overlapping text!)
+        const slipFadeOut = 1 - easeInOutCubic(subRange(p, enterStart + 0.28, enterStart + 0.39));
 
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
           const x = lerp(preset.x, 0, collapseT);
-          const y = lerp(preset.y, (idx - 1) * 18, collapseT);
+          const y = lerp(preset.y, (idx - 1) * 145, collapseT);
           const rot = lerp(preset.r, 0, collapseT);
-          const sc = lerp(1.0, 0.92, collapseT);
+          const sc = lerp(1.0, 0.90, collapseT);
           el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
           el.style.opacity = String(clamp(slipEnter * slipFadeOut, 0, 1));
         });
 
-        const targetIn = easeOutBack(subRange(p, enterStart + 0.44, enterStart + 0.60));
-        const drift = lerp(1.0, 1.022, subRange(p, enterStart + 0.60, 1.0));
-        dom.folioTargetStrip.style.opacity = String(clamp(subRange(p, enterStart + 0.42, enterStart + 0.52), 0, 1));
+        const targetIn = easeOutBack(subRange(p, enterStart + 0.40, enterStart + 0.58));
+        const drift = lerp(1.0, 1.022, subRange(p, enterStart + 0.58, 1.0));
+        dom.folioTargetStrip.style.opacity = String(clamp(subRange(p, enterStart + 0.38, enterStart + 0.48), 0, 1));
         dom.folioTargetStrip.style.transform = `scale(${(lerp(0.90, 1.0, targetIn) * drift).toFixed(4)})`;
       }
 
@@ -1197,31 +1308,20 @@
         });
       }
 
-      function renderCaption(beat, beatElapsedS, t) {
-        if (t < STATE.hookEndS - 0.08) {
-          dom.captionBar.style.opacity = "0";
-          return;
-        }
+      function renderCaption(beatElapsedS, t) {
         const phrases = STATE.activePhrases;
-        if (!phrases.length) {
-          dom.captionBar.style.opacity = "0";
-          return;
-        }
+        if (!phrases.length) { dom.captionBar.style.opacity = "0"; return; }
         let active = phrases[phrases.length - 1];
         for (let i = 0; i < phrases.length; i++) {
-          if (beatElapsedS <= phrases[i].end_offset + 0.08) {
-            active = phrases[i];
-            break;
-          }
+          if (beatElapsedS <= phrases[i].end_offset + 0.08) { active = phrases[i]; break; }
         }
         const nextHtml = highlightCaptionHtml(active.text);
-        if (dom.captionText.innerHTML !== nextHtml) {
-          dom.captionText.innerHTML = nextHtml;
-        }
-        const fadeIn = easeOutCubic(subRange(t, STATE.hookEndS - 0.08, STATE.hookEndS + 0.14));
+        if (dom.captionText.innerHTML !== nextHtml) dom.captionText.innerHTML = nextHtml;
+
+        const fadeIn = easeOutCubic(subRange(t, 0.04, 0.18));
         const localProgress = subRange(beatElapsedS, active.start_offset, active.start_offset + 0.12);
         dom.captionBar.style.opacity = String(fadeIn);
-        dom.captionBar.style.transform = `translate3d(0, ${lerp(6, 0, easeOutCubic(localProgress)).toFixed(1)}px, 0)`;
+        dom.captionBar.style.transform = `translate3d(0, ${lerp(5, 0, easeOutCubic(localProgress)).toFixed(1)}px, 0)`;
       }
 
       function findBeatAtTime(t) {
@@ -1251,6 +1351,7 @@
         dom.hookSetup.textContent = hook.setup;
         dom.hookPayoff.textContent = hook.payoff;
         dom.footerTitle.textContent = String(payload.meta?.title || "THE FINALMINDSET").toUpperCase();
+        buildHookShowcase(payload);
       }
 
       window.loadPayload = function (payloadObj) {
@@ -1308,14 +1409,14 @@
         dom.layerConduit.style.opacity = beat.primitive === "conduit_couple" ? "1" : "0";
         dom.layerBlueprint.style.opacity = beat.primitive === "blueprint_pullback" ? "1" : "0";
 
-        if (beat.primitive === "folio_collapse") renderFolio(p, t);
+        if (beat.primitive === "folio_collapse") renderFolio(p);
         else if (beat.primitive === "shatter_drain") renderShatter(p);
         else if (beat.primitive === "sieve_wipe") renderSieve(p);
         else if (beat.primitive === "compression_ratio") renderCompression(p);
         else if (beat.primitive === "conduit_couple") renderConduit(p);
         else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
 
-        renderCaption(beat, beatElapsed, t);
+        renderCaption(beatElapsed, t);
       };
 
       async function boot() {
