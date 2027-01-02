@@ -3,8 +3,17 @@ name: Reels Engine Render (Obsidian Dossier)
 on:
   workflow_dispatch:
     inputs:
+      use_llm:
+        description: "Generate fresh Kallaway/FM payload via free LLM router (true/false)"
+        type: boolean
+        required: false
+        default: true
+      topic_override:
+        description: "Optional specific topic (leave blank for automatic FM asset rotation)"
+        required: false
+        default: ""
       payload_path:
-        description: "Path to payload.json"
+        description: "Fallback/static payload.json path"
         required: false
         default: "scripts/media/reels_engine/payload.json"
 
@@ -29,18 +38,13 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/pip
-          key: pip-${{ runner.os }}-py312-reels-engine-v3
+          key: pip-${{ runner.os }}-py312-reels-engine-v4
 
       - name: Install Python dependencies
         run: |
           python -m pip install --upgrade pip
           pip install --upgrade playwright edge-tts piper-tts
 
-      - name: Pre-flight edge-tts check
-        run: |
-          python -c "import edge_tts, sys; print('edge-tts version:', getattr(edge_tts, '__version__', 'installed'))"
-
-          
       - name: Cache Piper offline voices (CC0)
         id: cache-piper
         uses: actions/cache@v4
@@ -53,7 +57,7 @@ jobs:
         run: |
           mkdir -p ~/.cache/piper-voices
           python -m piper.download_voices --data-dir ~/.cache/piper-voices en_US-john-medium en_US-joe-medium
-      
+
       - name: Resolve Playwright version
         id: pw
         run: |
@@ -82,10 +86,27 @@ jobs:
           fi
           ffmpeg -version | head -n 2
 
+      - name: Generate dynamic Kallaway+FM payload (with fallback)
+        id: gen-payload
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          if [ "${{ inputs.use_llm }}" = "true" ]; then
+            python scripts/media/reels_engine/generate_payload.py \
+              --fallback "${{ inputs.payload_path || 'scripts/media/reels_engine/payload.json' }}" \
+              --out scripts/media/reels_engine/out/generated_payload.json \
+              --topic "${{ inputs.topic_override }}"
+            echo "active_payload=scripts/media/reels_engine/out/generated_payload.json" >> "$GITHUB_OUTPUT"
+          else
+            echo "active_payload=${{ inputs.payload_path || 'scripts/media/reels_engine/payload.json' }}" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Render Reel (MP4 + SRT + analytics.json)
         run: |
           python scripts/media/reels_engine/build_reel.py \
-            --payload "${{ inputs.payload_path || 'scripts/media/reels_engine/payload.json' }}" \
+            --payload "${{ steps.gen-payload.outputs.active_payload }}" \
             --template scripts/media/reels_engine/template.html \
             --out-dir scripts/media/reels_engine/out
 
@@ -97,5 +118,6 @@ jobs:
             scripts/media/reels_engine/out/reel.mp4
             scripts/media/reels_engine/out/reel.srt
             scripts/media/reels_engine/out/analytics.json
+            scripts/media/reels_engine/out/generated_payload.json
           retention-days: 14
           if-no-files-found: error
