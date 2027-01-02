@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
-LLM Dynamic Payload Generator for Obsidian Dossier Reels Engine (the_finalmindset).
-Outputs a cohesive 5-beat Kallaway narrative arc (30–45s spoken runtime):
-  Beat 1: folio_collapse     (Broad-door Kallaway Hook + Setup)
-  Beat 2: shatter_drain      (Why the status quo breaks / hidden cost)
+LLM Dynamic Payload Generator for Obsidian Dossier Reels Engine (the_finalmindset) - v7
+Outputs a cohesive 5-beat Kallaway narrative arc (28–42s spoken runtime):
+  Beat 1: folio_collapse     (Broad-door conclusive/extreme Kallaway Hook + Setup)
+  Beat 2: shatter_drain      (Why the status quo breaks + distinct cost_label)
   Beat 3: sieve_wipe         (What noise to cut vs single lever to keep)
   Beat 4: compression_ratio  (Before vs after compression / leverage proof)
   Beat 5: blueprint_pullback (Saveable 3-step protocol)
@@ -54,28 +54,28 @@ FM_PILLARS = [
 ]
 
 SYSTEM_PROMPT = """You are the lead scriptwriter for "the_finalmindset" — a sharp, calm, systems-operator brand.
-Write a cohesive, high-retention 5-beat vertical Reel (30–42 seconds) using Kallaway's broad-door hook + single-thread visual storytelling.
+Write a cohesive, high-retention 5-beat vertical Reel (28–40 seconds) using Kallaway's broad-door + conclusive-extreme hook formula.
 
-CRITICAL KALLAWAY BROAD-DOOR HOOK CONTRACT (FRAME 0):
-- NEVER write textbook or academic hooks (BAD: "Hours Lost to Drift / Compression Velocity Ratio").
-- Write broad-door hooks that hit universal pain or how-to curiosity:
-  - `hook_setup` (2–5 words, uppercase): Broad pain or "HOW TO..." setup (e.g. "STOP GETTING INTERRUPTED", "STOP WORKING 10-HOUR DAYS", "HOW TO DOUBLE YOUR OUTPUT", "STOP WRITING GENERIC POSTS").
-  - `hook_payoff` (2–4 words, uppercase): Pure broad outcome/desire (e.g. "FOR UNLIMITED FOCUS", "COMPRESS INTO 90 MINUTES", "IN HALF THE TIME", "BUILD TOOLS THAT SELL").
-  - `hook_pill` (2–3 words, uppercase): System badge (e.g. "DEEP FOCUS PROTOCOL", "90-MIN SYSTEM").
-- Beat 1 `vo_line` MUST open straight on that broad-door hook in natural spoken English (no slow stats first).
+CRITICAL KALLAWAY HOOK CONTRACT (FRAME 0):
+- NEVER write mild advice or academic titles (BAD: "Stop Writing Generic Posts / Build Tools That Sell", BAD: "Hours Lost to Drift").
+- A Kallaway hook MUST combine a BROAD DOOR (universal pain anyone relates to) with a CONCLUSIVE, EXTREME VERDICT:
+  - `hook_setup` (3–5 words, uppercase): Extreme conclusive claim (e.g., "NOBODY READS GENERIC POSTS", "EVERY PING STEALS 20 MINUTES", "10-HOUR WORKDAYS ARE A LIE", "PERFECTIONISM KILLS YOUR OUTPUT").
+  - `hook_payoff` (3–4 words, uppercase): Hard undeniable contrast/outcome (e.g., "1 TOOL BEATS 100 THREADS", "RECLAIM 3 HOURS DAILY", "WIN IN 90 MINUTES", "SHIP 2X FASTER TODAY").
+  - `hook_pill` (2–3 words, uppercase): System badge (e.g., "FOCUS PROTOCOL", "ASSET PROTOCOL").
+- Beat 1 `vo_line` MUST open straight on that extreme hook verdict in crisp spoken English.
 
-COHESIVE 5-BEAT NARRATIVE ARC (EVERY BEAT MUST BUILD ON ONE THREAD):
-1. `beat_01` (`primitive: "folio_collapse"`): Broad-door hook + stakes. `nodes`: 4 short labels (<=18 chars).
-2. `beat_02` (`primitive: "shatter_drain"`): The Problem — why the usual approach breaks. `nodes`: exactly 4 short progression labels showing the fracture (e.g. `["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"]`).
-3. `beat_03` (`primitive: "sieve_wipe"`): The Cut — strip noise, isolate one lever. `nodes`: exactly 3 items: `["NOISE: <short>", "NOISE: <short>", "SIGNAL: <short>"]`.
-4. `beat_04` (`primitive: "compression_ratio"`): The Proof — concrete before-vs-after leverage. `nodes`: exactly 3 short labels: `["<BEFORE E.G. 6 HRS SCATTERED>", "<MECHANISM E.G. 90 MIN SEALED>", "<OUTCOME E.G. 3X OUTPUT>"]`.
-5. `beat_05` (`primitive: "blueprint_pullback"`): The Saveable Protocol. `nodes`: exactly 3 numbered steps: `["01 ...", "02 ...", "03 ..."]`.
+COHESIVE 5-BEAT NARRATIVE ARC (ONE SINGLE THREAD):
+1. `beat_01` (`primitive: "folio_collapse"`): Broad-door extreme hook + target mechanism. `nodes`: 4 short labels (<=18 chars, first 3 frictions + 4th target).
+2. `beat_02` (`primitive: "shatter_drain"`): The Fracture — why the default fails. `nodes`: 4 progression steps (e.g. `["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"]`). ALSO include `"cost_label"` (2–3 uppercase words, DIFFERENT from `nodes[3]`, e.g., `"2.5 HRS LOST DAILY"`).
+3. `beat_03` (`primitive: "sieve_wipe"`): The Cut — strip noise, isolate one lever. `nodes`: 3 items: `["NOISE: <short>", "NOISE: <short>", "SIGNAL: <short>"]`.
+4. `beat_04` (`primitive: "compression_ratio"`): The Proof — before-vs-after leverage. `nodes`: 3 short labels: `["<BEFORE>", "<COMPRESSED MECHANISM>", "<OUTCOME>"]`.
+5. `beat_05` (`primitive: "blueprint_pullback"`): The Saveable Protocol. `nodes`: 3 numbered steps: `["01 ...", "02 ...", "03 ..."]`.
 
 RULES:
 - Return ONLY valid JSON (no markdown fences).
 - Every `anchor_text` MUST be 2–4 crisp uppercase words matching the spoken `vo_line` of that beat.
-- Each `vo_line` should be 10–16 natural spoken words (dry, clear, zero hustle-bro hype).
-- Keep all `nodes` labels concise (<= 22 chars) so typography stays bold and readable."""
+- Each `vo_line` should be 10–15 natural spoken words (punchy, dry, zero hype filler).
+- Keep all `nodes` labels concise (<= 20 chars) for bold mobile readability."""
 
 
 def find_repo_root(start: Path) -> Path:
@@ -234,8 +234,8 @@ def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[s
     slug_raw = str(meta.get("reel_id") or title).lower()
     reel_id = re.sub(r"[^a-z0-9]+", "-", slug_raw).strip("-") or "fm-operator-protocol"
 
-    hook_setup = str(meta.get("hook_setup") or "STOP WORKING LONGER HOURS").strip().upper()
-    hook_payoff = str(meta.get("hook_payoff") or "FOR 3X DAILY OUTPUT").strip().upper()
+    hook_setup = str(meta.get("hook_setup") or "10-HOUR WORKDAYS ARE A LIE").strip().upper()
+    hook_payoff = str(meta.get("hook_payoff") or "WIN IN 90 MINUTES").strip().upper()
     hook_pill = str(meta.get("hook_pill") or "OPERATOR SYSTEM").strip().upper()
 
     audio_cfg = dict(raw.get("audio_config") or {})
@@ -249,9 +249,8 @@ def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[s
     if not isinstance(beats_in, list) or len(beats_in) < 5:
         raise ValueError(f"Expected 5 cohesive beats, got {len(beats_in) if isinstance(beats_in, list) else 'non-list'}")
 
-    # Enforce the exact 5-beat Kallaway arc
     target_prims = ["folio_collapse", "shatter_drain", "sieve_wipe", "compression_ratio", "blueprint_pullback"]
-    selected_beats = beats_in[:5] if len(beats_in) >= 5 else beats_in
+    selected_beats = beats_in[:5]
 
     beats_out: list[dict[str, Any]] = []
     cursor = 0.0
@@ -272,7 +271,7 @@ def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[s
         if len(vo_line.split()) < 5:
             raise ValueError(f"Beat {idx + 1} vo_line too short: '{vo_line}'")
 
-        raw_nodes = [str(n).strip().upper()[:24] for n in (b.get("nodes") or []) if str(n).strip()]
+        raw_nodes = [str(n).strip().upper()[:22] for n in (b.get("nodes") or []) if str(n).strip()]
         if prim == "folio_collapse":
             while len(raw_nodes) < 4:
                 raw_nodes.append("OPEN LOOP")
@@ -286,25 +285,25 @@ def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[s
             while len(cleaned) < 3:
                 cleaned.append("CORE LEVER" if len(cleaned) == 2 else "LOW LEVERAGE")
             nodes = [
-                f"NOISE: {cleaned[0][:17]}",
-                f"NOISE: {cleaned[1][:17]}",
-                f"SIGNAL: {cleaned[-1][:16]}",
+                f"NOISE: {cleaned[0][:16]}",
+                f"NOISE: {cleaned[1][:16]}",
+                f"SIGNAL: {cleaned[-1][:15]}",
             ]
         elif prim == "compression_ratio":
             while len(raw_nodes) < 3:
                 raw_nodes.append("3X OUTPUT")
             nodes = raw_nodes[:3]
-        else:  # blueprint_pullback
+        else:
             cleaned = [re.sub(r"^0[1-9]\s+", "", n).strip() for n in raw_nodes]
             while len(cleaned) < 3:
                 cleaned.append("EXECUTE PROTOCOL")
-            nodes = [f"0{i + 1} {cleaned[i][:20]}" for i in range(3)]
+            nodes = [f"0{i + 1} {cleaned[i][:19]}" for i in range(3)]
 
-        est_dur = round(max(4.5, len(vo_line.split()) / 2.2 + 0.9), 1)
+        est_dur = round(max(4.0, len(vo_line.split()) / 2.4 + 0.5), 1)
         start_s = round(cursor, 1)
         cursor = round(cursor + est_dur, 1)
 
-        beats_out.append({
+        beat_obj: dict[str, Any] = {
             "id": f"beat_{idx + 1:02d}",
             "start_s": start_s,
             "end_s": cursor,
@@ -312,7 +311,15 @@ def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[s
             "anchor_text": anchor_text,
             "vo_line": vo_line,
             "nodes": nodes,
-        })
+        }
+
+        if prim == "shatter_drain":
+            cost_lbl = str(b.get("cost_label") or "").strip().upper()[:26]
+            if not cost_lbl or cost_lbl == nodes[3]:
+                cost_lbl = "COMPOUNDING OUTPUT LOSS"
+            beat_obj["cost_label"] = cost_lbl
+
+        beats_out.append(beat_obj)
 
     return {
         "meta": {
