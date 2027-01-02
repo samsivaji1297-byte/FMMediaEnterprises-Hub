@@ -129,17 +129,13 @@
     }
 
     .hook-scrim {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 840px;
-      height: 560px;
-      transform: translate(-50%, -50%);
+      position: fixed;
+      inset: 0;
       background: radial-gradient(
-        ellipse 82% 72% at 50% 50%,
-        rgba(6, 7, 10, 0.92) 0%,
-        rgba(8, 10, 13, 0.72) 55%,
-        rgba(11, 13, 16, 0) 100%
+        circle at 50% 48%,
+        rgba(8, 10, 13, 0.72) 0%,
+        rgba(8, 10, 13, 0.25) 60%,
+        transparent 100%
       );
       pointer-events: none;
       z-index: 1;
@@ -207,16 +203,16 @@
     .hook-payoff {
       font-family: var(--font-sans);
       font-weight: 900;
-      font-size: 72px;
-      line-height: 1.02;
+      font-size: 76px;
+      line-height: 0.99;
       letter-spacing: -0.025em;
       text-transform: uppercase;
       text-align: center;
       margin: 0 auto;
       color: var(--hook-crimson);
       text-shadow:
-        0 2px 10px rgba(0, 0, 0, 0.90),
-        0 10px 38px rgba(224, 58, 47, 0.32);
+        0 2px 10px rgba(0, 0, 0, 0.92),
+        0 10px 38px rgba(224, 58, 47, 0.34);
     }
 
     .hook-pulse-track {
@@ -1663,7 +1659,7 @@
 
       function renderFolio(p, t, beatDur) {
         const revealStage = easeOutCubic(subRange(t, HOOK_END_S - 0.35, HOOK_END_S));
-        const baseBackdrop = lerp(0.14, 1.0, revealStage);
+        const baseBackdrop = revealStage;
 
         // Adapt collapse trigger dynamically to beatDur so slips snap immediately after 2.5s hook
         const collapseStart = clamp((HOOK_END_S - 0.25) / Math.max(3.5, beatDur), 0.38, 0.58);
