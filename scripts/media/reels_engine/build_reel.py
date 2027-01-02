@@ -898,14 +898,18 @@ def render_video_with_playwright(
                         f"Template init failed | initError={init_err} | pageErrors={page_errors} | consoleErrors={console_errors}"
                     )
 
+              render_t0 = time.monotonic()
                 for frame_idx in range(total_frames):
                     t = min(total_dur, frame_idx / fps)
                     page.evaluate("(sec) => window.setTime(sec)", t)
-                    png_bytes = page.screenshot(type="png")
-                    ff_proc.stdin.write(png_bytes)
+                    frame_bytes = page.screenshot(type="jpeg", quality=96)
+                    ff_proc.stdin.write(frame_bytes)
 
                     if frame_idx > 0 and frame_idx % (fps * 5) == 0:
-                        log.info("Captured frame %d / %d (%.1fs)", frame_idx, total_frames, t)
+                        log.info(
+                            "Captured frame %d / %d (%.1fs) | elapsed=%.1fs",
+                            frame_idx, total_frames, t, time.monotonic() - render_t0,
+                        )
 
                 context.close()
                 browser.close()
