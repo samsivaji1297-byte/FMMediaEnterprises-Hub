@@ -2,14 +2,14 @@
   "meta": {
     "reel_id": "context-switch-tax-elimination",
     "title": "The Zero-Switch Deep Focus Protocol",
-    "hook_pill": "DEEP FOCUS PROTOCOL",
-    "hook_setup": "STOP GETTING INTERRUPTED",
-    "hook_payoff": "FOR UNLIMITED FOCUS",
+    "hook_pill": "FOCUS PROTOCOL",
+    "hook_setup": "EVERY PING STEALS 20 MINUTES",
+    "hook_payoff": "RECLAIM 3 HOURS DAILY",
     "payload_source": "static_pool",
     "fps": 30,
     "width": 1080,
     "height": 1920,
-    "total_duration_s": 33.0
+    "total_duration_s": 30.0
   },
   "audio_config": {
     "voice": "en-US-AndrewMultilingualNeural",
@@ -20,43 +20,44 @@
     {
       "id": "beat_01",
       "start_s": 0.0,
-      "end_s": 4.5,
+      "end_s": 4.8,
       "primitive": "folio_collapse",
-      "anchor_text": "STOP GETTING INTERRUPTED",
-      "vo_line": "Stop getting interrupted. Here is how to lock in unlimited focus every morning.",
+      "anchor_text": "RECLAIM 3 HOURS DAILY",
+      "vo_line": "Every ping steals twenty minutes of focus. Lock one gate to reclaim three hours daily.",
       "nodes": ["CHAT PINGS", "INBOX TABS", "LIVE ALERTS", "SEALED FOCUS"]
     },
     {
       "id": "beat_02",
-      "start_s": 4.5,
-      "end_s": 11.5,
+      "start_s": 4.8,
+      "end_s": 11.2,
       "primitive": "shatter_drain",
       "anchor_text": "THE RECOVERY PENALTY",
-      "vo_line": "One quick glance at messages shatters working memory and costs twenty minutes of recovery.",
-      "nodes": ["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"]
+      "vo_line": "One quick glance at messages shatters working memory and leaves you starting from zero.",
+      "nodes": ["100% DEPTH", "1 PING", "20M LOST", "BRAIN RESET"],
+      "cost_label": "2.5 HRS LOST DAILY"
     },
     {
       "id": "beat_03",
-      "start_s": 11.5,
-      "end_s": 18.5,
+      "start_s": 11.2,
+      "end_s": 17.5,
       "primitive": "sieve_wipe",
       "anchor_text": "BATCH REACTIVE NOISE",
-      "vo_line": "Cut live notifications completely and route every message behind two fixed check-in windows.",
+      "vo_line": "Kill live notifications completely and route every message behind two fixed check-in windows.",
       "nodes": ["NOISE: LIVE ALERTS", "NOISE: OPEN INBOX", "SIGNAL: BATCHED GATE"]
     },
     {
       "id": "beat_04",
-      "start_s": 18.5,
-      "end_s": 26.0,
+      "start_s": 17.5,
+      "end_s": 24.0,
       "primitive": "compression_ratio",
       "anchor_text": "COMPRESS INTO 90 MINUTES",
-      "vo_line": "One uninterrupted ninety-minute block produces more finished output than six fragmented hours.",
+      "vo_line": "One uninterrupted ninety-minute block beats six fragmented hours of shallow switching.",
       "nodes": ["6 HRS FRAGMENTED", "90 MIN SEALED", "3X OUTPUT"]
     },
     {
       "id": "beat_05",
-      "start_s": 26.0,
-      "end_s": 33.0,
+      "start_s": 24.0,
+      "end_s": 30.0,
       "primitive": "blueprint_pullback",
       "anchor_text": "SAVE THIS PROTOCOL",
       "vo_line": "Mute alerts. Batch your inbox. Ship one asset before noon.",
@@ -68,17 +69,17 @@
       "meta": {
         "reel_id": "90-minute-execution-compression",
         "title": "The 90-Minute Compression System",
-        "hook_pill": "DEEP WORK SYSTEM",
-        "hook_setup": "STOP WORKING 10-HOUR DAYS",
-        "hook_payoff": "COMPRESS INTO 90 MINUTES",
+        "hook_pill": "EXECUTION SYSTEM",
+        "hook_setup": "10-HOUR WORKDAYS ARE A LIE",
+        "hook_payoff": "WIN IN 90 MINUTES",
         "payload_source": "static_pool",
         "fps": 30,
         "width": 1080,
         "height": 1920,
-        "total_duration_s": 33.0
+        "total_duration_s": 30.0
       },
       "audio_config": {
-        "voice": "en-AU-WilliamNeural",
+        "voice": "en-US-BrianNeural",
         "ambient_bed": "obsidian_drone",
         "foley_enabled": true
       },
@@ -86,25 +87,26 @@
         {
           "id": "beat_01",
           "start_s": 0.0,
-          "end_s": 4.5,
+          "end_s": 4.8,
           "primitive": "folio_collapse",
-          "anchor_text": "COMPRESS THE WORKDAY",
-          "vo_line": "Stop working ten-hour days. Here is how to compress your output into ninety minutes.",
+          "anchor_text": "WIN IN 90 MINUTES",
+          "vo_line": "Ten-hour workdays are a lie. Compress your highest-value output into ninety minutes.",
           "nodes": ["OPEN LOOPS", "ADMIN DRIFT", "MEETINGS", "ONE 90M BLOCK"]
         },
         {
           "id": "beat_02",
-          "start_s": 4.5,
-          "end_s": 11.5,
+          "start_s": 4.8,
+          "end_s": 11.2,
           "primitive": "shatter_drain",
           "anchor_text": "THE BUSYNESS TRAP",
           "vo_line": "Long schedules spread your energy across ten minor tasks while your primary lever stalls.",
-          "nodes": ["FULL ENERGY", "10 TASKS", "SHALLOW MOTION", "ZERO LEVERAGE"]
+          "nodes": ["FULL ENERGY", "10 TASKS", "SHALLOW MOTION", "STALLED LEVER"],
+          "cost_label": "ZERO ASSETS SHIPPED"
         },
         {
           "id": "beat_03",
-          "start_s": 11.5,
-          "end_s": 18.5,
+          "start_s": 11.2,
+          "end_s": 17.5,
           "primitive": "sieve_wipe",
           "anchor_text": "ISOLATE ONE LEVER",
           "vo_line": "Strip out prep theater and pick the single deliverable that actually moves the needle.",
@@ -112,17 +114,17 @@
         },
         {
           "id": "beat_04",
-          "start_s": 18.5,
-          "end_s": 26.0,
+          "start_s": 17.5,
+          "end_s": 24.0,
           "primitive": "compression_ratio",
           "anchor_text": "LOCK ONE OUTPUT",
-          "vo_line": "Seal ninety uninterruptible minutes around that single lever and finish it in one sitting.",
+          "vo_line": "Seal ninety uninterruptible minutes around that lever and ship it in one sitting.",
           "nodes": ["8 HRS SCATTERED", "90 MIN SEALED", "1 ASSET SHIPPED"]
         },
         {
           "id": "beat_05",
-          "start_s": 26.0,
-          "end_s": 33.0,
+          "start_s": 24.0,
+          "end_s": 30.0,
           "primitive": "blueprint_pullback",
           "anchor_text": "ONE PAGE PROTOCOL",
           "vo_line": "One bottleneck. Ninety locked minutes. Compress the entire workday.",
@@ -135,13 +137,13 @@
         "reel_id": "compression-velocity-ratio",
         "title": "How to Double Output Velocity",
         "hook_pill": "VELOCITY PROTOCOL",
-        "hook_setup": "HOW TO DOUBLE YOUR OUTPUT",
-        "hook_payoff": "IN HALF THE TIME",
+        "hook_setup": "PERFECTIONISM KILLS YOUR OUTPUT",
+        "hook_payoff": "SHIP 2X FASTER TODAY",
         "payload_source": "static_pool",
         "fps": 30,
         "width": 1080,
         "height": 1920,
-        "total_duration_s": 33.0
+        "total_duration_s": 30.0
       },
       "audio_config": {
         "voice": "en-GB-RyanNeural",
@@ -152,25 +154,26 @@
         {
           "id": "beat_01",
           "start_s": 0.0,
-          "end_s": 4.5,
+          "end_s": 4.8,
           "primitive": "folio_collapse",
-          "anchor_text": "DOUBLE OUTPUT VELOCITY",
-          "vo_line": "Here is how to double your daily output in half the time without working harder.",
+          "anchor_text": "SHIP 2X FASTER TODAY",
+          "vo_line": "Perfectionism kills your output. Ship twice as fast without working extra hours.",
           "nodes": ["POLISH LOOP", "SCOPE BLOAT", "TOOL TINKERING", "FAST SHIPPING"]
         },
         {
           "id": "beat_02",
-          "start_s": 4.5,
-          "end_s": 11.5,
+          "start_s": 4.8,
+          "end_s": 11.2,
           "primitive": "shatter_drain",
           "anchor_text": "LOOSE DEADLINES LEAK",
           "vo_line": "When you give a two-hour build an entire week, perfectionism eats ninety percent of it.",
-          "nodes": ["2H CORE BUILD", "SCOPE BLOAT", "5 DAYS LOST", "STALLED LAUNCH"]
+          "nodes": ["2H CORE BUILD", "SCOPE BLOAT", "5 DAYS LOST", "STALLED LAUNCH"],
+          "cost_label": "90% TIME WASTED"
         },
         {
           "id": "beat_03",
-          "start_s": 11.5,
-          "end_s": 18.5,
+          "start_s": 11.2,
+          "end_s": 17.5,
           "primitive": "sieve_wipe",
           "anchor_text": "CUT EXTRA POLISH",
           "vo_line": "Cut extra features and lock the smallest working asset that solves the problem today.",
@@ -178,8 +181,8 @@
         },
         {
           "id": "beat_04",
-          "start_s": 18.5,
-          "end_s": 26.0,
+          "start_s": 17.5,
+          "end_s": 24.0,
           "primitive": "compression_ratio",
           "anchor_text": "HALVE CYCLE TIME",
           "vo_line": "Bind a hard ninety-minute deadline to that core asset and ship twice as fast.",
@@ -187,8 +190,8 @@
         },
         {
           "id": "beat_05",
-          "start_s": 26.0,
-          "end_s": 33.0,
+          "start_s": 24.0,
+          "end_s": 30.0,
           "primitive": "blueprint_pullback",
           "anchor_text": "VELOCITY OVER VOLUME",
           "vo_line": "Cap the scope. Lock the timer. Measure shipped output per hour.",
@@ -201,13 +204,13 @@
         "reel_id": "intent-first-micro-utility",
         "title": "Build Micro-Tools That Sell",
         "hook_pill": "ASSET PROTOCOL",
-        "hook_setup": "STOP WRITING GENERIC POSTS",
-        "hook_payoff": "BUILD TOOLS THAT SELL",
+        "hook_setup": "NOBODY READS GENERIC POSTS",
+        "hook_payoff": "1 TOOL BEATS 100 THREADS",
         "payload_source": "static_pool",
         "fps": 30,
         "width": 1080,
         "height": 1920,
-        "total_duration_s": 33.0
+        "total_duration_s": 30.0
       },
       "audio_config": {
         "voice": "en-US-BrianNeural",
@@ -218,34 +221,35 @@
         {
           "id": "beat_01",
           "start_s": 0.0,
-          "end_s": 4.5,
+          "end_s": 4.8,
           "primitive": "folio_collapse",
-          "anchor_text": "BUILD TOOLS THAT SELL",
-          "vo_line": "Stop writing generic posts nobody reads. Build small diagnostic tools that convert buyers directly.",
+          "anchor_text": "1 TOOL BEATS 100 THREADS",
+          "vo_line": "Nobody reads generic posts anymore. One diagnostic tool beats a hundred threads.",
           "nodes": ["BROAD ESSAYS", "THIN THREADS", "ZERO CLICKS", "MICRO-UTILITY"]
         },
         {
           "id": "beat_02",
-          "start_s": 4.5,
-          "end_s": 11.5,
+          "start_s": 4.8,
+          "end_s": 11.2,
           "primitive": "shatter_drain",
           "anchor_text": "PASSIVE CONTENT FAILS",
           "vo_line": "Broad advice gets scrolled past in two seconds because it never diagnoses the user's numbers.",
-          "nodes": ["VAGUE ADVICE", "LOW INTENT", "2S SCROLL", "ZERO SALES"]
+          "nodes": ["VAGUE ADVICE", "LOW INTENT", "2S SCROLL", "ZERO ACTION"],
+          "cost_label": "ZERO BUYER LEADS"
         },
         {
           "id": "beat_03",
-          "start_s": 11.5,
-          "end_s": 18.5,
+          "start_s": 11.2,
+          "end_s": 17.5,
           "primitive": "sieve_wipe",
           "anchor_text": "TARGET BUYER INTENT",
-          "vo_line": "Skip vanity topics and build around high-intent calculators buyers search right before purchasing.",
+          "vo_line": "Skip vanity topics and build calculators buyers search right before purchasing.",
           "nodes": ["NOISE: BROAD ESSAYS", "NOISE: VANITY VIEWS", "SIGNAL: INTENT TOOL"]
         },
         {
           "id": "beat_04",
-          "start_s": 18.5,
-          "end_s": 26.0,
+          "start_s": 17.5,
+          "end_s": 24.0,
           "primitive": "compression_ratio",
           "anchor_text": "SCORE TO OFFER",
           "vo_line": "Quantify their exact bottleneck in ten seconds and route that gap straight to your offer.",
@@ -253,8 +257,8 @@
         },
         {
           "id": "beat_05",
-          "start_s": 26.0,
-          "end_s": 33.0,
+          "start_s": 24.0,
+          "end_s": 30.0,
           "primitive": "blueprint_pullback",
           "anchor_text": "ASSET ENGINE PROTOCOL",
           "vo_line": "Solve one real calculation first. Route verified intent straight to your offer.",
