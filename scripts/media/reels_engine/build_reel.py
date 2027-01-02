@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """
-Standalone Reels Explainer Engine Builder (the_finalmindset)
+Standalone Reels Explainer Engine Builder (the_finalmindset) - v7
 Audio-first pipeline:
   1. Resolves variant_seed, topic rotation, layout_variant, blueprint_variant, accent_mode, voice/rate.
-  2. Synthesizes TTS clips first (edge-tts with retry+rotation -> offline Piper fallback).
-  3. Dynamically computes beat start_s / end_s / total_duration_s (30-50s range) from real clip lengths.
-  4. Generates aligned out/reel.srt, mixes master audio, renders exact frames via Playwright -> FFmpeg,
+  2. Synthesizes TTS clips first (edge-tts with WordBoundary capture + retry/rotation -> offline Piper fallback).
+  3. Dynamically computes tight beat start_s / end_s / total_duration_s (26-50s range) + synced phrase_cues.
+  4. Generates phrase-level out/reel.srt, mixes master audio, renders exact frames via Playwright -> FFmpeg,
      and writes out/analytics.json.
 """
 
@@ -43,16 +43,16 @@ BLUEPRINT_VARIANTS = ["flow_schematic", "audit_ledger", "orbital_lock"]
 ACCENT_MODES = ["gold_orbital", "crimson_crosshair", "brass_telemetry"]
 VOICE_POOL = [
     "en-US-AndrewMultilingualNeural",
-    "en-AU-WilliamNeural",
-    "en-GB-RyanNeural",
     "en-US-BrianNeural",
+    "en-GB-RyanNeural",
+    "en-AU-WilliamNeural",
 ]
-RATE_POOL = ["+0%", "-3%", "-5%"]
+RATE_POOL = ["+0%", "+2%"]
 PIPER_VOICE_POOL = ["en_US-john-medium", "en_US-joe-medium"]
 
-BEAT_1_LEAD_IN_S = 0.14
-BEAT_LEAD_IN_PAD_S = 0.30
-BEAT_TAIL_BREATH_S = 0.42
+BEAT_1_LEAD_IN_S = 0.08
+BEAT_LEAD_IN_PAD_S = 0.14
+BEAT_TAIL_BREATH_S = 0.22
 
 DIAG_JS = (
     "() => ({"
@@ -206,15 +206,12 @@ def resolve_seed_and_variant(
     accent_mode = ACCENT_MODES[(seed_int >> 6) % len(ACCENT_MODES)]
 
     configured_voice = str(chosen["audio_config"].get("voice") or "").strip()
-    base_voice_idx = VOICE_POOL.index(configured_voice) if configured_voice in VOICE_POOL else 0
-
-    if seed_source.isdigit() and int(seed_source) == 0:
-        voice = VOICE_POOL[base_voice_idx]
-        tts_rate = "+0%"
+    if configured_voice in VOICE_POOL:
+        voice = configured_voice
     else:
-        voice = VOICE_POOL[(base_voice_idx + (seed_int >> 9)) % len(VOICE_POOL)]
-        tts_rate = RATE_POOL[(seed_int >> 12) % len(RATE_POOL)]
+        voice = VOICE_POOL[(seed_int >> 9) % len(VOICE_POOL)]
 
+    tts_rate = "+0%" if (seed_source.isdigit() and int(seed_source) == 0) else RATE_POOL[(seed_int >> 12) % len(RATE_POOL)]
     piper_voice = PIPER_VOICE_POOL[(seed_int >> 16) % len(PIPER_VOICE_POOL)]
 
     variant_config = {
@@ -241,11 +238,43 @@ def resolve_seed_and_variant(
     return chosen, variant_config
 
 
-async def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: Path) -> None:
+async def _edge_tts_save_with_boundaries(
+    text: str,
+    voice: str,
+    rate: str,
+    out_mp3: Path,
+) -> list[dict[str, Any]]:
     import edge_tts  # type: ignore
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-    await asyncio.wait_for(communicate.save(str(out_mp3)), timeout=20.0)
+    comm_kwargs: dict[str, Any] = {"text": text, "voice": voice, "rate": rate}
+    try:
+        if "boundary" in inspect.signature(edge_tts.Communicate.__init__).parameters:
+            comm_kwargs["boundary"] = "WordBoundary"
+    except Exception:
+        pass
+
+    communicate = edge_tts.Communicate(**comm_kwargs)
+    word_events: list[dict[str, Any]] = []
+
+    async def _collect() -> None:
+        with open(out_mp3, "wb") as audio_f:
+            async for chunk in communicate.stream():
+                ctype = chunk.get("type")
+                if ctype == "audio" and chunk.get("data"):
+                    audio_f.write(chunk["data"])
+                elif ctype == "WordBoundary":
+                    offset_s = float(chunk.get("offset", 0)) / 10_000_000.0
+                    dur_s = float(chunk.get("duration", 0)) / 10_000_000.0
+                    word_txt = str(chunk.get("text") or "").strip()
+                    if word_txt:
+                        word_events.append({
+                            "text": word_txt,
+                            "start_s": offset_s,
+                            "end_s": offset_s + max(0.05, dur_s),
+                        })
+
+    await asyncio.wait_for(_collect(), timeout=22.0)
+    return word_events
 
 
 def _edge_tts_synth_beat(
@@ -254,18 +283,21 @@ def _edge_tts_synth_beat(
     voice: str,
     tts_rate: str,
     out_mp3: Path,
-) -> tuple[bool, float, str | None]:
+) -> tuple[bool, float, list[dict[str, Any]], str | None]:
     try:
-        asyncio.run(_edge_tts_save(vo_line, voice, tts_rate, out_mp3))
+        word_events = asyncio.run(_edge_tts_save_with_boundaries(vo_line, voice, tts_rate, out_mp3))
         if not out_mp3.is_file() or out_mp3.stat().st_size == 0:
             raise RuntimeError("edge-tts generated empty audio file")
         tts_dur = probe_duration(out_mp3)
-        print(f"[TTS] OK beat_id={beat_id} voice={voice} rate={tts_rate} duration={tts_dur:.2f}s", flush=True)
-        return True, tts_dur, None
+        print(
+            f"[TTS] OK beat_id={beat_id} voice={voice} rate={tts_rate} duration={tts_dur:.2f}s boundaries={len(word_events)}",
+            flush=True,
+        )
+        return True, tts_dur, word_events, None
     except Exception as exc:
         err = f"{type(exc).__name__}: {exc}"
         print(f"[TTS] FAIL beat_id={beat_id} voice={voice} error={err}", flush=True)
-        return False, 0.0, err
+        return False, 0.0, [], err
 
 
 def _synthesize_edge_tts_with_rotation(
@@ -273,7 +305,7 @@ def _synthesize_edge_tts_with_rotation(
     primary_voice: str,
     tts_rate: str,
     work_dir: Path,
-) -> tuple[list[tuple[dict[str, Any], Path, float]] | None, str | None, str | None]:
+) -> tuple[list[tuple[dict[str, Any], Path, float, list[dict[str, Any]]]] | None, str | None, str | None]:
     try:
         import edge_tts  # noqa: F401
     except Exception as exc:
@@ -285,7 +317,7 @@ def _synthesize_edge_tts_with_rotation(
     active_voice = primary_voice
     fallback_voice_used: str | None = None
     last_err: str | None = None
-    clips: list[tuple[dict[str, Any], Path, float]] = []
+    clips: list[tuple[dict[str, Any], Path, float, list[dict[str, Any]]]] = []
 
     for beat in beats:
         beat_id = str(beat["id"])
@@ -294,14 +326,14 @@ def _synthesize_edge_tts_with_rotation(
             continue
 
         raw_mp3 = work_dir / f"{beat_id}_edge.mp3"
-        ok, dur, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
+        ok, dur, word_events, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
 
         if not ok:
             last_err = f"beat_id={beat_id}: {err}"
             if "ConnectionClosedBeforeAudio" in (err or "") or "1006" in (err or ""):
                 print(f"[TTS] RETRY beat_id={beat_id} voice={active_voice} backoff=1.5s", flush=True)
                 time.sleep(1.5)
-                ok, dur, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
+                ok, dur, word_events, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
                 if not ok:
                     last_err = f"beat_id={beat_id}: {err}"
 
@@ -309,7 +341,7 @@ def _synthesize_edge_tts_with_rotation(
             for candidate in rotated_pool:
                 time.sleep(0.75)
                 print(f"[TTS] ROTATE beat_id={beat_id} fallback_voice={candidate}", flush=True)
-                ok, dur, err = _edge_tts_synth_beat(beat_id, vo_line, candidate, tts_rate, raw_mp3)
+                ok, dur, word_events, err = _edge_tts_synth_beat(beat_id, vo_line, candidate, tts_rate, raw_mp3)
                 if ok:
                     active_voice = candidate
                     fallback_voice_used = candidate
@@ -320,7 +352,7 @@ def _synthesize_edge_tts_with_rotation(
         if not ok:
             return None, fallback_voice_used, last_err
 
-        clips.append((beat, raw_mp3, dur))
+        clips.append((beat, raw_mp3, dur, word_events))
 
     return clips, fallback_voice_used, None
 
@@ -330,7 +362,7 @@ def _synthesize_piper_tts(
     piper_voice: str,
     tts_rate: str,
     work_dir: Path,
-) -> tuple[list[tuple[dict[str, Any], Path, float]] | None, str | None]:
+) -> tuple[list[tuple[dict[str, Any], Path, float, list[dict[str, Any]]]] | None, str | None]:
     try:
         from piper import PiperVoice  # type: ignore
     except Exception as exc:
@@ -365,7 +397,7 @@ def _synthesize_piper_tts(
     except Exception:
         pass
 
-    clips: list[tuple[dict[str, Any], Path, float]] = []
+    clips: list[tuple[dict[str, Any], Path, float, list[dict[str, Any]]]] = []
     for beat in beats:
         beat_id = str(beat["id"])
         vo_line = str(beat["vo_line"]).strip()
@@ -386,14 +418,61 @@ def _synthesize_piper_tts(
             print(f"[TTS-PIPER] FAIL {err}", flush=True)
             return None, err
 
-        clips.append((beat, raw_wav, dur))
+        clips.append((beat, raw_wav, dur, []))
 
     return clips, None
+
+
+def build_phrase_cues(
+    vo_line: str,
+    lead_in_s: float,
+    spoken_dur_s: float,
+    word_events: list[dict[str, Any]],
+) -> list[dict[str, Any]]:
+    words = vo_line.strip().split()
+    if not words:
+        return []
+
+    if len(word_events) >= max(2, len(words) // 2):
+        # Group real WordBoundary events into crisp 3–4 word phrases
+        phrases: list[dict[str, Any]] = []
+        chunk_size = 4 if len(word_events) > 6 else 3
+        for i in range(0, len(word_events), chunk_size):
+            grp = word_events[i : i + chunk_size]
+            text = " ".join(g["text"] for g in grp)
+            start_off = round(lead_in_s + grp[0]["start_s"], 3)
+            end_off = round(lead_in_s + grp[-1]["end_s"], 3)
+            phrases.append({
+                "text": text,
+                "start_offset": start_off,
+                "end_offset": max(start_off + 0.2, end_off),
+            })
+        return phrases
+
+    # Character-weighted proportional fallback
+    chunks: list[str] = []
+    chunk_size = 4 if len(words) > 6 else 3
+    for i in range(0, len(words), chunk_size):
+        chunks.append(" ".join(words[i : i + chunk_size]))
+
+    total_chars = sum(len(c) for c in chunks) or 1
+    cur = lead_in_s
+    out: list[dict[str, Any]] = []
+    for txt in chunks:
+        span = max(0.35, spoken_dur_s * (len(txt) / total_chars))
+        out.append({
+            "text": txt,
+            "start_offset": round(cur, 3),
+            "end_offset": round(cur + span, 3),
+        })
+        cur += span
+    return out
 
 
 def apply_audio_driven_timings(
     payload: dict[str, Any],
     clip_durations_by_id: dict[str, float],
+    word_events_by_id: dict[str, list[dict[str, Any]]],
 ) -> None:
     beats = payload["beats"]
     cursor = 0.0
@@ -406,16 +485,22 @@ def apply_audio_driven_timings(
         if spoken_dur <= 0.0:
             beat_dur = float(beat["end_s"]) - float(beat["start_s"])
         else:
-            min_floor = 4.0 if idx == 0 else (5.5 if idx == last_idx else 4.2)
+            min_floor = 3.8 if idx == 0 else (5.0 if idx == last_idx else 3.8)
             raw_dur = max(min_floor, lead_in + spoken_dur + BEAT_TAIL_BREATH_S)
             beat_dur = round(raw_dur, 1)
 
         beat["start_s"] = round(cursor, 1)
         cursor = round(cursor + beat_dur, 1)
         beat["end_s"] = cursor
+        beat["phrase_cues"] = build_phrase_cues(
+            str(beat["vo_line"]),
+            lead_in,
+            spoken_dur if spoken_dur > 0 else max(1.0, beat_dur - lead_in - BEAT_TAIL_BREATH_S),
+            word_events_by_id.get(bid, []),
+        )
 
-    if cursor < 30.0:
-        extra = round(30.0 - cursor, 1)
+    if cursor < 26.0:
+        extra = round(26.0 - cursor, 1)
         beats[-1]["end_s"] = round(beats[-1]["end_s"] + extra, 1)
         cursor = beats[-1]["end_s"]
 
@@ -439,11 +524,21 @@ def format_srt_ts(seconds: float) -> str:
 
 def write_srt(beats: list[dict[str, Any]], srt_path: Path) -> None:
     blocks: list[str] = []
-    for idx, beat in enumerate(beats, start=1):
-        start_ts = format_srt_ts(float(beat["start_s"]))
-        end_ts = format_srt_ts(float(beat["end_s"]))
-        vo_line = str(beat["vo_line"]).strip()
-        blocks.append(f"{idx}\n{start_ts} --> {end_ts}\n{vo_line}")
+    cue_idx = 1
+    for beat in beats:
+        beat_start = float(beat["start_s"])
+        phrases = beat.get("phrase_cues") or []
+        if phrases:
+            for ph in phrases:
+                s_ts = format_srt_ts(beat_start + float(ph["start_offset"]))
+                e_ts = format_srt_ts(beat_start + float(ph["end_offset"]))
+                blocks.append(f"{cue_idx}\n{s_ts} --> {e_ts}\n{ph['text']}")
+                cue_idx += 1
+        else:
+            s_ts = format_srt_ts(beat_start)
+            e_ts = format_srt_ts(float(beat["end_s"]))
+            blocks.append(f"{cue_idx}\n{s_ts} --> {e_ts}\n{str(beat['vo_line']).strip()}")
+            cue_idx += 1
 
     srt_path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
     log.info("Wrote SRT sidecar: %s (%d cues)", srt_path, len(blocks))
@@ -518,7 +613,7 @@ def synthesize_foley_track(beats: list[dict[str, Any]], duration_s: float, out_w
 
 
 def _assemble_vo_track(
-    beat_clips: list[tuple[dict[str, Any], Path, float]],
+    beat_clips: list[tuple[dict[str, Any], Path, float, list[dict[str, Any]]]],
     duration_s: float,
     out_wav: Path,
 ) -> bool:
@@ -529,7 +624,7 @@ def _assemble_vo_track(
     filter_parts = [f"[0:a]atrim=0:{duration_s:.3f}[base]"]
     mix_labels = ["[base]"]
 
-    for idx, (beat, clip_path, clip_dur) in enumerate(beat_clips, start=1):
+    for idx, (beat, clip_path, clip_dur, _) in enumerate(beat_clips, start=1):
         start_s = float(beat["start_s"])
         lead_in = BEAT_1_LEAD_IN_S if idx == 1 else BEAT_LEAD_IN_PAD_S
         placed_start_s = start_s + lead_in
@@ -576,7 +671,7 @@ def build_audio_and_sync_timeline(
     edge_clips, edge_fallback_voice, edge_err = _synthesize_edge_tts_with_rotation(
         beats, voice, tts_rate, work_dir
     )
-    chosen_clips: list[tuple[dict[str, Any], Path, float]] | None = None
+    chosen_clips: list[tuple[dict[str, Any], Path, float, list[dict[str, Any]]]] | None = None
     audio_mode = "foley_only_fallback"
     tts_error = edge_err
     tts_fallback_voice: str | None = edge_fallback_voice
@@ -594,8 +689,9 @@ def build_audio_and_sync_timeline(
             tts_error = f"{edge_err} | {piper_err}" if edge_err else piper_err
 
     if chosen_clips:
-        dur_map = {str(b["id"]): dur for (b, _, dur) in chosen_clips}
-        apply_audio_driven_timings(payload, dur_map)
+        dur_map = {str(b["id"]): dur for (b, _, dur, _) in chosen_clips}
+        wb_map = {str(b["id"]): wb for (b, _, _, wb) in chosen_clips}
+        apply_audio_driven_timings(payload, dur_map, wb_map)
 
     duration_s = float(payload["meta"]["total_duration_s"])
     bed_wav = work_dir / "bed.wav"
