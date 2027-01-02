@@ -4,8 +4,7 @@ Standalone Reels Explainer Engine Builder (the_finalmindset)
 Audio-first pipeline:
   1. Resolves variant_seed, topic rotation, layout_variant, blueprint_variant, accent_mode, voice/rate.
   2. Synthesizes TTS clips first (edge-tts with retry+rotation -> offline Piper fallback).
-  3. Dynamically computes beat start_s / end_s / total_duration_s (30-50s range) from real clip lengths
-     with natural silence pads (no robotic speed-up or clipped endings).
+  3. Dynamically computes beat start_s / end_s / total_duration_s (30-50s range) from real clip lengths.
   4. Generates aligned out/reel.srt, mixes master audio, renders exact frames via Playwright -> FFmpeg,
      and writes out/analytics.json.
 """
@@ -33,8 +32,10 @@ from zoneinfo import ZoneInfo
 AEDT_TZ = ZoneInfo("Australia/Sydney")
 ALLOWED_PRIMITIVES = {
     "folio_collapse",
+    "shatter_drain",
     "conduit_couple",
     "sieve_wipe",
+    "compression_ratio",
     "blueprint_pullback",
 }
 LAYOUT_VARIANTS = ["sieve_vertical", "split_ledger", "signal_rail"]
@@ -49,8 +50,9 @@ VOICE_POOL = [
 RATE_POOL = ["+0%", "-3%", "-5%"]
 PIPER_VOICE_POOL = ["en_US-john-medium", "en_US-joe-medium"]
 
-BEAT_LEAD_IN_PAD_S = 0.34
-BEAT_TAIL_BREATH_S = 0.46
+BEAT_1_LEAD_IN_S = 0.14
+BEAT_LEAD_IN_PAD_S = 0.30
+BEAT_TAIL_BREATH_S = 0.42
 
 DIAG_JS = (
     "() => ({"
@@ -232,15 +234,12 @@ def resolve_seed_and_variant(
     }
 
     log.info(
-        "Resolved variant | reel_id=%s beats=%d seed=%s layout=%s blueprint=%s accent=%s voice=%s rate=%s",
-        reel_id, len(chosen["beats"]), variant_seed, layout_variant, blueprint_variant, accent_mode, voice, tts_rate,
+        "Resolved variant | reel_id=%s source=%s beats=%d seed=%s layout=%s blueprint=%s accent=%s voice=%s rate=%s",
+        reel_id, chosen["meta"].get("payload_source", "static"), len(chosen["beats"]),
+        variant_seed, layout_variant, blueprint_variant, accent_mode, voice, tts_rate,
     )
     return chosen, variant_config
 
-
-# ---------------------------------------------------------------------------
-# TTS Synthesis & Audio-Driven Dynamic Beat Timing (30-50s)
-# ---------------------------------------------------------------------------
 
 async def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: Path) -> None:
     import edge_tts  # type: ignore
@@ -396,7 +395,6 @@ def apply_audio_driven_timings(
     payload: dict[str, Any],
     clip_durations_by_id: dict[str, float],
 ) -> None:
-    """Recompute beat start_s/end_s and meta.total_duration_s from real spoken audio lengths."""
     beats = payload["beats"]
     cursor = 0.0
     last_idx = len(beats) - 1
@@ -404,11 +402,12 @@ def apply_audio_driven_timings(
     for idx, beat in enumerate(beats):
         bid = str(beat["id"])
         spoken_dur = clip_durations_by_id.get(bid, 0.0)
+        lead_in = BEAT_1_LEAD_IN_S if idx == 0 else BEAT_LEAD_IN_PAD_S
         if spoken_dur <= 0.0:
             beat_dur = float(beat["end_s"]) - float(beat["start_s"])
         else:
             min_floor = 4.0 if idx == 0 else (5.5 if idx == last_idx else 4.2)
-            raw_dur = max(min_floor, BEAT_LEAD_IN_PAD_S + spoken_dur + BEAT_TAIL_BREATH_S)
+            raw_dur = max(min_floor, lead_in + spoken_dur + BEAT_TAIL_BREATH_S)
             beat_dur = round(raw_dur, 1)
 
         beat["start_s"] = round(cursor, 1)
@@ -419,8 +418,6 @@ def apply_audio_driven_timings(
         extra = round(30.0 - cursor, 1)
         beats[-1]["end_s"] = round(beats[-1]["end_s"] + extra, 1)
         cursor = beats[-1]["end_s"]
-    elif cursor > 50.0:
-        log.warning("Computed voiced duration %.1fs exceeds 50s target; keeping unclipped audio.", cursor)
 
     payload["meta"]["total_duration_s"] = round(cursor, 1)
     log.info(
@@ -428,10 +425,6 @@ def apply_audio_driven_timings(
         payload["meta"]["total_duration_s"], len(beats),
     )
 
-
-# ---------------------------------------------------------------------------
-# SRT & Audio Mastering
-# ---------------------------------------------------------------------------
 
 def format_srt_ts(seconds: float) -> str:
     ms_total = max(0, int(round(seconds * 1000)))
@@ -538,7 +531,8 @@ def _assemble_vo_track(
 
     for idx, (beat, clip_path, clip_dur) in enumerate(beat_clips, start=1):
         start_s = float(beat["start_s"])
-        placed_start_s = start_s + BEAT_LEAD_IN_PAD_S
+        lead_in = BEAT_1_LEAD_IN_S if idx == 1 else BEAT_LEAD_IN_PAD_S
+        placed_start_s = start_s + lead_in
         fade_out_start = max(0.0, clip_dur - 0.03)
 
         af_steps = [
@@ -660,10 +654,6 @@ def build_audio_and_sync_timeline(
     return audio_mode, tts_fallback_voice, tts_error
 
 
-# ---------------------------------------------------------------------------
-# Headless Chromium Frame Capture + Direct Pipe to FFmpeg
-# ---------------------------------------------------------------------------
-
 def render_video_with_playwright(
     payload: dict[str, Any],
     template_path: Path,
@@ -750,6 +740,9 @@ def render_video_with_playwright(
                 page.add_init_script(f"window.__REEL_PAYLOAD__ = {json.dumps(payload)};")
                 page.goto(template_path.resolve().as_uri(), wait_until="domcontentloaded")
 
+                if page_errors:
+                    raise RuntimeError(f"Template JS syntax/runtime error: {page_errors[0]}")
+
                 try:
                     page.wait_for_function("() => window.__reelReady === true", timeout=45000)
                 except Exception as exc:
@@ -792,10 +785,6 @@ def render_video_with_playwright(
     log.info("Rendered MP4: %s", out_mp4)
 
 
-# ---------------------------------------------------------------------------
-# Analytics Manifest
-# ---------------------------------------------------------------------------
-
 def write_analytics(
     payload: dict[str, Any],
     variant_config: dict[str, str],
@@ -808,6 +797,7 @@ def write_analytics(
     manifest = {
         "reel_id": meta["reel_id"],
         "title": meta["title"],
+        "payload_source": meta.get("payload_source", "static"),
         "duration_s": meta["total_duration_s"],
         "beats_count": len(payload["beats"]),
         "variant_seed": variant_config["variant_seed"],
@@ -824,10 +814,6 @@ def write_analytics(
     analytics_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     log.info("Wrote analytics manifest: %s", analytics_path)
 
-
-# ---------------------------------------------------------------------------
-# CLI Entrypoint
-# ---------------------------------------------------------------------------
 
 def main() -> int:
     base_dir = Path(__file__).resolve().parent
