@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 LLM Dynamic Payload Generator for Obsidian Dossier Reels Engine (the_finalmindset).
-- Reads live FM repo context (tools/registry.json, ResearchFactory/latest_research.md, dispatches_data.json).
-- Prompts free-tier LLMs (Groq / Gemini / OpenRouter via repo secrets) with a strict
-  Kallaway Broad-Door Hook + FM Operator Philosophy brief.
-- Validates strict schema & structural rules, and gracefully falls back to payload.json's
-  payload_pool if LLM APIs are unavailable or rate-limited (never fails CI).
+Outputs a cohesive 5-beat Kallaway narrative arc (30–45s spoken runtime):
+  Beat 1: folio_collapse     (Broad-door Kallaway Hook + Setup)
+  Beat 2: shatter_drain      (Why the status quo breaks / hidden cost)
+  Beat 3: sieve_wipe         (What noise to cut vs single lever to keep)
+  Beat 4: compression_ratio  (Before vs after compression / leverage proof)
+  Beat 5: blueprint_pullback (Saveable 3-step protocol)
 """
 
 from __future__ import annotations
@@ -29,100 +30,52 @@ logging.basicConfig(
 )
 log = logging.getLogger("generate_payload")
 
-ALLOWED_PRIMITIVES = {
-    "folio_collapse",
-    "conduit_couple",
-    "sieve_wipe",
-    "blueprint_pullback",
-}
-
 FM_PILLARS = [
     {
         "topic": "90-Minute Execution Compression",
-        "angle": "How high-output operators compress 8 hours of fragmented work into one sealed 90-minute execution block.",
+        "angle": "How operators compress 8 hours of fragmented work into one sealed 90-minute execution block.",
     },
     {
         "topic": "Context-Switch Tax Elimination",
-        "angle": "Why constant chat/inbox checking destroys cognitive depth and how batched communication gates recover 3 hours daily.",
+        "angle": "Why constant chat/inbox checking shatters working memory and how batched gates recover 3 hours daily.",
     },
     {
         "topic": "Compression Velocity Ratio",
-        "angle": "Measuring shipped verifiable assets per hour instead of performative busyness and prep theater.",
+        "angle": "Why loose deadlines trigger perfectionism and how a 90-minute scope cap doubles output speed.",
     },
     {
         "topic": "Intent-First Micro-Utility",
-        "angle": "Replacing generic content essays with fast, single-purpose diagnostic calculators that capture high-intent demand.",
+        "angle": "Replacing generic blog/social posts with single-purpose calculators that convert high-intent buyers.",
     },
     {
         "topic": "Sovereign Operator Loop",
-        "angle": "Running lean automated feedback loops (research -> build -> distribute -> reconcile) without team bloat.",
-    },
-    {
-        "topic": "Zero-CAC Syndicate Distribution",
-        "angle": "Turning one core diagnostic asset into compounding multi-channel distribution without paid ad spend.",
+        "angle": "Running lean automated feedback loops without bloated meetings or extra headcount.",
     },
 ]
 
-SYSTEM_PROMPT = """You are the head scriptwriter and visual director for "the_finalmindset" — a sharp, calm, minimalist systems-operator brand.
-You write 30–50 second vertical Reels (5 to 7 beats) rendered on an Obsidian Desk + Paper Dossier motion engine.
+SYSTEM_PROMPT = """You are the lead scriptwriter for "the_finalmindset" — a sharp, calm, systems-operator brand.
+Write a cohesive, high-retention 5-beat vertical Reel (30–42 seconds) using Kallaway's broad-door hook + single-thread visual storytelling.
 
-CRITICAL KALLAWAY BROAD-DOOR HOOK RULES (FRAME 0):
-- Do NOT write academic, coy, or textbook hooks (BAD: "Twenty Daily Interrupts / Context-Switch Tax Elimination").
-- Write broad-door, visceral hooks that call out a universal pain or contrarian truth and promise a clear outcome:
-  - `hook_setup` (2–5 words, uppercase): Visceral pain, mistake, or "HOW TO..." opener (e.g. "STOP GETTING INTERRUPTED", "STOP WORKING 10-HOUR DAYS", "WHY YOUR FOCUS BREAKS", "HOW OPERATORS SHIP 2X FASTER").
-  - `hook_payoff` (2–4 words, uppercase): Pure broad desire / transformation (e.g. "FOR UNLIMITED FOCUS", "COMPRESS INTO 90 MINUTES", "DOUBLE DAILY OUTPUT", "BUILD TOOLS THAT SELL").
-  - `hook_pill` (2–3 words, uppercase): Crisp system badge (e.g. "DEEP FOCUS PROTOCOL", "90-MIN SPEC", "ASSET SYSTEM").
-- Beat 1 `vo_line` MUST open directly on that broad-door hook punch in plain spoken English (no throat-clearing, no dry stats first).
+CRITICAL KALLAWAY BROAD-DOOR HOOK CONTRACT (FRAME 0):
+- NEVER write textbook or academic hooks (BAD: "Hours Lost to Drift / Compression Velocity Ratio").
+- Write broad-door hooks that hit universal pain or how-to curiosity:
+  - `hook_setup` (2–5 words, uppercase): Broad pain or "HOW TO..." setup (e.g. "STOP GETTING INTERRUPTED", "STOP WORKING 10-HOUR DAYS", "HOW TO DOUBLE YOUR OUTPUT", "STOP WRITING GENERIC POSTS").
+  - `hook_payoff` (2–4 words, uppercase): Pure broad outcome/desire (e.g. "FOR UNLIMITED FOCUS", "COMPRESS INTO 90 MINUTES", "IN HALF THE TIME", "BUILD TOOLS THAT SELL").
+  - `hook_pill` (2–3 words, uppercase): System badge (e.g. "DEEP FOCUS PROTOCOL", "90-MIN SYSTEM").
+- Beat 1 `vo_line` MUST open straight on that broad-door hook in natural spoken English (no slow stats first).
 
-FM OPERATOR PHILOSOPHY:
-- Mechanism-first, concrete, zero hustle-bro hype, zero vague clichés ("unlock your potential", "be 1% better").
-- Dry, authoritative, concise operator cadence. Short punchy sentences that sound natural when spoken aloud at 0% speed.
-- Every beat must advance a real mechanism: raw chaos -> constraint/filter -> coupled execution -> 1-page saveable protocol.
+COHESIVE 5-BEAT NARRATIVE ARC (EVERY BEAT MUST BUILD ON ONE THREAD):
+1. `beat_01` (`primitive: "folio_collapse"`): Broad-door hook + stakes. `nodes`: 4 short labels (<=18 chars).
+2. `beat_02` (`primitive: "shatter_drain"`): The Problem — why the usual approach breaks. `nodes`: exactly 4 short progression labels showing the fracture (e.g. `["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"]`).
+3. `beat_03` (`primitive: "sieve_wipe"`): The Cut — strip noise, isolate one lever. `nodes`: exactly 3 items: `["NOISE: <short>", "NOISE: <short>", "SIGNAL: <short>"]`.
+4. `beat_04` (`primitive: "compression_ratio"`): The Proof — concrete before-vs-after leverage. `nodes`: exactly 3 short labels: `["<BEFORE E.G. 6 HRS SCATTERED>", "<MECHANISM E.G. 90 MIN SEALED>", "<OUTCOME E.G. 3X OUTPUT>"]`.
+5. `beat_05` (`primitive: "blueprint_pullback"`): The Saveable Protocol. `nodes`: exactly 3 numbered steps: `["01 ...", "02 ...", "03 ..."]`.
 
-STRICT JSON SCHEMA & CONSTRAINTS:
-Return ONLY valid JSON (no markdown fences, no commentary) with this exact structure:
-{
-  "meta": {
-    "reel_id": "kebab-case-slug",
-    "title": "Concise Title (max 60 chars)",
-    "hook_pill": "2-3 WORD BADGE",
-    "hook_setup": "2-5 WORD BROAD PAIN OR HOW-TO",
-    "hook_payoff": "2-4 WORD BROAD DESIRE OUTCOME",
-    "fps": 30,
-    "width": 1080,
-    "height": 1920,
-    "total_duration_s": 38.0
-  },
-  "audio_config": {
-    "voice": "en-US-AndrewMultilingualNeural",
-    "ambient_bed": "obsidian_drone",
-    "foley_enabled": true
-  },
-  "beats": [
-    {
-      "id": "beat_01",
-      "start_s": 0.0,
-      "end_s": 4.8,
-      "primitive": "folio_collapse",
-      "anchor_text": "2 TO 4 WORDS",
-      "vo_line": "10 to 16 words spoken cleanly.",
-      "nodes": ["LABEL 1", "LABEL 2", "LABEL 3", "LABEL 4"]
-    }
-  ]
-}
-
-BEAT RULES:
-- Total beats MUST be 5, 6, or 7 beats.
-- Beat 1 MUST use `"primitive": "folio_collapse"` and have 4–5 short node labels (the scattered chaos).
-- Middle beats MUST mix `"sieve_wipe"` and `"conduit_couple"` (never 3 identical primitives back-to-back).
-  - For EVERY `"sieve_wipe"` beat, `nodes` MUST have exactly 3 items formatted as:
-    `["NOISE: <short label>", "NOISE: <short label>", "SIGNAL: <short label>"]`.
-  - For EVERY `"conduit_couple"` beat, `nodes` MUST have 3 short causal stages (2–3 words each).
-- Final beat MUST use `"primitive": "blueprint_pullback"` and `nodes` MUST be 3 crisp numbered steps: `["01 ...", "02 ...", "03 ..."]`.
-- Every `anchor_text` MUST be strictly 2 to 5 words (uppercase).
-- Every `nodes` item MUST be <= 26 characters.
-- Total spoken `vo_line` word count across all beats should be 65–105 words (naturally lands at 32–48 seconds).
-- Use contiguous `start_s`/`end_s` starting at `0.0` (the video builder will re-sync exact durations from spoken audio)."""
+RULES:
+- Return ONLY valid JSON (no markdown fences).
+- Every `anchor_text` MUST be 2–4 crisp uppercase words matching the spoken `vo_line` of that beat.
+- Each `vo_line` should be 10–16 natural spoken words (dry, clear, zero hustle-bro hype).
+- Keep all `nodes` labels concise (<= 22 chars) so typography stays bold and readable."""
 
 
 def find_repo_root(start: Path) -> Path:
@@ -133,51 +86,31 @@ def find_repo_root(start: Path) -> Path:
 
 
 def load_fm_context(repo_root: Path, seed_int: int) -> dict[str, str]:
-    """Pull real FM tools, signals, and dispatches from the repo without modifying anything."""
     candidates: list[dict[str, str]] = list(FM_PILLARS)
 
-    # 1. Read tools/registry.json if present
     registry_path = repo_root / "tools" / "registry.json"
     if registry_path.is_file():
         try:
             reg = json.loads(registry_path.read_text(encoding="utf-8"))
             items = reg if isinstance(reg, list) else reg.get("tools", reg.get("utilities", []))
             if isinstance(items, list):
-                for item in items[:40]:
+                for item in items[:30]:
                     if isinstance(item, dict) and item.get("title"):
                         title = str(item["title"]).strip()
-                        desc = str(item.get("description") or item.get("category") or "Micro-utility diagnostic").strip()
+                        desc = str(item.get("description") or item.get("category") or "Diagnostic tool").strip()
                         candidates.append({
                             "topic": title,
-                            "angle": f"FM Micro-Utility ({item.get('slug', '')}): {desc[:180]}",
+                            "angle": f"FM Diagnostic Tool ({item.get('slug', '')}): {desc[:180]}",
                         })
         except Exception as exc:
             log.warning("Could not parse tools/registry.json: %s", exc)
 
-    # 2. Read dispatches_data.json if present
-    dispatches_path = repo_root / "dispatches_data.json"
-    if dispatches_path.is_file():
-        try:
-            disp = json.loads(dispatches_path.read_text(encoding="utf-8"))
-            entries = disp if isinstance(disp, list) else disp.get("entries", disp.get("dispatches", []))
-            if isinstance(entries, list):
-                for entry in entries[:15]:
-                    if isinstance(entry, dict) and entry.get("title"):
-                        summary = str(entry.get("summary") or entry.get("thesis") or entry.get("body") or "")[:200]
-                        candidates.append({
-                            "topic": str(entry["title"]).strip(),
-                            "angle": f"FM Dispatch: {summary.strip()}",
-                        })
-        except Exception as exc:
-            log.warning("Could not parse dispatches_data.json: %s", exc)
-
-    # 3. Read ResearchFactory/latest_research.md excerpt if present
     research_excerpt = ""
     research_path = repo_root / "ResearchFactory" / "latest_research.md"
     if research_path.is_file():
         try:
             lines = [ln.strip() for ln in research_path.read_text(encoding="utf-8").splitlines() if ln.strip()]
-            research_excerpt = "\n".join(lines[:18])[:900]
+            research_excerpt = "\n".join(lines[:12])[:700]
         except Exception:
             pass
 
@@ -202,24 +135,14 @@ def extract_json_object(raw_text: str) -> dict[str, Any]:
 
 
 def _http_post_json(url: str, headers: dict[str, str], body: dict[str, Any], timeout: float = 35.0) -> dict[str, Any]:
-    req = urllib.request.Request(
-        url,
-        data=json.dumps(body).encode("utf-8"),
-        headers=headers,
-        method="POST",
-    )
+    req = urllib.request.Request(url, data=json.dumps(body).encode("utf-8"), headers=headers, method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode("utf-8"))
 
 
 def call_llm_providers(repo_root: Path, system_prompt: str, user_prompt: str) -> tuple[dict[str, Any], str]:
-    """
-    Try repo's scripts/core/llm_router.py helpers if available, then direct zero-cost
-    REST fallbacks (Groq -> Gemini -> OpenRouter :free). Raises RuntimeError if all fail.
-    """
     errors: list[str] = []
 
-    # 0. Optional bridge into scripts/core/llm_router.py (for telemetry alignment)
     sys.path.insert(0, str(repo_root))
     sys.path.insert(0, str(repo_root / "scripts"))
     try:
@@ -234,7 +157,7 @@ def call_llm_providers(repo_root: Path, system_prompt: str, user_prompt: str) ->
                         user_prompt=user_prompt,
                         json_mode=True,
                         temperature=0.65,
-                        max_tokens=1800,
+                        max_tokens=1600,
                     )
                     if isinstance(raw, tuple):
                         raw = raw[0]
@@ -245,59 +168,41 @@ def call_llm_providers(repo_root: Path, system_prompt: str, user_prompt: str) ->
     except Exception as exc:
         errors.append(f"llm_router import: {exc}")
 
-    # 1. Direct Groq REST fallback
     groq_key = os.environ.get("GROQ_API_KEY", "").strip()
     if groq_key:
         try:
             resp = _http_post_json(
                 "https://api.groq.com/openai/v1/chat/completions",
-                {
-                    "Authorization": f"Bearer {groq_key}",
-                    "Content-Type": "application/json",
-                },
+                {"Authorization": f"Bearer {groq_key}", "Content-Type": "application/json"},
                 {
                     "model": "llama-3.3-70b-versatile",
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
+                    "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
                     "temperature": 0.65,
-                    "max_tokens": 1800,
+                    "max_tokens": 1600,
                     "response_format": {"type": "json_object"},
                 },
             )
-            content = resp["choices"][0]["message"]["content"]
-            return extract_json_object(content), "groq_rest"
+            return extract_json_object(resp["choices"][0]["message"]["content"]), "groq_rest"
         except Exception as exc:
             errors.append(f"groq_rest: {exc}")
 
-    # 2. Direct Gemini REST fallback
     gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if gemini_key:
         try:
-            url = (
-                "https://generativelanguage.googleapis.com/v1beta/models/"
-                f"gemini-2.5-flash:generateContent?key={gemini_key}"
-            )
+            url = f"https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key={gemini_key}"
             resp = _http_post_json(
                 url,
                 {"Content-Type": "application/json"},
                 {
                     "systemInstruction": {"parts": [{"text": system_prompt}]},
                     "contents": [{"role": "user", "parts": [{"text": user_prompt}]}],
-                    "generationConfig": {
-                        "temperature": 0.65,
-                        "maxOutputTokens": 1800,
-                        "responseMimeType": "application/json",
-                    },
+                    "generationConfig": {"temperature": 0.65, "maxOutputTokens": 1600, "responseMimeType": "application/json"},
                 },
             )
-            content = resp["candidates"][0]["content"]["parts"][0]["text"]
-            return extract_json_object(content), "gemini_rest"
+            return extract_json_object(resp["candidates"][0]["content"]["parts"][0]["text"]), "gemini_rest"
         except Exception as exc:
             errors.append(f"gemini_rest: {exc}")
 
-    # 3. Direct OpenRouter :free REST fallback
     or_key = os.environ.get("OPENROUTER_API_KEY", "").strip()
     if or_key:
         try:
@@ -311,32 +216,27 @@ def call_llm_providers(repo_root: Path, system_prompt: str, user_prompt: str) ->
                 },
                 {
                     "model": "openrouter/free",
-                    "messages": [
-                        {"role": "system", "content": system_prompt},
-                        {"role": "user", "content": user_prompt},
-                    ],
+                    "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_prompt}],
                     "temperature": 0.65,
-                    "max_tokens": 1800,
+                    "max_tokens": 1600,
                 },
             )
-            content = resp["choices"][0]["message"]["content"]
-            return extract_json_object(content), "openrouter_free"
+            return extract_json_object(resp["choices"][0]["message"]["content"]), "openrouter_free"
         except Exception as exc:
             errors.append(f"openrouter_free: {exc}")
 
     raise RuntimeError(" | ".join(errors) or "No LLM API keys configured")
 
 
-def normalize_and_validate_payload(raw: dict[str, Any]) -> dict[str, Any]:
-    """Sanitize minor LLM formatting quirks and enforce strict Reels Engine invariants."""
+def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[str, Any]:
     meta = dict(raw.get("meta") or {})
-    title = str(meta.get("title") or "Execution Compression System").strip()[:64]
+    title = str(meta.get("title") or "Deep Focus Protocol").strip()[:64]
     slug_raw = str(meta.get("reel_id") or title).lower()
     reel_id = re.sub(r"[^a-z0-9]+", "-", slug_raw).strip("-") or "fm-operator-protocol"
 
-    hook_setup = str(meta.get("hook_setup") or "STOP WASTING YOUR MORNINGS").strip().upper()
-    hook_payoff = str(meta.get("hook_payoff") or "COMPRESS YOUR OUTPUT").strip().upper()
-    hook_pill = str(meta.get("hook_pill") or "OPERATOR PROTOCOL").strip().upper()
+    hook_setup = str(meta.get("hook_setup") or "STOP WORKING LONGER HOURS").strip().upper()
+    hook_payoff = str(meta.get("hook_payoff") or "FOR 3X DAILY OUTPUT").strip().upper()
+    hook_pill = str(meta.get("hook_pill") or "OPERATOR SYSTEM").strip().upper()
 
     audio_cfg = dict(raw.get("audio_config") or {})
     audio_out = {
@@ -346,25 +246,21 @@ def normalize_and_validate_payload(raw: dict[str, Any]) -> dict[str, Any]:
     }
 
     beats_in = raw.get("beats")
-    if not isinstance(beats_in, list) or not (5 <= len(beats_in) <= 7):
-        raise ValueError(f"Expected 5–7 beats, got {len(beats_in) if isinstance(beats_in, list) else 'non-list'}")
+    if not isinstance(beats_in, list) or len(beats_in) < 5:
+        raise ValueError(f"Expected 5 cohesive beats, got {len(beats_in) if isinstance(beats_in, list) else 'non-list'}")
+
+    # Enforce the exact 5-beat Kallaway arc
+    target_prims = ["folio_collapse", "shatter_drain", "sieve_wipe", "compression_ratio", "blueprint_pullback"]
+    selected_beats = beats_in[:5] if len(beats_in) >= 5 else beats_in
 
     beats_out: list[dict[str, Any]] = []
     cursor = 0.0
 
-    for idx, b in enumerate(beats_in):
+    for idx, b in enumerate(selected_beats):
         if not isinstance(b, dict):
             raise ValueError(f"Beat {idx} is not an object")
 
-        if idx == 0:
-            prim = "folio_collapse"
-        elif idx == len(beats_in) - 1:
-            prim = "blueprint_pullback"
-        else:
-            prim = str(b.get("primitive") or ("sieve_wipe" if idx % 2 == 1 else "conduit_couple")).strip()
-            if prim not in {"sieve_wipe", "conduit_couple"}:
-                prim = "sieve_wipe" if idx % 2 == 1 else "conduit_couple"
-
+        prim = target_prims[idx]
         anchor_words = str(b.get("anchor_text") or "LOCK THE SYSTEM").strip().upper().split()
         if len(anchor_words) < 2:
             anchor_words = ["EXECUTE", "PROTOCOL"]
@@ -373,32 +269,36 @@ def normalize_and_validate_payload(raw: dict[str, Any]) -> dict[str, Any]:
         anchor_text = " ".join(anchor_words)
 
         vo_line = str(b.get("vo_line") or "").strip()
-        if len(vo_line.split()) < 4:
+        if len(vo_line.split()) < 5:
             raise ValueError(f"Beat {idx + 1} vo_line too short: '{vo_line}'")
 
-        raw_nodes = [str(n).strip().upper()[:28] for n in (b.get("nodes") or []) if str(n).strip()]
+        raw_nodes = [str(n).strip().upper()[:24] for n in (b.get("nodes") or []) if str(n).strip()]
         if prim == "folio_collapse":
             while len(raw_nodes) < 4:
-                raw_nodes.append(f"OPEN LOOP 0{len(raw_nodes) + 1}")
-            nodes = raw_nodes[:5]
+                raw_nodes.append("OPEN LOOP")
+            nodes = raw_nodes[:4]
+        elif prim == "shatter_drain":
+            while len(raw_nodes) < 4:
+                raw_nodes.append("LOST FOCUS")
+            nodes = raw_nodes[:4]
         elif prim == "sieve_wipe":
             cleaned = [re.sub(r"^(NOISE|SIGNAL)\s*:\s*", "", n).strip() for n in raw_nodes]
             while len(cleaned) < 3:
-                cleaned.append("PRIMARY LEVER" if len(cleaned) == 2 else "LOW-LEVERAGE NOISE")
+                cleaned.append("CORE LEVER" if len(cleaned) == 2 else "LOW LEVERAGE")
             nodes = [
-                f"NOISE: {cleaned[0][:20]}",
-                f"NOISE: {cleaned[1][:20]}",
-                f"SIGNAL: {cleaned[-1][:19]}",
+                f"NOISE: {cleaned[0][:17]}",
+                f"NOISE: {cleaned[1][:17]}",
+                f"SIGNAL: {cleaned[-1][:16]}",
             ]
-        elif prim == "blueprint_pullback":
+        elif prim == "compression_ratio":
+            while len(raw_nodes) < 3:
+                raw_nodes.append("3X OUTPUT")
+            nodes = raw_nodes[:3]
+        else:  # blueprint_pullback
             cleaned = [re.sub(r"^0[1-9]\s+", "", n).strip() for n in raw_nodes]
             while len(cleaned) < 3:
                 cleaned.append("EXECUTE PROTOCOL")
-            nodes = [f"0{i + 1} {cleaned[i][:23]}" for i in range(3)]
-        else:  # conduit_couple
-            while len(raw_nodes) < 3:
-                raw_nodes.append("LOCKED OUTPUT")
-            nodes = raw_nodes[:3]
+            nodes = [f"0{i + 1} {cleaned[i][:20]}" for i in range(3)]
 
         est_dur = round(max(4.5, len(vo_line.split()) / 2.2 + 0.9), 1)
         start_s = round(cursor, 1)
@@ -421,6 +321,7 @@ def normalize_and_validate_payload(raw: dict[str, Any]) -> dict[str, Any]:
             "hook_pill": hook_pill,
             "hook_setup": hook_setup,
             "hook_payoff": hook_payoff,
+            "payload_source": f"llm:{provider}",
             "fps": 30,
             "width": 1080,
             "height": 1920,
@@ -434,14 +335,20 @@ def normalize_and_validate_payload(raw: dict[str, Any]) -> dict[str, Any]:
 def fallback_from_static_pool(fallback_path: Path, seed_int: int) -> dict[str, Any]:
     raw = json.loads(fallback_path.read_text(encoding="utf-8"))
     primary = {
-        "meta": raw["meta"],
+        "meta": dict(raw["meta"]),
         "audio_config": raw["audio_config"],
         "beats": raw["beats"],
     }
     pool = [primary]
     if isinstance(raw.get("payload_pool"), list):
-        pool.extend([p for p in raw["payload_pool"] if isinstance(p, dict) and "beats" in p])
-    return pool[seed_int % len(pool)]
+        pool.extend([
+            {"meta": dict(p["meta"]), "audio_config": p["audio_config"], "beats": p["beats"]}
+            for p in raw["payload_pool"]
+            if isinstance(p, dict) and "beats" in p
+        ])
+    chosen = pool[seed_int % len(pool)]
+    chosen["meta"]["payload_source"] = "static_fallback"
+    return chosen
 
 
 def main() -> int:
@@ -460,12 +367,11 @@ def main() -> int:
 
     ctx = load_fm_context(repo_root, seed_int)
     topic = args.topic.strip() or ctx["topic"]
-    beat_target = 5 + (seed_int % 3)  # Varies 5, 6, or 7 beats across runs
 
     user_prompt = (
         f"TOPIC TO SCRIPT: {topic}\n"
         f"FM CONTEXT / ANGLE: {ctx['angle']}\n"
-        f"TARGET BEAT COUNT: {beat_target} beats (35–48 seconds total).\n"
+        "TARGET STRUCTURE: Strictly 5 cohesive beats (folio_collapse -> shatter_drain -> sieve_wipe -> compression_ratio -> blueprint_pullback).\n"
     )
     if ctx["research_excerpt"]:
         user_prompt += f"\nRECENT MARKET SIGNALS IN REPO:\n{ctx['research_excerpt']}\n"
@@ -475,12 +381,11 @@ def main() -> int:
 
     try:
         raw_obj, provider = call_llm_providers(repo_root, SYSTEM_PROMPT, user_prompt)
-        validated = normalize_and_validate_payload(raw_obj)
+        validated = normalize_and_validate_payload(raw_obj, provider)
         log.info(
-            "Generated dynamic LLM payload | provider=%s reel_id=%s beats=%d hook='%s / %s'",
+            "Generated dynamic LLM payload | provider=%s reel_id=%s hook='%s / %s'",
             provider,
             validated["meta"]["reel_id"],
-            len(validated["beats"]),
             validated["meta"]["hook_setup"],
             validated["meta"]["hook_payoff"],
         )
