@@ -433,13 +433,12 @@ def build_phrase_cues(
     if not words:
         return []
 
-    if len(word_events) >= max(2, len(words) // 2):
-        # Group real WordBoundary events into crisp 3–4 word phrases
+    chunk_size = 4 if len(words) > 6 else 3
+    if len(word_events) == len(words):
         phrases: list[dict[str, Any]] = []
-        chunk_size = 4 if len(word_events) > 6 else 3
-        for i in range(0, len(word_events), chunk_size):
+        for i in range(0, len(words), chunk_size):
+            text = " ".join(words[i : i + chunk_size])
             grp = word_events[i : i + chunk_size]
-            text = " ".join(g["text"] for g in grp)
             start_off = round(lead_in_s + grp[0]["start_s"], 3)
             end_off = round(lead_in_s + grp[-1]["end_s"], 3)
             phrases.append({
@@ -449,17 +448,17 @@ def build_phrase_cues(
             })
         return phrases
 
-    # Character-weighted proportional fallback
-    chunks: list[str] = []
-    chunk_size = 4 if len(words) > 6 else 3
-    for i in range(0, len(words), chunk_size):
-        chunks.append(" ".join(words[i : i + chunk_size]))
+    # Character-weighted mapping anchored to real total spoken duration (preserves punctuation)
+    chunks = [" ".join(words[i : i + chunk_size]) for i in range(0, len(words), chunk_size)]
+    real_start = lead_in_s + (word_events[0]["start_s"] if word_events else 0.0)
+    real_end = lead_in_s + (word_events[-1]["end_s"] if word_events else spoken_dur_s)
+    total_span = max(0.8, real_end - real_start)
 
     total_chars = sum(len(c) for c in chunks) or 1
-    cur = lead_in_s
+    cur = real_start
     out: list[dict[str, Any]] = []
     for txt in chunks:
-        span = max(0.35, spoken_dur_s * (len(txt) / total_chars))
+        span = max(0.32, total_span * (len(txt) / total_chars))
         out.append({
             "text": txt,
             "start_offset": round(cur, 3),
