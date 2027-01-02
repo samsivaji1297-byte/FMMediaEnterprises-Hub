@@ -185,5 +185,12 @@
     "desire_asset": "STRANGERS BUY ON SIGHT",
     "slide_count": 6,
     "timestamp": "2027-01-02T04:43:38.008349+11:00"
+  },
+  {
+    "door_id": "products-people-pay-for-sprint",
+    "scene_key": "timer_ring",
+    "desire_asset": "PRODUCTS PEOPLE PAY FOR",
+    "slide_count": 6,
+    "timestamp": "2027-01-02T11:00:09.910267+11:00"
   }
 ]

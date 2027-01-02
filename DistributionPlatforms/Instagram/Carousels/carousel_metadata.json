@@ -1,44 +1,44 @@
 {
-  "door_id": "strangers-buy-on-sight",
-  "scene_key": "infinite_doors",
+  "door_id": "products-people-pay-for-sprint",
+  "scene_key": "timer_ring",
   "accent": "red",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
-    "setupLine": "HOW TO MAKE",
-    "desireAsset": "STRANGERS<br>BUY ON SIGHT",
-    "kickerText": "STRANGERS BUY ON SIGHT",
-    "pillText": "THE FRONT-DOOR SYSTEM",
+    "setupLine": "HOW TO SHIP",
+    "desireAsset": "PRODUCTS<br>PEOPLE PAY FOR",
+    "kickerText": "PRODUCTS PEOPLE PAY FOR",
+    "pillText": "THE 90-MINUTE SPRINT",
     "coverWordCount": 7
   },
   "content": {
     "slide2": {
-      "mode": "contrast",
+      "mode": "diagram",
       "setupLine": "THE SYSTEM:",
       "redHeadline": "ONE PRODUCT.",
       "nodes": [
         {
           "step": "01",
-          "title": "START WITH A FRAME",
-          "sub": "Build a single focus",
+          "title": "DECIDE",
+          "sub": "Choose a single buyer pain point",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "DEFINE THE GOAL",
-          "sub": "Set a clear outcome",
+          "title": "DRAFT",
+          "sub": "Map 5-section checklist",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "MAP THE STEPS",
-          "sub": "Outline quick actions",
+          "title": "PACKAGE",
+          "sub": "Create printable workbook",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "VALIDATE THE PLAN",
-          "sub": "Test before launch",
+          "title": "PUBLISH",
+          "sub": "Upload to Gumroad",
           "highlight": false,
           "last": true
         }
@@ -46,37 +46,39 @@
       "contrastLeft": {
         "title": "OLD DEFAULT",
         "items": [
-          "Feature lists",
-          "Long sales copy"
+          "Drafting drafts",
+          "Multiple ideas",
+          "Theoretical notes"
         ]
       },
       "contrastRight": {
         "title": "THE SYSTEM",
         "items": [
-          "1-page checklist",
-          "Guided workbook"
+          "Fast sprint blocks",
+          "Concrete deliverable",
+          "Live on Gumroad"
         ]
       },
       "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."
     },
     "slide3": {
-      "setupLine": "ONE CORE PROBLEM",
-      "redHeadline": "FOUR REAL ASSETS",
+      "setupLine": "THE BUILD PROMPTS",
+      "redHeadline": "RUN IN ORDER",
       "cards": [
         {
-          "title": "Sprint Checklist",
-          "body": "Compress the entire workflow into a 1-page execution checklist buyers can run immediately."
+          "title": "Prompt 1: Lock the scope",
+          "body": "Define one narrow buyer bottleneck I can package as a printable checklist and workbook in under 90 minutes."
         },
         {
-          "title": "Protocol Workbook",
-          "body": "Expand the checklist into guided fill-in templates that remove guesswork at every decision."
+          "title": "Prompt 2: Build the skeleton",
+          "body": "Outline the exact 5-section checklist, decision rules, and action tracker with zero fluff."
         },
         {
-          "title": "Protocol Tracker",
-          "body": "Give buyers a repeatable scorecard to track execution across 30 days without starting over."
+          "title": "Prompt 3: Write the shelf card",
+          "body": "Draft a plain‑spoken Gumroad listing: what is inside, who it saves time for, and what they hold when done."
         }
       ],
-      "bottomNote": "+ Flagship hub: The Compression System ties the entire shelf together."
+      "bottomNote": "+ 4 finishing checks: format, export PDF, cover, publish."
     },
     "slide4": {
       "setupLine": "THEN BUILD IT IN",
@@ -84,23 +86,23 @@
       "steps": [
         {
           "badge": "0-15",
-          "title": "Idea",
-          "sub": "Quickly define your product idea"
+          "title": "IDEATE",
+          "sub": "Clarify one problem"
         },
         {
           "badge": "15-30",
-          "title": "Outline",
-          "sub": "Create a single-page execution plan"
+          "title": "MAP",
+          "sub": "Draft 5‑section structure"
         },
         {
           "badge": "30-45",
-          "title": "Build",
-          "sub": "Craft the guided templates and scorecard"
+          "title": "PROD",
+          "sub": "Create printable assets"
         },
         {
           "badge": "45-60",
-          "title": "Launch",
-          "sub": "Publish and test your first product"
+          "title": "PUB",
+          "sub": "Publish to Gumroad"
         }
       ],
       "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."
@@ -157,18 +159,18 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Grab the system from the bio link. Start building your first product today.",
+      "bodyText": "Identify the bottleneck. Publish it fast.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "captionHook": "Most sellers brag about features.\nWe open the front door.\nGet the checklist that sells on sight.",
-    "captionQuestion": "What’s the biggest obstacle stopping you from launching today?",
-    "firstComment": "Full system in bio. What’s your main product idea right now?",
-    "caption": "How to make strangers buy your digital product without hard selling.\n\nMost sellers brag about features.\nWe open the front door.\nGet the checklist that sells on sight.\n\nThe system:\n→ 1-page checklist\n→ Guided workbook\n\nInside this deck:\n• Sprint Checklist\n• Protocol Workbook\n• Protocol Tracker\n• Build sprint: Idea (0-15) → Outline (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching today?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic"
+    "captionHook": "Most products stall in drafts for weeks. Build and ship a live asset in 90 minutes.",
+    "captionQuestion": "What buyer pain can you solve in a single sprint?",
+    "firstComment": "Full system in bio. What’s your next idea to test?",
+    "caption": "How to build and ship products people pay for in 90 minutes.\n\nMost products stall in drafts for weeks. Build and ship a live asset in 90 minutes.\n\nThe system:\n→ 01 Decide — Choose a single buyer pain point\n→ 02 Draft — Map 5-section checklist\n→ 03 Package — Create printable workbook\n→ 04 Publish — Upload to Gumroad\n\nInside this deck:\n• Prompt 1: Lock the scope\n• Prompt 2: Build the skeleton\n• Prompt 3: Write the shelf card\n• Build sprint: IDEATE (0-15) → MAP (15-30) → PROD (30-45) → PUB (45-60)\n\nFull system in bio.\n\nWhat buyer pain can you solve in a single sprint?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
   },
-  "caption": "How to make strangers buy your digital product without hard selling.\n\nMost sellers brag about features.\nWe open the front door.\nGet the checklist that sells on sight.\n\nThe system:\n→ 1-page checklist\n→ Guided workbook\n\nInside this deck:\n• Sprint Checklist\n• Protocol Workbook\n• Protocol Tracker\n• Build sprint: Idea (0-15) → Outline (15-30) → Build (30-45) → Launch (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching today?\n\n#DigitalAssets #ProductCreation #CreatorSystems #BuildInPublic",
-  "first_comment": "Full system in bio. What’s your main product idea right now?",
-  "generated_at": "2027-01-02T04:43:38.008349+11:00",
+  "caption": "How to build and ship products people pay for in 90 minutes.\n\nMost products stall in drafts for weeks. Build and ship a live asset in 90 minutes.\n\nThe system:\n→ 01 Decide — Choose a single buyer pain point\n→ 02 Draft — Map 5-section checklist\n→ 03 Package — Create printable workbook\n→ 04 Publish — Upload to Gumroad\n\nInside this deck:\n• Prompt 1: Lock the scope\n• Prompt 2: Build the skeleton\n• Prompt 3: Write the shelf card\n• Build sprint: IDEATE (0-15) → MAP (15-30) → PROD (30-45) → PUB (45-60)\n\nFull system in bio.\n\nWhat buyer pain can you solve in a single sprint?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
+  "first_comment": "Full system in bio. What’s your next idea to test?",
+  "generated_at": "2027-01-02T11:00:09.910267+11:00",
   "validation": {
     "passed": true,
     "attempts": 1,
