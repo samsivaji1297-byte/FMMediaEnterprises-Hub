@@ -1,11 +1,11 @@
 {
-  "hook": "How to run faceless accounts that actually generate sales",
+  "hook": "The simple framework to build and monetize faceless accounts.",
   "beats": [
     {
       "beat_id": "01_hook",
       "card_type": "hook",
-      "headline": "How to run faceless accounts that actually generate sales",
-      "voiceover": "Stop posting aesthetic clips that get views but never convert to actual cash.",
+      "headline": "The simple framework to build and monetize faceless accounts.",
+      "voiceover": "Build an audience and launch your first digital product without showing your face.",
       "duration_sec": "2.60",
       "start_sec": "0.00",
       "end_sec": "2.60"
@@ -13,29 +13,29 @@
     {
       "beat_id": "02_ui_prompt",
       "card_type": "ui_prompt",
-      "headline": "Extract High Demand Niches",
-      "voiceover": "Ask Claude to analyze top selling digital guides and write your complete outline.",
-      "duration_sec": "4.40",
+      "headline": "Map Viral Niche Angles",
+      "voiceover": "Ask Claude to analyze top performing niche hooks and extract actionable core frameworks.",
+      "duration_sec": "5.20",
       "start_sec": "2.35",
-      "end_sec": "6.75"
+      "end_sec": "7.55"
     },
     {
       "beat_id": "03_ui_build",
       "card_type": "ui_build",
-      "headline": "Package Into A Clean PDF",
-      "voiceover": "Turn that generated text into a polished starter kit in less than an hour.",
-      "duration_sec": "4.13",
-      "start_sec": "6.50",
-      "end_sec": "10.63"
+      "headline": "Package The Playbook",
+      "voiceover": "Turn those structured responses into an actionable digital guide using a clean layout.",
+      "duration_sec": "4.93",
+      "start_sec": "7.30",
+      "end_sec": "12.23"
     },
     {
       "beat_id": "04_ui_publish",
       "card_type": "ui_publish",
-      "headline": "List For Sale On Gumroad",
-      "voiceover": "Drop the link in your bio and let your faceless reels drive automatic checkout.",
-      "duration_sec": "4.53",
-      "start_sec": "10.38",
-      "end_sec": "14.92"
+      "headline": "Launch Storefront Link",
+      "voiceover": "Upload your finished guide to Gumroad and attach it right in your bio.",
+      "duration_sec": "3.40",
+      "start_sec": "11.98",
+      "end_sec": "15.38"
     },
     {
       "beat_id": "05_cta",
@@ -43,19 +43,19 @@
       "headline": "Follow for more step-by-step builds",
       "voiceover": "Save this breakdown and follow for more daily workflows and product systems.",
       "duration_sec": "4.53",
-      "start_sec": "14.67",
-      "end_sec": "19.20"
+      "start_sec": "15.13",
+      "end_sec": "19.67"
     }
   ],
-  "caption": "How to run faceless accounts that actually generate sales\n\n• Extract High Demand Niches\n• Package Into A Clean PDF\n• List For Sale On Gumroad\n\nSave this breakdown & follow for more faceless AI + digital product builds.\n\n#FacelessMarketing #DigitalProducts #GumroadSeller #AiBusiness #SideHustle",
+  "caption": "The simple framework to build and monetize faceless accounts.\n\n• Map Viral Niche Angles\n• Package The Playbook\n• Launch Storefront Link\n\nSave this breakdown & follow for more faceless AI + digital product builds.\n\n#FacelessMarketing #DigitalProducts #Gumroad #ClaudeAI #CreatorEconomy",
   "comment_msg": "Save this for later and follow for more daily 90-minute systems.",
   "cta_mode": "follow_for_more",
   "cta_keyword": "FOLLOW",
-  "content_hash": "7578f0fd0454e79389a839aba41b0e9dba848c80b5dff6ab522d9122b9f30a05",
-  "aedt_timestamp": "2027-01-02T14:25:11+11:00",
-  "slot_key": "2027-01-02-H13-AEDT",
-  "topic_slug": "faceless-content-growth-system",
-  "duration_sec": "19.20",
+  "content_hash": "7e46c489d4514dc21d9c035df7b6b2990269cc4e34ac6db69cce98bacb53c262",
+  "aedt_timestamp": "2027-01-02T22:24:22+11:00",
+  "slot_key": "2027-01-02-H21-AEDT",
+  "topic_slug": "faceless-growth-engine",
+  "duration_sec": "19.67",
   "resolution": "1080x1920",
   "fps": 30,
   "voice": "en-US-AndrewNeural",
@@ -63,7 +63,7 @@
     "source": "llm_router",
     "provider": "gemini",
     "model": "gemini-3.8-flash",
-    "latency_ms": 147457
+    "latency_ms": 45898
   },
   "output_video": "final_reel.mp4"
 }
