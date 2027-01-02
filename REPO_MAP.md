@@ -1,5 +1,5 @@
 # REPO_MAP.md — Automated System, Flow & Provenance Architecture
-> Auto-generated on `2027-01-02 14:21 AEDT` | **14** Workflows | **26** Python Scripts (`20,460` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
+> Auto-generated on `2027-01-02 21:17 AEDT` | **14** Workflows | **26** Python Scripts (`20,500` lines) | **4** HTML Hubs | Root HTML: `1,073` lines
 
 ## 0. Map Authority & Blind-Spot Boundaries
 - **Verified (100% Deterministic):** Workflow cron/manual triggers (UTC + AEDT), `python` CLI targets, direct & transitive module imports, AST-resolved `Path` & `open()` I/O, HTML `fetch()` bindings, Git provenance (`fetch-depth: 0`), and root HTML broken-route checks.
@@ -7,7 +7,7 @@
 - **Static Blind Spots:** Shell-only workflow steps (`curl`, `git`, inline `python - <<`), dynamically interpolated slug folders (`tools/<slug>/`), and live API token/rate-limit health.
 
 ## 1. Delta Since Previous Map
-- **Modified Scripts (2):** `scripts/media/reels_engine/build_reel.py` (959→958 lines, -1), `scripts/media/reels_engine/generate_payload.py` (409→411 lines, +2)
+- **Modified Scripts (1):** `scripts/media/reels_engine/build_reel.py` (958→998 lines, +40)
 
 ## 2. Health & Broken-Reference Audit
 - [!] **Orphaned Python Script:** `scripts/finance/test_financial_integrity.py` is neither executed by a workflow nor imported by an executed engine
@@ -225,28 +225,28 @@ flowchart LR
 ## 6. Data Lineage & Artifact Inventory
 | Artifact | On Disk | Size / Lines | Modified (AEDT) | Writers (Producers) | Readers (Consumers) | Health |
 | :--- | :---: | :---: | :---: | :--- | :--- | :--- |
-| `REPO_MAP.md` | YES | 53.5 KB / 582L | 2027-01-02 14:21 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
-| `ResearchFactory/latest_research.md` | YES | 10.7 KB / 130L | 2027-01-02 14:21 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
-| `data/ledgers/acquisition_pipeline.json` | YES | 800 B / 34L | 2027-01-02 14:21 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/asset_portfolio.json` | YES | 160.1 KB / 4029L | 2027-01-02 14:21 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
-| `data/ledgers/capital_ledger.json` | YES | 8.2 KB / 202L | 2027-01-02 14:21 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2027-01-02 14:21 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/financial_overview.json` | YES | 1.9 KB / 77L | 2027-01-02 14:21 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/llm_telemetry.json` | YES | 62.9 KB / 2229L | 2027-01-02 14:21 AEDT | — | `sovereign/index.html` | OK |
-| `data/ledgers/market_signals.json` | YES | 31.9 KB / 777L | 2027-01-02 14:21 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_ledger.json` | YES | 105.6 KB / 3361L | 2027-01-02 14:21 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
-| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2027-01-02 14:21 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
-| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2027-01-02 14:21 AEDT | — | — | Static / Unreferenced |
-| `dispatches/index.html` | YES | 26.7 KB / 693L | 2027-01-02 14:21 AEDT | `scripts/traffic/dispatches_compiler.py` | — | OK |
-| `dispatches_data.json` | YES | 38.5 KB / 400L | 2027-01-02 14:21 AEDT | — | `scripts/traffic/dispatches_compiler.py` | OK |
-| `llms.txt` | YES | 25.8 KB / 119L | 2027-01-02 14:21 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `robots.txt` | YES | 105 B / 4L | 2027-01-02 14:21 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `sitemap.xml` | YES | 25.4 KB / 623L | 2027-01-02 14:21 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `syndication_log.json` | YES | 1.1 KB / 22L | 2027-01-02 14:21 AEDT | `scripts/publishing/devto_adapter.py` | `scripts/publishing/devto_adapter.py` | OK |
-| `tools/index.html` | YES | 48.1 KB / 734L | 2027-01-02 14:21 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
-| `tools/registry.json` | YES | 211.1 KB / 5668L | 2027-01-02 14:21 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/content_extractor.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
-| `validated_demand.json` | YES | 27.4 KB / 699L | 2027-01-02 14:21 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
-| `wiki/index.html` | YES | 4.7 KB / 72L | 2027-01-02 14:21 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
+| `REPO_MAP.md` | YES | 53.5 KB / 582L | 2027-01-02 21:17 AEDT | `scripts/core/generate_repo_map.py` | `scripts/core/generate_repo_map.py`, `sovereign/index.html` | OK |
+| `ResearchFactory/latest_research.md` | YES | 10.7 KB / 130L | 2027-01-02 21:17 AEDT | `scripts/intelligence/research_engine.py` | — | OK |
+| `data/ledgers/acquisition_pipeline.json` | YES | 800 B / 34L | 2027-01-02 21:17 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/asset_portfolio.json` | YES | 160.1 KB / 4029L | 2027-01-02 21:17 AEDT | `scripts/portfolio/sync_portfolio.py` | `scripts/portfolio/sync_portfolio.py`, `sovereign/index.html` | OK |
+| `data/ledgers/capital_ledger.json` | YES | 8.2 KB / 202L | 2027-01-02 21:17 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/cash_ledger.json` | YES | 633 B / 15L | 2027-01-02 21:17 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/financial_overview.json` | YES | 1.9 KB / 77L | 2027-01-02 21:17 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/llm_telemetry.json` | YES | 63.2 KB / 2238L | 2027-01-02 21:17 AEDT | — | `sovereign/index.html` | OK |
+| `data/ledgers/market_signals.json` | YES | 31.9 KB / 777L | 2027-01-02 21:17 AEDT | `scripts/intelligence/research_engine.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/intelligence/research_engine.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_ledger.json` | YES | 105.6 KB / 3361L | 2027-01-02 21:17 AEDT | `scripts/intelligence/opportunity_scorer.py` | `scripts/intelligence/opportunity_scorer.py`, `sovereign/index.html` | OK |
+| `data/ledgers/opportunity_seeds.json` | YES | 76 B / 5L | 2027-01-02 21:17 AEDT | — | `scripts/intelligence/opportunity_scorer.py` | OK |
+| `data/ledgers/transactions_ledger.json` | YES | 293 B / 13L | 2027-01-02 21:17 AEDT | — | — | Static / Unreferenced |
+| `dispatches/index.html` | YES | 26.7 KB / 693L | 2027-01-02 21:17 AEDT | `scripts/traffic/dispatches_compiler.py` | — | OK |
+| `dispatches_data.json` | YES | 38.5 KB / 400L | 2027-01-02 21:17 AEDT | — | `scripts/traffic/dispatches_compiler.py` | OK |
+| `llms.txt` | YES | 25.8 KB / 119L | 2027-01-02 21:17 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `robots.txt` | YES | 105 B / 4L | 2027-01-02 21:17 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `sitemap.xml` | YES | 25.4 KB / 623L | 2027-01-02 21:17 AEDT | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/wiki_compiler.py` | `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `syndication_log.json` | YES | 1.1 KB / 22L | 2027-01-02 21:17 AEDT | `scripts/publishing/devto_adapter.py` | `scripts/publishing/devto_adapter.py` | OK |
+| `tools/index.html` | YES | 48.1 KB / 734L | 2027-01-02 21:17 AEDT | `scripts/traffic/matrix_compiler.py` | — | OK |
+| `tools/registry.json` | YES | 211.1 KB / 5668L | 2027-01-02 21:17 AEDT | — | `scripts/portfolio/sync_portfolio.py`, `scripts/publishing/content_extractor.py`, `scripts/traffic/demand_harvester.py`, `scripts/traffic/dispatches_compiler.py`, `scripts/traffic/matrix_compiler.py`, `scripts/traffic/wiki_compiler.py` | OK |
+| `validated_demand.json` | YES | 28.5 KB / 696L | 2027-01-02 21:17 AEDT | `scripts/traffic/demand_harvester.py` | `scripts/intelligence/opportunity_scorer.py`, `scripts/portfolio/sync_portfolio.py`, `scripts/traffic/matrix_compiler.py` | OK |
+| `wiki/index.html` | YES | 4.7 KB / 72L | 2027-01-02 21:17 AEDT | `scripts/traffic/wiki_compiler.py` | — | OK |
 
 ## 7. Integration & Dependency Health
 ### LLM Providers & Router Usage
@@ -345,7 +345,7 @@ flowchart LR
 | `scripts/media/generate_reel.py` | 2026-11-07 | 2026-12-12 21:29 | 35 | Update generate_reel.py |
 | `scripts/media/publish_carousel.py` | 2026-11-07 | 2027-01-01 12:01 | 8 | Update publish_carousel.py |
 | `scripts/media/publish_reel.py` | 2026-11-09 | 2026-12-12 21:30 | 14 | Update publish_reel.py |
-| `scripts/media/reels_engine/build_reel.py` | 2027-01-01 | 2027-01-02 14:17 | 11 | Update build_reel.py |
+| `scripts/media/reels_engine/build_reel.py` | 2027-01-01 | 2027-01-02 21:15 | 12 | Update build_reel.py |
 | `scripts/media/reels_engine/generate_payload.py` | 2027-01-02 | 2027-01-02 14:19 | 5 | Update hook_setup and hook_payoff default values |
 | `scripts/portfolio/sync_portfolio.py` | 2026-12-13 | 2026-12-14 12:56 | 2 | Update sync_portfolio.py |
 | `scripts/publishing/content_extractor.py` | 2026-12-15 | 2026-12-15 13:27 | 2 | Update content_extractor.py |
@@ -458,11 +458,11 @@ flowchart LR
 - **Env / Secrets:** `GITHUB_REPOSITORY, GITHUB_STEP_SUMMARY, IG_ACCESS_TOKEN, IG_USER_ID`
 - **Signatures:** `resolve_project_root(), get_reel_public_url(video_path), load_reel_metadata(output_dir), _clean_ig_caption_text(raw_text), _limit_hashtags(raw_hashtags, max_tags), _verify_original_non_watermarked_render(video_path, metadata), build_product_caption_and_comment(metadata), write_telemetry_summary(metadata, metadata_path, creation_id, media_id), ensure_url_accessible(url, max_retries, delay), wait_for_reel_ready(creation_id, max_attempts, delay_seconds), publish_reel_to_ig()`
 
-### `scripts/media/reels_engine/build_reel.py` (958 lines)
-- **Purpose (docstring):** Standalone Reels Explainer Engine Builder (the_finalmindset) - v7
-- **Imports:** `__future__, argparse, asyncio, datetime, edge_tts, hashlib, inspect, json, logging, os, pathlib, piper, piper.config, playwright.sync_api, shutil, subprocess, sys, tempfile, time, typing, wave, zoneinfo`
+### `scripts/media/reels_engine/build_reel.py` (998 lines)
+- **Purpose (docstring):** Standalone Reels Explainer Engine Builder (the_finalmindset) - v8 Cinema Engine
+- **Imports:** `__future__, argparse, asyncio, datetime, edge_tts, hashlib, inspect, json, logging, os, pathlib, piper, piper.config, playwright.sync_api, re, shutil, subprocess, sys, tempfile, time, typing, wave, zoneinfo`
 - **Env / Secrets:** `GITHUB_RUN_NUMBER, PIPER_VOICES_DIR`
-- **Signatures:** `require_binary(name), run_cmd(cmd, label), probe_duration(media_path), validate_single_payload(data), resolve_seed_and_variant(raw_json, cli_seed, no_rotate), async _edge_tts_save_with_boundaries(text, voice, rate, out_mp3), async _collect(), _edge_tts_synth_beat(beat_id, vo_line, voice, tts_rate, out_mp3), _synthesize_edge_tts_with_rotation(beats, primary_voice, tts_rate, work_dir), _synthesize_piper_tts(beats, piper_voice, tts_rate, work_dir), build_phrase_cues(vo_line, lead_in_s, spoken_dur_s, word_events), apply_audio_driven_timings(payload, clip_durations_by_id, word_events_by_id)` ...
+- **Signatures:** `require_binary(name), run_cmd(cmd, label), probe_duration(media_path), validate_single_payload(data), resolve_seed_and_variant(raw_json, cli_seed, no_rotate), async _edge_tts_save_with_boundaries(text, voice, rate, out_mp3), async _collect(), _edge_tts_synth_beat(beat_id, vo_line, voice, tts_rate, out_mp3), _synthesize_edge_tts_with_rotation(beats, primary_voice, tts_rate, work_dir), _synthesize_piper_tts(beats, piper_voice, tts_rate, work_dir), _split_clauses_respecting_punctuation(vo_line), build_phrase_cues(vo_line, lead_in_s, spoken_dur_s, word_events)` ...
 
 ### `scripts/media/reels_engine/generate_payload.py` (411 lines)
 - **Purpose (docstring):** LLM Dynamic Payload Generator for Obsidian Dossier Reels Engine (the_finalmindset) - v7
