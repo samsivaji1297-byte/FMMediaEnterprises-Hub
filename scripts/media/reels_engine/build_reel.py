@@ -814,7 +814,7 @@ def render_video_with_playwright(
     ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-f", "image2pipe",
-        "-vcodec", "png",
+        "-vcodec", "mjpeg",
         "-framerate", str(fps),
         "-i", "-",
         "-i", str(audio_m4a),
