@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Obsidian Dossier Reels Engine</title>
+  <title>Obsidian Dossier Reels Engine v7</title>
   <style>
     :root {
       --obsidian-deep: #0B0D10;
@@ -11,15 +11,27 @@
       --dossier-bone: #F3EFE6;
       --ink-primary: #141619;
       --ink-muted: #525760;
-      --bone-muted: rgba(243, 239, 230, 0.56);
+      --bone-muted: rgba(243, 239, 230, 0.64);
       --amber: #C89B3C;
       --amber-bright: #E5B95C;
-      --amber-glow: rgba(200, 155, 60, 0.36);
+      --amber-glow: rgba(200, 155, 60, 0.38);
       --hook-crimson: #E03A2F;
+      --accent-primary: var(--amber);
+      --accent-bright: var(--amber-bright);
 
       --font-serif: "Georgia", "Liberation Serif", "DejaVu Serif", serif;
       --font-sans: "Inter", "SF Pro Display", "Segoe UI", "Liberation Sans", "DejaVu Sans", Arial, sans-serif;
       --font-mono: "JetBrains Mono", "SFMono-Regular", "Liberation Mono", "DejaVu Sans Mono", monospace;
+    }
+
+    body[data-accent="crimson_crosshair"] {
+      --accent-primary: #E03A2F;
+      --accent-bright: #FF6B61;
+    }
+
+    body[data-accent="brass_telemetry"] {
+      --accent-primary: #D4A44A;
+      --accent-bright: #F2CA74;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,20 +53,20 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background: radial-gradient(960px 1100px at 50% 46%, #161A21 0%, #101318 48%, #0B0D10 100%);
+      background: radial-gradient(980px 1150px at 50% 45%, #171B23 0%, #101318 48%, #0B0D10 100%);
     }
 
     .desk-grid {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.18;
+      opacity: 0.20;
       background-image:
         linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
       background-size: 72px 72px;
-      mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
-      -webkit-mask-image: radial-gradient(ellipse 75% 70% at 50% 50%, #000 35%, transparent 100%);
+      mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 35%, transparent 100%);
     }
 
     .grain-layer {
@@ -73,7 +85,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(5, 6, 8, 0.76) 100%);
+      background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(5, 6, 8, 0.80) 100%);
     }
 
     #safe-frame {
@@ -87,7 +99,7 @@
       justify-content: space-between;
     }
 
-    /* === PURE CENTERED KALLAWAY FRAME-0 HOOK === */
+    /* === PURE DARK KALLAWAY FRAME-0 HOOK === */
     #hook-overlay {
       position: absolute;
       inset: 0;
@@ -97,16 +109,16 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0 20px;
+      padding: 0 12px;
       z-index: 30;
       pointer-events: none;
-      will-change: opacity, clip-path;
+      will-change: opacity, transform;
     }
 
     .hook-scrim {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at 50% 48%, rgba(8, 10, 13, 0.80) 0%, rgba(8, 10, 13, 0.30) 60%, transparent 100%);
+      background: radial-gradient(circle at 50% 48%, rgba(8, 10, 13, 0.96) 0%, rgba(8, 10, 13, 0.86) 65%, rgba(8, 10, 13, 0.96) 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -123,26 +135,26 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      margin: 0 auto 26px auto;
-      padding: 8px 20px;
+      gap: 12px;
+      margin: 0 auto 32px auto;
+      padding: 10px 24px;
       border-radius: 999px;
-      border: 1px solid rgba(200, 155, 60, 0.52);
-      background: rgba(14, 17, 22, 0.96);
+      border: 1.5px solid rgba(200, 155, 60, 0.58);
+      background: rgba(14, 17, 22, 0.98);
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.22em;
       text-transform: uppercase;
       color: var(--dossier-bone);
     }
 
     .hook-pill-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--hook-crimson);
-      box-shadow: 0 0 14px rgba(224, 58, 47, 0.9);
+      box-shadow: 0 0 16px rgba(224, 58, 47, 0.95);
       will-change: transform, opacity;
     }
 
@@ -150,45 +162,52 @@
       font-family: var(--font-sans);
       font-weight: 800;
       font-size: 46px;
-      line-height: 1.12;
-      letter-spacing: 0.12em;
+      line-height: 1.14;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
       text-align: center;
-      margin: 0 auto 14px auto;
-      background: linear-gradient(180deg, #FFFFFF 0%, #D9DEE6 52%, #8A93A2 100%);
+      text-wrap: balance;
+      max-width: 750px;
+      margin: 0 auto 20px auto;
+      background: linear-gradient(180deg, #FFFFFF 0%, #E1E6EE 58%, #9AA4B4 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
+      will-change: transform, opacity;
     }
 
     .hook-payoff {
       font-family: var(--font-sans);
       font-weight: 900;
-      font-size: 78px;
+      font-size: 82px;
       line-height: 0.98;
       letter-spacing: -0.025em;
       text-transform: uppercase;
       text-align: center;
+      text-wrap: balance;
+      max-width: 770px;
       margin: 0 auto;
       color: var(--hook-crimson);
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 12px 42px rgba(224, 58, 47, 0.34);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 14px 48px rgba(224, 58, 47, 0.42);
+      will-change: transform, opacity;
     }
 
     .hook-pulse-track {
       position: relative;
-      width: 440px;
-      height: 2px;
-      margin: 32px auto 0 auto;
+      width: 480px;
+      height: 3px;
+      margin: 38px auto 0 auto;
       background: rgba(243, 239, 230, 0.16);
       overflow: hidden;
+      border-radius: 2px;
     }
 
     .hook-pulse-runner {
       position: absolute;
-      top: -1px;
+      top: 0;
       left: 0;
-      width: 150px;
-      height: 4px;
+      width: 170px;
+      height: 3px;
       background: linear-gradient(90deg, transparent 0%, var(--amber-bright) 50%, var(--hook-crimson) 100%);
       will-change: transform;
     }
@@ -196,7 +215,7 @@
     /* === HUD HEADER & FOOTER === */
     .hud-header {
       position: relative;
-      height: 196px;
+      height: 184px;
       padding-top: 4px;
       z-index: 20;
       text-align: center;
@@ -208,23 +227,24 @@
       align-items: center;
       justify-content: space-between;
       font-family: var(--font-mono);
-      font-size: 17px;
+      font-size: 18px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--bone-muted);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .hud-meta-tag { display: inline-flex; align-items: center; gap: 10px; }
-    .hud-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber-glow); }
+    .hud-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-primary); box-shadow: 0 0 12px var(--amber-glow); }
 
     .progress-track {
       position: relative;
       width: 100%;
-      height: 2px;
+      height: 3px;
       background: rgba(243, 239, 230, 0.12);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
       overflow: hidden;
+      border-radius: 2px;
     }
 
     .progress-fill {
@@ -232,14 +252,14 @@
       inset: 0;
       transform-origin: left center;
       transform: scaleX(0);
-      background: linear-gradient(90deg, rgba(200, 155, 60, 0.45), var(--amber-bright));
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-bright));
     }
 
-    .anchor-clip { overflow: hidden; padding: 4px 0; }
+    .anchor-clip { overflow: hidden; padding: 2px 0; }
     #anchor-text {
       font-family: var(--font-sans);
-      font-weight: 700;
-      font-size: 48px;
+      font-weight: 800;
+      font-size: 50px;
       line-height: 1.06;
       letter-spacing: -0.02em;
       text-transform: uppercase;
@@ -250,164 +270,254 @@
 
     .anchor-subline {
       margin: 12px auto 0 auto;
-      width: 84px;
+      width: 100px;
       height: 3px;
-      background: var(--amber);
+      background: var(--accent-primary);
       transform-origin: center center;
     }
 
     #stage {
       position: relative;
       width: 800px;
-      height: 1060px;
+      height: 1096px;
       margin: 0 auto;
       z-index: 10;
     }
 
     .primitive-layer {
       position: absolute;
-      inset: 0;
+      inset: 0 0 120px 0;
       opacity: 0;
       pointer-events: none;
+      will-change: transform, opacity;
+    }
+
+    /* === LIVE SYNCED KINETIC CAPTION BAR === */
+    #caption-bar {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 18px;
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 25;
+      pointer-events: none;
+      will-change: opacity, transform;
+    }
+
+    .caption-pill {
+      display: inline-block;
+      max-width: 760px;
+      padding: 14px 26px;
+      border-radius: 6px;
+      background: rgba(11, 13, 16, 0.88);
+      border: 1px solid rgba(243, 239, 230, 0.16);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+      font-family: var(--font-sans);
+      font-size: 31px;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.01em;
+      color: var(--dossier-bone);
+      text-wrap: balance;
+    }
+
+    .caption-pill .kw {
+      color: var(--amber-bright);
+      font-weight: 800;
     }
 
     .hud-footer {
       position: relative;
-      height: 50px;
+      height: 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      border-top: 1px solid rgba(243, 239, 230, 0.12);
+      border-top: 1px solid rgba(243, 239, 230, 0.14);
       font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.12em;
+      font-size: 16px;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(243, 239, 230, 0.48);
+      color: rgba(243, 239, 230, 0.58);
       z-index: 20;
       will-change: opacity;
     }
-    .hud-footer .accent { color: var(--amber); }
+    .hud-footer .accent { color: var(--accent-bright); font-weight: 700; }
 
     .paper-sheet {
       background: var(--dossier-bone);
       color: var(--ink-primary);
-      border-radius: 3px;
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(20, 22, 25, 0.08);
+      border-radius: 4px;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(20, 22, 25, 0.08);
     }
 
-    /* === 1. FOLIO COLLAPSE -> CLEAN HOOK RESOLVE === */
-    #layer-folio svg.folio-svg { position: absolute; inset: 0; width: 800px; height: 1060px; overflow: visible; }
+    /* === 1. FOLIO COLLAPSE (Clean Deck Crush -> Target Stamp) === */
+    #layer-folio svg.folio-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
     .folio-slip {
-      position: absolute; left: 50%; top: 50%; width: 480px; margin-left: -240px; margin-top: -58px;
-      padding: 20px 26px 20px 34px; background: var(--dossier-bone); color: var(--ink-primary);
-      border-radius: 2px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55); will-change: transform, opacity;
+      position: absolute; left: 50%; top: 50%; width: 590px; margin-left: -295px; margin-top: -72px;
+      padding: 26px 32px 26px 40px; background: var(--dossier-bone); color: var(--ink-primary);
+      border-radius: 3px; box-shadow: 0 26px 56px rgba(0, 0, 0, 0.58); will-change: transform, opacity;
     }
-    .folio-slip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--amber); }
-    .folio-slip-meta { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--ink-muted); margin-bottom: 6px; text-transform: uppercase; }
-    .folio-slip-title { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--ink-primary); }
+    .folio-slip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--accent-primary); }
+    .folio-slip-meta { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.16em; color: var(--ink-muted); margin-bottom: 8px; text-transform: uppercase; font-weight: 700; }
+    .folio-slip-title { font-family: var(--font-serif); font-size: 38px; font-weight: 700; color: var(--ink-primary); line-height: 1.1; }
 
     .folio-target-strip {
-      position: absolute; left: 50%; top: 50%; width: 600px; margin-left: -300px; margin-top: -86px;
-      padding: 36px 40px 36px 48px; will-change: transform, opacity;
+      position: absolute; left: 50%; top: 50%; width: 690px; margin-left: -345px; margin-top: -112px;
+      padding: 44px 46px 44px 56px; will-change: transform, opacity;
     }
-    .folio-target-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; background: var(--hook-crimson); }
-    .folio-target-kicker { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.18em; color: var(--ink-muted); margin-bottom: 10px; text-transform: uppercase; }
-    .folio-target-headline { font-family: var(--font-serif); font-size: 46px; font-weight: 700; color: var(--ink-primary); line-height: 1.08; }
+    .folio-target-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 11px; background: var(--hook-crimson); }
+    .folio-target-kicker { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.2em; color: var(--ink-muted); margin-bottom: 12px; text-transform: uppercase; font-weight: 700; }
+    .folio-target-headline { font-family: var(--font-serif); font-size: 56px; font-weight: 700; color: var(--ink-primary); line-height: 1.06; }
 
-    /* === 2. SHATTER DRAIN (Continuity Bar Fracture) === */
-    .shatter-container { position: relative; width: 100%; height: 100%; padding-top: 120px; }
+    /* === 2. SHATTER DRAIN (Full-Stage Fracture + Live Drain Bar) === */
+    .shatter-container { position: relative; width: 100%; height: 100%; padding-top: 76px; display: flex; flex-direction: column; }
     .shatter-header-row {
-      display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 15px;
-      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: baseline;
+      font-family: var(--font-mono); font-size: 18px; font-weight: 700;
+      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.72); margin-bottom: 14px;
+    }
+    .shatter-meter-bar {
+      width: 100%; height: 10px; background: rgba(243, 239, 230, 0.12);
+      border-radius: 99px; overflow: hidden; margin-bottom: 34px;
+    }
+    .shatter-meter-fill {
+      width: 100%; height: 100%; transform-origin: left center;
+      background: linear-gradient(90deg, var(--amber) 0%, var(--hook-crimson) 100%);
+      will-change: transform;
     }
     .shatter-bar-track {
-      position: relative; width: 100%; height: 112px; display: flex; gap: 6px; align-items: stretch;
+      position: relative; width: 100%; height: 220px; display: flex; gap: 12px; align-items: stretch;
     }
     .shatter-shard {
-      flex: 1; background: var(--dossier-bone); color: var(--ink-primary); border-radius: 2px;
-      padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between;
-      border-top: 5px solid var(--amber); will-change: transform, opacity;
+      flex: 1; background: var(--dossier-bone); color: var(--ink-primary); border-radius: 3px;
+      padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between;
+      border-top: 6px solid var(--accent-primary); will-change: transform, opacity;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.45);
     }
     .shatter-shard.broken {
-      background: #1B1F27; color: rgba(243, 239, 230, 0.65); border-top-color: var(--hook-crimson);
+      background: #1B2029; color: rgba(243, 239, 230, 0.78); border-top-color: var(--hook-crimson);
+      border-left: 1px solid rgba(224, 58, 47, 0.25);
     }
-    .shatter-shard-idx { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; opacity: 0.7; }
-    .shatter-shard-lbl { font-family: var(--font-serif); font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .shatter-shard-idx { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; opacity: 0.72; }
+    .shatter-shard-lbl { font-family: var(--font-serif); font-size: 28px; font-weight: 700; line-height: 1.12; }
     .shatter-drop-meter {
-      margin-top: 90px; padding: 28px 34px; border-left: 4px solid var(--hook-crimson);
-      background: rgba(224, 58, 47, 0.08);
+      margin-top: 170px; padding: 34px 40px; border-left: 6px solid var(--hook-crimson);
+      background: linear-gradient(90deg, rgba(224, 58, 47, 0.16) 0%, rgba(224, 58, 47, 0.04) 100%);
+      border-radius: 0 4px 4px 0;
+      will-change: transform, opacity;
     }
-    .shatter-drop-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; color: #F06A61; margin-bottom: 10px; }
-    .shatter-drop-val { font-family: var(--font-sans); font-size: 44px; font-weight: 800; color: var(--dossier-bone); }
+    .shatter-drop-kicker { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.18em; color: #FF786E; margin-bottom: 12px; text-transform: uppercase; }
+    .shatter-drop-val { font-family: var(--font-sans); font-size: 52px; font-weight: 900; color: var(--dossier-bone); letter-spacing: -0.02em; }
 
-    /* === 3. SIEVE WIPE === */
-    #layer-sieve svg.sieve-svg { position: absolute; inset: 0; width: 800px; height: 1060px; overflow: visible; }
+    /* === 3. SIEVE WIPE (Full-Width Laser Filter, Zero Text Clip) === */
+    #layer-sieve svg.sieve-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
     .sieve-louver-spine {
-      position: absolute; left: 320px; top: 48px; width: 22px; height: 920px;
-      border-left: 1px solid rgba(243, 239, 230, 0.22); border-right: 1px solid rgba(243, 239, 230, 0.14);
-      background: repeating-linear-gradient(to bottom, rgba(243, 239, 230, 0.08) 0px, rgba(243, 239, 230, 0.08) 6px, transparent 6px, transparent 22px);
+      position: absolute; left: 326px; top: 54px; width: 22px; height: 850px;
+      border-left: 1.5px solid rgba(243, 239, 230, 0.28); border-right: 1.5px solid rgba(243, 239, 230, 0.16);
+      background: repeating-linear-gradient(to bottom, rgba(243, 239, 230, 0.10) 0px, rgba(243, 239, 230, 0.10) 6px, transparent 6px, transparent 22px);
     }
     .sieve-aperture-beam {
-      position: absolute; left: 316px; width: 30px; height: 120px; border-left: 3px solid var(--amber-bright);
-      background: linear-gradient(90deg, rgba(200, 155, 60, 0.26), transparent); box-shadow: 0 0 28px rgba(200, 155, 60, 0.35);
+      position: absolute; left: 320px; width: 34px; height: 150px; border-left: 4px solid var(--amber-bright);
+      background: linear-gradient(90deg, rgba(229, 185, 92, 0.36), transparent); box-shadow: 0 0 32px rgba(229, 185, 92, 0.45);
       will-change: transform, opacity;
     }
-    .sieve-zone-label { position: absolute; top: 14px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 230, 0.44); }
-    .sieve-frag { position: absolute; left: 16px; width: 274px; padding: 12px 0; border-bottom: 1px solid rgba(243, 239, 230, 0.22); will-change: transform, opacity; }
-    .sieve-frag-tag { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 230, 0.46); margin-bottom: 6px; }
-    .sieve-frag-text { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--dossier-bone); line-height: 1.15; }
-    .sieve-frag-strike { position: absolute; left: 0; right: 0; top: 62%; height: 2px; background: rgba(200, 155, 60, 0.55); transform-origin: left center; transform: scaleX(0); }
-    .sieve-signal-sheet { position: absolute; left: 376px; width: 408px; padding: 32px 32px 32px 40px; will-change: transform, opacity, clip-path; }
-    .sieve-signal-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--amber); transform-origin: top center; }
-    .sieve-signal-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #9B731D; margin-bottom: 10px; }
-    .sieve-signal-title { font-family: var(--font-serif); font-size: 38px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); }
+    .sieve-zone-label { position: absolute; top: 10px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 230, 0.56); }
+    .sieve-frag { position: absolute; left: 8px; width: 294px; padding: 16px 0; border-bottom: 1.5px solid rgba(243, 239, 230, 0.24); will-change: transform, opacity; }
+    .sieve-frag-tag { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 230, 0.56); margin-bottom: 8px; }
+    .sieve-frag-text { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--dossier-bone); line-height: 1.15; }
+    .sieve-frag-strike { position: absolute; left: 0; right: 0; top: 64%; height: 4px; background: var(--hook-crimson); transform-origin: left center; transform: scaleX(0); box-shadow: 0 0 12px rgba(224, 58, 47, 0.7); }
+    .sieve-signal-sheet { position: absolute; left: 374px; width: 418px; padding: 36px 34px 36px 44px; will-change: transform, opacity; }
+    .sieve-signal-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--accent-primary); transform-origin: top center; }
+    .sieve-signal-kicker { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9B731D; margin-bottom: 12px; }
+    .sieve-signal-title { font-family: var(--font-serif); font-size: 42px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); }
 
-    /* === 4. COMPRESSION RATIO (Before vs After Leverage) === */
-    .comp-wrap { position: relative; width: 100%; height: 100%; padding-top: 110px; display: flex; flex-direction: column; gap: 44px; }
+    /* === 4. COMPRESSION RATIO (Hydraulic Squeeze + Ratio Chamber) === */
+    .comp-wrap { position: relative; width: 100%; height: 100%; padding-top: 48px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+    .comp-chamber {
+      position: relative; width: 100%; padding: 26px 24px;
+      border: 1.5px solid rgba(243, 239, 230, 0.18);
+      background: rgba(18, 22, 29, 0.72); border-radius: 4px;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .comp-chamber-top {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 18px;
+    }
+    .comp-ratio-pill {
+      padding: 4px 12px; border-radius: 99px;
+      border: 1px solid rgba(229, 185, 92, 0.45);
+      color: var(--amber-bright); background: rgba(200, 155, 60, 0.12);
+    }
+    .comp-jaw-track {
+      position: relative; width: 100%; height: 112px; display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .comp-jaw {
+      position: absolute; top: 8px; bottom: 8px; width: 12px; background: var(--amber-bright);
+      box-shadow: 0 0 18px var(--amber-glow); will-change: transform;
+    }
+    .comp-jaw.left { left: 0; }
+    .comp-jaw.right { right: 0; }
     .comp-block-before {
-      width: 100%; padding: 28px 34px; border: 1px dashed rgba(243, 239, 230, 0.25);
-      background: rgba(24, 28, 35, 0.55); will-change: transform, opacity;
-    }
-    .comp-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.50); margin-bottom: 10px; text-transform: uppercase; }
-    .comp-val-dim { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: rgba(243, 239, 230, 0.65); }
-    .comp-block-after {
-      width: 100%; padding: 36px 40px 36px 48px; position: relative; will-change: transform, opacity;
-    }
-    .comp-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; background: var(--amber); }
-    .comp-val-bright { font-family: var(--font-serif); font-size: 46px; font-weight: 700; color: var(--ink-primary); }
-    .comp-outcome {
-      padding: 26px 34px; border-left: 6px solid var(--amber); background: rgba(200, 155, 60, 0.12);
+      width: 92%; height: 92px; display: flex; align-items: center; justify-content: center;
+      border: 1.5px dashed rgba(243, 239, 230, 0.30);
+      background: rgba(30, 35, 44, 0.85); border-radius: 3px;
       will-change: transform, opacity;
     }
-    .comp-outcome-val { font-family: var(--font-sans); font-size: 52px; font-weight: 900; color: var(--amber-bright); letter-spacing: -0.02em; }
+    .comp-val-dim { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: rgba(243, 239, 230, 0.82); text-align: center; }
 
-    /* === 5. BLUEPRINT PULLBACK === */
+    .comp-arrow-row {
+      display: flex; align-items: center; justify-content: center; gap: 16px;
+      font-family: var(--font-mono); font-size: 16px; font-weight: 700;
+      letter-spacing: 0.2em; color: var(--amber-bright);
+    }
+    .comp-block-after {
+      width: 100%; padding: 40px 44px 40px 54px; position: relative; will-change: transform, opacity;
+    }
+    .comp-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 11px; background: var(--accent-primary); }
+    .comp-kicker { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 10px; text-transform: uppercase; }
+    .comp-val-bright { font-family: var(--font-serif); font-size: 50px; font-weight: 700; color: var(--ink-primary); line-height: 1.06; }
+
+    .comp-outcome {
+      padding: 32px 38px; border-left: 8px solid var(--amber-bright);
+      background: linear-gradient(90deg, rgba(200, 155, 60, 0.20) 0%, rgba(200, 155, 60, 0.06) 100%);
+      border-radius: 0 4px 4px 0; will-change: transform, opacity;
+    }
+    .comp-outcome-val { font-family: var(--font-sans); font-size: 56px; font-weight: 900; color: var(--amber-bright); letter-spacing: -0.02em; }
+
+    /* === 5. BLUEPRINT PULLBACK (Zero Text Clip, Live Orb) === */
     #blueprint-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
-    .blueprint-sheet { position: relative; width: 740px; height: 900px; margin: 0 auto; padding: 42px 44px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-    .blueprint-corner { position: absolute; width: 20px; height: 20px; border-color: var(--amber); border-style: solid; opacity: 0.85; }
-    .blueprint-corner.tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
-    .blueprint-corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
-    .blueprint-corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
-    .blueprint-corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
-    .bp-header { border-bottom: 1.5px solid rgba(20, 22, 25, 0.22); padding-bottom: 20px; }
-    .bp-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; white-space: nowrap; }
-    .bp-title { font-family: var(--font-serif); font-size: 42px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
-    .bp-schematic { position: relative; width: 100%; height: 170px; margin: 4px 0; }
-    .bp-steps { display: flex; flex-direction: column; gap: 18px; }
-    .bp-step { display: flex; align-items: baseline; justify-content: space-between; padding: 15px 0 15px 18px; border-left: 4px solid var(--amber); border-bottom: 1px solid rgba(20, 22, 25, 0.12); will-change: transform, opacity, clip-path; }
-    .bp-step-idx { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.16em; color: var(--amber); font-weight: 700; margin-right: 16px; }
-    .bp-step-text { flex: 1; font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--ink-primary); }
-    .bp-step-status { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; color: var(--ink-muted); text-transform: uppercase; }
-    .bp-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1.5px solid rgba(20, 22, 25, 0.22); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
-    .bp-seal { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-primary); font-weight: 700; }
-    .bp-seal-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); }
+    .blueprint-sheet { position: relative; width: 760px; height: 890px; margin: 0 auto; padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .blueprint-corner { position: absolute; width: 22px; height: 22px; border-color: var(--accent-primary); border-style: solid; opacity: 0.9; }
+    .blueprint-corner.tl { top: 18px; left: 18px; border-width: 2.5px 0 0 2.5px; }
+    .blueprint-corner.tr { top: 18px; right: 18px; border-width: 2.5px 2.5px 0 0; }
+    .blueprint-corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2.5px 2.5px; }
+    .blueprint-corner.br { bottom: 18px; right: 18px; border-width: 0 2.5px 2.5px 0; }
+    .bp-header { border-bottom: 1.5px solid rgba(20, 22, 25, 0.22); padding-bottom: 18px; }
+    .bp-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 10px; white-space: nowrap; }
+    .bp-title { font-family: var(--font-serif); font-size: 44px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
+    .bp-schematic { position: relative; width: 100%; height: 166px; margin: 4px 0; }
+    .bp-steps { display: flex; flex-direction: column; gap: 16px; }
+    .bp-step { display: flex; align-items: center; justify-content: space-between; padding: 18px 18px 18px 22px; border-left: 5px solid var(--accent-primary); background: rgba(20, 22, 25, 0.04); border-radius: 0 3px 3px 0; will-change: transform, opacity; }
+    .bp-step-idx { font-family: var(--font-mono); font-size: 19px; letter-spacing: 0.14em; color: #9B731D; font-weight: 800; margin-right: 18px; }
+    .bp-step-text { flex: 1; font-family: var(--font-serif); font-size: 34px; font-weight: 700; color: var(--ink-primary); }
+    .bp-step-status { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: 0.14em; color: var(--ink-muted); text-transform: uppercase; }
+    .bp-step-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent-primary); will-change: transform, opacity; }
+    .bp-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1.5px solid rgba(20, 22, 25, 0.22); font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+    .bp-seal { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-primary); font-weight: 800; }
+    .bp-seal-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--accent-primary); }
 
-    /* === CONDUIT FALLBACK SUPPORT === */
-    #layer-conduit svg.conduit-svg { position: absolute; inset: 0; width: 800px; height: 1060px; overflow: visible; }
-    .conduit-plate { position: absolute; padding: 24px 30px; border-radius: 2px; will-change: transform, opacity; }
-    .conduit-plate-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; }
-    .conduit-plate-title { font-family: var(--font-serif); font-size: 34px; font-weight: 700; color: var(--ink-primary); }
-    .conduit-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--amber); transform-origin: top center; }
+    /* === CONDUIT SUPPORT === */
+    #layer-conduit svg.conduit-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
+    .conduit-plate { position: absolute; padding: 26px 32px; border-radius: 3px; will-change: transform, opacity; }
+    .conduit-plate-kicker { font-family: var(--font-mono); font-size: 15px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; }
+    .conduit-plate-title { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: var(--ink-primary); }
+    .conduit-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--accent-primary); transform-origin: top center; }
   </style>
 </head>
 <body>
@@ -426,16 +536,16 @@
     <div class="vignette-layer"></div>
 
     <div id="safe-frame">
-      <!-- Pure Centered Kallaway Frame-0 Hook -->
+      <!-- Pure Dark Centered Kallaway Frame-0 Hook -->
       <section id="hook-overlay">
         <div class="hook-scrim"></div>
         <div class="hook-content">
           <div class="hook-pill" id="hook-pill">
             <span class="hook-pill-dot" id="hook-pill-dot"></span>
-            <span id="hook-pill-text">DEEP FOCUS PROTOCOL</span>
+            <span id="hook-pill-text">OPERATOR PROTOCOL</span>
           </div>
-          <div class="hook-setup" id="hook-setup">STOP GETTING INTERRUPTED</div>
-          <div class="hook-payoff" id="hook-payoff">FOR UNLIMITED FOCUS</div>
+          <div class="hook-setup" id="hook-setup">NOBODY READS GENERIC POSTS</div>
+          <div class="hook-payoff" id="hook-payoff">1 TOOL BEATS 100 THREADS</div>
           <div class="hook-pulse-track">
             <div class="hook-pulse-runner" id="hook-pulse-runner"></div>
           </div>
@@ -445,7 +555,7 @@
       <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
-          <span id="hud-timecode">0.0s / 33.0s</span>
+          <span id="hud-timecode">0.0s / 30.0s</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -458,11 +568,11 @@
 
       <main id="stage">
         <section id="layer-folio" class="primitive-layer">
-          <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 1060"></svg>
+          <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 976"></svg>
           <div id="folio-cards-host"></div>
           <div id="folio-target-strip" class="paper-sheet folio-target-strip">
             <div class="folio-target-seam"></div>
-            <div class="folio-target-kicker">PRIMARY TARGET</div>
+            <div class="folio-target-kicker">PRIMARY TARGET // LOCKED</div>
             <div class="folio-target-headline" id="folio-target-title">SEALED FOCUS</div>
           </div>
         </section>
@@ -471,46 +581,64 @@
           <div class="shatter-container">
             <div class="shatter-header-row">
               <span>CONTINUITY INTEGRITY</span>
-              <span id="shatter-pct" style="color:#F06A61;">100%</span>
+              <span id="shatter-pct" style="color:#FF786E;">100%</span>
+            </div>
+            <div class="shatter-meter-bar">
+              <div class="shatter-meter-fill" id="shatter-meter-fill"></div>
             </div>
             <div class="shatter-bar-track" id="shatter-bar-track"></div>
             <div class="shatter-drop-meter" id="shatter-drop-meter">
               <div class="shatter-drop-kicker">NET SYSTEM COST</div>
-              <div class="shatter-drop-val" id="shatter-drop-val">STALLED WORK</div>
+              <div class="shatter-drop-val" id="shatter-drop-val">ZERO BUYER LEADS</div>
             </div>
           </div>
         </section>
 
         <section id="layer-sieve" class="primitive-layer">
-          <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
-          <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
+          <div class="sieve-zone-label" style="left: 8px;">INCOMING STACK</div>
+          <div class="sieve-zone-label" style="left: 374px;">ISOLATED LEVER</div>
           <div class="sieve-louver-spine"></div>
           <div class="sieve-aperture-beam" id="sieve-aperture-beam"></div>
-          <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 1060"></svg>
+          <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 976"></svg>
           <div id="sieve-frags-host"></div>
           <div id="sieve-signal-host"></div>
         </section>
 
         <section id="layer-compression" class="primitive-layer">
           <div class="comp-wrap">
-            <div class="comp-block-before" id="comp-before">
-              <div class="comp-kicker">UNSTRUCTURED BASELINE</div>
-              <div class="comp-val-dim" id="comp-before-val">6 HRS FRAGMENTED</div>
+            <div class="comp-chamber">
+              <div class="comp-chamber-top">
+                <span>UNSTRUCTURED BASELINE</span>
+                <span class="comp-ratio-pill" id="comp-ratio-pill">100% BLOAT</span>
+              </div>
+              <div class="comp-jaw-track" id="comp-jaw-track">
+                <div class="comp-jaw left" id="comp-jaw-left"></div>
+                <div class="comp-block-before" id="comp-before">
+                  <div class="comp-val-dim" id="comp-before-val">1000 COLD VIEWS</div>
+                </div>
+                <div class="comp-jaw right" id="comp-jaw-right"></div>
+              </div>
             </div>
+
+            <div class="comp-arrow-row" id="comp-arrow-row">
+              <span>&#9660; COMPRESSED MECHANISM &#9660;</span>
+            </div>
+
             <div class="paper-sheet comp-block-after" id="comp-after">
               <div class="comp-seam"></div>
-              <div class="comp-kicker" style="color:#9B731D;">COMPRESSED MECHANISM</div>
-              <div class="comp-val-bright" id="comp-after-val">90 MIN SEALED</div>
+              <div class="comp-kicker" style="color:#9B731D;">HIGH-DENSITY ASSET</div>
+              <div class="comp-val-bright" id="comp-after-val">1 SCORECARD</div>
             </div>
+
             <div class="comp-outcome" id="comp-outcome">
-              <div class="comp-kicker" style="color:#E5B95C;">VERIFIED GAIN</div>
-              <div class="comp-outcome-val" id="comp-outcome-val">3X OUTPUT</div>
+              <div class="comp-kicker" style="color:#E5B95C;">VERIFIED LEVERAGE</div>
+              <div class="comp-outcome-val" id="comp-outcome-val">DIRECT CONVERSION</div>
             </div>
           </div>
         </section>
 
         <section id="layer-conduit" class="primitive-layer">
-          <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 1060"></svg>
+          <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 976"></svg>
           <div id="conduit-plates-host"></div>
         </section>
 
@@ -526,9 +654,9 @@
                   <span id="bp-sheet-type">EXECUTION BLUEPRINT</span>
                   <span id="bp-reel-code">REF // PROTOCOL</span>
                 </div>
-                <div class="bp-title" id="bp-title">The Zero-Switch Deep Focus Protocol</div>
+                <div class="bp-title" id="bp-title">Execution Blueprint</div>
               </div>
-              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 652 170"></svg>
+              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 672 166"></svg>
               <div class="bp-steps" id="bp-steps"></div>
               <div class="bp-footer">
                 <span class="bp-seal"><span class="bp-seal-mark"></span>LOCKED SYSTEM</span>
@@ -537,11 +665,16 @@
             </div>
           </div>
         </section>
+
+        <!-- Live Synced Kinetic Caption Bar -->
+        <div id="caption-bar">
+          <div class="caption-pill" id="caption-text"></div>
+        </div>
       </main>
 
       <footer class="hud-footer" id="hud-footer">
         <span id="footer-title">THE FINALMINDSET</span>
-        <span class="accent" id="footer-primitive">READY</span>
+        <span class="accent" id="footer-step">STEP 01 OF 05</span>
       </footer>
     </div>
   </div>
@@ -553,25 +686,23 @@
       window.__reelReady = false;
       window.__reelInitError = null;
 
-      const HOOK_END_S = 2.4;
-
       const DEFAULT_PAYLOAD = {
         meta: {
-          reel_id: "context-switch-tax-elimination",
-          title: "The Zero-Switch Deep Focus Protocol",
-          hook_pill: "DEEP FOCUS PROTOCOL",
-          hook_setup: "STOP GETTING INTERRUPTED",
-          hook_payoff: "FOR UNLIMITED FOCUS",
-          fps: 30, width: 1080, height: 1920, total_duration_s: 33.0
+          reel_id: "intent-first-micro-utility",
+          title: "Build Micro-Tools That Sell",
+          hook_pill: "ASSET PROTOCOL",
+          hook_setup: "NOBODY READS GENERIC POSTS",
+          hook_payoff: "1 TOOL BEATS 100 THREADS",
+          fps: 30, width: 1080, height: 1920, total_duration_s: 30.0
         },
         audio_config: { voice: "en-US-AndrewMultilingualNeural", ambient_bed: "obsidian_drone", foley_enabled: true },
         variant_config: { variant_seed: "default", layout_variant: "sieve_vertical", blueprint_variant: "flow_schematic", accent_mode: "gold_orbital" },
         beats: [
-          { id: "beat_01", start_s: 0.0, end_s: 4.5, primitive: "folio_collapse", anchor_text: "STOP GETTING INTERRUPTED", vo_line: "Stop getting interrupted. Here is how to lock in unlimited focus every morning.", nodes: ["CHAT PINGS", "INBOX TABS", "LIVE ALERTS", "SEALED FOCUS"] },
-          { id: "beat_02", start_s: 4.5, end_s: 11.5, primitive: "shatter_drain", anchor_text: "THE RECOVERY PENALTY", vo_line: "One quick glance at messages shatters working memory and costs twenty minutes of recovery.", nodes: ["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"] },
-          { id: "beat_03", start_s: 11.5, end_s: 18.5, primitive: "sieve_wipe", anchor_text: "BATCH REACTIVE NOISE", vo_line: "Cut live notifications completely and route every message behind two fixed check-in windows.", nodes: ["NOISE: LIVE ALERTS", "NOISE: OPEN INBOX", "SIGNAL: BATCHED GATE"] },
-          { id: "beat_04", start_s: 18.5, end_s: 26.0, primitive: "compression_ratio", anchor_text: "COMPRESS INTO 90 MINUTES", vo_line: "One uninterrupted ninety-minute block produces more finished output than six fragmented hours.", nodes: ["6 HRS FRAGMENTED", "90 MIN SEALED", "3X OUTPUT"] },
-          { id: "beat_05", start_s: 26.0, end_s: 33.0, primitive: "blueprint_pullback", anchor_text: "SAVE THIS PROTOCOL", vo_line: "Mute alerts. Batch your inbox. Ship one asset before noon.", nodes: ["01 MUTE LIVE PINGS", "02 BATCH AT NOON", "03 SHIP BEFORE CHAT"] }
+          { id: "beat_01", start_s: 0.0, end_s: 5.0, primitive: "folio_collapse", anchor_text: "BUILD TOOLS THAT SELL", vo_line: "Nobody reads generic posts anymore. One diagnostic tool beats a hundred threads.", nodes: ["BROAD ESSAYS", "THIN THREADS", "ZERO CLICKS", "MICRO-UTILITY"] },
+          { id: "beat_02", start_s: 5.0, end_s: 11.2, primitive: "shatter_drain", anchor_text: "PASSIVE CONTENT FAILS", vo_line: "Broad advice gets scrolled past in two seconds because it never diagnoses the user's numbers.", nodes: ["VAGUE ADVICE", "LOW INTENT", "2S SCROLL", "ZERO SALES"], cost_label: "ZERO BUYER LEADS" },
+          { id: "beat_03", start_s: 11.2, end_s: 17.5, primitive: "sieve_wipe", anchor_text: "TARGET BUYER INTENT", vo_line: "Skip vanity topics and build calculators buyers search right before purchasing.", nodes: ["NOISE: BROAD ESSAYS", "NOISE: VANITY VIEWS", "SIGNAL: INTENT TOOL"] },
+          { id: "beat_04", start_s: 17.5, end_s: 24.0, primitive: "compression_ratio", anchor_text: "SCORE TO OFFER", vo_line: "Quantify their exact bottleneck in ten seconds and route that gap straight to your offer.", nodes: ["1000 COLD VIEWS", "1 SCORECARD", "DIRECT CONVERSION"] },
+          { id: "beat_05", start_s: 24.0, end_s: 30.0, primitive: "blueprint_pullback", anchor_text: "ASSET ENGINE PROTOCOL", vo_line: "Solve one real calculation first. Route verified intent straight to your offer.", nodes: ["01 HARVEST INTENT", "02 BUILD SCORECARD", "03 ROUTE OFFER"] }
         ]
       };
 
@@ -581,6 +712,7 @@
       function easeOutCubic(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 3); }
       function easeInOutCubic(t) { t = clamp(t, 0, 1); return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
       function easeOutQuart(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 4); }
+      function easeOutBack(t) { t = clamp(t, 0, 1); const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
 
       function svgEl(tag, attrs) {
         const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
@@ -590,6 +722,33 @@
 
       function escapeHtml(str) {
         return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function highlightCaptionHtml(phrase) {
+        const words = String(phrase || "").trim().split(/\s+/).filter(Boolean);
+        return words.map((w) => {
+          const clean = w.replace(/[^a-zA-Z0-9%]/g, "");
+          const isNumeric = /\d/.test(clean);
+          const isStrong = /^(stop|never|zero|one|first|cut|seal|ship|route|lock|solve|beats|steals|kills|reclaim|double|twice|direct|intent|scorecard|protocol)$/i.test(clean);
+          return (isNumeric || isStrong) ? `<span class="kw">${escapeHtml(w)}</span>` : escapeHtml(w);
+        }).join(" ");
+      }
+
+      function buildFallbackPhrases(beat) {
+        if (Array.isArray(beat.phrase_cues) && beat.phrase_cues.length) return beat.phrase_cues;
+        const words = String(beat.vo_line || "").trim().split(/\s+/).filter(Boolean);
+        if (!words.length) return [];
+        const chunks = [];
+        for (let i = 0; i < words.length; i += 4) chunks.push(words.slice(i, i + 4).join(" "));
+        const dur = Math.max(1.0, (beat.end_s - beat.start_s) - 0.35);
+        const totalChars = chunks.reduce((a, c) => a + c.length, 0) || 1;
+        let cur = 0.14;
+        return chunks.map((txt) => {
+          const span = dur * (txt.length / totalChars);
+          const obj = { text: txt, start_offset: cur, end_offset: cur + span };
+          cur += span;
+          return obj;
+        });
       }
 
       function parseNodeTag(raw, index, total) {
@@ -603,8 +762,8 @@
         const meta = payload.meta || {};
         const beats = payload.beats || [];
         return {
-          setup: String(meta.hook_setup || beats[0]?.anchor_text || "STOP WASTING MORNINGS").toUpperCase(),
-          payoff: String(meta.hook_payoff || meta.title || "LOCK IN FOCUS").toUpperCase(),
+          setup: String(meta.hook_setup || beats[0]?.anchor_text || "NOBODY READS GENERIC POSTS").toUpperCase(),
+          payoff: String(meta.hook_payoff || meta.title || "1 TOOL BEATS 100 THREADS").toUpperCase(),
           pill: String(meta.hook_pill || "OPERATOR PROTOCOL").toUpperCase()
         };
       }
@@ -625,7 +784,9 @@
         anchorSubline: document.getElementById("anchor-subline"),
         hudFooter: document.getElementById("hud-footer"),
         footerTitle: document.getElementById("footer-title"),
-        footerPrimitive: document.getElementById("footer-primitive"),
+        footerStep: document.getElementById("footer-step"),
+        captionBar: document.getElementById("caption-bar"),
+        captionText: document.getElementById("caption-text"),
 
         layerFolio: document.getElementById("layer-folio"),
         folioSvg: document.getElementById("folio-svg"),
@@ -634,6 +795,7 @@
         folioTargetTitle: document.getElementById("folio-target-title"),
 
         layerShatter: document.getElementById("layer-shatter"),
+        shatterMeterFill: document.getElementById("shatter-meter-fill"),
         shatterBarTrack: document.getElementById("shatter-bar-track"),
         shatterPct: document.getElementById("shatter-pct"),
         shatterDropMeter: document.getElementById("shatter-drop-meter"),
@@ -646,8 +808,12 @@
         sieveSignalHost: document.getElementById("sieve-signal-host"),
 
         layerCompression: document.getElementById("layer-compression"),
+        compRatioPill: document.getElementById("comp-ratio-pill"),
+        compJawLeft: document.getElementById("comp-jaw-left"),
+        compJawRight: document.getElementById("comp-jaw-right"),
         compBefore: document.getElementById("comp-before"),
         compBeforeVal: document.getElementById("comp-before-val"),
+        compArrowRow: document.getElementById("comp-arrow-row"),
         compAfter: document.getElementById("comp-after"),
         compAfterVal: document.getElementById("comp-after-val"),
         compOutcome: document.getElementById("comp-outcome"),
@@ -659,7 +825,6 @@
 
         layerBlueprint: document.getElementById("layer-blueprint"),
         blueprintWrap: document.getElementById("blueprint-wrap"),
-        bpSheetType: document.getElementById("bp-sheet-type"),
         bpReelCode: document.getElementById("bp-reel-code"),
         bpTitle: document.getElementById("bp-title"),
         bpSchematic: document.getElementById("bp-schematic"),
@@ -667,11 +832,11 @@
       };
 
       let STATE = {
-        payload: null, totalDuration: 33.0, layoutVariant: "sieve_vertical",
-        blueprintVariant: "flow_schematic", accentMode: "gold_orbital",
-        builtKey: "", activeBeatSig: "",
+        payload: null, totalDuration: 30.0, hookEndS: 2.1,
+        builtKey: "", activeBeatSig: "", activePhrases: [],
         folio: { cards: [] }, shatter: { shards: [] }, sieve: { frags: [], signalCards: [], paths: [] },
-        conduit: { plates: [], paths: [], pulses: [], rings: [] }, blueprint: { lines: [], nodes: [], steps: [] }
+        conduit: { plates: [], paths: [], pulses: [], rings: [] },
+        blueprint: { lines: [], nodes: [], steps: [], orbGlow: null, orbCore: null, spanPath: null, spanLen: 0 }
       };
 
       function buildFolioBeat(beat) {
@@ -680,14 +845,16 @@
         STATE.folio = { cards: [] };
         const nodes = beat.nodes || [];
         const scatter = [
-          { x: -95, y: -190, r: -6.5 }, { x: 95, y: -70, r: 5.8 },
-          { x: -85, y: 65, r: -4.2 }, { x: 80, y: 185, r: 6.2 }
+          { x: -64, y: -230, r: -4.8 },
+          { x: 64, y: -25, r: 4.2 },
+          { x: -58, y: 185, r: -3.6 }
         ];
         const inputs = nodes.slice(0, Math.max(1, nodes.length - 1));
         inputs.forEach((lbl, idx) => {
           const p = scatter[idx % scatter.length];
           const card = document.createElement("div");
           card.className = "folio-slip";
+          card.style.zIndex = String(10 - idx);
           card.innerHTML = `<div class="folio-slip-meta">FRICTION // 0${idx + 1}</div><div class="folio-slip-title">${escapeHtml(lbl)}</div>`;
           dom.folioCardsHost.appendChild(card);
           STATE.folio.cards.push({ el: card, preset: p, idx });
@@ -698,7 +865,7 @@
       function buildShatterBeat(beat) {
         dom.shatterBarTrack.innerHTML = "";
         STATE.shatter = { shards: [] };
-        const nodes = beat.nodes || ["DEPTH", "PING", "LOST", "STALL"];
+        const nodes = beat.nodes || ["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"];
         nodes.slice(0, 4).forEach((lbl, idx) => {
           const shard = document.createElement("div");
           shard.className = "shatter-shard" + (idx > 0 ? " broken" : "");
@@ -706,7 +873,8 @@
           dom.shatterBarTrack.appendChild(shard);
           STATE.shatter.shards.push({ el: shard, idx });
         });
-        dom.shatterDropVal.textContent = nodes[nodes.length - 1] || "LOST FOCUS";
+        const fallbackCost = (nodes[3] && nodes[3].includes("ZERO")) ? "REVENUE & TIME LOST" : (nodes[3] || "SYSTEM BREAKDOWN");
+        dom.shatterDropVal.textContent = beat.cost_label || fallbackCost;
       }
 
       function buildSieveBeat(beat) {
@@ -716,7 +884,7 @@
         STATE.sieve = { frags: [], signalCards: [], paths: [] };
         const nodes = beat.nodes || [];
         const parsed = nodes.map((n, i) => parseNodeTag(n, i, nodes.length));
-        const rowSpacing = Math.min(230, Math.floor(680 / Math.max(1, parsed.length)));
+        const rowSpacing = Math.min(250, Math.floor(710 / Math.max(1, parsed.length)));
         const startY = 120;
 
         parsed.forEach((item, idx) => {
@@ -730,7 +898,7 @@
           STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
 
           if (isSignal) {
-            const conduit = svgEl("path", { d: `M 290 ${y + 48} L 376 ${y + 48}`, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
+            const conduit = svgEl("path", { d: `M 304 ${y + 54} L 374 ${y + 54}`, fill: "none", stroke: "#E5B95C", "stroke-width": "4", "stroke-linecap": "round" });
             dom.sieveSvg.appendChild(conduit);
             const len = conduit.getTotalLength();
             conduit.style.strokeDasharray = `${len}`;
@@ -739,7 +907,7 @@
 
             const sig = document.createElement("div");
             sig.className = "paper-sheet sieve-signal-sheet";
-            sig.style.top = `${y - 14}px`;
+            sig.style.top = `${y - 16}px`;
             sig.innerHTML = `<div class="sieve-signal-seam"></div><div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div><div class="sieve-signal-title">${escapeHtml(item.label)}</div>`;
             dom.sieveSignalHost.appendChild(sig);
             STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam") });
@@ -749,9 +917,9 @@
 
       function buildCompressionBeat(beat) {
         const nodes = beat.nodes || [];
-        dom.compBeforeVal.textContent = nodes[0] || "6 HRS FRAGMENTED";
-        dom.compAfterVal.textContent = nodes[1] || "90 MIN SEALED";
-        dom.compOutcomeVal.textContent = nodes[2] || "3X OUTPUT";
+        dom.compBeforeVal.textContent = nodes[0] || "1000 COLD VIEWS";
+        dom.compAfterVal.textContent = nodes[1] || "1 SCORECARD";
+        dom.compOutcomeVal.textContent = nodes[2] || "DIRECT CONVERSION";
       }
 
       function buildConduitBeat(beat) {
@@ -759,8 +927,8 @@
         dom.conduitPlatesHost.innerHTML = "";
         STATE.conduit = { plates: [], paths: [], pulses: [], rings: [] };
         const nodes = beat.nodes || [];
-        const topStart = nodes.length <= 2 ? 200 : 100;
-        const spacing = nodes.length <= 2 ? 400 : 300;
+        const topStart = nodes.length <= 2 ? 180 : 90;
+        const spacing = nodes.length <= 2 ? 380 : 280;
         const anchors = [];
         nodes.forEach((lbl, idx) => {
           const isEven = idx % 2 === 0;
@@ -805,30 +973,39 @@
         dom.bpTitle.textContent = meta.title || "Execution Blueprint";
         dom.bpSchematic.innerHTML = "";
         dom.bpSteps.innerHTML = "";
-        STATE.blueprint = { lines: [], nodes: [], steps: [] };
+        STATE.blueprint = { lines: [], nodes: [], steps: [], orbGlow: null, orbCore: null, spanPath: null, spanLen: 0 };
 
-        dom.bpSchematic.appendChild(svgEl("path", { d: "M 16 85 L 636 85", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" }));
-        const span = svgEl("path", { d: "M 76 85 C 195 24, 290 24, 326 85 C 362 146, 457 146, 576 85", fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
+        dom.bpSchematic.appendChild(svgEl("path", { d: "M 16 83 L 656 83", stroke: "rgba(20,22,25,0.16)", "stroke-width": "2" }));
+        const span = svgEl("path", { d: "M 86 83 C 205 20, 300 20, 336 83 C 372 146, 467 146, 586 83", fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round" });
         dom.bpSchematic.appendChild(span);
         const spanLen = span.getTotalLength();
         span.style.strokeDasharray = `${spanLen}`; span.style.strokeDashoffset = `${spanLen}`;
         STATE.blueprint.lines.push({ el: span, len: spanLen });
+        STATE.blueprint.spanPath = span;
+        STATE.blueprint.spanLen = spanLen;
 
-        [{ x: 76, y: 85, txt: "INPUT" }, { x: 326, y: 85, txt: "FILTER" }, { x: 576, y: 85, txt: "OUTPUT" }].forEach((pt) => {
+        [{ x: 86, y: 83, txt: "INPUT" }, { x: 336, y: 83, txt: "FILTER" }, { x: 586, y: 83, txt: "OUTPUT" }].forEach((pt) => {
           const g = svgEl("g");
-          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 9, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
-          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 3.5, fill: "#C89B3C" }));
-          const t = svgEl("text", { x: pt.x, y: pt.y + 34, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
+          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 10, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
+          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 4, fill: "#C89B3C" }));
+          const t = svgEl("text", { x: pt.x, y: pt.y + 36, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "14", "font-weight": "700", "letter-spacing": "2" });
           t.textContent = pt.txt;
           g.appendChild(t);
           dom.bpSchematic.appendChild(g);
           STATE.blueprint.nodes.push(g);
         });
 
+        const orbGlow = svgEl("circle", { cx: 86, cy: 83, r: 16, fill: "url(#amber-pulse-grad)" });
+        const orbCore = svgEl("circle", { cx: 86, cy: 83, r: 5, fill: "#141619", stroke: "#E5B95C", "stroke-width": "2" });
+        dom.bpSchematic.appendChild(orbGlow);
+        dom.bpSchematic.appendChild(orbCore);
+        STATE.blueprint.orbGlow = orbGlow;
+        STATE.blueprint.orbCore = orbCore;
+
         (beat.nodes || []).forEach((raw, idx) => {
           const row = document.createElement("div");
           row.className = "bp-step";
-          row.innerHTML = `<span class="bp-step-idx">0${idx + 1}</span><span class="bp-step-text">${escapeHtml(raw)}</span><span class="bp-step-status">VERIFIED</span>`;
+          row.innerHTML = `<span class="bp-step-idx">0${idx + 1}</span><span class="bp-step-text">${escapeHtml(raw)}</span><span class="bp-step-status"><span class="bp-step-dot"></span>LOCKED</span>`;
           dom.bpSteps.appendChild(row);
           STATE.blueprint.steps.push(row);
         });
@@ -836,38 +1013,50 @@
 
       // === RENDERERS ===
       function renderHookOverlay(t) {
-        if (t >= HOOK_END_S) { dom.hookOverlay.style.opacity = "0"; return; }
-        const exitT = subRange(t, HOOK_END_S - 0.22, HOOK_END_S);
-        dom.hookOverlay.style.opacity = String(1 - easeInOutCubic(exitT));
-        const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.0);
+        const hookEnd = STATE.hookEndS;
+        if (t >= hookEnd) { dom.hookOverlay.style.opacity = "0"; return; }
+        const punchIn = easeOutBack(subRange(t, 0.0, 0.22));
+        const exitT = easeInOutCubic(subRange(t, hookEnd - 0.22, hookEnd));
+        dom.hookOverlay.style.opacity = String(1 - exitT);
+        dom.hookOverlay.style.transform = `translate3d(0, ${lerp(0, -34, exitT).toFixed(1)}px, 0) scale(${lerp(1.0, 1.04, exitT).toFixed(4)})`;
+        dom.hookSetup.style.transform = `translate3d(0, ${lerp(14, 0, punchIn).toFixed(1)}px, 0)`;
+        dom.hookPayoff.style.transform = `scale(${lerp(1.06, 1.0, punchIn).toFixed(4)})`;
+
+        const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.5);
         dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
-        dom.hookPillDot.style.transform = `scale(${lerp(0.85, 1.25, beatWave).toFixed(3)})`;
-        const runnerX = lerp(-150, 440, easeInOutCubic((t * 0.85) % 1.0));
+        dom.hookPillDot.style.transform = `scale(${lerp(0.85, 1.30, beatWave).toFixed(3)})`;
+        const runnerX = lerp(-170, 480, easeInOutCubic((t * 0.95) % 1.0));
         dom.hookPulseRunner.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0)`;
       }
 
       function renderFolio(p, t) {
-        // Pure dark behind Frame 0 hook until t ~ 2.15s; then slips collapse fast into primary target strip
-        const reveal = easeOutCubic(subRange(t, HOOK_END_S - 0.25, HOOK_END_S + 0.10));
-        const collapseT = easeInOutCubic(subRange(p, 0.55, 0.82));
-        const count = STATE.folio.cards.length;
+        const hookEnd = STATE.hookEndS;
+        const enterStart = Math.max(0.28, (hookEnd - 0.22) / Math.max(1e-6, STATE.payload.beats[0].end_s));
+        const slipEnter = easeOutCubic(subRange(p, enterStart, enterStart + 0.14));
+        const collapseT = easeInOutCubic(subRange(p, enterStart + 0.28, enterStart + 0.48));
+        // Clean cross-fade BEFORE cards stack completely onto one spot -> zero text overlap
+        const slipFadeOut = 1 - easeInOutCubic(subRange(p, enterStart + 0.36, enterStart + 0.46));
+
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
           const x = lerp(preset.x, 0, collapseT);
-          const y = lerp(preset.y, (idx - (count - 1) / 2) * 10, collapseT);
+          const y = lerp(preset.y, (idx - 1) * 18, collapseT);
           const rot = lerp(preset.r, 0, collapseT);
-          const fadeOut = 1 - subRange(p, 0.72, 0.84);
-          el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg)`;
-          el.style.opacity = String(clamp(reveal * fadeOut, 0, 1));
+          const sc = lerp(1.0, 0.92, collapseT);
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          el.style.opacity = String(clamp(slipEnter * slipFadeOut, 0, 1));
         });
-        const targetT = easeOutCubic(subRange(p, 0.74, 0.90));
-        dom.folioTargetStrip.style.opacity = String(targetT);
-        dom.folioTargetStrip.style.transform = `scale(${lerp(0.92, 1.0, targetT)})`;
+
+        const targetIn = easeOutBack(subRange(p, enterStart + 0.44, enterStart + 0.60));
+        const drift = lerp(1.0, 1.022, subRange(p, enterStart + 0.60, 1.0));
+        dom.folioTargetStrip.style.opacity = String(clamp(subRange(p, enterStart + 0.42, enterStart + 0.52), 0, 1));
+        dom.folioTargetStrip.style.transform = `scale(${(lerp(0.90, 1.0, targetIn) * drift).toFixed(4)})`;
       }
 
       function renderShatter(p) {
-        // Bar starts whole, then fractures shard-by-shard across p = 0.15 .. 0.65 while narrator speaks
-        const dropPct = Math.round(lerp(100, 18, easeInOutCubic(subRange(p, 0.15, 0.65))));
+        const dropNorm = easeInOutCubic(subRange(p, 0.10, 0.62));
+        const dropPct = Math.round(lerp(100, 18, dropNorm));
         dom.shatterPct.textContent = `${dropPct}%`;
+        dom.shatterMeterFill.style.transform = `scaleX(${lerp(1.0, 0.18, dropNorm).toFixed(4)})`;
 
         STATE.shatter.shards.forEach(({ el, idx }) => {
           if (idx === 0) {
@@ -875,25 +1064,26 @@
             el.style.transform = "translate3d(0,0,0)";
             return;
           }
-          const fracT = easeOutQuart(subRange(p, 0.14 + (idx - 1) * 0.14, 0.34 + (idx - 1) * 0.14));
-          const dropY = lerp(0, 26 + idx * 14, fracT);
-          const rot = lerp(0, (idx % 2 === 0 ? 3.5 : -4.2), fracT);
-          el.style.transform = `translate3d(0, ${dropY}px, 0) rotate(${rot}deg)`;
-          el.style.opacity = String(lerp(1.0, 0.58, fracT));
+          const fracT = easeOutQuart(subRange(p, 0.10 + (idx - 1) * 0.13, 0.30 + (idx - 1) * 0.13));
+          const dropY = lerp(0, 62 + idx * 30, fracT);
+          const rot = lerp(0, (idx % 2 === 0 ? 4.8 : -5.5), fracT);
+          const liveJitter = p > 0.45 ? Math.sin(p * Math.PI * 6 + idx) * 1.6 : 0;
+          el.style.transform = `translate3d(0, ${(dropY + liveJitter).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+          el.style.opacity = String(lerp(1.0, 0.68, fracT));
         });
 
-        const meterT = easeOutCubic(subRange(p, 0.45, 0.72));
+        const meterT = easeOutCubic(subRange(p, 0.40, 0.66));
+        const breath = lerp(1.0, 1.018, subRange(p, 0.66, 1.0));
         dom.shatterDropMeter.style.opacity = String(meterT);
-        dom.shatterDropMeter.style.transform = `translate3d(0, ${lerp(24, 0, meterT)}px, 0)`;
+        dom.shatterDropMeter.style.transform = `translate3d(0, ${lerp(28, 0, meterT).toFixed(1)}px, 0) scale(${breath.toFixed(4)})`;
       }
 
       function renderSieve(p) {
         const fragCount = STATE.sieve.frags.length;
         const firstY = fragCount ? STATE.sieve.frags[0].y : 120;
-        const lastY = fragCount ? STATE.sieve.frags[fragCount - 1].y : 600;
-        // Fast mid-sentence sweep (0.04 -> 0.56) so signal card locks WHILE narrator speaks it
+        const lastY = fragCount ? STATE.sieve.frags[fragCount - 1].y : 620;
         const gateT = easeInOutCubic(subRange(p, 0.04, 0.56));
-        dom.sieveApertureBeam.style.transform = `translate3d(0, ${lerp(firstY - 40, lastY + 10, gateT)}px, 0)`;
+        dom.sieveApertureBeam.style.transform = `translate3d(0, ${lerp(firstY - 30, lastY - 10, gateT).toFixed(1)}px, 0)`;
         dom.sieveApertureBeam.style.opacity = String(clamp(subRange(p, 0.0, 0.08), 0, 1));
 
         STATE.sieve.frags.forEach(({ el, strike, isSignal, idx }) => {
@@ -901,40 +1091,53 @@
           const gateAt = 0.12 + (idx / Math.max(1, fragCount - 1)) * 0.34;
           const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.16));
           if (isSignal) {
-            el.style.transform = `translate3d(${lerp(-16, 14, enterT)}px, 0, 0)`;
+            el.style.transform = `translate3d(${lerp(-18, 12, enterT).toFixed(1)}px, 0, 0)`;
             el.style.opacity = String(enterT);
             strike.style.transform = "scaleX(0)";
           } else {
-            el.style.transform = `translate3d(${lerp(0, -56, evalT)}px, ${lerp(0, 18, evalT)}px, 0) rotate(${lerp(0, -2.5, evalT)}deg) scale(${lerp(1, 0.88, evalT)})`;
-            el.style.opacity = String(enterT * lerp(0.92, 0.22, evalT));
+            el.style.transform = `translate3d(${lerp(0, -64, evalT).toFixed(1)}px, ${lerp(0, 26, evalT).toFixed(1)}px, 0) rotate(${lerp(0, -3.4, evalT).toFixed(2)}deg) scale(${lerp(1, 0.86, evalT).toFixed(3)})`;
+            el.style.opacity = String(enterT * lerp(0.96, 0.24, evalT));
             strike.style.transform = `scaleX(${easeOutCubic(subRange(p, gateAt - 0.02, gateAt + 0.10))})`;
           }
         });
 
         STATE.sieve.paths.forEach(({ el, len }) => {
-          el.style.strokeDashoffset = String(len * (1 - easeOutCubic(subRange(p, 0.40, 0.58))));
+          el.style.strokeDashoffset = String(len * (1 - easeOutCubic(subRange(p, 0.40, 0.56))));
         });
         STATE.sieve.signalCards.forEach(({ el, seam }) => {
-          const passT = easeOutQuart(subRange(p, 0.44, 0.68));
-          el.style.clipPath = `inset(0 ${((1 - passT) * 100).toFixed(2)}% 0 0)`;
-          el.style.opacity = String(passT);
-          seam.style.transform = `scaleY(${passT})`;
+          const passT = easeOutBack(subRange(p, 0.44, 0.66));
+          const drift = lerp(1.0, 1.02, subRange(p, 0.66, 1.0));
+          el.style.opacity = String(clamp(subRange(p, 0.44, 0.56), 0, 1));
+          el.style.transform = `translate3d(${lerp(36, 0, passT).toFixed(1)}px, 0, 0) scale(${drift.toFixed(4)})`;
+          seam.style.transform = `scaleY(${clamp(passT, 0, 1)})`;
         });
       }
 
       function renderCompression(p) {
-        const t1 = easeOutCubic(subRange(p, 0.0, 0.22));
-        const compressT = easeInOutCubic(subRange(p, 0.20, 0.55));
-        const t3 = easeOutQuart(subRange(p, 0.48, 0.72));
+        const enterT = easeOutCubic(subRange(p, 0.0, 0.18));
+        const squeezeT = easeInOutCubic(subRange(p, 0.16, 0.56));
+        const bloatPct = Math.round(lerp(100, 15, squeezeT));
+        dom.compRatioPill.textContent = squeezeT < 0.92 ? `${bloatPct}% BLOAT` : "COMPRESSED";
 
-        dom.compBefore.style.opacity = String(t1 * lerp(1.0, 0.45, compressT));
-        dom.compBefore.style.transform = `scaleX(${lerp(1.0, 0.78, compressT)})`;
+        const jawTravel = lerp(0, 155, squeezeT);
+        dom.compJawLeft.style.transform = `translate3d(${jawTravel.toFixed(1)}px, 0, 0)`;
+        dom.compJawRight.style.transform = `translate3d(${(-jawTravel).toFixed(1)}px, 0, 0)`;
 
-        dom.compAfter.style.opacity = String(easeOutCubic(subRange(p, 0.18, 0.42)));
-        dom.compAfter.style.transform = `translate3d(0, ${lerp(24, 0, compressT)}px, 0) scale(${lerp(0.94, 1.02, compressT)})`;
+        dom.compBefore.style.opacity = String(enterT * lerp(1.0, 0.52, squeezeT));
+        dom.compBefore.style.transform = `scaleX(${lerp(1.0, 0.54, squeezeT).toFixed(4)}) scaleY(${lerp(1.0, 0.86, squeezeT).toFixed(4)})`;
 
-        dom.compOutcome.style.opacity = String(t3);
-        dom.compOutcome.style.transform = `translate3d(0, ${lerp(28, 0, t3)}px, 0)`;
+        const arrowT = easeOutCubic(subRange(p, 0.24, 0.42));
+        dom.compArrowRow.style.opacity = String(arrowT);
+        dom.compArrowRow.style.transform = `translate3d(0, ${lerp(-10, 0, arrowT).toFixed(1)}px, 0)`;
+
+        const afterT = easeOutBack(subRange(p, 0.28, 0.54));
+        dom.compAfter.style.opacity = String(clamp(subRange(p, 0.28, 0.42), 0, 1));
+        dom.compAfter.style.transform = `translate3d(0, ${lerp(22, 0, afterT).toFixed(1)}px, 0) scale(${lerp(0.95, 1.0, afterT).toFixed(4)})`;
+
+        const outT = easeOutQuart(subRange(p, 0.50, 0.72));
+        const breath = lerp(1.0, 1.022, subRange(p, 0.72, 1.0));
+        dom.compOutcome.style.opacity = String(outT);
+        dom.compOutcome.style.transform = `translate3d(0, ${lerp(26, 0, outT).toFixed(1)}px, 0) scale(${breath.toFixed(4)})`;
       }
 
       function renderConduit(p) {
@@ -964,20 +1167,61 @@
       }
 
       function renderBlueprint(p) {
-        // Snappy pullback (0.0 -> 0.24) + brisk step stamping (0.16 -> 0.54)
-        const pullT = easeOutQuart(subRange(p, 0.0, 0.24));
+        const pullT = easeOutQuart(subRange(p, 0.0, 0.22));
+        const breath = lerp(1.0, 0.975, subRange(p, 0.45, 1.0));
         dom.blueprintWrap.style.opacity = String(easeOutCubic(subRange(p, 0.0, 0.10)));
-        dom.blueprintWrap.style.transform = `translate3d(0, ${lerp(28, 0, pullT)}px, 0) scale(${lerp(1.12, 1.0, pullT)})`;
+        dom.blueprintWrap.style.transform = `translate3d(0, ${lerp(24, 0, pullT).toFixed(1)}px, 0) scale(${(lerp(1.08, 1.0, pullT) * breath).toFixed(4)})`;
 
-        const drawT = easeInOutCubic(subRange(p, 0.06, 0.36));
+        const drawT = easeInOutCubic(subRange(p, 0.06, 0.38));
         STATE.blueprint.lines.forEach(({ el, len }) => { el.style.strokeDashoffset = String(len * (1 - drawT)); });
-        STATE.blueprint.nodes.forEach((g, idx) => { g.style.opacity = String(easeOutCubic(subRange(p, 0.10 + idx * 0.08, 0.22 + idx * 0.08))); });
+        STATE.blueprint.nodes.forEach((g, idx) => { g.style.opacity = String(easeOutCubic(subRange(p, 0.08 + idx * 0.08, 0.20 + idx * 0.08))); });
+
+        if (STATE.blueprint.spanPath && STATE.blueprint.spanLen > 0) {
+          const orbProg = p < 0.38 ? drawT : ((p - 0.38) / 0.62) % 1.0;
+          const pt = STATE.blueprint.spanPath.getPointAtLength(STATE.blueprint.spanLen * orbProg);
+          STATE.blueprint.orbGlow.setAttribute("cx", pt.x.toFixed(2));
+          STATE.blueprint.orbGlow.setAttribute("cy", pt.y.toFixed(2));
+          STATE.blueprint.orbCore.setAttribute("cx", pt.x.toFixed(2));
+          STATE.blueprint.orbCore.setAttribute("cy", pt.y.toFixed(2));
+        }
+
         STATE.blueprint.steps.forEach((row, idx) => {
-          const st = easeOutCubic(subRange(p, 0.18 + idx * 0.11, 0.34 + idx * 0.11));
-          row.style.clipPath = `inset(0 ${((1 - st) * 100).toFixed(2)}% 0 0)`;
+          const st = easeOutCubic(subRange(p, 0.16 + idx * 0.11, 0.32 + idx * 0.11));
           row.style.opacity = String(st);
-          row.style.transform = `translate3d(${lerp(-16, 0, st)}px, 0, 0)`;
+          row.style.transform = `translate3d(${lerp(-24, 0, st).toFixed(1)}px, 0, 0)`;
+          const dot = row.querySelector(".bp-step-dot");
+          if (dot) {
+            const pulse = 0.75 + 0.35 * Math.sin(p * Math.PI * 5 - idx);
+            dot.style.transform = `scale(${(st * pulse).toFixed(3)})`;
+          }
         });
+      }
+
+      function renderCaption(beat, beatElapsedS, t) {
+        if (t < STATE.hookEndS - 0.08) {
+          dom.captionBar.style.opacity = "0";
+          return;
+        }
+        const phrases = STATE.activePhrases;
+        if (!phrases.length) {
+          dom.captionBar.style.opacity = "0";
+          return;
+        }
+        let active = phrases[phrases.length - 1];
+        for (let i = 0; i < phrases.length; i++) {
+          if (beatElapsedS <= phrases[i].end_offset + 0.08) {
+            active = phrases[i];
+            break;
+          }
+        }
+        const nextHtml = highlightCaptionHtml(active.text);
+        if (dom.captionText.innerHTML !== nextHtml) {
+          dom.captionText.innerHTML = nextHtml;
+        }
+        const fadeIn = easeOutCubic(subRange(t, STATE.hookEndS - 0.08, STATE.hookEndS + 0.14));
+        const localProgress = subRange(beatElapsedS, active.start_offset, active.start_offset + 0.12);
+        dom.captionBar.style.opacity = String(fadeIn);
+        dom.captionBar.style.transform = `translate3d(0, ${lerp(6, 0, easeOutCubic(localProgress)).toFixed(1)}px, 0)`;
       }
 
       function findBeatAtTime(t) {
@@ -995,7 +1239,13 @@
         if (STATE.builtKey === key) return;
         STATE.payload = payload;
         STATE.builtKey = key;
-        STATE.totalDuration = Number(payload.meta?.total_duration_s || 33.0);
+        STATE.totalDuration = Number(payload.meta?.total_duration_s || 30.0);
+        const beat1End = Number(payload.beats?.[0]?.end_s || 4.5);
+        STATE.hookEndS = clamp(Math.min(2.15, beat1End * 0.44), 1.6, 2.2);
+
+        const accent = payload.variant_config?.accent_mode || "gold_orbital";
+        document.body.setAttribute("data-accent", accent);
+
         const hook = deriveHookCopy(payload);
         dom.hookPillText.textContent = hook.pill;
         dom.hookSetup.textContent = hook.setup;
@@ -1017,11 +1267,13 @@
         const t = clamp(Number(seconds) || 0, 0, total);
         const { beat, index } = findBeatAtTime(t);
         const beatDur = Math.max(1e-6, beat.end_s - beat.start_s);
-        const p = clamp((t - beat.start_s) / beatDur, 0, 1);
+        const beatElapsed = t - beat.start_s;
+        const p = clamp(beatElapsed / beatDur, 0, 1);
 
         const beatSig = `${beat.id}:${index}:${beat.primitive}:${(beat.nodes || []).join("|")}`;
         if (STATE.activeBeatSig !== beatSig) {
           STATE.activeBeatSig = beatSig;
+          STATE.activePhrases = buildFallbackPhrases(beat);
           if (beat.primitive === "folio_collapse") buildFolioBeat(beat);
           else if (beat.primitive === "shatter_drain") buildShatterBeat(beat);
           else if (beat.primitive === "sieve_wipe") buildSieveBeat(beat);
@@ -1031,21 +1283,22 @@
         }
 
         renderHookOverlay(t);
-        const hudVisible = easeOutCubic(subRange(t, HOOK_END_S - 0.14, HOOK_END_S + 0.14));
+        const hudVisible = easeOutCubic(subRange(t, STATE.hookEndS - 0.14, STATE.hookEndS + 0.14));
         dom.hudHeader.style.opacity = String(hudVisible);
         dom.hudFooter.style.opacity = String(hudVisible);
 
         dom.progressFill.style.transform = `scaleX(${(total > 0 ? t / total : 0).toFixed(5)})`;
-        const beatMatch = String(beat.id || "").match(/(\d+)$/);
-        const beatNum = beatMatch ? beatMatch[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
+        const totalBeats = (STATE.payload.beats || []).length || 5;
+        const beatNum = String(index + 1).padStart(2, "0");
+        const totalNum = String(totalBeats).padStart(2, "0");
         dom.hudBeatCode.textContent = `PROTOCOL // ${beatNum}`;
         dom.hudTimecode.textContent = `${t.toFixed(1)}s / ${total.toFixed(1)}s`;
-        dom.footerPrimitive.textContent = beat.primitive.replace("_", " ").toUpperCase();
+        dom.footerStep.textContent = `STEP ${beatNum} OF ${totalNum}`;
 
         dom.anchorText.textContent = beat.anchor_text || "";
         const anchorIn = easeOutCubic(subRange(p, 0.0, 0.14));
-        dom.anchorText.style.transform = `translate3d(0, ${lerp(28, 0, anchorIn)}px, 0)`;
-        dom.anchorText.style.opacity = String(lerp(0.2, 1.0, anchorIn));
+        dom.anchorText.style.transform = `translate3d(0, ${lerp(24, 0, anchorIn).toFixed(1)}px, 0)`;
+        dom.anchorText.style.opacity = String(lerp(0.25, 1.0, anchorIn));
         dom.anchorSubline.style.transform = `scaleX(${easeOutCubic(subRange(p, 0.04, 0.20))})`;
 
         dom.layerFolio.style.opacity = beat.primitive === "folio_collapse" ? "1" : "0";
@@ -1061,6 +1314,8 @@
         else if (beat.primitive === "compression_ratio") renderCompression(p);
         else if (beat.primitive === "conduit_couple") renderConduit(p);
         else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
+
+        renderCaption(beat, beatElapsed, t);
       };
 
       async function boot() {
