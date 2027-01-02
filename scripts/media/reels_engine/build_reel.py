@@ -5,7 +5,7 @@ Audio-first pipeline:
   1. Resolves variant_seed, topic rotation, layout_variant, blueprint_variant, accent_mode, voice/rate.
   2. Synthesizes TTS clips first (edge-tts with WordBoundary capture + retry/rotation -> offline Piper fallback).
   3. Dynamically computes tight beat start_s / end_s / total_duration_s + punctuation-aware word-level phrase_cues.
-  4. Generates phrase-level out/reel.srt, mixes master audio, renders exact frames via Playwright (JPEG -> MJPEG pipe) -> FFmpeg,
+  4. Generates phrase-level out/reel.srt, mixes master audio, renders exact frames via Playwright CDP (JPEG -> MJPEG pipe) -> FFmpeg,
      and writes out/analytics.json.
 """
 
@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 from datetime import datetime
 import hashlib
 import inspect
@@ -829,7 +830,7 @@ def render_video_with_playwright(
     ]
 
     log.info(
-        "Rendering %d frames (%dx%d @ %dfps, %.1fs) via Playwright -> FFmpeg...",
+        "Rendering %d frames (%dx%d @ %dfps, %.1fs) via Playwright CDP -> FFmpeg...",
         total_frames, width, height, fps, total_dur,
     )
 
@@ -895,12 +896,16 @@ def render_video_with_playwright(
                         f"Template init failed | initError={init_err} | pageErrors={page_errors} | consoleErrors={console_errors}"
                     )
 
+                cdp = context.new_cdp_session(page)
                 render_t0 = time.monotonic()
                 for frame_idx in range(total_frames):
                     t = min(total_dur, frame_idx / fps)
                     page.evaluate("(sec) => window.setTime(sec)", t)
-                    frame_bytes = page.screenshot(type="jpeg", quality=96)
-                    ff_proc.stdin.write(frame_bytes)
+                    res = cdp.send(
+                        "Page.captureScreenshot",
+                        {"format": "jpeg", "quality": 92, "fromSurface": True},
+                    )
+                    ff_proc.stdin.write(base64.b64decode(res["data"]))
 
                     if frame_idx > 0 and frame_idx % (fps * 5) == 0:
                         log.info(
@@ -908,6 +913,7 @@ def render_video_with_playwright(
                             frame_idx, total_frames, t, time.monotonic() - render_t0,
                         )
 
+                cdp.detach()
                 context.close()
                 browser.close()
         finally:
