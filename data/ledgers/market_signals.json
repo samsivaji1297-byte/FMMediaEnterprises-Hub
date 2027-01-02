@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "division": "01_INTELLIGENCE",
   "timezone": "AEDT (UTC+11)",
-  "updated_at_aedt": "2027-01-02T04:10:34+11:00",
+  "updated_at_aedt": "2027-01-03T03:00:27+11:00",
   "total_signals": 8,
   "signals": {
     "income-control-side-hustle-friction": {
@@ -115,7 +115,7 @@
     "fear-of-failure-business-launch-2026": {
       "slug": "fear-of-failure-business-launch-2026",
       "topic": "fear of failure business launch 2026",
-      "last_verified_aedt": "2026-12-31T03:53:04+11:00",
+      "last_verified_aedt": "2027-01-03T03:00:23+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
       "web_result_count": 5,
@@ -128,51 +128,51 @@
       "buyer_intelligence": {
         "core_human_desire": "PAIN_ESCAPE",
         "buyer_pain_triggers": [
-          "Fear of failure and shame around business setbacks",
-          "Overwhelm from starting a business in uncertain economy",
-          "Lack of clear guidance to transition from idea to launch"
+          "Fear of failure freezes entrepreneurs",
+          "Self-doubt at product launch",
+          "Economic uncertainty amplifies risk anxiety"
         ],
         "exact_buyer_language": [
           "fear of failure",
-          "overwhelmed with",
-          "start an online company"
+          "self-doubt",
+          "risk survivable"
         ],
         "competitor_flaws_and_gaps": [
-          "Generic step-by-step guides lack personalized coaching",
-          "No real-time risk assessment tools for new entrepreneurs"
+          "Lacks actionable step-by-step frameworks to mitigate fear",
+          "No interactive tools for real-time risk practice"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 99.0,
-          "rationale": "Standard price for online courses and tools in the entrepreneurship niche"
+          "suggested_anchor_aud": 97.0,
+          "rationale": "Typical price point for online self-help courses that balances affordability with perceived value"
         },
         "suggested_angles": [
-          "AI-powered startup risk assessment dashboard",
-          "Interactive mentorship platform with live coaching"
+          "Interactive Fear-Management Blueprint: guided workbook with real-time risk assessment",
+          "AI-powered Confidence Coach: personalized feedback and practice scenarios"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
         "web": [
-          "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026",
-          "https://www.inc.com/chris-morris/the-real-reason-entrepreneurs-fear-failure-and-how-to-let-it-go/91356911",
-          "https://marcdalexander.com/insights/overcoming-fear-of-failure-business"
+          "https://www.businessesfield.com/entrepreneur-mindset/overcoming-fear-of-failure/",
+          "https://www.wilburlabs.com/blueprints/why-startups-fail",
+          "https://www.franchise.networkinaction.com/blog/entrepreneurship-business-growth/319-fear-of-failure-in-entrepreneurship-an-executive-strategy-for-2026"
         ],
         "reddit": [
           "https://www.reddit.com/r/Entrepreneur/comments/178homl/people_who_were_struggling_and_found_success_what/",
-          "https://www.reddit.com/r/Entrepreneur/comments/yuzetk/i_want_to_start_an_online_company_but_im/",
-          "https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/"
+          "https://www.reddit.com/r/careerguidance/comments/zgqnpn/struggling_to_speak_up_in_meetings_nothing_goes/",
+          "https://www.reddit.com/r/AskWomenOver30/comments/1agf2sy/do_people_actually_plan_their_lives/"
         ],
         "marketplace": [
-          "https://www.gemconsortium.org/file/open?fileId=51858",
           "https://www.cambridgeconsultants.com/wp-content/images/whitepapers/2026_The-Deep-Tech-Index_Report/assets/downloads/2026_The+Deep+Tech+Index_Report.pdf",
-          "https://www.shopify.com/blog/become-an-entrepreneur"
+          "https://www.gemconsortium.org/file/open?fileId=51858",
+          "https://learning.linkedin.com/resources/talent-velocity-report"
         ]
       },
       "first_seen_aedt": "2026-12-13T13:21:39+11:00",
-      "observation_count": 10,
+      "observation_count": 11,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -231,6 +231,12 @@
         },
         {
           "timestamp_aedt": "2026-12-31T03:53:04+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2027-01-03T03:00:23+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
@@ -703,10 +709,10 @@
     "income-control-vs-effort-disconnect": {
       "slug": "income-control-vs-effort-disconnect",
       "topic": "income control vs effort disconnect",
-      "last_verified_aedt": "2026-12-30T03:59:50+11:00",
+      "last_verified_aedt": "2027-01-03T03:00:27+11:00",
       "autocomplete_count": 0,
       "autocomplete_queries": [],
-      "web_result_count": 0,
+      "web_result_count": 5,
       "forum_result_count": 5,
       "marketplace_proof_count": 5,
       "observed_prices": [],
@@ -716,47 +722,51 @@
       "buyer_intelligence": {
         "core_human_desire": "CONTROL_AGENCY",
         "buyer_pain_triggers": [
-          "Low salaries despite high effort",
-          "High cost of education outpacing income",
-          "Disconnect between effort and income control"
+          "Effort not translating into income",
+          "Financial instability from rising living costs",
+          "Lack of clear income control despite hard work"
         ],
         "exact_buyer_language": [
-          "end work",
-          "low salaries",
-          "financial burdens"
+          "income control vs effort disconnect",
+          "rising expenses outpace average income",
+          "control of working hours"
         ],
         "competitor_flaws_and_gaps": [
-          "No real-time income forecasting",
-          "Lacks actionable effort‑to‑income mapping"
+          "Templates lack real‑time income tracking",
+          "No actionable guidance linking effort to income"
         ],
         "price_band": {
           "min_observed": null,
           "max_observed": null,
-          "suggested_anchor_aud": 49.0,
-          "rationale": "Typical entry price for productivity and income‑optimization tools in the Australian market"
+          "suggested_anchor_aud": 99.99,
+          "rationale": "Typical SaaS pricing for productivity dashboards that provide actionable insights and real‑time data."
         },
         "suggested_angles": [
-          "Dynamic Income‑Effort Dashboard that visualizes real‑time income vs effort",
-          "Personalized Income Optimization Coaching App with AI‑driven action plans"
+          "Dynamic Effort‑to‑Income Dashboard that visualizes real‑time ROI of tasks",
+          "Automated Income Forecasting Tool that adjusts for effort and market conditions"
         ],
         "epistemic_tier": "AI_HYPOTHESIS",
         "extractor_provider": "groq"
       },
       "sample_sources": {
-        "web": [],
+        "web": [
+          "https://onlinelibrary.wiley.com/doi/full/10.1111/psyp.14536",
+          "https://onlinelibrary.wiley.com/doi/10.1111/psyp.14451",
+          "https://futureofcio.blogspot.com/2024/10/outcome-control-vs-effort-control.html"
+        ],
         "reddit": [
-          "https://www.reddit.com/r/careerguidance/comments/16mxn5j/what_makes_you_consider_a_startup_over_a_high/",
-          "https://www.reddit.com/r/ElectricalEngineering/comments/1cdmzki/do_companies_not_train_entry_level_engineers/",
-          "https://www.reddit.com/r/Brokeonomics/"
+          "https://www.reddit.com/r/smallbusiness/comments/1bbc2f5/overwhelmed/",
+          "https://www.reddit.com/r/Brokeonomics/",
+          "https://www.reddit.com/r/careerguidance/comments/16mxn5j/what_makes_you_consider_a_startup_over_a_high/"
         ],
         "marketplace": [
           "https://en.wikipedia.org/wiki/Principal–agent_problem",
-          "https://www.learnleansigma.com/template/impact-and-effort-matrix-template/",
-          "https://www.smartsheet.com/content/impact-effort-matrix-template"
+          "https://www.smartsheet.com/content/impact-effort-matrix-template",
+          "https://www.learnleansigma.com/template/impact-and-effort-matrix-template/"
         ]
       },
       "first_seen_aedt": "2026-12-25T03:13:00+11:00",
-      "observation_count": 2,
+      "observation_count": 3,
       "momentum_delta": 0.0,
       "history": [
         {
@@ -767,6 +777,12 @@
         },
         {
           "timestamp_aedt": "2026-12-30T03:59:50+11:00",
+          "signal_strength": 6.0,
+          "autocomplete_count": 0,
+          "marketplace_proof_count": 5
+        },
+        {
+          "timestamp_aedt": "2027-01-03T03:00:27+11:00",
           "signal_strength": 6.0,
           "autocomplete_count": 0,
           "marketplace_proof_count": 5
