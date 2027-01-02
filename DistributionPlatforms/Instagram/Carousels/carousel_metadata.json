@@ -1,44 +1,44 @@
 {
-  "door_id": "brand-without-a-face",
-  "scene_key": "monolith_vault",
+  "door_id": "digital-product-empire",
+  "scene_key": "desk_terminal",
   "accent": "red",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
     "setupLine": "HOW TO BUILD",
-    "desireAsset": "A BRAND<br>WITHOUT A FACE",
-    "kickerText": "A BRAND WITHOUT A FACE",
-    "pillText": "THE ZERO-CAMERA SYSTEM",
-    "coverWordCount": 8
+    "desireAsset": "A DIGITAL<br>PRODUCT EMPIRE",
+    "kickerText": "A DIGITAL PRODUCT EMPIRE",
+    "pillText": "THE 7-ASSET SHELF",
+    "coverWordCount": 7
   },
   "content": {
     "slide2": {
-      "mode": "contrast",
+      "mode": "diagram",
       "setupLine": "THE SYSTEM:",
       "redHeadline": "ONE PRODUCT.",
       "nodes": [
         {
           "step": "01",
-          "title": "EXTRACT DEMAND",
-          "sub": "Find 5 buyer questions",
+          "title": "SPEED",
+          "sub": "1‑2 words",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "PACK ARTIFACT",
-          "sub": "Turn question into matrix",
+          "title": "SYSTEM",
+          "sub": "4‑6 words",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "SHIP STORE",
-          "sub": "Link carousel to shelf",
+          "title": "REPEAT",
+          "sub": "5‑7 words",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "REPEAT DAILY",
-          "sub": "Study, package, ship",
+          "title": "SCALABLE",
+          "sub": "5‑8 words",
           "highlight": false,
           "last": true
         }
@@ -46,63 +46,65 @@
       "contrastLeft": {
         "title": "OLD DEFAULT",
         "items": [
-          "No research",
-          "No planning"
+          "Single PDF launch",
+          "No repeatable system",
+          "Start over each time",
+          "Manual tracking"
         ]
       },
       "contrastRight": {
         "title": "THE SYSTEM",
         "items": [
-          "Demand extraction",
-          "Decision matrix",
-          "Direct link",
-          "Daily loop"
+          "Connected product shelf",
+          "Checklist + workbook + tracker",
+          "Repeatable 30‑day scorecard",
+          "Flagship hub integration"
         ]
       },
       "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."
     },
     "slide3": {
-      "setupLine": "THE DAILY LOOP",
-      "redHeadline": "NO CAMERA NEEDED",
+      "setupLine": "ONE CORE PROBLEM",
+      "redHeadline": "FOUR REAL ASSETS",
       "cards": [
         {
-          "title": "STUDY WINNERS",
-          "body": "Analyze top products in niche"
+          "title": "90‑Minute Product Sprint Checklist",
+          "body": "Compress the entire workflow into a 1‑page execution checklist buyers can run immediately."
         },
         {
-          "title": "PACKAGE PROOF",
-          "body": "Create clean artefact"
+          "title": "90‑Minute Protocol Workbook",
+          "body": "Expand the checklist into guided fill‑in templates that remove guesswork at every decision."
         },
         {
-          "title": "SHIP CLEAN",
-          "body": "Publish directly to Gumroad"
+          "title": "90‑Minute Protocol Tracker",
+          "body": "Give buyers a repeatable scorecard to track execution across 30 days without starting over."
         }
       ],
-      "bottomNote": "+ Repeats daily: study winners, package proof, ship clean."
+      "bottomNote": "+ Flagship hub: The Compression System ties the entire shelf together."
     },
     "slide4": {
       "setupLine": "THEN BUILD IT IN",
       "redHeadline": "90 MINUTES",
       "steps": [
         {
-          "badge": "0-15",
-          "title": "IDEA",
-          "sub": "Find a niche"
-        },
-        {
-          "badge": "15-30",
+          "badge": "0‑15",
           "title": "PLAN",
-          "sub": "Sketch product outline"
+          "sub": "Outline the core skill"
         },
         {
-          "badge": "30-45",
+          "badge": "15‑30",
           "title": "BUILD",
-          "sub": "Create assets in one day"
+          "sub": "Create the first asset"
         },
         {
-          "badge": "45-60",
+          "badge": "30‑45",
+          "title": "REFINE",
+          "sub": "Add workbook and tracker"
+        },
+        {
+          "badge": "45‑60",
           "title": "LAUNCH",
-          "sub": "Publish to shelf instantly"
+          "sub": "Publish to the shelf"
         }
       ],
       "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."
@@ -159,21 +161,21 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Pick one product. Publish instantly.",
+      "bodyText": "Create one core asset today. Publish it to the shelf.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "captionHook": "Most think you need a face. They’re wrong.\nGet a brand that sells without a camera.",
-    "captionQuestion": "What’s the biggest obstacle stopping you from launching your first faceless product?",
-    "firstComment": "Full system in bio. What’s your main hurdle right now?",
-    "caption": "How to build a faceless digital product brand.\n\nMost think you need a face. They’re wrong.\nGet a brand that sells without a camera.\n\nThe system:\n→ Demand extraction\n→ Decision matrix\n→ Direct link\n\nInside this deck:\n• STUDY WINNERS\n• PACKAGE PROOF\n• SHIP CLEAN\n• Build sprint: IDEA (0-15) → PLAN (15-30) → BUILD (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching your first faceless product?\n\n#SoloOperator #AISystems #DigitalShelf #FacelessMarketing"
+    "captionHook": "Most creators ship one PDF.\nTurn it into a shelf. Own the market.",
+    "captionQuestion": "What’s the first asset you’d build for your shelf?",
+    "firstComment": "Full system in bio. What would be your first product on the shelf?",
+    "caption": "How to build a digital product portfolio from one core skill.\n\nMost creators ship one PDF.\nTurn it into a shelf. Own the market.\n\nThe system:\n→ 01 Speed — 1‑2 words\n→ 02 System — 4‑6 words\n→ 03 Repeat — 5‑7 words\n→ 04 Scalable — 5‑8 words\n\nInside this deck:\n• 90‑Minute Product Sprint Checklist\n• 90‑Minute Protocol Workbook\n• 90‑Minute Protocol Tracker\n• Build sprint: PLAN (0‑15) → BUILD (15‑30) → REFINE (30‑45) → LAUNCH (45‑60)\n\nFull system in bio.\n\nWhat’s the first asset you’d build for your shelf?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
   },
-  "caption": "How to build a faceless digital product brand.\n\nMost think you need a face. They’re wrong.\nGet a brand that sells without a camera.\n\nThe system:\n→ Demand extraction\n→ Decision matrix\n→ Direct link\n\nInside this deck:\n• STUDY WINNERS\n• PACKAGE PROOF\n• SHIP CLEAN\n• Build sprint: IDEA (0-15) → PLAN (15-30) → BUILD (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching your first faceless product?\n\n#SoloOperator #AISystems #DigitalShelf #FacelessMarketing",
-  "first_comment": "Full system in bio. What’s your main hurdle right now?",
-  "generated_at": "2027-01-02T17:56:08.799215+11:00",
+  "caption": "How to build a digital product portfolio from one core skill.\n\nMost creators ship one PDF.\nTurn it into a shelf. Own the market.\n\nThe system:\n→ 01 Speed — 1‑2 words\n→ 02 System — 4‑6 words\n→ 03 Repeat — 5‑7 words\n→ 04 Scalable — 5‑8 words\n\nInside this deck:\n• 90‑Minute Product Sprint Checklist\n• 90‑Minute Protocol Workbook\n• 90‑Minute Protocol Tracker\n• Build sprint: PLAN (0‑15) → BUILD (15‑30) → REFINE (30‑45) → LAUNCH (45‑60)\n\nFull system in bio.\n\nWhat’s the first asset you’d build for your shelf?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
+  "first_comment": "Full system in bio. What would be your first product on the shelf?",
+  "generated_at": "2027-01-03T01:46:08.211302+11:00",
   "validation": {
     "passed": true,
-    "attempts": 1,
+    "attempts": 2,
     "errors": []
   },
   "render_qa": [
