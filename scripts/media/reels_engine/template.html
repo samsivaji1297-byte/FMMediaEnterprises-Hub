@@ -8,7 +8,6 @@
     :root {
       --obsidian-deep: #0B0D10;
       --obsidian-surface: #12151A;
-      --obsidian-elevated: #181C23;
       --dossier-bone: #F3EFE6;
       --ink-primary: #141619;
       --ink-muted: #525760;
@@ -23,11 +22,7 @@
       --font-mono: "JetBrains Mono", "SFMono-Regular", "Liberation Mono", "DejaVu Sans Mono", monospace;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
       width: 1080px;
@@ -46,15 +41,14 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
-      background:
-        radial-gradient(960px 1100px at 50% 46%, #161A21 0%, #101318 48%, #0B0D10 100%);
+      background: radial-gradient(960px 1100px at 50% 46%, #161A21 0%, #101318 48%, #0B0D10 100%);
     }
 
     .desk-grid {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.20;
+      opacity: 0.18;
       background-image:
         linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
@@ -67,7 +61,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.04;
+      opacity: 0.035;
       background-image:
         radial-gradient(rgba(243, 239, 230, 0.55) 0.6px, transparent 0.6px),
         radial-gradient(rgba(243, 239, 230, 0.35) 0.6px, transparent 0.6px);
@@ -79,11 +73,9 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background:
-        radial-gradient(circle at 50% 50%, transparent 48%, rgba(5, 6, 8, 0.74) 100%);
+      background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(5, 6, 8, 0.76) 100%);
     }
 
-    /* === SYMMETRIC SAFE ZONE (140px L/R -> center 540px, Top 220px, Bottom <= 1570px) === */
     #safe-frame {
       position: absolute;
       left: 140px;
@@ -95,24 +87,7 @@
       justify-content: space-between;
     }
 
-    #safe-debug {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      display: none;
-      z-index: 999;
-    }
-    #safe-debug.active { display: block; }
-    #safe-debug-box {
-      position: absolute;
-      left: 140px;
-      top: 220px;
-      width: 800px;
-      height: 1350px;
-      border: 2px dashed rgba(200, 155, 60, 0.65);
-    }
-
-    /* === CENTERED FRAME-0 HOOK OVERLAY + DEEP CONTRAST SCRIM === */
+    /* === PURE CENTERED KALLAWAY FRAME-0 HOOK === */
     #hook-overlay {
       position: absolute;
       inset: 0;
@@ -122,7 +97,7 @@
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 0 24px;
+      padding: 0 20px;
       z-index: 30;
       pointer-events: none;
       will-change: opacity, clip-path;
@@ -131,23 +106,9 @@
     .hook-scrim {
       position: fixed;
       inset: 0;
-      background: radial-gradient(
-        circle at 50% 48%,
-        rgba(8, 10, 13, 0.72) 0%,
-        rgba(8, 10, 13, 0.25) 60%,
-        transparent 100%
-      );
+      background: radial-gradient(circle at 50% 48%, rgba(8, 10, 13, 0.80) 0%, rgba(8, 10, 13, 0.30) 60%, transparent 100%);
       pointer-events: none;
       z-index: 1;
-    }
-
-    .hook-reticle-svg {
-      position: absolute;
-      inset: 0;
-      width: 800px;
-      height: 1350px;
-      pointer-events: none;
-      z-index: 0;
     }
 
     .hook-content {
@@ -167,7 +128,7 @@
       padding: 8px 20px;
       border-radius: 999px;
       border: 1px solid rgba(200, 155, 60, 0.52);
-      background: rgba(14, 17, 22, 0.95);
+      background: rgba(14, 17, 22, 0.96);
       font-family: var(--font-mono);
       font-size: 15px;
       font-weight: 700;
@@ -181,16 +142,16 @@
       height: 8px;
       border-radius: 50%;
       background: var(--hook-crimson);
-      box-shadow: 0 0 14px rgba(224, 58, 47, 0.85);
+      box-shadow: 0 0 14px rgba(224, 58, 47, 0.9);
       will-change: transform, opacity;
     }
 
     .hook-setup {
       font-family: var(--font-sans);
       font-weight: 800;
-      font-size: 44px;
+      font-size: 46px;
       line-height: 1.12;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       text-align: center;
       margin: 0 auto 14px auto;
@@ -203,24 +164,22 @@
     .hook-payoff {
       font-family: var(--font-sans);
       font-weight: 900;
-      font-size: 76px;
-      line-height: 0.99;
+      font-size: 78px;
+      line-height: 0.98;
       letter-spacing: -0.025em;
       text-transform: uppercase;
       text-align: center;
       margin: 0 auto;
       color: var(--hook-crimson);
-      text-shadow:
-        0 2px 10px rgba(0, 0, 0, 0.92),
-        0 10px 38px rgba(224, 58, 47, 0.34);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.95), 0 12px 42px rgba(224, 58, 47, 0.34);
     }
 
     .hook-pulse-track {
       position: relative;
       width: 440px;
       height: 2px;
-      margin: 30px auto 0 auto;
-      background: rgba(243, 239, 230, 0.14);
+      margin: 32px auto 0 auto;
+      background: rgba(243, 239, 230, 0.16);
       overflow: hidden;
     }
 
@@ -234,7 +193,7 @@
       will-change: transform;
     }
 
-    /* === HEADER & BURNED-IN ANCHOR === */
+    /* === HUD HEADER & FOOTER === */
     .hud-header {
       position: relative;
       height: 196px;
@@ -256,19 +215,8 @@
       margin-bottom: 16px;
     }
 
-    .hud-meta-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .hud-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--amber);
-      box-shadow: 0 0 12px var(--amber-glow);
-    }
+    .hud-meta-tag { display: inline-flex; align-items: center; gap: 10px; }
+    .hud-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); box-shadow: 0 0 12px var(--amber-glow); }
 
     .progress-track {
       position: relative;
@@ -281,20 +229,13 @@
 
     .progress-fill {
       position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 100%;
+      inset: 0;
       transform-origin: left center;
       transform: scaleX(0);
       background: linear-gradient(90deg, rgba(200, 155, 60, 0.45), var(--amber-bright));
     }
 
-    .anchor-clip {
-      overflow: hidden;
-      padding: 4px 0;
-    }
-
+    .anchor-clip { overflow: hidden; padding: 4px 0; }
     #anchor-text {
       font-family: var(--font-sans);
       font-weight: 700;
@@ -315,7 +256,6 @@
       transform-origin: center center;
     }
 
-    /* === CENTERED STAGE AREA (800 x 1060) === */
     #stage {
       position: relative;
       width: 800px;
@@ -331,7 +271,6 @@
       pointer-events: none;
     }
 
-    /* === FOOTER LEDGER BAR === */
     .hud-footer {
       position: relative;
       height: 50px;
@@ -347,482 +286,133 @@
       z-index: 20;
       will-change: opacity;
     }
-
     .hud-footer .accent { color: var(--amber); }
 
-    /* === SHARED PAPER DOSSIER STYLES === */
     .paper-sheet {
       background: var(--dossier-bone);
       color: var(--ink-primary);
       border-radius: 3px;
-      box-shadow:
-        0 26px 60px rgba(0, 0, 0, 0.58),
-        0 2px 6px rgba(0, 0, 0, 0.35),
-        inset 0 0 0 1px rgba(20, 22, 25, 0.08);
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.58), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(20, 22, 25, 0.08);
     }
 
-    /* === PRIMITIVE 1: FOLIO COLLAPSE === */
-    #layer-folio svg.folio-svg {
-      position: absolute;
-      inset: 0;
-      width: 800px;
-      height: 1060px;
-      overflow: visible;
-    }
-
+    /* === 1. FOLIO COLLAPSE -> CLEAN HOOK RESOLVE === */
+    #layer-folio svg.folio-svg { position: absolute; inset: 0; width: 800px; height: 1060px; overflow: visible; }
     .folio-slip {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 480px;
-      margin-left: -240px;
-      margin-top: -60px;
-      padding: 20px 26px 20px 34px;
-      background: var(--dossier-bone);
-      color: var(--ink-primary);
-      border-radius: 2px;
-      box-shadow:
-        0 24px 48px rgba(0, 0, 0, 0.55),
-        inset 0 0 0 1px rgba(20, 22, 25, 0.1);
-      will-change: transform, opacity;
+      position: absolute; left: 50%; top: 50%; width: 480px; margin-left: -240px; margin-top: -58px;
+      padding: 20px 26px 20px 34px; background: var(--dossier-bone); color: var(--ink-primary);
+      border-radius: 2px; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55); will-change: transform, opacity;
     }
+    .folio-slip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--amber); }
+    .folio-slip-meta { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--ink-muted); margin-bottom: 6px; text-transform: uppercase; }
+    .folio-slip-title { font-family: var(--font-serif); font-size: 30px; font-weight: 700; color: var(--ink-primary); }
 
-    .folio-slip::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 6px;
-      background: rgba(20, 22, 25, 0.18);
+    .folio-target-strip {
+      position: absolute; left: 50%; top: 50%; width: 600px; margin-left: -300px; margin-top: -86px;
+      padding: 36px 40px 36px 48px; will-change: transform, opacity;
     }
+    .folio-target-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; background: var(--hook-crimson); }
+    .folio-target-kicker { font-family: var(--font-mono); font-size: 15px; letter-spacing: 0.18em; color: var(--ink-muted); margin-bottom: 10px; text-transform: uppercase; }
+    .folio-target-headline { font-family: var(--font-serif); font-size: 46px; font-weight: 700; color: var(--ink-primary); line-height: 1.08; }
 
-    .folio-slip.is-bound::before { background: var(--amber); }
-
-    .folio-slip-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-      text-transform: uppercase;
+    /* === 2. SHATTER DRAIN (Continuity Bar Fracture) === */
+    .shatter-container { position: relative; width: 100%; height: 100%; padding-top: 120px; }
+    .shatter-header-row {
+      display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 15px;
+      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 20px;
     }
-
-    .folio-slip-title {
-      font-family: var(--font-serif);
-      font-size: 29px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
+    .shatter-bar-track {
+      position: relative; width: 100%; height: 112px; display: flex; gap: 6px; align-items: stretch;
     }
-
-    .folio-cover {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 640px;
-      height: 430px;
-      margin-left: -320px;
-      margin-top: -215px;
-      padding: 40px 42px 36px 50px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      will-change: transform, opacity;
+    .shatter-shard {
+      flex: 1; background: var(--dossier-bone); color: var(--ink-primary); border-radius: 2px;
+      padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between;
+      border-top: 5px solid var(--amber); will-change: transform, opacity;
     }
-
-    .folio-cover-spine {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 10px;
-      background: var(--amber);
-      transform-origin: top center;
+    .shatter-shard.broken {
+      background: #1B1F27; color: rgba(243, 239, 230, 0.65); border-top-color: var(--hook-crimson);
     }
-
-    .folio-cover-kicker {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
+    .shatter-shard-idx { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; opacity: 0.7; }
+    .shatter-shard-lbl { font-family: var(--font-serif); font-size: 24px; font-weight: 700; line-height: 1.1; }
+    .shatter-drop-meter {
+      margin-top: 90px; padding: 28px 34px; border-left: 4px solid var(--hook-crimson);
+      background: rgba(224, 58, 47, 0.08);
     }
+    .shatter-drop-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; color: #F06A61; margin-bottom: 10px; }
+    .shatter-drop-val { font-family: var(--font-sans); font-size: 44px; font-weight: 800; color: var(--dossier-bone); }
 
-    .folio-cover-headline {
-      font-family: var(--font-serif);
-      font-size: 46px;
-      line-height: 1.08;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin: 10px 0;
-    }
-
-    .folio-cover-list {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 18px;
-      font-family: var(--font-mono);
-      font-size: 15px;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      padding-top: 16px;
-      border-top: 1px solid rgba(20, 22, 25, 0.15);
-    }
-
-    /* === PRIMITIVE 2: STRUCTURAL SIEVE VARIANTS === */
-    #layer-sieve svg.sieve-svg {
-      position: absolute;
-      inset: 0;
-      width: 800px;
-      height: 1060px;
-      overflow: visible;
-    }
-
+    /* === 3. SIEVE WIPE === */
+    #layer-sieve svg.sieve-svg { position: absolute; inset: 0; width: 800px; height: 1060px; overflow: visible; }
     .sieve-louver-spine {
-      position: absolute;
-      top: 48px;
-      width: 22px;
-      height: 920px;
-      border-left: 1px solid rgba(243, 239, 230, 0.22);
-      border-right: 1px solid rgba(243, 239, 230, 0.14);
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(243, 239, 230, 0.08) 0px,
-        rgba(243, 239, 230, 0.08) 6px,
-        transparent 6px,
-        transparent 22px
-      );
-      pointer-events: none;
+      position: absolute; left: 320px; top: 48px; width: 22px; height: 920px;
+      border-left: 1px solid rgba(243, 239, 230, 0.22); border-right: 1px solid rgba(243, 239, 230, 0.14);
+      background: repeating-linear-gradient(to bottom, rgba(243, 239, 230, 0.08) 0px, rgba(243, 239, 230, 0.08) 6px, transparent 6px, transparent 22px);
     }
-
     .sieve-aperture-beam {
-      position: absolute;
-      width: 30px;
-      height: 120px;
-      border-left: 3px solid var(--amber-bright);
-      background: linear-gradient(90deg, rgba(200, 155, 60, 0.26), transparent);
-      box-shadow: 0 0 28px rgba(200, 155, 60, 0.35);
-      pointer-events: none;
+      position: absolute; left: 316px; width: 30px; height: 120px; border-left: 3px solid var(--amber-bright);
+      background: linear-gradient(90deg, rgba(200, 155, 60, 0.26), transparent); box-shadow: 0 0 28px rgba(200, 155, 60, 0.35);
       will-change: transform, opacity;
     }
+    .sieve-zone-label { position: absolute; top: 14px; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243, 239, 230, 0.44); }
+    .sieve-frag { position: absolute; left: 16px; width: 274px; padding: 12px 0; border-bottom: 1px solid rgba(243, 239, 230, 0.22); will-change: transform, opacity; }
+    .sieve-frag-tag { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(243, 239, 230, 0.46); margin-bottom: 6px; }
+    .sieve-frag-text { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--dossier-bone); line-height: 1.15; }
+    .sieve-frag-strike { position: absolute; left: 0; right: 0; top: 62%; height: 2px; background: rgba(200, 155, 60, 0.55); transform-origin: left center; transform: scaleX(0); }
+    .sieve-signal-sheet { position: absolute; left: 376px; width: 408px; padding: 32px 32px 32px 40px; will-change: transform, opacity, clip-path; }
+    .sieve-signal-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--amber); transform-origin: top center; }
+    .sieve-signal-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #9B731D; margin-bottom: 10px; }
+    .sieve-signal-title { font-family: var(--font-serif); font-size: 38px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); }
 
-    .sieve-horiz-bar {
-      position: absolute;
-      left: 24px;
-      width: 752px;
-      height: 4px;
-      background: linear-gradient(90deg, transparent, var(--amber), var(--amber-bright), var(--amber), transparent);
-      box-shadow: 0 0 24px rgba(200, 155, 60, 0.55);
-      pointer-events: none;
+    /* === 4. COMPRESSION RATIO (Before vs After Leverage) === */
+    .comp-wrap { position: relative; width: 100%; height: 100%; padding-top: 110px; display: flex; flex-direction: column; gap: 44px; }
+    .comp-block-before {
+      width: 100%; padding: 28px 34px; border: 1px dashed rgba(243, 239, 230, 0.25);
+      background: rgba(24, 28, 35, 0.55); will-change: transform, opacity;
+    }
+    .comp-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.50); margin-bottom: 10px; text-transform: uppercase; }
+    .comp-val-dim { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: rgba(243, 239, 230, 0.65); }
+    .comp-block-after {
+      width: 100%; padding: 36px 40px 36px 48px; position: relative; will-change: transform, opacity;
+    }
+    .comp-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 9px; background: var(--amber); }
+    .comp-val-bright { font-family: var(--font-serif); font-size: 46px; font-weight: 700; color: var(--ink-primary); }
+    .comp-outcome {
+      padding: 26px 34px; border-left: 6px solid var(--amber); background: rgba(200, 155, 60, 0.12);
       will-change: transform, opacity;
     }
+    .comp-outcome-val { font-family: var(--font-sans); font-size: 52px; font-weight: 900; color: var(--amber-bright); letter-spacing: -0.02em; }
 
-    .sieve-rail-line {
-      position: absolute;
-      left: 399px;
-      top: 48px;
-      width: 2px;
-      height: 920px;
-      background: rgba(243, 239, 230, 0.18);
-      pointer-events: none;
-    }
-
-    .sieve-rail-ring {
-      position: absolute;
-      left: 50%;
-      width: 560px;
-      height: 150px;
-      margin-left: -280px;
-      border-top: 2px solid var(--amber);
-      border-bottom: 2px solid var(--amber);
-      background: radial-gradient(ellipse at center, rgba(200, 155, 60, 0.12), transparent 72%);
-      pointer-events: none;
-      will-change: transform, opacity;
-    }
-
-    .sieve-zone-label {
-      position: absolute;
-      top: 14px;
-      font-family: var(--font-mono);
-      font-size: 13px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: rgba(243, 239, 230, 0.44);
-    }
-
-    .sieve-frag {
-      position: absolute;
-      padding: 12px 0;
-      border-bottom: 1px solid rgba(243, 239, 230, 0.22);
-      will-change: transform, opacity;
-    }
-
-    .sieve-frag-tag {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(243, 239, 230, 0.46);
-      margin-bottom: 6px;
-    }
-
-    .sieve-frag-text {
-      font-family: var(--font-serif);
-      font-size: 28px;
-      font-weight: 700;
-      color: var(--dossier-bone);
-      line-height: 1.15;
-    }
-
-    .sieve-frag-strike {
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 62%;
-      height: 2px;
-      background: rgba(200, 155, 60, 0.55);
-      transform-origin: left center;
-      transform: scaleX(0);
-    }
-
-    .sieve-signal-sheet {
-      position: absolute;
-      padding: 32px 32px 32px 40px;
-      will-change: transform, opacity, clip-path;
-    }
-
-    .sieve-signal-seam {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 8px;
-      background: var(--amber);
-      transform-origin: top center;
-    }
-
-    .sieve-signal-kicker {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #9B731D;
-      margin-bottom: 10px;
-    }
-
-    .sieve-signal-title {
-      font-family: var(--font-serif);
-      font-size: 38px;
-      line-height: 1.08;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    /* === PRIMITIVE 3: CONDUIT COUPLE === */
-    #layer-conduit svg.conduit-svg {
-      position: absolute;
-      inset: 0;
-      width: 800px;
-      height: 1060px;
-      overflow: visible;
-    }
-
-    .conduit-plate {
-      position: absolute;
-      padding: 24px 30px;
-      border-radius: 2px;
-      will-change: transform, opacity;
-    }
-
-    .conduit-plate-kicker {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 8px;
-    }
-
-    .conduit-plate-title {
-      font-family: var(--font-serif);
-      font-size: 34px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--ink-primary);
-    }
-
-    .conduit-seam {
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 7px;
-      background: var(--amber);
-      transform-origin: top center;
-    }
-
-    /* === PRIMITIVE 4: BLUEPRINT PULLBACK (3 Blueprint Sheet Variants) === */
-    #blueprint-wrap {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      will-change: transform, opacity;
-    }
-
-    .blueprint-sheet {
-      position: relative;
-      width: 740px;
-      height: 900px;
-      margin: 0 auto;
-      padding: 42px 44px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
-
-    .blueprint-corner {
-      position: absolute;
-      width: 20px;
-      height: 20px;
-      border-color: var(--amber);
-      border-style: solid;
-      opacity: 0.85;
-    }
+    /* === 5. BLUEPRINT PULLBACK === */
+    #blueprint-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
+    .blueprint-sheet { position: relative; width: 740px; height: 900px; margin: 0 auto; padding: 42px 44px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .blueprint-corner { position: absolute; width: 20px; height: 20px; border-color: var(--amber); border-style: solid; opacity: 0.85; }
     .blueprint-corner.tl { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
     .blueprint-corner.tr { top: 18px; right: 18px; border-width: 2px 2px 0 0; }
     .blueprint-corner.bl { bottom: 18px; left: 18px; border-width: 0 0 2px 2px; }
     .blueprint-corner.br { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+    .bp-header { border-bottom: 1.5px solid rgba(20, 22, 25, 0.22); padding-bottom: 20px; }
+    .bp-eyebrow { display: flex; justify-content: space-between; align-items: center; gap: 16px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 12px; white-space: nowrap; }
+    .bp-title { font-family: var(--font-serif); font-size: 42px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); letter-spacing: -0.02em; }
+    .bp-schematic { position: relative; width: 100%; height: 170px; margin: 4px 0; }
+    .bp-steps { display: flex; flex-direction: column; gap: 18px; }
+    .bp-step { display: flex; align-items: baseline; justify-content: space-between; padding: 15px 0 15px 18px; border-left: 4px solid var(--amber); border-bottom: 1px solid rgba(20, 22, 25, 0.12); will-change: transform, opacity, clip-path; }
+    .bp-step-idx { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.16em; color: var(--amber); font-weight: 700; margin-right: 16px; }
+    .bp-step-text { flex: 1; font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--ink-primary); }
+    .bp-step-status { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; color: var(--ink-muted); text-transform: uppercase; }
+    .bp-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; border-top: 1.5px solid rgba(20, 22, 25, 0.22); font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-muted); }
+    .bp-seal { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-primary); font-weight: 700; }
+    .bp-seal-mark { width: 12px; height: 12px; border-radius: 50%; background: var(--amber); }
 
-    .bp-header {
-      border-bottom: 1.5px solid rgba(20, 22, 25, 0.22);
-      padding-bottom: 20px;
-    }
-
-    .bp-eyebrow {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      font-family: var(--font-mono);
-      font-size: 12.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 12px;
-      white-space: nowrap;
-    }
-
-    .bp-title {
-      font-family: var(--font-serif);
-      font-size: 42px;
-      line-height: 1.08;
-      font-weight: 700;
-      color: var(--ink-primary);
-      letter-spacing: -0.02em;
-    }
-
-    .bp-schematic {
-      position: relative;
-      width: 100%;
-      height: 170px;
-      margin: 4px 0;
-    }
-
-    .bp-steps {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .bp-step {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 15px 0 15px 18px;
-      border-left: 4px solid var(--amber);
-      border-bottom: 1px solid rgba(20, 22, 25, 0.12);
-      will-change: transform, opacity, clip-path;
-    }
-
-    .bp-step.bp-ledger-row {
-      border-left: none;
-      border-bottom: 1px dashed rgba(20, 22, 25, 0.20);
-      padding: 16px 12px;
-      background: rgba(20, 22, 25, 0.03);
-    }
-
-    .bp-step.bp-orbital-row {
-      border-left: none;
-      border-top: 1px solid rgba(20, 22, 25, 0.14);
-      border-bottom: 1px solid rgba(20, 22, 25, 0.14);
-      padding: 14px 8px;
-    }
-
-    .bp-step-idx {
-      font-family: var(--font-mono);
-      font-size: 17px;
-      letter-spacing: 0.16em;
-      color: var(--amber);
-      font-weight: 700;
-      margin-right: 16px;
-    }
-
-    .bp-step-text {
-      flex: 1;
-      font-family: var(--font-serif);
-      font-size: 32px;
-      font-weight: 700;
-      color: var(--ink-primary);
-    }
-
-    .bp-step-status {
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      text-transform: uppercase;
-    }
-
-    .bp-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 18px;
-      border-top: 1.5px solid rgba(20, 22, 25, 0.22);
-      font-family: var(--font-mono);
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .bp-seal {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--ink-primary);
-      font-weight: 700;
-    }
-
-    .bp-seal-mark {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: var(--amber);
-    }
+    /* === CONDUIT FALLBACK SUPPORT === */
+    #layer-conduit svg.conduit-svg { position: absolute; inset: 0; width: 800px; height: 1060px; overflow: visible; }
+    .conduit-plate { position: absolute; padding: 24px 30px; border-radius: 2px; will-change: transform, opacity; }
+    .conduit-plate-kicker { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-muted); margin-bottom: 8px; }
+    .conduit-plate-title { font-family: var(--font-serif); font-size: 34px; font-weight: 700; color: var(--ink-primary); }
+    .conduit-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 7px; background: var(--amber); transform-origin: top center; }
   </style>
 </head>
 <body>
   <div id="canvas">
     <div class="desk-grid"></div>
-
     <svg width="0" height="0" style="position:absolute;">
       <defs>
         <radialGradient id="amber-pulse-grad" cx="50%" cy="50%" r="50%">
@@ -835,36 +425,27 @@
     <div class="grain-layer"></div>
     <div class="vignette-layer"></div>
 
-    <div id="safe-debug">
-      <div id="safe-debug-box"></div>
-    </div>
-
     <div id="safe-frame">
-      <!-- Centered Frame-0 Hook Stack with Deep Contrast Scrim -->
+      <!-- Pure Centered Kallaway Frame-0 Hook -->
       <section id="hook-overlay">
         <div class="hook-scrim"></div>
-        <svg class="hook-reticle-svg" id="hook-reticle-svg" viewBox="0 0 800 1350">
-          <circle cx="400" cy="675" r="245" fill="none" stroke="rgba(200,155,60,0.16)" stroke-width="1.2" id="hook-ring-outer" />
-          <circle cx="400" cy="675" r="170" fill="none" stroke="rgba(224,58,47,0.14)" stroke-width="1" stroke-dasharray="6 8" id="hook-ring-inner" />
-        </svg>
         <div class="hook-content">
           <div class="hook-pill" id="hook-pill">
             <span class="hook-pill-dot" id="hook-pill-dot"></span>
-            <span id="hook-pill-text">90-MIN SPEC</span>
+            <span id="hook-pill-text">DEEP FOCUS PROTOCOL</span>
           </div>
-          <div class="hook-setup" id="hook-setup">FOURTEEN OPEN LOOPS</div>
-          <div class="hook-payoff" id="hook-payoff">90-MINUTE EXECUTION COMPRESSION</div>
+          <div class="hook-setup" id="hook-setup">STOP GETTING INTERRUPTED</div>
+          <div class="hook-payoff" id="hook-payoff">FOR UNLIMITED FOCUS</div>
           <div class="hook-pulse-track">
             <div class="hook-pulse-runner" id="hook-pulse-runner"></div>
           </div>
         </div>
       </section>
 
-      <!-- Top Burned-In Anchor Header -->
       <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
-          <span id="hud-timecode">0.0s / 38.0s</span>
+          <span id="hud-timecode">0.0s / 33.0s</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -875,26 +456,57 @@
         <div class="anchor-subline" id="anchor-subline"></div>
       </header>
 
-      <!-- Main Centered Motion Stage -->
       <main id="stage">
         <section id="layer-folio" class="primitive-layer">
           <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 1060"></svg>
           <div id="folio-cards-host"></div>
-          <div id="folio-cover" class="paper-sheet folio-cover">
-            <div class="folio-cover-spine" id="folio-cover-spine"></div>
-            <div>
-              <div class="folio-cover-kicker">BOUND INPUT STACK</div>
-              <div class="folio-cover-headline" id="folio-cover-title">DOSSIER READY</div>
+          <div id="folio-target-strip" class="paper-sheet folio-target-strip">
+            <div class="folio-target-seam"></div>
+            <div class="folio-target-kicker">PRIMARY TARGET</div>
+            <div class="folio-target-headline" id="folio-target-title">SEALED FOCUS</div>
+          </div>
+        </section>
+
+        <section id="layer-shatter" class="primitive-layer">
+          <div class="shatter-container">
+            <div class="shatter-header-row">
+              <span>CONTINUITY INTEGRITY</span>
+              <span id="shatter-pct" style="color:#F06A61;">100%</span>
             </div>
-            <div class="folio-cover-list" id="folio-cover-list"></div>
+            <div class="shatter-bar-track" id="shatter-bar-track"></div>
+            <div class="shatter-drop-meter" id="shatter-drop-meter">
+              <div class="shatter-drop-kicker">NET SYSTEM COST</div>
+              <div class="shatter-drop-val" id="shatter-drop-val">STALLED WORK</div>
+            </div>
           </div>
         </section>
 
         <section id="layer-sieve" class="primitive-layer">
-          <div id="sieve-chrome-host"></div>
+          <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
+          <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
+          <div class="sieve-louver-spine"></div>
+          <div class="sieve-aperture-beam" id="sieve-aperture-beam"></div>
           <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 1060"></svg>
           <div id="sieve-frags-host"></div>
           <div id="sieve-signal-host"></div>
+        </section>
+
+        <section id="layer-compression" class="primitive-layer">
+          <div class="comp-wrap">
+            <div class="comp-block-before" id="comp-before">
+              <div class="comp-kicker">UNSTRUCTURED BASELINE</div>
+              <div class="comp-val-dim" id="comp-before-val">6 HRS FRAGMENTED</div>
+            </div>
+            <div class="paper-sheet comp-block-after" id="comp-after">
+              <div class="comp-seam"></div>
+              <div class="comp-kicker" style="color:#9B731D;">COMPRESSED MECHANISM</div>
+              <div class="comp-val-bright" id="comp-after-val">90 MIN SEALED</div>
+            </div>
+            <div class="comp-outcome" id="comp-outcome">
+              <div class="comp-kicker" style="color:#E5B95C;">VERIFIED GAIN</div>
+              <div class="comp-outcome-val" id="comp-outcome-val">3X OUTPUT</div>
+            </div>
+          </div>
         </section>
 
         <section id="layer-conduit" class="primitive-layer">
@@ -909,19 +521,15 @@
               <div class="blueprint-corner tr"></div>
               <div class="blueprint-corner bl"></div>
               <div class="blueprint-corner br"></div>
-
               <div class="bp-header">
                 <div class="bp-eyebrow">
                   <span id="bp-sheet-type">EXECUTION BLUEPRINT</span>
                   <span id="bp-reel-code">REF // PROTOCOL</span>
                 </div>
-                <div class="bp-title" id="bp-title">90-Minute Execution Compression</div>
+                <div class="bp-title" id="bp-title">The Zero-Switch Deep Focus Protocol</div>
               </div>
-
               <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 652 170"></svg>
-
               <div class="bp-steps" id="bp-steps"></div>
-
               <div class="bp-footer">
                 <span class="bp-seal"><span class="bp-seal-mark"></span>LOCKED SYSTEM</span>
                 <span>SAVE FOR REFERENCE</span>
@@ -945,65 +553,25 @@
       window.__reelReady = false;
       window.__reelInitError = null;
 
-      const HOOK_END_S = 2.5;
+      const HOOK_END_S = 2.4;
 
       const DEFAULT_PAYLOAD = {
         meta: {
-          reel_id: "90-minute-execution-compression",
-          title: "90-Minute Execution Compression",
-          fps: 30,
-          width: 1080,
-          height: 1920,
-          total_duration_s: 38.0
+          reel_id: "context-switch-tax-elimination",
+          title: "The Zero-Switch Deep Focus Protocol",
+          hook_pill: "DEEP FOCUS PROTOCOL",
+          hook_setup: "STOP GETTING INTERRUPTED",
+          hook_payoff: "FOR UNLIMITED FOCUS",
+          fps: 30, width: 1080, height: 1920, total_duration_s: 33.0
         },
-        audio_config: {
-          voice: "en-US-AndrewMultilingualNeural",
-          ambient_bed: "obsidian_drone",
-          foley_enabled: true
-        },
-        variant_config: {
-          variant_seed: "default",
-          layout_variant: "sieve_vertical",
-          blueprint_variant: "flow_schematic",
-          accent_mode: "gold_orbital"
-        },
+        audio_config: { voice: "en-US-AndrewMultilingualNeural", ambient_bed: "obsidian_drone", foley_enabled: true },
+        variant_config: { variant_seed: "default", layout_variant: "sieve_vertical", blueprint_variant: "flow_schematic", accent_mode: "gold_orbital" },
         beats: [
-          {
-            id: "beat_01", start_s: 0.0, end_s: 4.5, primitive: "folio_collapse",
-            anchor_text: "FOURTEEN OPEN LOOPS",
-            vo_line: "Fourteen open tasks fracture your morning before real work starts.",
-            nodes: ["INBOX TRIAGE", "SLACK PING", "DECK EDITS", "ADMIN QUEUE", "BUG TRIAGE"]
-          },
-          {
-            id: "beat_02", start_s: 4.5, end_s: 11.0, primitive: "sieve_wipe",
-            anchor_text: "STRIP NON-CORE NOISE",
-            vo_line: "Pass the entire stack through one constraint filter and strip low-leverage noise.",
-            nodes: ["NOISE: REACTIVE CHAT", "NOISE: ADMIN", "SIGNAL: CORE BUILD"]
-          },
-          {
-            id: "beat_03", start_s: 11.0, end_s: 18.0, primitive: "conduit_couple",
-            anchor_text: "ISOLATE ONE LEVER",
-            vo_line: "Most days fail because you split high-value attention across three competing priorities.",
-            nodes: ["PRIMARY LEVER", "ZERO DISTRACTION", "SINGLE OUTCOME"]
-          },
-          {
-            id: "beat_04", start_s: 18.0, end_s: 25.0, primitive: "sieve_wipe",
-            anchor_text: "SEAL NINETY MINUTES",
-            vo_line: "Close every tab and seal one uninterruptible ninety-minute execution block.",
-            nodes: ["NOISE: NOTIFICATIONS", "NOISE: OPEN TABS", "SIGNAL: 90M SEALED"]
-          },
-          {
-            id: "beat_05", start_s: 25.0, end_s: 32.0, primitive: "conduit_couple",
-            anchor_text: "SHIP ONE ARTIFACT",
-            vo_line: "Couple that sealed window directly to one finished, verifiable asset.",
-            nodes: ["90M SEALED", "DEEP BUILD", "SHIPPED ASSET"]
-          },
-          {
-            id: "beat_06", start_s: 32.0, end_s: 38.0, primitive: "blueprint_pullback",
-            anchor_text: "ONE PAGE PROTOCOL",
-            vo_line: "One bottleneck. Ninety locked minutes. Compress the entire workday.",
-            nodes: ["01 FILTER STACK", "02 SEAL 90M", "03 SHIP ONE"]
-          }
+          { id: "beat_01", start_s: 0.0, end_s: 4.5, primitive: "folio_collapse", anchor_text: "STOP GETTING INTERRUPTED", vo_line: "Stop getting interrupted. Here is how to lock in unlimited focus every morning.", nodes: ["CHAT PINGS", "INBOX TABS", "LIVE ALERTS", "SEALED FOCUS"] },
+          { id: "beat_02", start_s: 4.5, end_s: 11.5, primitive: "shatter_drain", anchor_text: "THE RECOVERY PENALTY", vo_line: "One quick glance at messages shatters working memory and costs twenty minutes of recovery.", nodes: ["100% DEPTH", "1 PING", "20M LOST", "STALLED WORK"] },
+          { id: "beat_03", start_s: 11.5, end_s: 18.5, primitive: "sieve_wipe", anchor_text: "BATCH REACTIVE NOISE", vo_line: "Cut live notifications completely and route every message behind two fixed check-in windows.", nodes: ["NOISE: LIVE ALERTS", "NOISE: OPEN INBOX", "SIGNAL: BATCHED GATE"] },
+          { id: "beat_04", start_s: 18.5, end_s: 26.0, primitive: "compression_ratio", anchor_text: "COMPRESS INTO 90 MINUTES", vo_line: "One uninterrupted ninety-minute block produces more finished output than six fragmented hours.", nodes: ["6 HRS FRAGMENTED", "90 MIN SEALED", "3X OUTPUT"] },
+          { id: "beat_05", start_s: 26.0, end_s: 33.0, primitive: "blueprint_pullback", anchor_text: "SAVE THIS PROTOCOL", vo_line: "Mute alerts. Batch your inbox. Ship one asset before noon.", nodes: ["01 MUTE LIVE PINGS", "02 BATCH AT NOON", "03 SHIP BEFORE CHAT"] }
         ]
       };
 
@@ -1016,63 +584,33 @@
 
       function svgEl(tag, attrs) {
         const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
-        if (attrs) {
-          for (const k in attrs) el.setAttribute(k, String(attrs[k]));
-        }
+        if (attrs) { for (const k in attrs) el.setAttribute(k, String(attrs[k])); }
         return el;
       }
 
       function escapeHtml(str) {
-        return String(str)
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+        return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
       }
 
       function parseNodeTag(raw, index, total) {
         const upper = String(raw || "").trim();
-        if (upper.startsWith("NOISE:")) {
-          return { kind: "noise", tag: "NOISE // REJECTED", label: upper.slice(6).trim() };
-        }
-        if (upper.startsWith("SIGNAL:")) {
-          return { kind: "signal", tag: "SIGNAL // PASSED SLOT", label: upper.slice(7).trim() };
-        }
-        const isLast = index === total - 1;
-        return {
-          kind: isLast ? "signal" : "noise",
-          tag: isLast ? "SIGNAL // PASSED SLOT" : "NOISE // REJECTED",
-          label: upper
-        };
+        if (upper.startsWith("NOISE:")) return { kind: "noise", tag: "NOISE // CUT", label: upper.slice(6).trim() };
+        if (upper.startsWith("SIGNAL:")) return { kind: "signal", tag: "SIGNAL // LOCKED", label: upper.slice(7).trim() };
+        return { kind: index === total - 1 ? "signal" : "noise", tag: index === total - 1 ? "SIGNAL // LOCKED" : "NOISE // CUT", label: upper };
       }
 
       function deriveHookCopy(payload) {
         const meta = payload.meta || {};
         const beats = payload.beats || [];
-        const firstAnchor = String(beats[0]?.anchor_text || "SYSTEM OVERLOAD").trim();
-        const setup = meta.hook_setup
-          ? String(meta.hook_setup).toUpperCase()
-          : firstAnchor.split(/\s+/).slice(0, 4).join(" ").toUpperCase();
-
-        const payoff = meta.hook_payoff
-          ? String(meta.hook_payoff).toUpperCase()
-          : String(meta.title || beats[beats.length - 1]?.anchor_text || "EXECUTION COMPRESSION").toUpperCase();
-
-        let pill = "ONE-PAGE BLUEPRINT";
-        const rid = String(meta.reel_id || "").toLowerCase();
-        if (meta.hook_pill) pill = String(meta.hook_pill).toUpperCase();
-        else if (rid.includes("90")) pill = "90-MIN SPEC";
-        else if (rid.includes("context")) pill = "ZERO-SWITCH SPEC";
-        else if (rid.includes("velocity")) pill = "VELOCITY SPEC";
-        else if (rid.includes("utility")) pill = "ASSET SPEC";
-        return { setup, payoff, pill };
+        return {
+          setup: String(meta.hook_setup || beats[0]?.anchor_text || "STOP WASTING MORNINGS").toUpperCase(),
+          payoff: String(meta.hook_payoff || meta.title || "LOCK IN FOCUS").toUpperCase(),
+          pill: String(meta.hook_pill || "OPERATOR PROTOCOL").toUpperCase()
+        };
       }
 
       const dom = {
-        safeDebug: document.getElementById("safe-debug"),
         hookOverlay: document.getElementById("hook-overlay"),
-        hookRingOuter: document.getElementById("hook-ring-outer"),
-        hookRingInner: document.getElementById("hook-ring-inner"),
         hookPillDot: document.getElementById("hook-pill-dot"),
         hookPillText: document.getElementById("hook-pill-text"),
         hookSetup: document.getElementById("hook-setup"),
@@ -1092,16 +630,28 @@
         layerFolio: document.getElementById("layer-folio"),
         folioSvg: document.getElementById("folio-svg"),
         folioCardsHost: document.getElementById("folio-cards-host"),
-        folioCover: document.getElementById("folio-cover"),
-        folioCoverSpine: document.getElementById("folio-cover-spine"),
-        folioCoverTitle: document.getElementById("folio-cover-title"),
-        folioCoverList: document.getElementById("folio-cover-list"),
+        folioTargetStrip: document.getElementById("folio-target-strip"),
+        folioTargetTitle: document.getElementById("folio-target-title"),
+
+        layerShatter: document.getElementById("layer-shatter"),
+        shatterBarTrack: document.getElementById("shatter-bar-track"),
+        shatterPct: document.getElementById("shatter-pct"),
+        shatterDropMeter: document.getElementById("shatter-drop-meter"),
+        shatterDropVal: document.getElementById("shatter-drop-val"),
 
         layerSieve: document.getElementById("layer-sieve"),
-        sieveChromeHost: document.getElementById("sieve-chrome-host"),
         sieveSvg: document.getElementById("sieve-svg"),
+        sieveApertureBeam: document.getElementById("sieve-aperture-beam"),
         sieveFragsHost: document.getElementById("sieve-frags-host"),
         sieveSignalHost: document.getElementById("sieve-signal-host"),
+
+        layerCompression: document.getElementById("layer-compression"),
+        compBefore: document.getElementById("comp-before"),
+        compBeforeVal: document.getElementById("comp-before-val"),
+        compAfter: document.getElementById("comp-after"),
+        compAfterVal: document.getElementById("comp-after-val"),
+        compOutcome: document.getElementById("comp-outcome"),
+        compOutcomeVal: document.getElementById("comp-outcome-val"),
 
         layerConduit: document.getElementById("layer-conduit"),
         conduitSvg: document.getElementById("conduit-svg"),
@@ -1117,755 +667,316 @@
       };
 
       let STATE = {
-        payload: null,
-        totalDuration: 38.0,
-        layoutVariant: "sieve_vertical",
-        blueprintVariant: "flow_schematic",
-        accentMode: "gold_orbital",
-        builtKey: "",
-        activeBeatSig: "",
-        activeBeatDur: 4.5,
-        folio: { cards: [], lines: [], pulses: [] },
-        sieve: { mode: "sieve_vertical", flip: false, beam: null, frags: [], signalCards: [], paths: [] },
-        conduit: { plates: [], paths: [], pulses: [], rings: [], mode: "sieve_vertical" },
-        blueprint: { lines: [], nodes: [], steps: [] }
+        payload: null, totalDuration: 33.0, layoutVariant: "sieve_vertical",
+        blueprintVariant: "flow_schematic", accentMode: "gold_orbital",
+        builtKey: "", activeBeatSig: "",
+        folio: { cards: [] }, shatter: { shards: [] }, sieve: { frags: [], signalCards: [], paths: [] },
+        conduit: { plates: [], paths: [], pulses: [], rings: [] }, blueprint: { lines: [], nodes: [], steps: [] }
       };
 
-      // === PRIMITIVE 1: FOLIO COLLAPSE ===
       function buildFolioBeat(beat) {
         dom.folioSvg.innerHTML = "";
         dom.folioCardsHost.innerHTML = "";
-        dom.folioCoverList.innerHTML = "";
-        STATE.folio = { cards: [], lines: [], pulses: [] };
-
+        STATE.folio = { cards: [] };
         const nodes = beat.nodes || [];
-        const variant = STATE.layoutVariant;
-        const centerX = 400;
-        const centerY = 530;
-
-        nodes.forEach((label, idx) => {
-          let preset;
-          if (variant === "split_ledger") {
-            const isLeft = idx % 2 === 0;
-            preset = { x: isLeft ? -115 : 115, y: (idx - (nodes.length - 1) / 2) * 140, r: isLeft ? -4.5 : 4.5, s: 0.94 };
-          } else if (variant === "signal_rail") {
-            preset = { x: ((idx % 3) - 1) * 32, y: (idx - (nodes.length - 1) / 2) * 165, r: (idx % 2 === 0 ? -2.5 : 2.5), s: 0.95 - idx * 0.01 };
-          } else {
-            const scatterPresets = [
-              { x: -102, y: -235, r: -8.0, s: 0.93 },
-              { x: 102,  y: -125, r: 7.2,  s: 0.95 },
-              { x: -86,  y: 12,   r: -5.0, s: 0.97 },
-              { x: 96,   y: 155,  r: 8.4,  s: 0.94 },
-              { x: -72,  y: 275,  r: -6.4, s: 0.94 }
-            ];
-            preset = scatterPresets[idx % scatterPresets.length];
-          }
-
-          preset = { ...preset, x: clamp(preset.x, -125, 125) };
-
-          const line = svgEl("path", {
-            d: `M ${centerX + preset.x} ${centerY + preset.y} Q ${centerX + preset.x * 0.25} ${centerY} ${centerX} ${centerY}`,
-            fill: "none", stroke: "#C89B3C", "stroke-width": "1.85", "stroke-opacity": "0.65"
-          });
-          dom.folioSvg.appendChild(line);
-          const len = line.getTotalLength();
-
-          const pGlow = svgEl("circle", { cx: centerX + preset.x, cy: centerY + preset.y, r: 13, fill: "url(#amber-pulse-grad)" });
-          const pCore = svgEl("circle", { cx: centerX + preset.x, cy: centerY + preset.y, r: 4, fill: "#FFF4D2" });
-          dom.folioSvg.appendChild(pGlow);
-          dom.folioSvg.appendChild(pCore);
-
+        const scatter = [
+          { x: -95, y: -190, r: -6.5 }, { x: 95, y: -70, r: 5.8 },
+          { x: -85, y: 65, r: -4.2 }, { x: 80, y: 185, r: 6.2 }
+        ];
+        const inputs = nodes.slice(0, Math.max(1, nodes.length - 1));
+        inputs.forEach((lbl, idx) => {
+          const p = scatter[idx % scatter.length];
           const card = document.createElement("div");
           card.className = "folio-slip";
-          card.innerHTML = `
-            <div class="folio-slip-meta">
-              <span>INPUT // 0${idx + 1}</span>
-              <span>UNBOUND</span>
-            </div>
-            <div class="folio-slip-title">${escapeHtml(label)}</div>
-          `;
+          card.innerHTML = `<div class="folio-slip-meta">FRICTION // 0${idx + 1}</div><div class="folio-slip-title">${escapeHtml(lbl)}</div>`;
           dom.folioCardsHost.appendChild(card);
-
-          STATE.folio.cards.push({ el: card, preset, idx });
-          STATE.folio.lines.push({ el: line, len });
-          STATE.folio.pulses.push({ glow: pGlow, core: pCore, pathEl: line, len, idx });
+          STATE.folio.cards.push({ el: card, preset: p, idx });
         });
-
-        dom.folioCoverTitle.textContent = `${nodes.length} LOOPS COLLAPSED`;
-        nodes.forEach((label, idx) => {
-          const span = document.createElement("span");
-          span.textContent = `0${idx + 1} ${label}`;
-          dom.folioCoverList.appendChild(span);
-        });
+        dom.folioTargetTitle.textContent = nodes[nodes.length - 1] || "LOCKED SYSTEM";
       }
 
-      // === PRIMITIVE 2: SIEVE WIPE (3 Structural Modes + Intra-Reel Polarity Flip) ===
-      function buildSieveBeat(beat, beatIndex) {
-        dom.sieveChromeHost.innerHTML = "";
+      function buildShatterBeat(beat) {
+        dom.shatterBarTrack.innerHTML = "";
+        STATE.shatter = { shards: [] };
+        const nodes = beat.nodes || ["DEPTH", "PING", "LOST", "STALL"];
+        nodes.slice(0, 4).forEach((lbl, idx) => {
+          const shard = document.createElement("div");
+          shard.className = "shatter-shard" + (idx > 0 ? " broken" : "");
+          shard.innerHTML = `<div class="shatter-shard-idx">0${idx + 1}</div><div class="shatter-shard-lbl">${escapeHtml(lbl)}</div>`;
+          dom.shatterBarTrack.appendChild(shard);
+          STATE.shatter.shards.push({ el: shard, idx });
+        });
+        dom.shatterDropVal.textContent = nodes[nodes.length - 1] || "LOST FOCUS";
+      }
+
+      function buildSieveBeat(beat) {
         dom.sieveSvg.innerHTML = "";
         dom.sieveFragsHost.innerHTML = "";
         dom.sieveSignalHost.innerHTML = "";
-
-        const variant = STATE.layoutVariant;
-        // If a 6- or 7-beat reel hits sieve_wipe a second time, flip structural mode/polarity
-        const sieveOccurrence = (STATE.payload?.beats || []).slice(0, beatIndex + 1).filter((b) => b.primitive === "sieve_wipe").length;
-        const flip = sieveOccurrence % 2 === 0;
-        let effectiveMode = variant;
-        if (flip) {
-          effectiveMode = variant === "sieve_vertical" ? "split_ledger" : (variant === "split_ledger" ? "signal_rail" : "sieve_vertical");
-        }
-
-        STATE.sieve = { mode: effectiveMode, flip, beam: null, frags: [], signalCards: [], paths: [] };
-
+        STATE.sieve = { frags: [], signalCards: [], paths: [] };
         const nodes = beat.nodes || [];
         const parsed = nodes.map((n, i) => parseNodeTag(n, i, nodes.length));
+        const rowSpacing = Math.min(230, Math.floor(680 / Math.max(1, parsed.length)));
+        const startY = 120;
 
-        if (effectiveMode === "split_ledger") {
-          dom.sieveChromeHost.innerHTML = `
-            <div class="sieve-zone-label" style="left: 28px;">DISCARDED NOISE</div>
-            <div class="sieve-zone-label" style="left: 420px;">LOCKED COLUMN</div>
-            <div style="position:absolute;left:388px;top:48px;width:1px;height:920px;background:rgba(243,239,230,0.16);"></div>
-          `;
-          const bar = document.createElement("div");
-          bar.className = "sieve-horiz-bar";
-          dom.sieveChromeHost.appendChild(bar);
-          STATE.sieve.beam = bar;
+        parsed.forEach((item, idx) => {
+          const y = startY + idx * rowSpacing;
+          const isSignal = item.kind === "signal";
+          const frag = document.createElement("div");
+          frag.className = "sieve-frag";
+          frag.style.top = `${y}px`;
+          frag.innerHTML = `<div class="sieve-frag-tag">${isSignal ? "INCOMING // CANDIDATE" : "INCOMING // STREAM"}</div><div class="sieve-frag-text">${escapeHtml(item.label)}</div><div class="sieve-frag-strike"></div>`;
+          dom.sieveFragsHost.appendChild(frag);
+          STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
 
-          const rowSpacing = Math.min(230, Math.floor(680 / Math.max(1, parsed.length)));
-          const startY = 120;
-          parsed.forEach((item, idx) => {
-            const y = startY + idx * rowSpacing;
-            const isSignal = item.kind === "signal";
+          if (isSignal) {
+            const conduit = svgEl("path", { d: `M 290 ${y + 48} L 376 ${y + 48}`, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
+            dom.sieveSvg.appendChild(conduit);
+            const len = conduit.getTotalLength();
+            conduit.style.strokeDasharray = `${len}`;
+            conduit.style.strokeDashoffset = `${len}`;
+            STATE.sieve.paths.push({ el: conduit, len });
 
-            const frag = document.createElement("div");
-            frag.className = "sieve-frag";
-            frag.style.top = `${y}px`;
-            frag.style.left = "28px";
-            frag.style.width = "330px";
-            frag.innerHTML = `
-              <div class="sieve-frag-tag">${isSignal ? "CANDIDATE // CORE" : "QUEUE // NOISE"}</div>
-              <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
-              <div class="sieve-frag-strike"></div>
-            `;
-            dom.sieveFragsHost.appendChild(frag);
-            STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
-
-            if (isSignal) {
-              const conduit = svgEl("path", { d: `M 358 ${y + 44} L 420 ${y + 44}`, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
-              dom.sieveSvg.appendChild(conduit);
-              const len = conduit.getTotalLength();
-              conduit.style.strokeDasharray = `${len}`;
-              conduit.style.strokeDashoffset = `${len}`;
-              STATE.sieve.paths.push({ el: conduit, len, idx });
-
-              const sig = document.createElement("div");
-              sig.className = "paper-sheet sieve-signal-sheet";
-              sig.style.left = "420px";
-              sig.style.width = "356px";
-              sig.style.top = `${y - 16}px`;
-              sig.innerHTML = `
-                <div class="sieve-signal-seam"></div>
-                <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
-                <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
-              `;
-              dom.sieveSignalHost.appendChild(sig);
-              STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 16, idx });
-            }
-          });
-        } else if (effectiveMode === "signal_rail") {
-          dom.sieveChromeHost.innerHTML = `
-            <div class="sieve-zone-label" style="left: 50%; transform: translateX(-50%);">CENTRAL TELEMETRY FILTER</div>
-            <div class="sieve-rail-line"></div>
-          `;
-          const ring = document.createElement("div");
-          ring.className = "sieve-rail-ring";
-          dom.sieveChromeHost.appendChild(ring);
-          STATE.sieve.beam = ring;
-
-          const rowSpacing = Math.min(230, Math.floor(680 / Math.max(1, parsed.length)));
-          const startY = 120;
-          parsed.forEach((item, idx) => {
-            const y = startY + idx * rowSpacing;
-            const isSignal = item.kind === "signal";
-
-            const frag = document.createElement("div");
-            frag.className = "sieve-frag";
-            frag.style.top = `${y}px`;
-            frag.style.left = "170px";
-            frag.style.width = "460px";
-            frag.style.textAlign = "center";
-            frag.innerHTML = `
-              <div class="sieve-frag-tag">${isSignal ? "LOCKED SIGNAL" : "NOISE // EJECTED"}</div>
-              <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
-              <div class="sieve-frag-strike"></div>
-            `;
-            dom.sieveFragsHost.appendChild(frag);
-            STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
-
-            if (isSignal) {
-              const sig = document.createElement("div");
-              sig.className = "paper-sheet sieve-signal-sheet";
-              sig.style.left = "140px";
-              sig.style.width = "520px";
-              sig.style.top = `${y - 16}px`;
-              sig.innerHTML = `
-                <div class="sieve-signal-seam"></div>
-                <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
-                <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
-              `;
-              dom.sieveSignalHost.appendChild(sig);
-              STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 16, idx });
-            }
-          });
-        } else {
-          // sieve_vertical
-          dom.sieveChromeHost.innerHTML = `
-            <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
-            <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
-            <div class="sieve-louver-spine" style="left: 320px;"></div>
-          `;
-          const beam = document.createElement("div");
-          beam.className = "sieve-aperture-beam";
-          beam.style.left = "316px";
-          dom.sieveChromeHost.appendChild(beam);
-          STATE.sieve.beam = beam;
-
-          const rowSpacing = Math.min(240, Math.floor(720 / Math.max(1, parsed.length)));
-          const startY = 120;
-          parsed.forEach((item, idx) => {
-            const y = startY + idx * rowSpacing;
-            const isSignal = item.kind === "signal";
-
-            const frag = document.createElement("div");
-            frag.className = "sieve-frag";
-            frag.style.top = `${y}px`;
-            frag.style.left = "16px";
-            frag.style.width = "274px";
-            frag.innerHTML = `
-              <div class="sieve-frag-tag">${isSignal ? "INCOMING // CANDIDATE" : "INCOMING // STREAM"}</div>
-              <div class="sieve-frag-text">${escapeHtml(item.label)}</div>
-              <div class="sieve-frag-strike"></div>
-            `;
-            dom.sieveFragsHost.appendChild(frag);
-            STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
-
-            if (isSignal) {
-              const conduit = svgEl("path", { d: `M 290 ${y + 48} L 376 ${y + 48}`, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
-              dom.sieveSvg.appendChild(conduit);
-              const len = conduit.getTotalLength();
-              conduit.style.strokeDasharray = `${len}`;
-              conduit.style.strokeDashoffset = `${len}`;
-              STATE.sieve.paths.push({ el: conduit, len, idx });
-
-              const sig = document.createElement("div");
-              sig.className = "paper-sheet sieve-signal-sheet";
-              sig.style.left = "376px";
-              sig.style.width = "408px";
-              sig.style.top = `${y - 14}px`;
-              sig.innerHTML = `
-                <div class="sieve-signal-seam"></div>
-                <div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div>
-                <div class="sieve-signal-title">${escapeHtml(item.label)}</div>
-              `;
-              dom.sieveSignalHost.appendChild(sig);
-              STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 14, idx });
-            }
-          });
-        }
+            const sig = document.createElement("div");
+            sig.className = "paper-sheet sieve-signal-sheet";
+            sig.style.top = `${y - 14}px`;
+            sig.innerHTML = `<div class="sieve-signal-seam"></div><div class="sieve-signal-kicker">${escapeHtml(item.tag)}</div><div class="sieve-signal-title">${escapeHtml(item.label)}</div>`;
+            dom.sieveSignalHost.appendChild(sig);
+            STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam") });
+          }
+        });
       }
 
-      // === PRIMITIVE 3: CONDUIT COUPLE (3 Structural Modes + Intra-Reel Alternation) ===
-      function buildConduitBeat(beat, beatIndex) {
+      function buildCompressionBeat(beat) {
+        const nodes = beat.nodes || [];
+        dom.compBeforeVal.textContent = nodes[0] || "6 HRS FRAGMENTED";
+        dom.compAfterVal.textContent = nodes[1] || "90 MIN SEALED";
+        dom.compOutcomeVal.textContent = nodes[2] || "3X OUTPUT";
+      }
+
+      function buildConduitBeat(beat) {
         dom.conduitSvg.innerHTML = "";
         dom.conduitPlatesHost.innerHTML = "";
-
-        const variant = STATE.layoutVariant;
-        const conduitOccurrence = (STATE.payload?.beats || []).slice(0, beatIndex + 1).filter((b) => b.primitive === "conduit_couple").length;
-        const flip = conduitOccurrence % 2 === 0;
-        let effectiveMode = variant;
-        if (flip) {
-          effectiveMode = variant === "sieve_vertical" ? "signal_rail" : (variant === "signal_rail" ? "split_ledger" : "sieve_vertical");
-        }
-
-        STATE.conduit = { plates: [], paths: [], pulses: [], rings: [], mode: effectiveMode };
-
+        STATE.conduit = { plates: [], paths: [], pulses: [], rings: [] };
         const nodes = beat.nodes || [];
-        const count = nodes.length;
-        const topStart = count <= 2 ? 200 : 100;
-        const spacing = count <= 2 ? 400 : 300;
+        const topStart = nodes.length <= 2 ? 200 : 100;
+        const spacing = nodes.length <= 2 ? 400 : 300;
         const anchors = [];
-
-        if (effectiveMode === "signal_rail") {
-          dom.conduitSvg.appendChild(svgEl("line", { x1: 400, y1: 60, x2: 400, y2: 960, stroke: "rgba(243,239,230,0.14)", "stroke-width": "1.5" }));
-
-          nodes.forEach((label, idx) => {
-            const y = topStart + idx * spacing;
-            const plate = document.createElement("div");
-            plate.className = "paper-sheet conduit-plate";
-            plate.style.left = "140px";
-            plate.style.width = "520px";
-            plate.style.top = `${y}px`;
-            plate.innerHTML = `
-              <div class="conduit-seam"></div>
-              <div class="conduit-plate-kicker">RAIL NODE // 0${idx + 1}</div>
-              <div class="conduit-plate-title">${escapeHtml(label)}</div>
-            `;
-            dom.conduitPlatesHost.appendChild(plate);
-
-            const termY = y + 58;
-            anchors.push({ leftX: 112, rightX: 688, y: termY });
-
-            [112, 688].forEach((tx) => {
-              const ring = svgEl("circle", { cx: tx, cy: termY, r: 14, fill: "#0B0D10", stroke: "#C89B3C", "stroke-width": "3" });
-              const ringLen = 2 * Math.PI * 14;
-              ring.style.strokeDasharray = `${ringLen}`;
-              ring.style.strokeDashoffset = `${ringLen}`;
-              dom.conduitSvg.appendChild(ring);
-              const dot = svgEl("circle", { cx: tx, cy: termY, r: 4.5, fill: "#E5B95C" });
-              dom.conduitSvg.appendChild(dot);
-              STATE.conduit.rings.push({ el: ring, dot, len: ringLen });
-            });
-
-            STATE.conduit.plates.push({ el: plate, seam: plate.querySelector(".conduit-seam"), idx });
-          });
-
-          for (let i = 0; i < anchors.length - 1; i++) {
-            const a = anchors[i];
-            const b = anchors[i + 1];
-            [[a.leftX, b.leftX, -42], [a.rightX, b.rightX, 42]].forEach(([x1, x2, bulge]) => {
-              const d = `M ${x1} ${a.y} Q ${x1 + bulge} ${(a.y + b.y) * 0.5} ${x2} ${b.y}`;
-              dom.conduitSvg.appendChild(svgEl("path", { d, fill: "none", stroke: "rgba(243,239,230,0.14)", "stroke-width": "2" }));
-              const activePath = svgEl("path", { d, fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round" });
-              dom.conduitSvg.appendChild(activePath);
-              const len = activePath.getTotalLength();
-              activePath.style.strokeDasharray = `${len}`;
-              activePath.style.strokeDashoffset = `${len}`;
-
-              const glow = svgEl("circle", { cx: x1, cy: a.y, r: 17, fill: "url(#amber-pulse-grad)" });
-              const core = svgEl("circle", { cx: x1, cy: a.y, r: 5, fill: "#FFF4D2" });
-              dom.conduitSvg.appendChild(glow);
-              dom.conduitSvg.appendChild(core);
-
-              STATE.conduit.paths.push({ el: activePath, len });
-              STATE.conduit.pulses.push({ glow, core, pathEl: activePath, len });
-            });
-          }
-          return;
-        }
-
-        const isOrthogonal = effectiveMode === "split_ledger";
-
-        nodes.forEach((label, idx) => {
-          const isEven = (idx + (flip ? 1 : 0)) % 2 === 0;
+        nodes.forEach((lbl, idx) => {
+          const isEven = idx % 2 === 0;
           const x = isEven ? 24 : 296;
           const y = topStart + idx * spacing;
-
           const plate = document.createElement("div");
           plate.className = "paper-sheet conduit-plate";
-          plate.style.left = `${x}px`;
-          plate.style.width = "480px";
-          plate.style.top = `${y}px`;
-          plate.innerHTML = `
-            <div class="conduit-seam"></div>
-            <div class="conduit-plate-kicker">STAGE // 0${idx + 1}</div>
-            <div class="conduit-plate-title">${escapeHtml(label)}</div>
-          `;
+          plate.style.left = `${x}px`; plate.style.width = "480px"; plate.style.top = `${y}px`;
+          plate.innerHTML = `<div class="conduit-seam"></div><div class="conduit-plate-kicker">STAGE // 0${idx + 1}</div><div class="conduit-plate-title">${escapeHtml(lbl)}</div>`;
           dom.conduitPlatesHost.appendChild(plate);
-
           const termX = isEven ? x + 455 : x + 25;
           const termY = y + 60;
           anchors.push({ x: termX, y: termY });
-
           const ring = svgEl("circle", { cx: termX, cy: termY, r: 15, fill: "#0B0D10", stroke: "#C89B3C", "stroke-width": "3" });
           const ringLen = 2 * Math.PI * 15;
-          ring.style.strokeDasharray = `${ringLen}`;
-          ring.style.strokeDashoffset = `${ringLen}`;
+          ring.style.strokeDasharray = `${ringLen}`; ring.style.strokeDashoffset = `${ringLen}`;
           dom.conduitSvg.appendChild(ring);
-
           const dot = svgEl("circle", { cx: termX, cy: termY, r: 5, fill: "#E5B95C" });
           dom.conduitSvg.appendChild(dot);
-
           STATE.conduit.plates.push({ el: plate, seam: plate.querySelector(".conduit-seam"), idx });
           STATE.conduit.rings.push({ el: ring, dot, len: ringLen });
         });
-
         for (let i = 0; i < anchors.length - 1; i++) {
-          const a = anchors[i];
-          const b = anchors[i + 1];
-          const midY = (a.y + b.y) * 0.5;
-          const d = isOrthogonal
-            ? `M ${a.x} ${a.y} L ${a.x} ${midY} L ${b.x} ${midY} L ${b.x} ${b.y}`
-            : `M ${a.x} ${a.y} C ${a.x} ${midY + 38}, ${b.x} ${midY - 38}, ${b.x} ${b.y}`;
-
+          const a = anchors[i], b = anchors[i + 1], midY = (a.y + b.y) * 0.5;
+          const d = `M ${a.x} ${a.y} C ${a.x} ${midY + 38}, ${b.x} ${midY - 38}, ${b.x} ${b.y}`;
           dom.conduitSvg.appendChild(svgEl("path", { d, fill: "none", stroke: "rgba(243,239,230,0.14)", "stroke-width": "2" }));
-
           const activePath = svgEl("path", { d, fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round" });
           dom.conduitSvg.appendChild(activePath);
           const len = activePath.getTotalLength();
-          activePath.style.strokeDasharray = `${len}`;
-          activePath.style.strokeDashoffset = `${len}`;
-
+          activePath.style.strokeDasharray = `${len}`; activePath.style.strokeDashoffset = `${len}`;
           const glow = svgEl("circle", { cx: a.x, cy: a.y, r: 18, fill: "url(#amber-pulse-grad)" });
           const core = svgEl("circle", { cx: a.x, cy: a.y, r: 5.5, fill: "#FFF4D2" });
-          dom.conduitSvg.appendChild(glow);
-          dom.conduitSvg.appendChild(core);
-
+          dom.conduitSvg.appendChild(glow); dom.conduitSvg.appendChild(core);
           STATE.conduit.paths.push({ el: activePath, len });
           STATE.conduit.pulses.push({ glow, core, pathEl: activePath, len });
         }
       }
 
-      // === PRIMITIVE 4: BLUEPRINT PULLBACK (3 Distinct Sheet Architectures) ===
       function buildBlueprintBeat(beat) {
         const meta = STATE.payload.meta || {};
-        const bpVar = STATE.blueprintVariant;
         dom.bpReelCode.textContent = `REF // ${String(meta.reel_id || "PROTOCOL").toUpperCase()}`;
         dom.bpTitle.textContent = meta.title || "Execution Blueprint";
-
         dom.bpSchematic.innerHTML = "";
         dom.bpSteps.innerHTML = "";
         STATE.blueprint = { lines: [], nodes: [], steps: [] };
 
-        if (bpVar === "orbital_lock") {
-          dom.bpSheetType.textContent = "SYSTEM LOCK SCHEMATIC";
-          const outerRing = svgEl("circle", { cx: 326, cy: 85, r: 64, fill: "none", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" });
-          const activeArc = svgEl("circle", { cx: 326, cy: 85, r: 64, fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round", transform: "rotate(-90 326 85)" });
-          const innerRing = svgEl("circle", { cx: 326, cy: 85, r: 36, fill: "none", stroke: "#141619", "stroke-width": "2", "stroke-dasharray": "4 5" });
-          const centerDot = svgEl("circle", { cx: 326, cy: 85, r: 6, fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C" });
+        dom.bpSchematic.appendChild(svgEl("path", { d: "M 16 85 L 636 85", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" }));
+        const span = svgEl("path", { d: "M 76 85 C 195 24, 290 24, 326 85 C 362 146, 457 146, 576 85", fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
+        dom.bpSchematic.appendChild(span);
+        const spanLen = span.getTotalLength();
+        span.style.strokeDasharray = `${spanLen}`; span.style.strokeDashoffset = `${spanLen}`;
+        STATE.blueprint.lines.push({ el: span, len: spanLen });
 
-          dom.bpSchematic.appendChild(outerRing);
-          dom.bpSchematic.appendChild(activeArc);
-          dom.bpSchematic.appendChild(innerRing);
-          dom.bpSchematic.appendChild(centerDot);
-
-          const arcLen = 2 * Math.PI * 64;
-          activeArc.style.strokeDasharray = `${arcLen}`;
-          activeArc.style.strokeDashoffset = `${arcLen}`;
-          STATE.blueprint.lines.push({ el: activeArc, len: arcLen });
-
-          [
-            { x: 146, y: 85, txt: "INPUT STACK" },
-            { x: 506, y: 85, txt: "LOCKED ASSET" }
-          ].forEach((pt) => {
-            const g = svgEl("g");
-            g.appendChild(svgEl("line", { x1: pt.x < 326 ? 210 : 390, y1: 85, x2: pt.x < 326 ? 262 : 442, y2: 85, stroke: "rgba(20,22,25,0.28)", "stroke-width": "1.5" }));
-            const t = svgEl("text", { x: pt.x, y: 90, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
-            t.textContent = pt.txt;
-            g.appendChild(t);
-            dom.bpSchematic.appendChild(g);
-            STATE.blueprint.nodes.push(g);
-          });
-        } else if (bpVar === "audit_ledger") {
-          dom.bpSheetType.textContent = "OPERATOR AUDIT LEDGER";
-          dom.bpSchematic.appendChild(svgEl("path", { d: "M 24 85 L 628 85", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" }));
-          for (let tx = 24; tx <= 628; tx += 32) {
-            dom.bpSchematic.appendChild(svgEl("line", { x1: tx, y1: 77, x2: tx, y2: 93, stroke: "rgba(20,22,25,0.22)", "stroke-width": "1" }));
-          }
-          const rail = svgEl("path", { d: "M 24 85 L 628 85", fill: "none", stroke: "#C89B3C", "stroke-width": "4", "stroke-linecap": "round" });
-          dom.bpSchematic.appendChild(rail);
-          const len = rail.getTotalLength();
-          rail.style.strokeDasharray = `${len}`;
-          rail.style.strokeDashoffset = `${len}`;
-          STATE.blueprint.lines.push({ el: rail, len });
-
-          [
-            { x: 64, y: 85, txt: "01 AUDIT" },
-            { x: 326, y: 85, txt: "02 FILTER" },
-            { x: 588, y: 85, txt: "03 LOCK" }
-          ].forEach((pt) => {
-            const g = svgEl("g");
-            g.appendChild(svgEl("rect", { x: pt.x - 8, y: pt.y - 8, width: 16, height: 16, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
-            g.appendChild(svgEl("rect", { x: pt.x - 3, y: pt.y - 3, width: 6, height: 6, fill: "#C89B3C" }));
-            const t = svgEl("text", { x: pt.x, y: pt.y + 34, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
-            t.textContent = pt.txt;
-            g.appendChild(t);
-            dom.bpSchematic.appendChild(g);
-            STATE.blueprint.nodes.push(g);
-          });
-        } else {
-          dom.bpSheetType.textContent = "EXECUTION BLUEPRINT";
-          dom.bpSchematic.appendChild(svgEl("path", { d: "M 16 85 L 636 85", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" }));
-          let spanPathD = "M 76 85 C 195 24, 290 24, 326 85 C 362 146, 457 146, 576 85";
-          if (STATE.accentMode === "crimson_crosshair") {
-            spanPathD = "M 76 85 L 200 34 L 326 85 L 452 136 L 576 85";
-          } else if (STATE.accentMode === "brass_telemetry") {
-            spanPathD = "M 76 85 Q 201 20, 326 85 T 576 85";
-          }
-          const activeSpan = svgEl("path", { d: spanPathD, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
-          dom.bpSchematic.appendChild(activeSpan);
-          const spanLen = activeSpan.getTotalLength();
-          activeSpan.style.strokeDasharray = `${spanLen}`;
-          activeSpan.style.strokeDashoffset = `${spanLen}`;
-          STATE.blueprint.lines.push({ el: activeSpan, len: spanLen });
-
-          [
-            { x: 76, y: 85, txt: "INPUT" },
-            { x: 326, y: 85, txt: "FILTER" },
-            { x: 576, y: 85, txt: "OUTPUT" }
-          ].forEach((pt) => {
-            const g = svgEl("g");
-            g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 9, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
-            g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 3.5, fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C" }));
-            const t = svgEl("text", { x: pt.x, y: pt.y + 34, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
-            t.textContent = pt.txt;
-            g.appendChild(t);
-            dom.bpSchematic.appendChild(g);
-            STATE.blueprint.nodes.push(g);
-          });
-        }
-
-        const rowClass = bpVar === "audit_ledger"
-          ? "bp-step bp-ledger-row"
-          : (bpVar === "orbital_lock" ? "bp-step bp-orbital-row" : "bp-step");
+        [{ x: 76, y: 85, txt: "INPUT" }, { x: 326, y: 85, txt: "FILTER" }, { x: 576, y: 85, txt: "OUTPUT" }].forEach((pt) => {
+          const g = svgEl("g");
+          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 9, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
+          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 3.5, fill: "#C89B3C" }));
+          const t = svgEl("text", { x: pt.x, y: pt.y + 34, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
+          t.textContent = pt.txt;
+          g.appendChild(t);
+          dom.bpSchematic.appendChild(g);
+          STATE.blueprint.nodes.push(g);
+        });
 
         (beat.nodes || []).forEach((raw, idx) => {
           const row = document.createElement("div");
-          row.className = rowClass;
-          row.innerHTML = `
-            <span class="bp-step-idx">0${idx + 1}</span>
-            <span class="bp-step-text">${escapeHtml(raw)}</span>
-            <span class="bp-step-status">${bpVar === "audit_ledger" ? "AUDITED" : "VERIFIED"}</span>
-          `;
+          row.className = "bp-step";
+          row.innerHTML = `<span class="bp-step-idx">0${idx + 1}</span><span class="bp-step-text">${escapeHtml(raw)}</span><span class="bp-step-status">VERIFIED</span>`;
           dom.bpSteps.appendChild(row);
           STATE.blueprint.steps.push(row);
         });
       }
 
-      // === DETERMINISTIC RENDERERS ===
+      // === RENDERERS ===
       function renderHookOverlay(t) {
-        if (t >= HOOK_END_S) {
-          dom.hookOverlay.style.opacity = "0";
-          return;
-        }
-        const exitT = subRange(t, HOOK_END_S - 0.25, HOOK_END_S);
-        const alpha = 1 - easeInOutCubic(exitT);
-        dom.hookOverlay.style.opacity = String(alpha);
-        dom.hookOverlay.style.clipPath = exitT > 0 ? `inset(0 0 ${(exitT * 100).toFixed(2)}% 0)` : "inset(0 0 0 0)";
-
+        if (t >= HOOK_END_S) { dom.hookOverlay.style.opacity = "0"; return; }
+        const exitT = subRange(t, HOOK_END_S - 0.22, HOOK_END_S);
+        dom.hookOverlay.style.opacity = String(1 - easeInOutCubic(exitT));
         const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.0);
         dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
         dom.hookPillDot.style.transform = `scale(${lerp(0.85, 1.25, beatWave).toFixed(3)})`;
-
-        const travelPhase = (t * 0.78) % 1.0;
-        const runnerX = lerp(-150, 440, easeInOutCubic(travelPhase));
+        const runnerX = lerp(-150, 440, easeInOutCubic((t * 0.85) % 1.0));
         dom.hookPulseRunner.style.transform = `translate3d(${runnerX.toFixed(1)}px, 0, 0)`;
-
-        const ringPulse = 1 + 0.025 * Math.sin(t * Math.PI * 2.2);
-        dom.hookRingOuter.style.transformOrigin = "400px 675px";
-        dom.hookRingOuter.style.transform = `scale(${ringPulse.toFixed(4)})`;
-        dom.hookRingInner.style.transformOrigin = "400px 675px";
-        dom.hookRingInner.style.transform = `rotate(${(t * 14).toFixed(2)}deg)`;
       }
 
-      function renderFolio(p, t, beatDur) {
-        const revealStage = easeOutCubic(subRange(t, HOOK_END_S - 0.35, HOOK_END_S));
-        const baseBackdrop = revealStage;
-
-        // Adapt collapse trigger dynamically to beatDur so slips snap immediately after 2.5s hook
-        const collapseStart = clamp((HOOK_END_S - 0.25) / Math.max(3.5, beatDur), 0.38, 0.58);
-        const collapseEnd = clamp(collapseStart + 0.24, 0.65, 0.84);
-        const bindT = easeOutCubic(subRange(p, collapseEnd - 0.14, Math.min(0.92, collapseEnd + 0.10)));
-        const exitT = easeInOutCubic(subRange(p, 0.90, 1.0));
-
-        const cardCount = STATE.folio.cards.length;
+      function renderFolio(p, t) {
+        // Pure dark behind Frame 0 hook until t ~ 2.15s; then slips collapse fast into primary target strip
+        const reveal = easeOutCubic(subRange(t, HOOK_END_S - 0.25, HOOK_END_S + 0.10));
+        const collapseT = easeInOutCubic(subRange(p, 0.55, 0.82));
+        const count = STATE.folio.cards.length;
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
-          const localCollapse = easeInOutCubic(subRange(p, collapseStart + idx * 0.02, collapseEnd + idx * 0.015));
-          const x = clamp(lerp(preset.x, 0, localCollapse), -125, 125);
-          const y = lerp(preset.y, (idx - (cardCount - 1) / 2) * 14, localCollapse);
-          const rot = lerp(preset.r, 0, localCollapse);
-          const zDepthScale = lerp(preset.s, 1 - idx * 0.02, localCollapse);
-          const fadeOutIntoCover = 1 - subRange(p, collapseEnd - 0.08, collapseEnd + 0.02);
-
-          el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${zDepthScale})`;
-          el.style.opacity = String(clamp(fadeOutIntoCover * baseBackdrop, 0, 1));
-          el.classList.toggle("is-bound", localCollapse > 0.82);
+          const x = lerp(preset.x, 0, collapseT);
+          const y = lerp(preset.y, (idx - (count - 1) / 2) * 10, collapseT);
+          const rot = lerp(preset.r, 0, collapseT);
+          const fadeOut = 1 - subRange(p, 0.72, 0.84);
+          el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg)`;
+          el.style.opacity = String(clamp(reveal * fadeOut, 0, 1));
         });
+        const targetT = easeOutCubic(subRange(p, 0.74, 0.90));
+        dom.folioTargetStrip.style.opacity = String(targetT);
+        dom.folioTargetStrip.style.transform = `scale(${lerp(0.92, 1.0, targetT)})`;
+      }
 
-        STATE.folio.lines.forEach(({ el }) => {
-          const clearOut = 1 - subRange(p, collapseEnd - 0.12, collapseEnd);
-          el.style.opacity = String(clearOut * 0.72 * lerp(0.45, 1.0, revealStage));
-        });
+      function renderShatter(p) {
+        // Bar starts whole, then fractures shard-by-shard across p = 0.15 .. 0.65 while narrator speaks
+        const dropPct = Math.round(lerp(100, 18, easeInOutCubic(subRange(p, 0.15, 0.65))));
+        dom.shatterPct.textContent = `${dropPct}%`;
 
-        STATE.folio.pulses.forEach(({ glow, core, pathEl, len, idx }) => {
-          const clearOut = 1 - subRange(p, collapseEnd - 0.14, collapseEnd - 0.02);
-          if (clearOut <= 0.01) {
-            glow.style.opacity = "0";
-            core.style.opacity = "0";
+        STATE.shatter.shards.forEach(({ el, idx }) => {
+          if (idx === 0) {
+            el.style.opacity = "1";
+            el.style.transform = "translate3d(0,0,0)";
             return;
           }
-          const phase = (t * 0.85 + idx * 0.19) % 1.0;
-          const pt = pathEl.getPointAtLength(len * phase);
-          glow.setAttribute("cx", pt.x.toFixed(2));
-          glow.setAttribute("cy", pt.y.toFixed(2));
-          core.setAttribute("cx", pt.x.toFixed(2));
-          core.setAttribute("cy", pt.y.toFixed(2));
-          glow.style.opacity = String(clearOut * lerp(0.55, 1.0, revealStage));
-          core.style.opacity = String(clearOut * lerp(0.55, 1.0, revealStage));
+          const fracT = easeOutQuart(subRange(p, 0.14 + (idx - 1) * 0.14, 0.34 + (idx - 1) * 0.14));
+          const dropY = lerp(0, 26 + idx * 14, fracT);
+          const rot = lerp(0, (idx % 2 === 0 ? 3.5 : -4.2), fracT);
+          el.style.transform = `translate3d(0, ${dropY}px, 0) rotate(${rot}deg)`;
+          el.style.opacity = String(lerp(1.0, 0.58, fracT));
         });
 
-        const coverAlpha = easeOutCubic(subRange(p, collapseEnd - 0.10, collapseEnd + 0.02)) * lerp(1.0, 0.78, exitT);
-        const coverScale = lerp(0.92, 1.0, bindT) * lerp(1.0, 0.96, exitT);
-        const coverY = lerp(24, 0, bindT) + lerp(0, -18, exitT);
-        dom.folioCover.style.opacity = String(coverAlpha);
-        dom.folioCover.style.transform = `translate3d(0, ${coverY}px, 0) scale(${coverScale})`;
-        dom.folioCoverSpine.style.transform = `scaleY(${bindT})`;
+        const meterT = easeOutCubic(subRange(p, 0.45, 0.72));
+        dom.shatterDropMeter.style.opacity = String(meterT);
+        dom.shatterDropMeter.style.transform = `translate3d(0, ${lerp(24, 0, meterT)}px, 0)`;
       }
 
       function renderSieve(p) {
         const fragCount = STATE.sieve.frags.length;
         const firstY = fragCount ? STATE.sieve.frags[0].y : 120;
         const lastY = fragCount ? STATE.sieve.frags[fragCount - 1].y : 600;
-        const mode = STATE.sieve.mode;
-
-        const gateT = easeInOutCubic(subRange(p, 0.06, 0.74));
-        const gateY = lerp(firstY - 40, lastY + 10, gateT);
-        if (STATE.sieve.beam) {
-          STATE.sieve.beam.style.transform = `translate3d(0, ${gateY}px, 0)`;
-          STATE.sieve.beam.style.opacity = String(clamp(subRange(p, 0.0, 0.10), 0, 1));
-        }
+        // Fast mid-sentence sweep (0.04 -> 0.56) so signal card locks WHILE narrator speaks it
+        const gateT = easeInOutCubic(subRange(p, 0.04, 0.56));
+        dom.sieveApertureBeam.style.transform = `translate3d(0, ${lerp(firstY - 40, lastY + 10, gateT)}px, 0)`;
+        dom.sieveApertureBeam.style.opacity = String(clamp(subRange(p, 0.0, 0.08), 0, 1));
 
         STATE.sieve.frags.forEach(({ el, strike, isSignal, idx }) => {
-          const enterT = easeOutCubic(subRange(p, 0.02 + idx * 0.05, 0.20 + idx * 0.05));
-          const gateAt = 0.16 + (idx / Math.max(1, fragCount - 1)) * 0.44;
-          const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.20));
-
+          const enterT = easeOutCubic(subRange(p, idx * 0.04, 0.14 + idx * 0.04));
+          const gateAt = 0.12 + (idx / Math.max(1, fragCount - 1)) * 0.34;
+          const evalT = easeInOutCubic(subRange(p, gateAt, gateAt + 0.16));
           if (isSignal) {
-            if (mode === "signal_rail") {
-              const fadeOutForSheet = 1 - subRange(p, 0.56, 0.68);
-              el.style.transform = `scale(${lerp(0.96, 1.04, evalT)})`;
-              el.style.opacity = String(enterT * fadeOutForSheet);
-            } else {
-              const xShift = lerp(-20, 16, enterT) + lerp(0, 8, evalT);
-              el.style.transform = `translate3d(${xShift}px, 0, 0)`;
-              el.style.opacity = String(enterT);
-            }
-            el.style.borderBottomColor = evalT > 0.3 ? "#C89B3C" : "rgba(243,239,230,0.35)";
+            el.style.transform = `translate3d(${lerp(-16, 14, enterT)}px, 0, 0)`;
+            el.style.opacity = String(enterT);
             strike.style.transform = "scaleX(0)";
           } else {
-            const sideDir = mode === "signal_rail" ? (idx % 2 === 0 ? -1 : 1) : -1;
-            const driftX = lerp(-20, 0, enterT) + lerp(0, 68 * sideDir, evalT);
-            const driftY = lerp(0, 22, evalT);
-            const rot = lerp(0, 2.8 * sideDir, evalT);
-            const scale = lerp(1.0, 0.86, evalT);
-            const alpha = enterT * lerp(0.92, 0.20, evalT);
-
-            el.style.transform = `translate3d(${driftX}px, ${driftY}px, 0) rotate(${rot}deg) scale(${scale})`;
-            el.style.opacity = String(alpha);
-            strike.style.transform = `scaleX(${easeOutCubic(subRange(p, gateAt - 0.02, gateAt + 0.12))})`;
+            el.style.transform = `translate3d(${lerp(0, -56, evalT)}px, ${lerp(0, 18, evalT)}px, 0) rotate(${lerp(0, -2.5, evalT)}deg) scale(${lerp(1, 0.88, evalT)})`;
+            el.style.opacity = String(enterT * lerp(0.92, 0.22, evalT));
+            strike.style.transform = `scaleX(${easeOutCubic(subRange(p, gateAt - 0.02, gateAt + 0.10))})`;
           }
         });
 
         STATE.sieve.paths.forEach(({ el, len }) => {
-          const passT = easeOutCubic(subRange(p, 0.54, 0.76));
-          el.style.strokeDashoffset = String(len * (1 - passT));
+          el.style.strokeDashoffset = String(len * (1 - easeOutCubic(subRange(p, 0.40, 0.58))));
         });
-
-        const exitT = easeInOutCubic(subRange(p, 0.88, 1.0));
         STATE.sieve.signalCards.forEach(({ el, seam }) => {
-          const passT = easeOutQuart(subRange(p, 0.58, 0.84));
-          const insetRight = (1 - passT) * 100;
-          el.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
-          el.style.opacity = String(passT * lerp(1.0, 0.78, exitT));
-          el.style.transform = `translate3d(${lerp(-16, 0, passT)}px, ${lerp(0, -18, exitT)}px, 0) scale(${lerp(0.96, 1.02, passT) * lerp(1.0, 0.96, exitT)})`;
+          const passT = easeOutQuart(subRange(p, 0.44, 0.68));
+          el.style.clipPath = `inset(0 ${((1 - passT) * 100).toFixed(2)}% 0 0)`;
+          el.style.opacity = String(passT);
           seam.style.transform = `scaleY(${passT})`;
         });
       }
 
+      function renderCompression(p) {
+        const t1 = easeOutCubic(subRange(p, 0.0, 0.22));
+        const compressT = easeInOutCubic(subRange(p, 0.20, 0.55));
+        const t3 = easeOutQuart(subRange(p, 0.48, 0.72));
+
+        dom.compBefore.style.opacity = String(t1 * lerp(1.0, 0.45, compressT));
+        dom.compBefore.style.transform = `scaleX(${lerp(1.0, 0.78, compressT)})`;
+
+        dom.compAfter.style.opacity = String(easeOutCubic(subRange(p, 0.18, 0.42)));
+        dom.compAfter.style.transform = `translate3d(0, ${lerp(24, 0, compressT)}px, 0) scale(${lerp(0.94, 1.02, compressT)})`;
+
+        dom.compOutcome.style.opacity = String(t3);
+        dom.compOutcome.style.transform = `translate3d(0, ${lerp(28, 0, t3)}px, 0)`;
+      }
+
       function renderConduit(p) {
-        const plateCount = STATE.conduit.plates.length;
-        const pathCount = STATE.conduit.paths.length;
-        const isRail = STATE.conduit.mode === "signal_rail";
-        const exitCompressT = easeInOutCubic(subRange(p, 0.86, 1.0));
-
         STATE.conduit.plates.forEach(({ el, seam, idx }) => {
-          const enterT = easeOutCubic(subRange(p, idx * 0.10, idx * 0.10 + 0.16));
-          const focusCenter = (idx / Math.max(1, plateCount - 1)) * 0.50 + 0.10;
-          const reachT = easeOutCubic(subRange(p, focusCenter - 0.08, focusCenter + 0.10));
-
-          const baseScale = lerp(0.93, 1.0, reachT);
-          const scale = lerp(baseScale, 0.90, exitCompressT);
-          const yOffset = lerp(22, 0, enterT) + lerp(0, -24, exitCompressT);
-          const opacity = enterT * (reachT > 0.15 ? 1.0 : 0.52) * lerp(1.0, 0.55, exitCompressT);
-
-          el.style.opacity = String(opacity);
-          el.style.transform = `translate3d(0, ${yOffset}px, 0) scale(${scale})`;
-          el.style.boxShadow = reachT > 0.7
-            ? "0 28px 66px rgba(0,0,0,0.62), 0 0 38px rgba(200,155,60,0.24)"
-            : "0 18px 40px rgba(0,0,0,0.45)";
+          const reachT = easeOutCubic(subRange(p, idx * 0.16, idx * 0.16 + 0.20));
+          el.style.opacity = String(reachT);
           seam.style.transform = `scaleY(${reachT})`;
         });
-
         STATE.conduit.rings.forEach(({ el, dot, len }, idx) => {
-          const pairIdx = isRail ? Math.floor(idx / 2) : idx;
-          const start = pairIdx * 0.20 + 0.04;
-          const lockT = easeOutCubic(subRange(p, start, start + 0.16));
+          const lockT = easeOutCubic(subRange(p, idx * 0.16, idx * 0.16 + 0.16));
           el.style.strokeDashoffset = String(len * (1 - lockT));
           dot.style.opacity = String(lockT);
         });
-
         STATE.conduit.paths.forEach(({ el, len }, idx) => {
-          const pairIdx = isRail ? Math.floor(idx / 2) : idx;
-          const denom = Math.max(1, isRail ? Math.floor(pathCount / 2) : pathCount);
-          const segStart = 0.10 + pairIdx * (0.42 / denom);
-          const segEnd = segStart + 0.28;
-          const drawT = easeInOutCubic(subRange(p, segStart, segEnd));
-
+          const drawT = easeInOutCubic(subRange(p, 0.12 + idx * 0.22, 0.38 + idx * 0.22));
           el.style.strokeDashoffset = String(len * (1 - drawT));
-
           const pulse = STATE.conduit.pulses[idx];
-          const primaryActive = p >= segStart && p <= segEnd + 0.04;
-          const surgeStart = 0.68 + pairIdx * 0.10;
-          const surgeActive = p >= surgeStart && p <= surgeStart + 0.18;
-
-          if (primaryActive) {
+          if (drawT > 0.01 && drawT < 0.99) {
             const pt = pulse.pathEl.getPointAtLength(len * drawT);
-            pulse.glow.setAttribute("cx", pt.x.toFixed(2));
-            pulse.glow.setAttribute("cy", pt.y.toFixed(2));
-            pulse.core.setAttribute("cx", pt.x.toFixed(2));
-            pulse.core.setAttribute("cy", pt.y.toFixed(2));
-            pulse.glow.style.opacity = "1";
-            pulse.core.style.opacity = "1";
-          } else if (surgeActive) {
-            const st = easeInOutCubic(subRange(p, surgeStart, surgeStart + 0.18));
-            const pt = pulse.pathEl.getPointAtLength(len * st);
-            pulse.glow.setAttribute("cx", pt.x.toFixed(2));
-            pulse.glow.setAttribute("cy", pt.y.toFixed(2));
-            pulse.core.setAttribute("cx", pt.x.toFixed(2));
-            pulse.core.setAttribute("cy", pt.y.toFixed(2));
-            pulse.glow.style.opacity = "0.9";
-            pulse.core.style.opacity = "1";
+            pulse.glow.setAttribute("cx", pt.x.toFixed(2)); pulse.glow.setAttribute("cy", pt.y.toFixed(2));
+            pulse.core.setAttribute("cx", pt.x.toFixed(2)); pulse.core.setAttribute("cy", pt.y.toFixed(2));
+            pulse.glow.style.opacity = "1"; pulse.core.style.opacity = "1";
           } else {
-            pulse.glow.style.opacity = "0";
-            pulse.core.style.opacity = "0";
+            pulse.glow.style.opacity = "0"; pulse.core.style.opacity = "0";
           }
         });
       }
 
       function renderBlueprint(p) {
-        const pullT = easeOutQuart(subRange(p, 0.0, 0.36));
-        const scale = lerp(1.15, 1.0, pullT);
-        const yShift = lerp(34, 0, pullT);
-        const alpha = easeOutCubic(subRange(p, 0.0, 0.14));
+        // Snappy pullback (0.0 -> 0.24) + brisk step stamping (0.16 -> 0.54)
+        const pullT = easeOutQuart(subRange(p, 0.0, 0.24));
+        dom.blueprintWrap.style.opacity = String(easeOutCubic(subRange(p, 0.0, 0.10)));
+        dom.blueprintWrap.style.transform = `translate3d(0, ${lerp(28, 0, pullT)}px, 0) scale(${lerp(1.12, 1.0, pullT)})`;
 
-        dom.blueprintWrap.style.opacity = String(alpha);
-        dom.blueprintWrap.style.transform = `translate3d(0, ${yShift}px, 0) scale(${scale})`;
-
-        const drawT = easeInOutCubic(subRange(p, 0.10, 0.48));
-        STATE.blueprint.lines.forEach(({ el, len }) => {
-          el.style.strokeDashoffset = String(len * (1 - drawT));
-        });
-
-        STATE.blueprint.nodes.forEach((g, idx) => {
-          const nt = easeOutCubic(subRange(p, 0.16 + idx * 0.11, 0.28 + idx * 0.11));
-          g.style.opacity = String(nt);
-        });
-
+        const drawT = easeInOutCubic(subRange(p, 0.06, 0.36));
+        STATE.blueprint.lines.forEach(({ el, len }) => { el.style.strokeDashoffset = String(len * (1 - drawT)); });
+        STATE.blueprint.nodes.forEach((g, idx) => { g.style.opacity = String(easeOutCubic(subRange(p, 0.10 + idx * 0.08, 0.22 + idx * 0.08))); });
         STATE.blueprint.steps.forEach((row, idx) => {
-          const st = easeOutCubic(subRange(p, 0.26 + idx * 0.12, 0.44 + idx * 0.12));
-          const insetRight = (1 - st) * 100;
-          row.style.clipPath = `inset(0 ${insetRight.toFixed(2)}% 0 0)`;
+          const st = easeOutCubic(subRange(p, 0.18 + idx * 0.11, 0.34 + idx * 0.11));
+          row.style.clipPath = `inset(0 ${((1 - st) * 100).toFixed(2)}% 0 0)`;
           row.style.opacity = String(st);
-          row.style.transform = `translate3d(${lerp(-18, 0, st)}px, 0, 0)`;
+          row.style.transform = `translate3d(${lerp(-16, 0, st)}px, 0, 0)`;
         });
       }
 
@@ -1874,9 +985,7 @@
         const eps = 1e-6;
         for (let i = 0; i < beats.length; i++) {
           const b = beats[i];
-          if (t + eps >= b.start_s && (t + eps < b.end_s || i === beats.length - 1)) {
-            return { beat: b, index: i };
-          }
+          if (t + eps >= b.start_s && (t + eps < b.end_s || i === beats.length - 1)) return { beat: b, index: i };
         }
         return { beat: beats[0], index: 0 };
       }
@@ -1884,21 +993,13 @@
       function ensurePayloadBuilt(payload) {
         const key = JSON.stringify(payload);
         if (STATE.builtKey === key) return;
-
         STATE.payload = payload;
         STATE.builtKey = key;
-        STATE.totalDuration = Number(payload.meta?.total_duration_s || 38.0);
-
-        const vc = payload.variant_config || {};
-        STATE.layoutVariant = vc.layout_variant || "sieve_vertical";
-        STATE.blueprintVariant = vc.blueprint_variant || "flow_schematic";
-        STATE.accentMode = vc.accent_mode || "gold_orbital";
-
+        STATE.totalDuration = Number(payload.meta?.total_duration_s || 33.0);
         const hook = deriveHookCopy(payload);
         dom.hookPillText.textContent = hook.pill;
         dom.hookSetup.textContent = hook.setup;
         dom.hookPayoff.textContent = hook.payoff;
-
         dom.footerTitle.textContent = String(payload.meta?.title || "THE FINALMINDSET").toUpperCase();
       }
 
@@ -1907,41 +1008,34 @@
         window.setTime(0);
       };
 
-      window.getMeta = function () {
-        return STATE.payload ? STATE.payload.meta : null;
-      };
+      window.getMeta = function () { return STATE.payload ? STATE.payload.meta : null; };
 
       window.setTime = function (seconds) {
-        if (!STATE.payload) {
-          ensurePayloadBuilt(window.__REEL_PAYLOAD__ || DEFAULT_PAYLOAD);
-        }
-
+        if (!STATE.payload) ensurePayloadBuilt(window.__REEL_PAYLOAD__ || DEFAULT_PAYLOAD);
         const total = Number(STATE.payload.meta?.total_duration_s || STATE.totalDuration);
         STATE.totalDuration = total;
-
         const t = clamp(Number(seconds) || 0, 0, total);
         const { beat, index } = findBeatAtTime(t);
         const beatDur = Math.max(1e-6, beat.end_s - beat.start_s);
         const p = clamp((t - beat.start_s) / beatDur, 0, 1);
 
-        const beatSig = `${beat.id}:${index}:${(beat.nodes || []).join("|")}:${STATE.layoutVariant}:${STATE.blueprintVariant}:${STATE.accentMode}`;
+        const beatSig = `${beat.id}:${index}:${beat.primitive}:${(beat.nodes || []).join("|")}`;
         if (STATE.activeBeatSig !== beatSig) {
           STATE.activeBeatSig = beatSig;
-          STATE.activeBeatDur = beatDur;
           if (beat.primitive === "folio_collapse") buildFolioBeat(beat);
-          if (beat.primitive === "sieve_wipe") buildSieveBeat(beat, index);
-          if (beat.primitive === "conduit_couple") buildConduitBeat(beat, index);
-          if (beat.primitive === "blueprint_pullback") buildBlueprintBeat(beat);
+          else if (beat.primitive === "shatter_drain") buildShatterBeat(beat);
+          else if (beat.primitive === "sieve_wipe") buildSieveBeat(beat);
+          else if (beat.primitive === "compression_ratio") buildCompressionBeat(beat);
+          else if (beat.primitive === "conduit_couple") buildConduitBeat(beat);
+          else if (beat.primitive === "blueprint_pullback") buildBlueprintBeat(beat);
         }
 
         renderHookOverlay(t);
-        const hudVisible = easeOutCubic(subRange(t, HOOK_END_S - 0.15, HOOK_END_S + 0.15));
+        const hudVisible = easeOutCubic(subRange(t, HOOK_END_S - 0.14, HOOK_END_S + 0.14));
         dom.hudHeader.style.opacity = String(hudVisible);
         dom.hudFooter.style.opacity = String(hudVisible);
 
-        const globalProgress = total > 0 ? t / total : 0;
-        dom.progressFill.style.transform = `scaleX(${globalProgress.toFixed(5)})`;
-
+        dom.progressFill.style.transform = `scaleX(${(total > 0 ? t / total : 0).toFixed(5)})`;
         const beatMatch = String(beat.id || "").match(/(\d+)$/);
         const beatNum = beatMatch ? beatMatch[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
         dom.hudBeatCode.textContent = `PROTOCOL // ${beatNum}`;
@@ -1949,45 +1043,36 @@
         dom.footerPrimitive.textContent = beat.primitive.replace("_", " ").toUpperCase();
 
         dom.anchorText.textContent = beat.anchor_text || "";
-        const anchorIn = easeOutCubic(subRange(p, 0.0, 0.16));
-        dom.anchorText.style.transform = `translate3d(0, ${lerp(34, 0, anchorIn)}px, 0)`;
-        dom.anchorText.style.opacity = String(lerp(0.15, 1.0, anchorIn));
-        dom.anchorSubline.style.transform = `scaleX(${easeOutCubic(subRange(p, 0.04, 0.24))})`;
+        const anchorIn = easeOutCubic(subRange(p, 0.0, 0.14));
+        dom.anchorText.style.transform = `translate3d(0, ${lerp(28, 0, anchorIn)}px, 0)`;
+        dom.anchorText.style.opacity = String(lerp(0.2, 1.0, anchorIn));
+        dom.anchorSubline.style.transform = `scaleX(${easeOutCubic(subRange(p, 0.04, 0.20))})`;
 
         dom.layerFolio.style.opacity = beat.primitive === "folio_collapse" ? "1" : "0";
+        dom.layerShatter.style.opacity = beat.primitive === "shatter_drain" ? "1" : "0";
         dom.layerSieve.style.opacity = beat.primitive === "sieve_wipe" ? "1" : "0";
+        dom.layerCompression.style.opacity = beat.primitive === "compression_ratio" ? "1" : "0";
         dom.layerConduit.style.opacity = beat.primitive === "conduit_couple" ? "1" : "0";
         dom.layerBlueprint.style.opacity = beat.primitive === "blueprint_pullback" ? "1" : "0";
 
-        if (beat.primitive === "folio_collapse") renderFolio(p, t, beatDur);
+        if (beat.primitive === "folio_collapse") renderFolio(p, t);
+        else if (beat.primitive === "shatter_drain") renderShatter(p);
         else if (beat.primitive === "sieve_wipe") renderSieve(p);
+        else if (beat.primitive === "compression_ratio") renderCompression(p);
         else if (beat.primitive === "conduit_couple") renderConduit(p);
         else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
       };
 
       async function boot() {
         try {
-          const params = new URLSearchParams(window.location.search);
-          if (params.get("safezone") === "1") {
-            dom.safeDebug.classList.add("active");
-          }
-
           let payload = window.__REEL_PAYLOAD__ || null;
           if (!payload && window.location.protocol !== "file:") {
-            const payloadUrl = params.get("payload") || "./payload.json";
             try {
-              const resp = await fetch(payloadUrl, { cache: "no-store" });
+              const resp = await fetch("./payload.json", { cache: "no-store" });
               if (resp.ok) payload = await resp.json();
-            } catch (_) {
-              // Standalone preview falls back cleanly to DEFAULT_PAYLOAD
-            }
+            } catch (_) {}
           }
-
           window.loadPayload(payload || DEFAULT_PAYLOAD);
-
-          if (params.has("t")) {
-            window.setTime(parseFloat(params.get("t")) || 0);
-          }
         } catch (err) {
           window.__reelInitError = String(err && err.stack ? err.stack : err);
           console.error("Reels Engine boot error:", window.__reelInitError);
@@ -1997,11 +1082,8 @@
         }
       }
 
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", boot, { once: true });
-      } else {
-        boot();
-      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot, { once: true });
+      else boot();
     })();
   </script>
 </body>
