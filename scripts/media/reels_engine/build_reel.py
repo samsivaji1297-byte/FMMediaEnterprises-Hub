@@ -5,7 +5,7 @@ Audio-first pipeline:
   1. Resolves variant_seed, topic rotation, layout_variant, blueprint_variant, accent_mode, voice/rate.
   2. Synthesizes TTS clips first (edge-tts with WordBoundary capture + retry/rotation -> offline Piper fallback).
   3. Dynamically computes tight beat start_s / end_s / total_duration_s + punctuation-aware word-level phrase_cues.
-  4. Generates phrase-level out/reel.srt, mixes master audio, renders exact frames via Playwright -> FFmpeg,
+  4. Generates phrase-level out/reel.srt, mixes master audio, renders exact frames via Playwright (JPEG -> MJPEG pipe) -> FFmpeg,
      and writes out/analytics.json.
 """
 
@@ -435,7 +435,6 @@ def _split_clauses_respecting_punctuation(vo_line: str) -> list[list[str]]:
             phrase_word_lists.append(c_words)
             continue
 
-        # Balanced split (e.g., 5 -> [3, 2], 6 -> [3, 3], 7 -> [4, 3], 8 -> [4, 4])
         idx = 0
         rem = len(c_words)
         while rem > 0:
@@ -462,7 +461,6 @@ def build_phrase_cues(
 
     phrase_lists = _split_clauses_respecting_punctuation(vo_line)
 
-    # Build exact or proportionally weighted per-word timing across all words
     if len(word_events) == len(words):
         word_timings = [
             {
@@ -490,7 +488,6 @@ def build_phrase_cues(
             })
             cur += span
 
-    # Group timed words into punctuation-aligned phrases
     phrases: list[dict[str, Any]] = []
     cursor = 0
     for p_words in phrase_lists:
@@ -898,7 +895,7 @@ def render_video_with_playwright(
                         f"Template init failed | initError={init_err} | pageErrors={page_errors} | consoleErrors={console_errors}"
                     )
 
-              render_t0 = time.monotonic()
+                render_t0 = time.monotonic()
                 for frame_idx in range(total_frames):
                     t = min(total_dur, frame_idx / fps)
                     page.evaluate("(sec) => window.setTime(sec)", t)
