@@ -1,44 +1,44 @@
 {
-  "door_id": "products-people-pay-for-sprint",
-  "scene_key": "timer_ring",
+  "door_id": "brand-without-a-face",
+  "scene_key": "monolith_vault",
   "accent": "red",
   "slide_count": 6,
   "brand_handle": "@the_finalmindset",
   "cover": {
-    "setupLine": "HOW TO SHIP",
-    "desireAsset": "PRODUCTS<br>PEOPLE PAY FOR",
-    "kickerText": "PRODUCTS PEOPLE PAY FOR",
-    "pillText": "THE 90-MINUTE SPRINT",
-    "coverWordCount": 7
+    "setupLine": "HOW TO BUILD",
+    "desireAsset": "A BRAND<br>WITHOUT A FACE",
+    "kickerText": "A BRAND WITHOUT A FACE",
+    "pillText": "THE ZERO-CAMERA SYSTEM",
+    "coverWordCount": 8
   },
   "content": {
     "slide2": {
-      "mode": "diagram",
+      "mode": "contrast",
       "setupLine": "THE SYSTEM:",
       "redHeadline": "ONE PRODUCT.",
       "nodes": [
         {
           "step": "01",
-          "title": "DECIDE",
-          "sub": "Choose a single buyer pain point",
+          "title": "EXTRACT DEMAND",
+          "sub": "Find 5 buyer questions",
           "highlight": false
         },
         {
           "step": "02",
-          "title": "DRAFT",
-          "sub": "Map 5-section checklist",
+          "title": "PACK ARTIFACT",
+          "sub": "Turn question into matrix",
           "highlight": false
         },
         {
           "step": "03",
-          "title": "PACKAGE",
-          "sub": "Create printable workbook",
+          "title": "SHIP STORE",
+          "sub": "Link carousel to shelf",
           "highlight": false
         },
         {
           "step": "04",
-          "title": "PUBLISH",
-          "sub": "Upload to Gumroad",
+          "title": "REPEAT DAILY",
+          "sub": "Study, package, ship",
           "highlight": false,
           "last": true
         }
@@ -46,39 +46,39 @@
       "contrastLeft": {
         "title": "OLD DEFAULT",
         "items": [
-          "Drafting drafts",
-          "Multiple ideas",
-          "Theoretical notes"
+          "No research",
+          "No planning"
         ]
       },
       "contrastRight": {
         "title": "THE SYSTEM",
         "items": [
-          "Fast sprint blocks",
-          "Concrete deliverable",
-          "Live on Gumroad"
+          "Demand extraction",
+          "Decision matrix",
+          "Direct link",
+          "Daily loop"
         ]
       },
       "bottomTakeaway": "People don't pay for information. They pay to have what they didn't have."
     },
     "slide3": {
-      "setupLine": "THE BUILD PROMPTS",
-      "redHeadline": "RUN IN ORDER",
+      "setupLine": "THE DAILY LOOP",
+      "redHeadline": "NO CAMERA NEEDED",
       "cards": [
         {
-          "title": "Prompt 1: Lock the scope",
-          "body": "Define one narrow buyer bottleneck I can package as a printable checklist and workbook in under 90 minutes."
+          "title": "STUDY WINNERS",
+          "body": "Analyze top products in niche"
         },
         {
-          "title": "Prompt 2: Build the skeleton",
-          "body": "Outline the exact 5-section checklist, decision rules, and action tracker with zero fluff."
+          "title": "PACKAGE PROOF",
+          "body": "Create clean artefact"
         },
         {
-          "title": "Prompt 3: Write the shelf card",
-          "body": "Draft a plain‑spoken Gumroad listing: what is inside, who it saves time for, and what they hold when done."
+          "title": "SHIP CLEAN",
+          "body": "Publish directly to Gumroad"
         }
       ],
-      "bottomNote": "+ 4 finishing checks: format, export PDF, cover, publish."
+      "bottomNote": "+ Repeats daily: study winners, package proof, ship clean."
     },
     "slide4": {
       "setupLine": "THEN BUILD IT IN",
@@ -86,23 +86,23 @@
       "steps": [
         {
           "badge": "0-15",
-          "title": "IDEATE",
-          "sub": "Clarify one problem"
+          "title": "IDEA",
+          "sub": "Find a niche"
         },
         {
           "badge": "15-30",
-          "title": "MAP",
-          "sub": "Draft 5‑section structure"
+          "title": "PLAN",
+          "sub": "Sketch product outline"
         },
         {
           "badge": "30-45",
-          "title": "PROD",
-          "sub": "Create printable assets"
+          "title": "BUILD",
+          "sub": "Create assets in one day"
         },
         {
           "badge": "45-60",
-          "title": "PUB",
-          "sub": "Publish to Gumroad"
+          "title": "LAUNCH",
+          "sub": "Publish to shelf instantly"
         }
       ],
       "bottomTakeaway": "Speed is the mechanism. Possession is what they pay for."
@@ -159,18 +159,18 @@
     "slideClose": {
       "setupLine": "START WITH ONE.",
       "redHeadline": "MAKE IT PAY.",
-      "bodyText": "Identify the bottleneck. Publish it fast.",
+      "bodyText": "Pick one product. Publish instantly.",
       "ctaPill": "FULL SYSTEM IN BIO",
       "subNote": "Save this. Send it to someone sitting on an idea."
     },
-    "captionHook": "Most products stall in drafts for weeks. Build and ship a live asset in 90 minutes.",
-    "captionQuestion": "What buyer pain can you solve in a single sprint?",
-    "firstComment": "Full system in bio. What’s your next idea to test?",
-    "caption": "How to build and ship products people pay for in 90 minutes.\n\nMost products stall in drafts for weeks. Build and ship a live asset in 90 minutes.\n\nThe system:\n→ 01 Decide — Choose a single buyer pain point\n→ 02 Draft — Map 5-section checklist\n→ 03 Package — Create printable workbook\n→ 04 Publish — Upload to Gumroad\n\nInside this deck:\n• Prompt 1: Lock the scope\n• Prompt 2: Build the skeleton\n• Prompt 3: Write the shelf card\n• Build sprint: IDEATE (0-15) → MAP (15-30) → PROD (30-45) → PUB (45-60)\n\nFull system in bio.\n\nWhat buyer pain can you solve in a single sprint?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness"
+    "captionHook": "Most think you need a face. They’re wrong.\nGet a brand that sells without a camera.",
+    "captionQuestion": "What’s the biggest obstacle stopping you from launching your first faceless product?",
+    "firstComment": "Full system in bio. What’s your main hurdle right now?",
+    "caption": "How to build a faceless digital product brand.\n\nMost think you need a face. They’re wrong.\nGet a brand that sells without a camera.\n\nThe system:\n→ Demand extraction\n→ Decision matrix\n→ Direct link\n\nInside this deck:\n• STUDY WINNERS\n• PACKAGE PROOF\n• SHIP CLEAN\n• Build sprint: IDEA (0-15) → PLAN (15-30) → BUILD (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching your first faceless product?\n\n#SoloOperator #AISystems #DigitalShelf #FacelessMarketing"
   },
-  "caption": "How to build and ship products people pay for in 90 minutes.\n\nMost products stall in drafts for weeks. Build and ship a live asset in 90 minutes.\n\nThe system:\n→ 01 Decide — Choose a single buyer pain point\n→ 02 Draft — Map 5-section checklist\n→ 03 Package — Create printable workbook\n→ 04 Publish — Upload to Gumroad\n\nInside this deck:\n• Prompt 1: Lock the scope\n• Prompt 2: Build the skeleton\n• Prompt 3: Write the shelf card\n• Build sprint: IDEATE (0-15) → MAP (15-30) → PROD (30-45) → PUB (45-60)\n\nFull system in bio.\n\nWhat buyer pain can you solve in a single sprint?\n\n#DigitalProducts #FacelessBusiness #AIWorkflow #OnePersonBusiness",
-  "first_comment": "Full system in bio. What’s your next idea to test?",
-  "generated_at": "2027-01-02T11:00:09.910267+11:00",
+  "caption": "How to build a faceless digital product brand.\n\nMost think you need a face. They’re wrong.\nGet a brand that sells without a camera.\n\nThe system:\n→ Demand extraction\n→ Decision matrix\n→ Direct link\n\nInside this deck:\n• STUDY WINNERS\n• PACKAGE PROOF\n• SHIP CLEAN\n• Build sprint: IDEA (0-15) → PLAN (15-30) → BUILD (30-45) → LAUNCH (45-60)\n\nFull system in bio.\n\nWhat’s the biggest obstacle stopping you from launching your first faceless product?\n\n#SoloOperator #AISystems #DigitalShelf #FacelessMarketing",
+  "first_comment": "Full system in bio. What’s your main hurdle right now?",
+  "generated_at": "2027-01-02T17:56:08.799215+11:00",
   "validation": {
     "passed": true,
     "attempts": 1,
