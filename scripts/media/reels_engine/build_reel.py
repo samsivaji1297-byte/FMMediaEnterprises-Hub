@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """
-Standalone Reels Explainer Engine Builder (the_finalmindset) - v7
+Standalone Reels Explainer Engine Builder (the_finalmindset) - v8 Cinema Engine
 Audio-first pipeline:
   1. Resolves variant_seed, topic rotation, layout_variant, blueprint_variant, accent_mode, voice/rate.
   2. Synthesizes TTS clips first (edge-tts with WordBoundary capture + retry/rotation -> offline Piper fallback).
-  3. Dynamically computes tight beat start_s / end_s / total_duration_s (26-50s range) + synced phrase_cues.
+  3. Dynamically computes tight beat start_s / end_s / total_duration_s + punctuation-aware word-level phrase_cues.
   4. Generates phrase-level out/reel.srt, mixes master audio, renders exact frames via Playwright -> FFmpeg,
      and writes out/analytics.json.
 """
@@ -20,6 +20,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -423,6 +424,32 @@ def _synthesize_piper_tts(
     return clips, None
 
 
+def _split_clauses_respecting_punctuation(vo_line: str) -> list[list[str]]:
+    """Split a spoken line into balanced 2-4 word phrases without crossing punctuation boundaries."""
+    raw_clauses = [c.strip() for c in re.split(r"(?<=[.,;!?—])\s+", vo_line.strip()) if c.strip()]
+    phrase_word_lists: list[list[str]] = []
+
+    for clause in raw_clauses:
+        c_words = clause.split()
+        if len(c_words) <= 4:
+            phrase_word_lists.append(c_words)
+            continue
+
+        # Balanced split (e.g., 5 -> [3, 2], 6 -> [3, 3], 7 -> [4, 3], 8 -> [4, 4])
+        idx = 0
+        rem = len(c_words)
+        while rem > 0:
+            if rem <= 4:
+                phrase_word_lists.append(c_words[idx : idx + rem])
+                break
+            take = 3 if rem in (5, 6) else 4
+            phrase_word_lists.append(c_words[idx : idx + take])
+            idx += take
+            rem -= take
+
+    return [p for p in phrase_word_lists if p]
+
+
 def build_phrase_cues(
     vo_line: str,
     lead_in_s: float,
@@ -433,39 +460,52 @@ def build_phrase_cues(
     if not words:
         return []
 
-    chunk_size = 4 if len(words) > 6 else 3
+    phrase_lists = _split_clauses_respecting_punctuation(vo_line)
+
+    # Build exact or proportionally weighted per-word timing across all words
     if len(word_events) == len(words):
-        phrases: list[dict[str, Any]] = []
-        for i in range(0, len(words), chunk_size):
-            text = " ".join(words[i : i + chunk_size])
-            grp = word_events[i : i + chunk_size]
-            start_off = round(lead_in_s + grp[0]["start_s"], 3)
-            end_off = round(lead_in_s + grp[-1]["end_s"], 3)
-            phrases.append({
-                "text": text,
-                "start_offset": start_off,
-                "end_offset": max(start_off + 0.2, end_off),
+        word_timings = [
+            {
+                "text": words[i],
+                "start_offset": round(lead_in_s + word_events[i]["start_s"], 3),
+                "end_offset": round(lead_in_s + max(word_events[i]["start_s"] + 0.08, word_events[i]["end_s"]), 3),
+            }
+            for i in range(len(words))
+        ]
+    else:
+        real_start = lead_in_s + (word_events[0]["start_s"] if word_events else 0.0)
+        real_end = lead_in_s + (word_events[-1]["end_s"] if word_events else spoken_dur_s)
+        total_span = max(0.8, real_end - real_start)
+        total_weight = sum(max(2, len(re.sub(r"[^a-zA-Z0-9]", "", w))) for w in words) or 1
+
+        word_timings = []
+        cur = real_start
+        for w in words:
+            weight = max(2, len(re.sub(r"[^a-zA-Z0-9]", "", w)))
+            span = max(0.09, total_span * (weight / total_weight))
+            word_timings.append({
+                "text": w,
+                "start_offset": round(cur, 3),
+                "end_offset": round(cur + span, 3),
             })
-        return phrases
+            cur += span
 
-    # Character-weighted mapping anchored to real total spoken duration (preserves punctuation)
-    chunks = [" ".join(words[i : i + chunk_size]) for i in range(0, len(words), chunk_size)]
-    real_start = lead_in_s + (word_events[0]["start_s"] if word_events else 0.0)
-    real_end = lead_in_s + (word_events[-1]["end_s"] if word_events else spoken_dur_s)
-    total_span = max(0.8, real_end - real_start)
-
-    total_chars = sum(len(c) for c in chunks) or 1
-    cur = real_start
-    out: list[dict[str, Any]] = []
-    for txt in chunks:
-        span = max(0.32, total_span * (len(txt) / total_chars))
-        out.append({
-            "text": txt,
-            "start_offset": round(cur, 3),
-            "end_offset": round(cur + span, 3),
+    # Group timed words into punctuation-aligned phrases
+    phrases: list[dict[str, Any]] = []
+    cursor = 0
+    for p_words in phrase_lists:
+        count = len(p_words)
+        slice_words = word_timings[cursor : cursor + count]
+        cursor += count
+        if not slice_words:
+            continue
+        phrases.append({
+            "text": " ".join(w["text"] for w in slice_words),
+            "start_offset": slice_words[0]["start_offset"],
+            "end_offset": max(slice_words[0]["start_offset"] + 0.22, slice_words[-1]["end_offset"]),
+            "words": slice_words,
         })
-        cur += span
-    return out
+    return phrases
 
 
 def apply_audio_driven_timings(
