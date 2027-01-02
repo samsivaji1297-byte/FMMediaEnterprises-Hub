@@ -1,3 +1,13 @@
+#!/usr/bin/env python3
+"""
+Standalone Reels Explainer Engine Builder (the_finalmindset)
+Audio-first pipeline:
+  1. Resolves variant_seed, topic rotation, layout_variant, blueprint_variant, accent_mode, voice/rate.
+  2. Synthesizes TTS clips first (edge-tts with retry+rotation -> offline Piper fallback).
+  3. Dynamically computes beat start_s / end_s / total_duration_s (30-50s range) from real clip lengths
+     with natural silence pads (no robotic speed-up or clipped endings).
+  4. Generates aligned out/reel.srt, mixes master audio, renders exact frames via Playwright -> FFmpeg,
+     and writes out/analytics.json.
 """
 
 from __future__ import annotations
@@ -41,6 +51,17 @@ PIPER_VOICE_POOL = ["en_US-john-medium", "en_US-joe-medium"]
 
 BEAT_LEAD_IN_PAD_S = 0.34
 BEAT_TAIL_BREATH_S = 0.46
+
+DIAG_JS = (
+    "() => ({"
+    " readyState: document.readyState,"
+    " reelReady: Boolean(window.__reelReady),"
+    " initError: window.__reelInitError || null,"
+    " hookOverlayOpacity: document.getElementById('hook-overlay')?.style?.opacity || null,"
+    " hookSetup: document.getElementById('hook-setup')?.textContent || null,"
+    " hookPayoff: document.getElementById('hook-payoff')?.textContent || null"
+    " })"
+)
 
 logging.basicConfig(
     stream=sys.stdout,
@@ -386,17 +407,14 @@ def apply_audio_driven_timings(
         if spoken_dur <= 0.0:
             beat_dur = float(beat["end_s"]) - float(beat["start_s"])
         else:
-            # Beat 1 must clear the 2.5s Frame-0 hook + collapse; final beat holds blueprint cleanly
             min_floor = 4.0 if idx == 0 else (5.5 if idx == last_idx else 4.2)
             raw_dur = max(min_floor, BEAT_LEAD_IN_PAD_S + spoken_dur + BEAT_TAIL_BREATH_S)
-            # Round to nearest 0.1s so total_frames = total_dur * 30 is exact
             beat_dur = round(raw_dur, 1)
 
         beat["start_s"] = round(cursor, 1)
         cursor = round(cursor + beat_dur, 1)
         beat["end_s"] = cursor
 
-    # Ensure total reel lands cleanly inside [30.0s .. 50.0s] if voiced
     if cursor < 30.0:
         extra = round(30.0 - cursor, 1)
         beats[-1]["end_s"] = round(beats[-1]["end_s"] + extra, 1)
@@ -561,7 +579,6 @@ def build_audio_and_sync_timeline(
     tts_rate = variant_config["tts_rate"]
     piper_voice = variant_config["piper_voice"]
 
-    # Step 1: Synthesize VO clips first so beat durations follow real spoken cadence
     edge_clips, edge_fallback_voice, edge_err = _synthesize_edge_tts_with_rotation(
         beats, voice, tts_rate, work_dir
     )
@@ -582,7 +599,6 @@ def build_audio_and_sync_timeline(
         elif piper_err:
             tts_error = f"{edge_err} | {piper_err}" if edge_err else piper_err
 
-    # Step 2: Recompute beat boundaries from real spoken lengths
     if chosen_clips:
         dur_map = {str(b["id"]): dur for (b, _, dur) in chosen_clips}
         apply_audio_driven_timings(payload, dur_map)
@@ -739,14 +755,7 @@ def render_video_with_playwright(
                 except Exception as exc:
                     diag: dict[str, Any] = {}
                     try:
-                        diag = page.evaluate("""() => ({
-                            readyState: document.readyState,
-                            reelReady: Boolean(window.__reelReady),
-                            initError: window.__reelInitError || null,
-                            hookOverlayOpacity: document.getElementById('hook-overlay')?.style?.opacity || null,
-                            hookSetup: document.getElementById('hook-setup')?.textContent || null,
-                            hookPayoff: document.getElementById('hook-payoff')?.textContent || null
-                        })""")
+                        diag = page.evaluate(DIAG_JS)
                     except Exception as eval_exc:
                         diag = {"eval_error": str(eval_exc)}
                     log.error(
