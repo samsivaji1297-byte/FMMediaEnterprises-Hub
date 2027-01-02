@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
-  <title>Obsidian Dossier Reels Engine v7.1</title>
+  <title>Obsidian Dossier Reels Engine v8 Cinema</title>
   <style>
     :root {
       --obsidian-deep: #0B0D10;
@@ -14,7 +14,7 @@
       --bone-muted: rgba(243, 239, 230, 0.64);
       --amber: #C89B3C;
       --amber-bright: #E5B95C;
-      --amber-glow: rgba(200, 155, 60, 0.38);
+      --amber-glow: rgba(200, 155, 60, 0.40);
       --hook-crimson: #E03A2F;
       --accent-primary: var(--amber);
       --accent-bright: var(--amber-bright);
@@ -60,7 +60,7 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.20;
+      opacity: 0.22;
       background-image:
         linear-gradient(to right, rgba(243, 239, 230, 0.045) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(243, 239, 230, 0.045) 1px, transparent 1px);
@@ -69,30 +69,52 @@
       -webkit-mask-image: radial-gradient(ellipse 78% 72% at 50% 50%, #000 35%, transparent 100%);
     }
 
-    .grain-layer {
+    /* Deterministic Full-Frame Physics + Particle Canvas */
+    #fx-canvas {
       position: absolute;
       inset: 0;
+      width: 1080px;
+      height: 1920px;
       pointer-events: none;
-      opacity: 0.035;
-      background-image:
-        radial-gradient(rgba(243, 239, 230, 0.55) 0.6px, transparent 0.6px),
-        radial-gradient(rgba(243, 239, 230, 0.35) 0.6px, transparent 0.6px);
-      background-size: 24px 24px, 37px 37px;
-      background-position: 0 0, 12px 18px;
+      z-index: 8;
+    }
+
+    /* Animated 30fps Film Grain Layer */
+    #grain-layer {
+      position: absolute;
+      inset: -64px;
+      pointer-events: none;
+      opacity: 0.055;
+      z-index: 45;
+      mix-blend-mode: screen;
+      background-repeat: repeat;
+      will-change: transform;
     }
 
     .vignette-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, transparent 46%, rgba(5, 6, 8, 0.80) 100%);
+      z-index: 44;
+      background: radial-gradient(circle at 50% 48%, transparent 48%, rgba(4, 5, 7, 0.84) 100%);
     }
 
-    /* === KALLAWAY EDITORIAL FRAME-0 HOOK (Full-Canvas, Zero Scrim Seam) === */
+    /* Optical Transition Flash Bar */
+    #beat-flash {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      background: radial-gradient(circle at 50% 46%, rgba(229, 185, 92, 0.14) 0%, transparent 64%);
+      opacity: 0;
+      will-change: opacity;
+    }
+
+    /* === KALLAWAY EDITORIAL FRAME-0 HOOK (Full-Canvas + 3D Showcase) === */
     #hook-overlay {
       position: absolute;
       inset: 0;
-      padding: 230px 140px 440px 140px;
+      padding: 224px 140px 430px 140px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -101,12 +123,13 @@
       z-index: 30;
       pointer-events: none;
       background: radial-gradient(circle at 50% 42%, #13161D 0%, #0B0D10 68%, #07080A 100%);
+      perspective: 1200px;
       will-change: opacity, transform;
     }
 
     .hook-headline-block {
       width: 100%;
-      margin-top: 28px;
+      margin-top: 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -117,17 +140,17 @@
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin: 0 auto 28px auto;
+      margin: 0 auto 24px auto;
       padding: 7px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(224, 58, 47, 0.45);
-      background: rgba(224, 58, 47, 0.08);
+      border: 1px solid rgba(224, 58, 47, 0.48);
+      background: rgba(224, 58, 47, 0.09);
       font-family: var(--font-mono);
       font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: rgba(243, 239, 230, 0.82);
+      color: rgba(243, 239, 230, 0.86);
     }
 
     .hook-pill-dot {
@@ -172,7 +195,7 @@
       text-align: center;
       text-wrap: balance;
       color: var(--dossier-bone);
-      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9), 0 0 38px rgba(224, 58, 47, 0.22);
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.9), 0 0 38px rgba(224, 58, 47, 0.24);
     }
 
     .hook-underline {
@@ -182,32 +205,43 @@
       bottom: 0;
       height: 4px;
       border-radius: 2px;
-      background: linear-gradient(90deg, rgba(224, 58, 47, 0.35), #E03A2F 50%, rgba(229, 185, 92, 0.75));
-      box-shadow: 0 0 18px rgba(224, 58, 47, 0.65);
+      background: linear-gradient(90deg, rgba(224, 58, 47, 0.35), #E03A2F 50%, rgba(229, 185, 92, 0.78));
+      box-shadow: 0 0 18px rgba(224, 58, 47, 0.70);
       transform-origin: left center;
       will-change: transform;
     }
 
-    /* Moody Crimson Focal Showcase Card (Below Hook Text, Zero Dots Behind Text) */
+    /* 3D Tilted Crimson Showcase Card with Specular Sheen + Live Waveform */
     .hook-showcase {
       position: relative;
-      width: 680px;
-      height: 490px;
-      margin-top: 64px;
-      border-radius: 10px;
-      border: 1px solid rgba(224, 58, 47, 0.36);
+      width: 700px;
+      height: 516px;
+      margin-top: 52px;
+      border-radius: 12px;
+      border: 1px solid rgba(224, 58, 47, 0.42);
       background:
-        radial-gradient(480px 340px at 50% 42%, rgba(224, 58, 47, 0.26) 0%, rgba(120, 20, 18, 0.14) 52%, rgba(14, 17, 22, 0.95) 100%);
-      box-shadow: 0 34px 80px rgba(0, 0, 0, 0.75), inset 0 0 54px rgba(224, 58, 47, 0.14);
-      padding: 34px 38px;
+        radial-gradient(500px 360px at 50% 42%, rgba(224, 58, 47, 0.28) 0%, rgba(120, 20, 18, 0.14) 52%, rgba(14, 17, 22, 0.96) 100%);
+      box-shadow: 0 40px 92px rgba(0, 0, 0, 0.80), inset 0 0 58px rgba(224, 58, 47, 0.16);
+      padding: 30px 34px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      transform-style: preserve-3d;
       will-change: transform, opacity;
     }
 
+    .hook-sheen {
+      position: absolute;
+      inset: -40% -60%;
+      background: linear-gradient(112deg, transparent 40%, rgba(255, 255, 255, 0.10) 49%, rgba(229, 185, 92, 0.10) 52%, transparent 60%);
+      pointer-events: none;
+      will-change: transform;
+    }
+
     .hook-showcase-top {
+      position: relative;
+      z-index: 2;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -216,21 +250,23 @@
       font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: rgba(243, 239, 230, 0.62);
+      color: rgba(243, 239, 230, 0.66);
     }
 
     .hook-showcase-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 14px;
-      margin: 18px 0;
+      margin: 12px 0 8px 0;
     }
 
     .hook-mini-card {
-      height: 180px;
+      height: 184px;
       border-radius: 6px;
-      border: 1px solid rgba(224, 58, 47, 0.28);
-      background: linear-gradient(180deg, rgba(224, 58, 47, 0.20) 0%, rgba(20, 14, 16, 0.85) 100%);
+      border: 1px solid rgba(224, 58, 47, 0.30);
+      background: linear-gradient(180deg, rgba(224, 58, 47, 0.22) 0%, rgba(20, 14, 16, 0.88) 100%);
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
@@ -239,33 +275,30 @@
     }
 
     .hook-mini-card.center {
-      border-color: rgba(229, 185, 92, 0.72);
-      background: linear-gradient(180deg, rgba(243, 239, 230, 0.96) 0%, rgba(228, 221, 206, 0.94) 100%);
+      border-color: rgba(229, 185, 92, 0.78);
+      background: linear-gradient(180deg, rgba(243, 239, 230, 0.98) 0%, rgba(228, 221, 206, 0.95) 100%);
       color: var(--ink-primary);
       transform: translateY(-10px);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 22px 46px rgba(0, 0, 0, 0.68);
     }
 
-    .hook-mini-idx {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      opacity: 0.65;
-    }
+    .hook-mini-idx { font-family: var(--font-mono); font-size: 12.5px; font-weight: 700; letter-spacing: 0.13em; opacity: 0.68; }
+    .hook-mini-lbl { font-family: var(--font-serif); font-size: 20px; font-weight: 700; line-height: 1.14; overflow-wrap: break-word; }
 
-    .hook-mini-lbl {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 700;
-      line-height: 1.12;
+    .hook-wave-svg {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 52px;
     }
 
     .hook-showcase-foot {
+      position: relative;
+      z-index: 2;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 14px;
+      padding-top: 12px;
       border-top: 1px solid rgba(243, 239, 230, 0.14);
       font-family: var(--font-mono);
       font-size: 14px;
@@ -273,6 +306,16 @@
       letter-spacing: 0.14em;
       color: var(--amber-bright);
       text-transform: uppercase;
+    }
+
+    /* === 3D CAMERA RIG AROUND SAFE FRAME === */
+    #camera-rig {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      perspective: 1400px;
+      transform-style: preserve-3d;
+      will-change: transform;
     }
 
     #safe-frame {
@@ -284,6 +327,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      transform-style: preserve-3d;
     }
 
     /* === HUD HEADER & FOOTER === */
@@ -356,6 +400,7 @@
       height: 1096px;
       margin: 0 auto;
       z-index: 10;
+      transform-style: preserve-3d;
     }
 
     .primitive-layer {
@@ -363,15 +408,16 @@
       inset: 0 0 120px 0;
       opacity: 0;
       pointer-events: none;
+      transform-style: preserve-3d;
       will-change: transform, opacity;
     }
 
-    /* === LIVE SYNCED KINETIC CAPTION BAR (Active from t = 0.08s across Hook + Body) === */
+    /* === LIVE WORD-BY-WORD KARAOKE CAPTION BAR === */
     #caption-bar {
       position: fixed;
       left: 156px;
       width: 768px;
-      bottom: 404px;
+      bottom: 398px;
       min-height: 82px;
       display: flex;
       align-items: center;
@@ -386,22 +432,35 @@
       display: inline-block;
       max-width: 750px;
       padding: 13px 26px;
-      border-radius: 6px;
-      background: rgba(11, 13, 16, 0.90);
+      border-radius: 8px;
+      background: rgba(11, 13, 16, 0.92);
       border: 1px solid rgba(243, 239, 230, 0.16);
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.60);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
       font-family: var(--font-sans);
       font-size: 31px;
       font-weight: 700;
-      line-height: 1.24;
+      line-height: 1.26;
       letter-spacing: -0.01em;
       color: var(--dossier-bone);
       text-wrap: balance;
     }
 
-    .caption-pill .kw {
-      color: var(--amber-bright);
+    .caption-pill .w {
+      display: inline-block;
+      margin: 0 4px;
+      color: rgba(243, 239, 230, 0.50);
+      transform-origin: center bottom;
+    }
+
+    .caption-pill .w.spoken {
+      color: rgba(243, 239, 230, 0.94);
+    }
+
+    .caption-pill .w.active {
+      color: #FFD479;
       font-weight: 800;
+      transform: scale(1.07) translateY(-1px);
+      text-shadow: 0 0 16px rgba(229, 185, 92, 0.45);
     }
 
     .hud-footer {
@@ -428,12 +487,12 @@
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.62), 0 2px 6px rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(20, 22, 25, 0.08);
     }
 
-    /* === 1. FOLIO COLLAPSE === */
+    /* === 1. FOLIO COLLAPSE (3D Z-Depth Deck -> Slam Target) === */
     #layer-folio svg.folio-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
     .folio-slip {
       position: absolute; left: 50%; top: 50%; width: 590px; margin-left: -295px; margin-top: -72px;
       padding: 26px 32px 26px 40px; background: var(--dossier-bone); color: var(--ink-primary);
-      border-radius: 3px; box-shadow: 0 26px 56px rgba(0, 0, 0, 0.58); will-change: transform, opacity;
+      border-radius: 3px; box-shadow: 0 28px 60px rgba(0, 0, 0, 0.60); will-change: transform, opacity, filter;
     }
     .folio-slip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 8px; background: var(--accent-primary); }
     .folio-slip-meta { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.16em; color: var(--ink-muted); margin-bottom: 8px; text-transform: uppercase; font-weight: 700; }
@@ -447,23 +506,23 @@
     .folio-target-kicker { font-family: var(--font-mono); font-size: 17px; letter-spacing: 0.2em; color: var(--ink-muted); margin-bottom: 12px; text-transform: uppercase; font-weight: 700; }
     .folio-target-headline { font-family: var(--font-serif); font-size: 56px; font-weight: 700; color: var(--ink-primary); line-height: 1.06; }
 
-    /* === 2. SHATTER DRAIN === */
-    .shatter-container { position: relative; width: 100%; height: 100%; padding-top: 76px; display: flex; flex-direction: column; }
+    /* === 2. SHATTER DRAIN (Live ECG + Ballistic Physics Shards) === */
+    .shatter-container { position: relative; width: 100%; height: 100%; padding-top: 48px; display: flex; flex-direction: column; }
     .shatter-header-row {
       display: flex; justify-content: space-between; align-items: baseline;
       font-family: var(--font-mono); font-size: 18px; font-weight: 700;
-      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.72); margin-bottom: 14px;
+      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.72); margin-bottom: 12px;
     }
     .shatter-meter-bar {
       width: 100%; height: 10px; background: rgba(243, 239, 230, 0.12);
-      border-radius: 99px; overflow: hidden; margin-bottom: 34px;
+      border-radius: 99px; overflow: hidden; margin-bottom: 24px;
     }
     .shatter-meter-fill {
       width: 100%; height: 100%; transform-origin: left center;
       background: linear-gradient(90deg, var(--amber) 0%, var(--hook-crimson) 100%);
       will-change: transform;
     }
-    .shatter-bar-track { position: relative; width: 100%; height: 220px; display: flex; gap: 12px; align-items: stretch; }
+    .shatter-bar-track { position: relative; width: 100%; height: 215px; display: flex; gap: 12px; align-items: stretch; }
     .shatter-shard {
       flex: 1; background: var(--dossier-bone); color: var(--ink-primary); border-radius: 3px;
       padding: 22px 18px; display: flex; flex-direction: column; justify-content: space-between;
@@ -476,13 +535,18 @@
     }
     .shatter-shard-idx { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; opacity: 0.72; }
     .shatter-shard-lbl { font-family: var(--font-serif); font-size: 28px; font-weight: 700; line-height: 1.12; }
+    .shatter-ecg-box {
+      margin-top: 68px; width: 100%; height: 126px;
+      border: 1px solid rgba(224, 58, 47, 0.24); border-radius: 4px;
+      background: rgba(14, 17, 22, 0.72); overflow: hidden;
+    }
     .shatter-drop-meter {
-      margin-top: 170px; padding: 34px 40px; border-left: 6px solid var(--hook-crimson);
-      background: linear-gradient(90deg, rgba(224, 58, 47, 0.16) 0%, rgba(224, 58, 47, 0.04) 100%);
+      margin-top: 28px; padding: 30px 38px; border-left: 6px solid var(--hook-crimson);
+      background: linear-gradient(90deg, rgba(224, 58, 47, 0.18) 0%, rgba(224, 58, 47, 0.04) 100%);
       border-radius: 0 4px 4px 0; will-change: transform, opacity;
     }
-    .shatter-drop-kicker { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.18em; color: #FF786E; margin-bottom: 12px; text-transform: uppercase; }
-    .shatter-drop-val { font-family: var(--font-sans); font-size: 52px; font-weight: 900; color: var(--dossier-bone); letter-spacing: -0.02em; }
+    .shatter-drop-kicker { font-family: var(--font-mono); font-size: 17px; font-weight: 700; letter-spacing: 0.18em; color: #FF786E; margin-bottom: 10px; text-transform: uppercase; }
+    .shatter-drop-val { font-family: var(--font-sans); font-size: 50px; font-weight: 900; color: var(--dossier-bone); letter-spacing: -0.02em; }
 
     /* === 3. SIEVE WIPE === */
     #layer-sieve svg.sieve-svg { position: absolute; inset: 0; width: 800px; height: 976px; overflow: visible; }
@@ -506,48 +570,57 @@
     .sieve-signal-kicker { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: #9B731D; margin-bottom: 12px; }
     .sieve-signal-title { font-family: var(--font-serif); font-size: 42px; line-height: 1.08; font-weight: 700; color: var(--ink-primary); }
 
-    /* === 4. COMPRESSION RATIO === */
-    .comp-wrap { position: relative; width: 100%; height: 100%; padding-top: 48px; display: flex; flex-direction: column; justify-content: center; gap: 34px; }
+    /* === 4. COMPRESSION RATIO (16-Block Matrix + Hydraulic Chamber + Odometer) === */
+    .comp-wrap { position: relative; width: 100%; height: 100%; padding-top: 28px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
     .comp-chamber {
-      position: relative; width: 100%; padding: 26px 24px;
+      position: relative; width: 100%; padding: 24px 24px;
       border: 1.5px solid rgba(243, 239, 230, 0.18);
-      background: rgba(18, 22, 29, 0.72); border-radius: 4px;
+      background: rgba(18, 22, 29, 0.76); border-radius: 4px;
       display: flex; flex-direction: column; align-items: center;
     }
     .comp-chamber-top {
       width: 100%; display: flex; justify-content: space-between; align-items: center;
       font-family: var(--font-mono); font-size: 16px; font-weight: 700;
-      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 18px;
+      letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.58); margin-bottom: 14px;
     }
     .comp-ratio-pill {
-      padding: 4px 12px; border-radius: 99px;
-      border: 1px solid rgba(229, 185, 92, 0.45);
-      color: var(--amber-bright); background: rgba(200, 155, 60, 0.12);
+      padding: 4px 14px; border-radius: 99px;
+      border: 1px solid rgba(229, 185, 92, 0.50);
+      color: var(--amber-bright); background: rgba(200, 155, 60, 0.14);
     }
-    .comp-jaw-track { position: relative; width: 100%; height: 112px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-    .comp-jaw { position: absolute; top: 8px; bottom: 8px; width: 12px; background: var(--amber-bright); box-shadow: 0 0 18px var(--amber-glow); will-change: transform; }
+    .comp-matrix {
+      display: grid; grid-template-columns: repeat(8, 1fr); gap: 8px;
+      width: 100%; margin-bottom: 16px;
+    }
+    .comp-cell {
+      height: 14px; border-radius: 2px;
+      background: rgba(243, 239, 230, 0.22);
+      will-change: transform, opacity, background-color;
+    }
+    .comp-jaw-track { position: relative; width: 100%; height: 106px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .comp-jaw { position: absolute; top: 6px; bottom: 6px; width: 12px; background: var(--amber-bright); box-shadow: 0 0 20px var(--amber-glow); will-change: transform; }
     .comp-jaw.left { left: 0; }
     .comp-jaw.right { right: 0; }
     .comp-block-before {
-      width: 92%; height: 92px; display: flex; align-items: center; justify-content: center;
+      width: 92%; height: 88px; display: flex; align-items: center; justify-content: center;
       border: 1.5px dashed rgba(243, 239, 230, 0.30);
       background: rgba(30, 35, 44, 0.85); border-radius: 3px; will-change: transform, opacity;
     }
-    .comp-val-dim { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: rgba(243, 239, 230, 0.82); text-align: center; }
+    .comp-val-dim { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: rgba(243, 239, 230, 0.84); text-align: center; }
     .comp-arrow-row { display: flex; align-items: center; justify-content: center; gap: 16px; font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.2em; color: var(--amber-bright); }
-    .comp-block-after { width: 100%; padding: 40px 44px 40px 54px; position: relative; will-change: transform, opacity; }
+    .comp-block-after { width: 100%; padding: 38px 44px 38px 54px; position: relative; will-change: transform, opacity; }
     .comp-seam { position: absolute; left: 0; top: 0; bottom: 0; width: 11px; background: var(--accent-primary); }
     .comp-kicker { font-family: var(--font-mono); font-size: 16px; font-weight: 700; letter-spacing: 0.16em; color: rgba(243, 239, 230, 0.56); margin-bottom: 10px; text-transform: uppercase; }
     .comp-val-bright { font-family: var(--font-serif); font-size: 50px; font-weight: 700; color: var(--ink-primary); line-height: 1.06; }
     .comp-outcome {
-      padding: 32px 38px; border-left: 8px solid var(--amber-bright);
-      background: linear-gradient(90deg, rgba(200, 155, 60, 0.20) 0%, rgba(200, 155, 60, 0.06) 100%);
+      padding: 30px 38px; border-left: 8px solid var(--amber-bright);
+      background: linear-gradient(90deg, rgba(200, 155, 60, 0.22) 0%, rgba(200, 155, 60, 0.06) 100%);
       border-radius: 0 4px 4px 0; will-change: transform, opacity;
     }
-    .comp-outcome-val { font-family: var(--font-sans); font-size: 56px; font-weight: 900; color: var(--amber-bright); letter-spacing: -0.02em; }
+    .comp-outcome-val { font-family: var(--font-sans); font-size: 54px; font-weight: 900; color: var(--amber-bright); letter-spacing: -0.02em; }
 
-    /* === 5. BLUEPRINT PULLBACK === */
-    #blueprint-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; will-change: transform, opacity; }
+    /* === 5. BLUEPRINT PULLBACK (True 3D Camera Pullback) === */
+    #blueprint-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; will-change: transform, opacity; }
     .blueprint-sheet { position: relative; width: 760px; height: 890px; margin: 0 auto; padding: 40px 44px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .blueprint-corner { position: absolute; width: 22px; height: 22px; border-color: var(--accent-primary); border-style: solid; opacity: 0.9; }
     .blueprint-corner.tl { top: 18px; left: 18px; border-width: 2.5px 0 0 2.5px; }
@@ -579,6 +652,7 @@
 <body>
   <div id="canvas">
     <div class="desk-grid"></div>
+    <canvas id="fx-canvas" width="1080" height="1920"></canvas>
     <svg width="0" height="0" style="position:absolute;">
       <defs>
         <radialGradient id="amber-pulse-grad" cx="50%" cy="50%" r="50%">
@@ -588,8 +662,7 @@
         </radialGradient>
       </defs>
     </svg>
-    <div class="grain-layer"></div>
-    <div class="vignette-layer"></div>
+    <div id="beat-flash"></div>
 
     <!-- Full-Canvas Kallaway Frame-0 Hook -->
     <section id="hook-overlay">
@@ -606,144 +679,161 @@
       </div>
 
       <div class="hook-showcase" id="hook-showcase">
+        <div class="hook-sheen" id="hook-sheen"></div>
         <div class="hook-showcase-top">
-          <span id="hook-case-left">LIVE AUDIT // BRIEF</span>
-          <span style="color:#FF786E;" id="hook-case-right">SYSTEM LEAK</span>
+          <span>LIVE AUDIT // BRIEF</span>
+          <span style="color:#FF786E;">SYSTEM LEAK</span>
         </div>
         <div class="hook-showcase-grid" id="hook-showcase-grid"></div>
+        <svg class="hook-wave-svg" viewBox="0 0 632 52" preserveAspectRatio="none">
+          <line x1="0" y1="26" x2="632" y2="26" stroke="rgba(243,239,230,0.12)" stroke-width="1" />
+          <path id="hook-wave-path" d="" fill="none" stroke="#E03A2F" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
         <div class="hook-showcase-foot">
           <span id="hook-foot-left">TARGET LOCKED</span>
-          <span id="hook-foot-right">PROTOCOL INSIDE</span>
+          <span>PROTOCOL INSIDE</span>
         </div>
       </div>
     </section>
 
-    <div id="safe-frame">
-      <header class="hud-header" id="hud-header">
-        <div class="hud-meta-row">
-          <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
-          <span id="hud-timecode">0.0s / 30.0s</span>
-        </div>
-        <div class="progress-track">
-          <div class="progress-fill" id="progress-fill"></div>
-        </div>
-        <div class="anchor-clip">
-          <div id="anchor-text">LOADING PROTOCOL</div>
-        </div>
-        <div class="anchor-subline" id="anchor-subline"></div>
-      </header>
-
-      <main id="stage">
-        <section id="layer-folio" class="primitive-layer">
-          <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 976"></svg>
-          <div id="folio-cards-host"></div>
-          <div id="folio-target-strip" class="paper-sheet folio-target-strip">
-            <div class="folio-target-seam"></div>
-            <div class="folio-target-kicker">PRIMARY TARGET // LOCKED</div>
-            <div class="folio-target-headline" id="folio-target-title">SEALED FOCUS</div>
+    <div id="camera-rig">
+      <div id="safe-frame">
+        <header class="hud-header" id="hud-header">
+          <div class="hud-meta-row">
+            <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
+            <span id="hud-timecode">0.0s / 30.0s</span>
           </div>
-        </section>
-
-        <section id="layer-shatter" class="primitive-layer">
-          <div class="shatter-container">
-            <div class="shatter-header-row">
-              <span>CONTINUITY INTEGRITY</span>
-              <span id="shatter-pct" style="color:#FF786E;">100%</span>
-            </div>
-            <div class="shatter-meter-bar">
-              <div class="shatter-meter-fill" id="shatter-meter-fill"></div>
-            </div>
-            <div class="shatter-bar-track" id="shatter-bar-track"></div>
-            <div class="shatter-drop-meter" id="shatter-drop-meter">
-              <div class="shatter-drop-kicker">NET SYSTEM COST</div>
-              <div class="shatter-drop-val" id="shatter-drop-val">ZERO BUYER LEADS</div>
-            </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progress-fill"></div>
           </div>
-        </section>
+          <div class="anchor-clip">
+            <div id="anchor-text">LOADING PROTOCOL</div>
+          </div>
+          <div class="anchor-subline" id="anchor-subline"></div>
+        </header>
 
-        <section id="layer-sieve" class="primitive-layer">
-          <div class="sieve-zone-label" style="left: 8px;">INCOMING STACK</div>
-          <div class="sieve-zone-label" style="left: 374px;">ISOLATED LEVER</div>
-          <div class="sieve-louver-spine"></div>
-          <div class="sieve-aperture-beam" id="sieve-aperture-beam"></div>
-          <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 976"></svg>
-          <div id="sieve-frags-host"></div>
-          <div id="sieve-signal-host"></div>
-        </section>
+        <main id="stage">
+          <section id="layer-folio" class="primitive-layer">
+            <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 976"></svg>
+            <div id="folio-cards-host"></div>
+            <div id="folio-target-strip" class="paper-sheet folio-target-strip">
+              <div class="folio-target-seam"></div>
+              <div class="folio-target-kicker">PRIMARY TARGET // LOCKED</div>
+              <div class="folio-target-headline" id="folio-target-title">SEALED FOCUS</div>
+            </div>
+          </section>
 
-        <section id="layer-compression" class="primitive-layer">
-          <div class="comp-wrap">
-            <div class="comp-chamber">
-              <div class="comp-chamber-top">
-                <span>UNSTRUCTURED BASELINE</span>
-                <span class="comp-ratio-pill" id="comp-ratio-pill">100% BLOAT</span>
+          <section id="layer-shatter" class="primitive-layer">
+            <div class="shatter-container">
+              <div class="shatter-header-row">
+                <span>CONTINUITY INTEGRITY</span>
+                <span id="shatter-pct" style="color:#FF786E;">100%</span>
               </div>
-              <div class="comp-jaw-track" id="comp-jaw-track">
-                <div class="comp-jaw left" id="comp-jaw-left"></div>
-                <div class="comp-block-before" id="comp-before">
-                  <div class="comp-val-dim" id="comp-before-val">1000 COLD VIEWS</div>
+              <div class="shatter-meter-bar">
+                <div class="shatter-meter-fill" id="shatter-meter-fill"></div>
+              </div>
+              <div class="shatter-bar-track" id="shatter-bar-track"></div>
+              <div class="shatter-ecg-box">
+                <svg width="100%" height="126" viewBox="0 0 800 126" preserveAspectRatio="none">
+                  <line x1="0" y1="63" x2="800" y2="63" stroke="rgba(243,239,230,0.08)" stroke-width="1" />
+                  <path id="shatter-ecg-path" d="" fill="none" stroke="#E03A2F" stroke-width="3" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="shatter-drop-meter" id="shatter-drop-meter">
+                <div class="shatter-drop-kicker">NET SYSTEM COST</div>
+                <div class="shatter-drop-val" id="shatter-drop-val">ZERO BUYER LEADS</div>
+              </div>
+            </div>
+          </section>
+
+          <section id="layer-sieve" class="primitive-layer">
+            <div class="sieve-zone-label" style="left: 8px;">INCOMING STACK</div>
+            <div class="sieve-zone-label" style="left: 374px;">ISOLATED LEVER</div>
+            <div class="sieve-louver-spine"></div>
+            <div class="sieve-aperture-beam" id="sieve-aperture-beam"></div>
+            <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 976"></svg>
+            <div id="sieve-frags-host"></div>
+            <div id="sieve-signal-host"></div>
+          </section>
+
+          <section id="layer-compression" class="primitive-layer">
+            <div class="comp-wrap">
+              <div class="comp-chamber">
+                <div class="comp-chamber-top">
+                  <span>UNSTRUCTURED BASELINE</span>
+                  <span class="comp-ratio-pill" id="comp-ratio-pill">100% BLOAT</span>
                 </div>
-                <div class="comp-jaw right" id="comp-jaw-right"></div>
-              </div>
-            </div>
-
-            <div class="comp-arrow-row" id="comp-arrow-row">
-              <span>&#9660; COMPRESSED MECHANISM &#9660;</span>
-            </div>
-
-            <div class="paper-sheet comp-block-after" id="comp-after">
-              <div class="comp-seam"></div>
-              <div class="comp-kicker" style="color:#9B731D;">HIGH-DENSITY ASSET</div>
-              <div class="comp-val-bright" id="comp-after-val">1 SCORECARD</div>
-            </div>
-
-            <div class="comp-outcome" id="comp-outcome">
-              <div class="comp-kicker" style="color:#E5B95C;">VERIFIED LEVERAGE</div>
-              <div class="comp-outcome-val" id="comp-outcome-val">DIRECT CONVERSION</div>
-            </div>
-          </div>
-        </section>
-
-        <section id="layer-conduit" class="primitive-layer">
-          <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 976"></svg>
-          <div id="conduit-plates-host"></div>
-        </section>
-
-        <section id="layer-blueprint" class="primitive-layer">
-          <div id="blueprint-wrap">
-            <div class="paper-sheet blueprint-sheet" id="blueprint-sheet">
-              <div class="blueprint-corner tl"></div>
-              <div class="blueprint-corner tr"></div>
-              <div class="blueprint-corner bl"></div>
-              <div class="blueprint-corner br"></div>
-              <div class="bp-header">
-                <div class="bp-eyebrow">
-                  <span id="bp-sheet-type">EXECUTION BLUEPRINT</span>
-                  <span id="bp-reel-code">REF // PROTOCOL</span>
+                <div class="comp-matrix" id="comp-matrix"></div>
+                <div class="comp-jaw-track" id="comp-jaw-track">
+                  <div class="comp-jaw left" id="comp-jaw-left"></div>
+                  <div class="comp-block-before" id="comp-before">
+                    <div class="comp-val-dim" id="comp-before-val">1000 COLD VIEWS</div>
+                  </div>
+                  <div class="comp-jaw right" id="comp-jaw-right"></div>
                 </div>
-                <div class="bp-title" id="bp-title">Execution Blueprint</div>
               </div>
-              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 672 166"></svg>
-              <div class="bp-steps" id="bp-steps"></div>
-              <div class="bp-footer">
-                <span class="bp-seal"><span class="bp-seal-mark"></span>LOCKED SYSTEM</span>
-                <span>SAVE FOR REFERENCE</span>
+
+              <div class="comp-arrow-row" id="comp-arrow-row">
+                <span>&#9660; COMPRESSED MECHANISM &#9660;</span>
+              </div>
+
+              <div class="paper-sheet comp-block-after" id="comp-after">
+                <div class="comp-seam"></div>
+                <div class="comp-kicker" style="color:#9B731D;">HIGH-DENSITY ASSET</div>
+                <div class="comp-val-bright" id="comp-after-val">1 SCORECARD</div>
+              </div>
+
+              <div class="comp-outcome" id="comp-outcome">
+                <div class="comp-kicker" style="color:#E5B95C;">VERIFIED LEVERAGE</div>
+                <div class="comp-outcome-val" id="comp-outcome-val">DIRECT CONVERSION</div>
               </div>
             </div>
-          </div>
-        </section>
-      </main>
+          </section>
 
-      <footer class="hud-footer" id="hud-footer">
-        <span id="footer-title">THE FINALMINDSET</span>
-        <span class="accent" id="footer-step">STEP 01 OF 05</span>
-      </footer>
+          <section id="layer-conduit" class="primitive-layer">
+            <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 976"></svg>
+            <div id="conduit-plates-host"></div>
+          </section>
+
+          <section id="layer-blueprint" class="primitive-layer">
+            <div id="blueprint-wrap">
+              <div class="paper-sheet blueprint-sheet" id="blueprint-sheet">
+                <div class="blueprint-corner tl"></div>
+                <div class="blueprint-corner tr"></div>
+                <div class="blueprint-corner bl"></div>
+                <div class="blueprint-corner br"></div>
+                <div class="bp-header">
+                  <div class="bp-eyebrow">
+                    <span id="bp-sheet-type">EXECUTION BLUEPRINT</span>
+                    <span id="bp-reel-code">REF // PROTOCOL</span>
+                  </div>
+                  <div class="bp-title" id="bp-title">Execution Blueprint</div>
+                </div>
+                <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 672 166"></svg>
+                <div class="bp-steps" id="bp-steps"></div>
+                <div class="bp-footer">
+                  <span class="bp-seal"><span class="bp-seal-mark"></span>LOCKED SYSTEM</span>
+                  <span>SAVE FOR REFERENCE</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </main>
+
+        <footer class="hud-footer" id="hud-footer">
+          <span id="footer-title">THE FINALMINDSET</span>
+          <span class="accent" id="footer-step">STEP 01 OF 05</span>
+        </footer>
+      </div>
     </div>
 
-    <!-- Live Synced Kinetic Caption Bar -->
+    <!-- Word-by-Word Karaoke Caption Bar -->
     <div id="caption-bar">
       <div class="caption-pill" id="caption-text"></div>
     </div>
+
+    <div class="vignette-layer"></div>
+    <div id="grain-layer"></div>
   </div>
 
   <script>
@@ -781,6 +871,16 @@
       function easeOutQuart(t) { t = clamp(t, 0, 1); return 1 - Math.pow(1 - t, 4); }
       function easeOutBack(t) { t = clamp(t, 0, 1); const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
 
+      function mulberry32(seed) {
+        let a = seed >>> 0;
+        return function () {
+          a |= 0; a = a + 0x6D2B79F5 | 0;
+          let t = Math.imul(a ^ a >>> 15, 1 | a);
+          t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+          return ((t ^ t >>> 14) >>> 0) / 4294967296;
+        };
+      }
+
       function svgEl(tag, attrs) {
         const el = document.createElementNS("http://www.w3.org/2000/svg", tag);
         if (attrs) { for (const k in attrs) el.setAttribute(k, String(attrs[k])); }
@@ -801,31 +901,30 @@
         return raw;
       }
 
-      function highlightCaptionHtml(phrase) {
-        const words = String(phrase || "").trim().split(/\s+/).filter(Boolean);
-        return words.map((w) => {
-          const clean = w.replace(/[^a-zA-Z0-9%]/g, "");
-          const isNumeric = /\d/.test(clean);
-          const isStrong = /^(stop|never|zero|one|first|cut|seal|ship|route|lock|solve|beats|steals|kills|reclaim|double|twice|direct|intent|scorecard|protocol|every|minute|minutes|hours|focus)$/i.test(clean);
-          return (isNumeric || isStrong) ? `<span class="kw">${escapeHtml(w)}</span>` : escapeHtml(w);
-        }).join(" ");
-      }
-
       function buildFallbackPhrases(beat) {
         if (Array.isArray(beat.phrase_cues) && beat.phrase_cues.length) return beat.phrase_cues;
         const words = String(beat.vo_line || "").trim().split(/\s+/).filter(Boolean);
         if (!words.length) return [];
-        const chunks = [];
-        for (let i = 0; i < words.length; i += 4) chunks.push(words.slice(i, i + 4).join(" "));
         const dur = Math.max(1.0, (beat.end_s - beat.start_s) - 0.35);
-        const totalChars = chunks.reduce((a, c) => a + c.length, 0) || 1;
+        const totalChars = words.reduce((a, w) => a + w.length, 0) || 1;
         let cur = 0.08;
-        return chunks.map((txt) => {
-          const span = dur * (txt.length / totalChars);
-          const obj = { text: txt, start_offset: cur, end_offset: cur + span };
+        const wordTimings = words.map((w) => {
+          const span = dur * (w.length / totalChars);
+          const obj = { text: w, start_offset: cur, end_offset: cur + span };
           cur += span;
           return obj;
         });
+        const phrases = [];
+        for (let i = 0; i < wordTimings.length; i += 4) {
+          const grp = wordTimings.slice(i, i + 4);
+          phrases.push({
+            text: grp.map((g) => g.text).join(" "),
+            start_offset: grp[0].start_offset,
+            end_offset: grp[grp.length - 1].end_offset,
+            words: grp
+          });
+        }
+        return phrases;
       }
 
       function parseNodeTag(raw, index, total) {
@@ -846,6 +945,11 @@
       }
 
       const dom = {
+        fxCanvas: document.getElementById("fx-canvas"),
+        grainLayer: document.getElementById("grain-layer"),
+        beatFlash: document.getElementById("beat-flash"),
+        cameraRig: document.getElementById("camera-rig"),
+
         hookOverlay: document.getElementById("hook-overlay"),
         hookPillDot: document.getElementById("hook-pill-dot"),
         hookPillText: document.getElementById("hook-pill-text"),
@@ -854,7 +958,9 @@
         hookPayoff: document.getElementById("hook-payoff"),
         hookUnderline: document.getElementById("hook-underline"),
         hookShowcase: document.getElementById("hook-showcase"),
+        hookSheen: document.getElementById("hook-sheen"),
         hookShowcaseGrid: document.getElementById("hook-showcase-grid"),
+        hookWavePath: document.getElementById("hook-wave-path"),
         hookFootLeft: document.getElementById("hook-foot-left"),
 
         hudHeader: document.getElementById("hud-header"),
@@ -879,6 +985,7 @@
         shatterMeterFill: document.getElementById("shatter-meter-fill"),
         shatterBarTrack: document.getElementById("shatter-bar-track"),
         shatterPct: document.getElementById("shatter-pct"),
+        shatterEcgPath: document.getElementById("shatter-ecg-path"),
         shatterDropMeter: document.getElementById("shatter-drop-meter"),
         shatterDropVal: document.getElementById("shatter-drop-val"),
 
@@ -890,6 +997,7 @@
 
         layerCompression: document.getElementById("layer-compression"),
         compRatioPill: document.getElementById("comp-ratio-pill"),
+        compMatrix: document.getElementById("comp-matrix"),
         compJawLeft: document.getElementById("comp-jaw-left"),
         compJawRight: document.getElementById("comp-jaw-right"),
         compBefore: document.getElementById("comp-before"),
@@ -912,13 +1020,79 @@
         bpSteps: document.getElementById("bp-steps")
       };
 
+      const fxCtx = dom.fxCanvas.getContext("2d");
+
       let STATE = {
-        payload: null, totalDuration: 30.0, hookEndS: 2.1,
+        payload: null, totalDuration: 30.0, hookEndS: 1.9,
         builtKey: "", activeBeatSig: "", activePhrases: [],
+        fxPools: { folioSparks: [], shatterShards: [], sieveParticles: [], compParticles: [] },
         folio: { cards: [] }, shatter: { shards: [] }, sieve: { frags: [], signalCards: [], paths: [] },
+        compression: { cells: [] },
         conduit: { plates: [], paths: [], pulses: [], rings: [] },
         blueprint: { lines: [], nodes: [], steps: [], orbGlow: null, orbCore: null, spanPath: null, spanLen: 0 }
       };
+
+      function initFilmGrainTile() {
+        const g = document.createElement("canvas");
+        g.width = 180;
+        g.height = 180;
+        const gctx = g.getContext("2d");
+        const img = gctx.createImageData(180, 180);
+        const rng = mulberry32(90210);
+        for (let i = 0; i < img.data.length; i += 4) {
+          const v = Math.floor(rng() * 255);
+          img.data[i] = v;
+          img.data[i + 1] = v;
+          img.data[i + 2] = v;
+          img.data[i + 3] = rng() > 0.65 ? 55 : 0;
+        }
+        gctx.putImageData(img, 0, 0);
+        dom.grainLayer.style.backgroundImage = `url(${g.toDataURL()})`;
+      }
+
+      function initFxPools() {
+        const rng1 = mulberry32(101);
+        STATE.fxPools.folioSparks = Array.from({ length: 28 }, (_, i) => ({
+          ang: (i / 28) * Math.PI * 2 + (rng1() - 0.5) * 0.25,
+          spd: 240 + rng1() * 440,
+          size: 2.5 + rng1() * 3.5,
+          gold: rng1() > 0.45
+        }));
+
+        const rng2 = mulberry32(202);
+        STATE.fxPools.shatterShards = Array.from({ length: 72 }, (_, i) => ({
+          ox: 340 + (i % 3) * 195 + (rng2() - 0.5) * 140,
+          oy: 560 + (rng2() - 0.5) * 110,
+          vx: (rng2() - 0.5) * 420,
+          vy: -140 - rng2() * 280,
+          g: 760 + rng2() * 340,
+          rot0: rng2() * Math.PI * 2,
+          vr: (rng2() - 0.5) * 12,
+          w: 6 + rng2() * 14,
+          h: 4 + rng2() * 10,
+          delay: (i % 3) * 0.11 + rng2() * 0.05,
+          crimson: rng2() > 0.35
+        }));
+
+        const rng3 = mulberry32(303);
+        STATE.fxPools.sieveParticles = Array.from({ length: 44 }, (_, i) => ({
+          yNorm: rng3(),
+          phase: rng3(),
+          speed: 0.45 + rng3() * 0.45,
+          size: 2.5 + rng3() * 3.0,
+          deflectVy: 120 + rng3() * 260,
+          isGold: i % 8 === 0
+        }));
+
+        const rng4 = mulberry32(404);
+        STATE.fxPools.compParticles = Array.from({ length: 26 }, () => ({
+          ox: (rng4() - 0.5) * 620,
+          oy: (rng4() - 0.5) * 80,
+          freq: 1.5 + rng4() * 2.5,
+          phase: rng4() * Math.PI * 2,
+          size: 3 + rng4() * 4
+        }));
+      }
 
       function buildHookShowcase(payload) {
         const b1 = payload.beats?.[0]?.nodes || ["FRICTION", "NOISE", "LEAK", "LOCKED SYSTEM"];
@@ -949,9 +1123,9 @@
         STATE.folio = { cards: [] };
         const nodes = beat.nodes || [];
         const scatter = [
-          { x: -64, y: -230, r: -4.8 },
-          { x: 64, y: -25, r: 4.2 },
-          { x: -58, y: 185, r: -3.6 }
+          { x: -64, y: -230, z: 44, r: -4.8, rx: 6 },
+          { x: 64, y: -25, z: 0, r: 4.2, rx: -3 },
+          { x: -58, y: 185, z: -48, r: -3.6, rx: 5 }
         ];
         const inputs = nodes.slice(0, Math.max(1, nodes.length - 1));
         inputs.forEach((lbl, idx) => {
@@ -1024,6 +1198,15 @@
         dom.compBeforeVal.textContent = nodes[0] || "1000 COLD VIEWS";
         dom.compAfterVal.textContent = nodes[1] || "1 SCORECARD";
         dom.compOutcomeVal.textContent = nodes[2] || "DIRECT CONVERSION";
+
+        dom.compMatrix.innerHTML = "";
+        STATE.compression = { cells: [] };
+        for (let i = 0; i < 16; i++) {
+          const c = document.createElement("div");
+          c.className = "comp-cell";
+          dom.compMatrix.appendChild(c);
+          STATE.compression.cells.push(c);
+        }
       }
 
       function buildConduitBeat(beat) {
@@ -1116,13 +1299,132 @@
         });
       }
 
+      // === DETERMINISTIC CANVAS FX ===
+      function renderCanvasFx(t, beat, p) {
+        fxCtx.clearRect(0, 0, 1080, 1920);
+        if (t < STATE.hookEndS) return;
+
+        const prim = beat.primitive;
+        if (prim === "folio_collapse") {
+          const enterStart = Math.max(0.28, (STATE.hookEndS - 0.20) / Math.max(1e-6, beat.end_s - beat.start_s));
+          const hitP = enterStart + 0.40;
+          if (p >= hitP) {
+            const dt = (p - hitP) / Math.max(1e-4, 1 - hitP);
+            const alpha = Math.max(0, 1 - dt * 1.9);
+            if (alpha > 0.01) {
+              const r = 60 + easeOutQuart(Math.min(1, dt * 1.6)) * 390;
+              fxCtx.save();
+              fxCtx.strokeStyle = `rgba(229, 185, 92, ${(alpha * 0.55).toFixed(3)})`;
+              fxCtx.lineWidth = 3;
+              fxCtx.beginPath();
+              fxCtx.arc(540, 890, r, 0, Math.PI * 2);
+              fxCtx.stroke();
+
+              STATE.fxPools.folioSparks.forEach((sp) => {
+                const dist = 40 + sp.spd * dt * 0.85;
+                const sx = 540 + Math.cos(sp.ang) * dist;
+                const sy = 890 + Math.sin(sp.ang) * dist;
+                fxCtx.fillStyle = sp.gold
+                  ? `rgba(229, 185, 92, ${(alpha * 0.85).toFixed(3)})`
+                  : `rgba(224, 58, 47, ${(alpha * 0.85).toFixed(3)})`;
+                fxCtx.beginPath();
+                fxCtx.arc(sx, sy, sp.size * (1 - dt * 0.5), 0, Math.PI * 2);
+                fxCtx.fill();
+              });
+              fxCtx.restore();
+            }
+          }
+        } else if (prim === "shatter_drain") {
+          const dur = Math.max(1.0, beat.end_s - beat.start_s);
+          const beatSec = p * dur;
+          fxCtx.save();
+          STATE.fxPools.shatterShards.forEach((sh) => {
+            const hitSec = 0.65 + sh.delay * dur;
+            if (beatSec < hitSec) return;
+            const dt = beatSec - hitSec;
+            const fade = Math.max(0, 1 - dt / 1.45);
+            if (fade <= 0.01) return;
+            const x = sh.ox + sh.vx * dt;
+            const y = sh.oy + sh.vy * dt + 0.5 * sh.g * dt * dt;
+            const rot = sh.rot0 + sh.vr * dt;
+            fxCtx.save();
+            fxCtx.translate(x, y);
+            fxCtx.rotate(rot);
+            fxCtx.fillStyle = sh.crimson
+              ? `rgba(224, 58, 47, ${(fade * 0.78).toFixed(3)})`
+              : `rgba(243, 239, 230, ${(fade * 0.55).toFixed(3)})`;
+            fxCtx.fillRect(-sh.w * 0.5, -sh.h * 0.5, sh.w, sh.h);
+            fxCtx.restore();
+          });
+          fxCtx.restore();
+        } else if (prim === "sieve_wipe") {
+          const barrierX = 140 + 326;
+          fxCtx.save();
+          STATE.fxPools.sieveParticles.forEach((pt) => {
+            const prog = (pt.phase + p * pt.speed * 1.8) % 1.0;
+            const yBase = 520 + pt.yNorm * 720;
+            if (pt.isGold && prog > 0.45) {
+              const x = lerp(160, 900, prog);
+              const alpha = Math.sin(prog * Math.PI);
+              fxCtx.fillStyle = `rgba(229, 185, 92, ${(alpha * 0.75).toFixed(3)})`;
+              fxCtx.beginPath();
+              fxCtx.arc(x, yBase, pt.size * 1.25, 0, Math.PI * 2);
+              fxCtx.fill();
+            } else {
+              const x = prog < 0.52
+                ? lerp(150, barrierX - 6, prog / 0.52)
+                : barrierX - 6 - Math.pow((prog - 0.52) / 0.48, 1.3) * 140;
+              const y = prog < 0.52
+                ? yBase
+                : yBase + Math.pow((prog - 0.52) / 0.48, 1.5) * pt.deflectVy;
+              const alpha = prog < 0.52 ? 0.52 : Math.max(0, 0.75 * (1 - (prog - 0.52) / 0.48));
+              fxCtx.fillStyle = prog >= 0.50
+                ? `rgba(224, 58, 47, ${alpha.toFixed(3)})`
+                : `rgba(243, 239, 230, ${(alpha * 0.55).toFixed(3)})`;
+              fxCtx.beginPath();
+              fxCtx.arc(x, y, pt.size, 0, Math.PI * 2);
+              fxCtx.fill();
+            }
+          });
+          fxCtx.restore();
+        } else if (prim === "compression_ratio") {
+          const squeezeT = easeInOutCubic(subRange(p, 0.16, 0.56));
+          const cx = 540, cy = 675;
+          fxCtx.save();
+          STATE.fxPools.compParticles.forEach((pt) => {
+            const spread = 1 - squeezeT * 0.86;
+            const px = cx + pt.ox * spread + Math.sin(p * Math.PI * pt.freq + pt.phase) * (24 * spread);
+            const py = cy + pt.oy * spread + Math.cos(p * Math.PI * pt.freq + pt.phase) * (12 * spread);
+            fxCtx.fillStyle = squeezeT > 0.7
+              ? "rgba(229, 185, 92, 0.72)"
+              : "rgba(243, 239, 230, 0.35)";
+            fxCtx.beginPath();
+            fxCtx.arc(px, py, pt.size * lerp(1.0, 0.7, squeezeT), 0, Math.PI * 2);
+            fxCtx.fill();
+          });
+          if (p > 0.52) {
+            const dt = (p - 0.52) / 0.48;
+            const alpha = Math.max(0, 1 - dt * 2.2);
+            if (alpha > 0.01) {
+              fxCtx.strokeStyle = `rgba(229, 185, 92, ${(alpha * 0.65).toFixed(3)})`;
+              fxCtx.lineWidth = 3;
+              fxCtx.beginPath();
+              fxCtx.arc(cx, 895, 50 + easeOutQuart(Math.min(1, dt * 1.8)) * 340, 0, Math.PI * 2);
+              fxCtx.stroke();
+            }
+          }
+          fxCtx.restore();
+        }
+      }
+
       // === RENDERERS ===
       function renderHookOverlay(t) {
         const hookEnd = STATE.hookEndS;
         if (t >= hookEnd) { dom.hookOverlay.style.opacity = "0"; return; }
+
         const punchIn = easeOutBack(subRange(t, 0.0, 0.22));
         const underlineT = easeOutQuart(subRange(t, 0.08, 0.42));
-        const showcaseIn = easeOutCubic(subRange(t, 0.10, 0.36));
+        const showcaseIn = easeOutCubic(subRange(t, 0.06, 0.32));
         const exitT = easeInOutCubic(subRange(t, hookEnd - 0.22, hookEnd));
 
         dom.hookOverlay.style.opacity = String(1 - exitT);
@@ -1131,9 +1433,24 @@
         dom.hookPayoffWrap.style.transform = `scale(${lerp(1.05, 1.0, punchIn).toFixed(4)})`;
         dom.hookUnderline.style.transform = `scaleX(${underlineT.toFixed(4)})`;
 
-        const drift = lerp(0.98, 1.02, subRange(t, 0.10, hookEnd));
+        // 3D pitch + specular sheen + live crimson waveform on showcase
+        const tiltNorm = easeOutCubic(subRange(t, 0.0, hookEnd * 0.85));
+        const rotX = lerp(7.5, 1.0, tiltNorm);
+        const rotY = lerp(-4.5, 0.5, tiltNorm);
+        const drift = lerp(0.97, 1.02, subRange(t, 0.06, hookEnd));
         dom.hookShowcase.style.opacity = String(showcaseIn);
-        dom.hookShowcase.style.transform = `translate3d(0, ${lerp(18, 0, showcaseIn).toFixed(1)}px, 0) scale(${drift.toFixed(4)})`;
+        dom.hookShowcase.style.transform = `translate3d(0, ${lerp(18, 0, showcaseIn).toFixed(1)}px, 0) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${drift.toFixed(4)})`;
+        dom.hookSheen.style.transform = `translate3d(${lerp(-55, 65, subRange(t, 0.0, hookEnd)).toFixed(1)}%, 0, 0)`;
+
+        // Live animated signal wave inside Frame 0 showcase
+        let pts = [];
+        for (let i = 0; i <= 40; i++) {
+          const x = (i / 40) * 632;
+          const env = Math.sin((i / 40) * Math.PI);
+          const y = 26 + Math.sin(i * 0.55 - t * 9.0) * 14 * env + Math.cos(i * 1.1 + t * 5.0) * 6 * env;
+          pts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
+        dom.hookWavePath.setAttribute("d", pts.join(" "));
 
         const beatWave = 0.55 + 0.45 * Math.sin(t * Math.PI * 3.5);
         dom.hookPillDot.style.opacity = String(beatWave.toFixed(3));
@@ -1142,23 +1459,25 @@
 
       function renderFolio(p) {
         const hookEnd = STATE.hookEndS;
-        const enterStart = Math.max(0.28, (hookEnd - 0.22) / Math.max(1e-6, STATE.payload.beats[0].end_s));
+        const enterStart = Math.max(0.28, (hookEnd - 0.20) / Math.max(1e-6, STATE.payload.beats[0].end_s));
         const slipEnter = easeOutCubic(subRange(p, enterStart, enterStart + 0.14));
         const collapseT = easeInOutCubic(subRange(p, enterStart + 0.26, enterStart + 0.46));
-        // Fade slips out BEFORE they collide at center (no overlapping text!)
         const slipFadeOut = 1 - easeInOutCubic(subRange(p, enterStart + 0.28, enterStart + 0.39));
 
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
           const x = lerp(preset.x, 0, collapseT);
           const y = lerp(preset.y, (idx - 1) * 145, collapseT);
+          const z = lerp(preset.z, 0, collapseT);
           const rot = lerp(preset.r, 0, collapseT);
-          const sc = lerp(1.0, 0.90, collapseT);
-          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+          const rx = lerp(preset.rx, 0, collapseT);
+          const blurPx = Math.max(0, (1 - slipEnter) * 2.5);
+          el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+          el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(1)}px)` : "none";
           el.style.opacity = String(clamp(slipEnter * slipFadeOut, 0, 1));
         });
 
         const targetIn = easeOutBack(subRange(p, enterStart + 0.40, enterStart + 0.58));
-        const drift = lerp(1.0, 1.022, subRange(p, enterStart + 0.58, 1.0));
+        const drift = lerp(1.0, 1.024, subRange(p, enterStart + 0.58, 1.0));
         dom.folioTargetStrip.style.opacity = String(clamp(subRange(p, enterStart + 0.38, enterStart + 0.48), 0, 1));
         dom.folioTargetStrip.style.transform = `scale(${(lerp(0.90, 1.0, targetIn) * drift).toFixed(4)})`;
       }
@@ -1176,12 +1495,25 @@
             return;
           }
           const fracT = easeOutQuart(subRange(p, 0.10 + (idx - 1) * 0.13, 0.30 + (idx - 1) * 0.13));
-          const dropY = lerp(0, 62 + idx * 30, fracT);
+          const dropY = lerp(0, 56 + idx * 24, fracT);
           const rot = lerp(0, (idx % 2 === 0 ? 4.8 : -5.5), fracT);
-          const liveJitter = p > 0.45 ? Math.sin(p * Math.PI * 6 + idx) * 1.6 : 0;
+          const liveJitter = p > 0.45 ? Math.sin(p * Math.PI * 6 + idx) * 1.5 : 0;
           el.style.transform = `translate3d(0, ${(dropY + liveJitter).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
-          el.style.opacity = String(lerp(1.0, 0.68, fracT));
+          el.style.opacity = String(lerp(1.0, 0.66, fracT));
         });
+
+        // Live Continuity ECG Waveform
+        let ecgPts = [];
+        for (let i = 0; i <= 80; i++) {
+          const xNorm = i / 80;
+          const x = xNorm * 800;
+          const amp = lerp(42, 4, easeInOutCubic(subRange(xNorm, 0.15, 0.68)));
+          const spike = (i % 10 === 4 && xNorm < 0.65) ? -amp * 1.15 : Math.sin(xNorm * 28 - p * 12) * amp * 0.45;
+          const baseline = lerp(63, 98, easeInOutCubic(subRange(xNorm, 0.18, 0.70)));
+          const y = clamp(baseline + spike, 10, 118);
+          ecgPts.push(`${i === 0 ? "M" : "L"} ${x.toFixed(1)} ${y.toFixed(1)}`);
+        }
+        dom.shatterEcgPath.setAttribute("d", ecgPts.join(" "));
 
         const meterT = easeOutCubic(subRange(p, 0.40, 0.66));
         const breath = lerp(1.0, 1.018, subRange(p, 0.66, 1.0));
@@ -1217,7 +1549,7 @@
         });
         STATE.sieve.signalCards.forEach(({ el, seam }) => {
           const passT = easeOutBack(subRange(p, 0.44, 0.66));
-          const drift = lerp(1.0, 1.02, subRange(p, 0.66, 1.0));
+          const drift = lerp(1.0, 1.022, subRange(p, 0.66, 1.0));
           el.style.opacity = String(clamp(subRange(p, 0.44, 0.56), 0, 1));
           el.style.transform = `translate3d(${lerp(36, 0, passT).toFixed(1)}px, 0, 0) scale(${drift.toFixed(4)})`;
           seam.style.transform = `scaleY(${clamp(passT, 0, 1)})`;
@@ -1227,8 +1559,23 @@
       function renderCompression(p) {
         const enterT = easeOutCubic(subRange(p, 0.0, 0.18));
         const squeezeT = easeInOutCubic(subRange(p, 0.16, 0.56));
-        const bloatPct = Math.round(lerp(100, 15, squeezeT));
+        const bloatPct = Math.round(lerp(100, 12, squeezeT));
         dom.compRatioPill.textContent = squeezeT < 0.92 ? `${bloatPct}% BLOAT` : "COMPRESSED";
+
+        // 16-block matrix collapses visually into 2 bright gold core blocks
+        STATE.compression.cells.forEach((cell, idx) => {
+          const keep = idx === 7 || idx === 8;
+          if (keep) {
+            cell.style.backgroundColor = squeezeT > 0.45 ? "#E5B95C" : "rgba(243,239,230,0.38)";
+            cell.style.transform = `scaleX(${lerp(1.0, 2.2, squeezeT).toFixed(3)})`;
+            cell.style.opacity = "1";
+          } else {
+            const distFromCenter = (idx < 7 ? 7 - idx : idx - 8) / 7;
+            const localCrush = subRange(squeezeT, (1 - distFromCenter) * 0.35, 0.85);
+            cell.style.opacity = String(lerp(1.0, 0.12, localCrush));
+            cell.style.transform = `scale(${lerp(1.0, 0.35, localCrush).toFixed(3)})`;
+          }
+        });
 
         const jawTravel = lerp(0, 155, squeezeT);
         dom.compJawLeft.style.transform = `translate3d(${jawTravel.toFixed(1)}px, 0, 0)`;
@@ -1278,10 +1625,14 @@
       }
 
       function renderBlueprint(p) {
-        const pullT = easeOutQuart(subRange(p, 0.0, 0.22));
-        const breath = lerp(1.0, 0.975, subRange(p, 0.45, 1.0));
+        // Real 3D Overhead Pullback: starts zoomed & tilted forward, pulls cleanly back to 1.0 flat
+        const pullT = easeOutQuart(subRange(p, 0.0, 0.36));
+        const breath = lerp(1.0, 0.98, subRange(p, 0.45, 1.0));
+        const sc = lerp(1.18, 1.0, pullT) * breath;
+        const rx = lerp(11.0, 0.0, pullT);
+        const ty = lerp(36.0, 0.0, pullT);
         dom.blueprintWrap.style.opacity = String(easeOutCubic(subRange(p, 0.0, 0.10)));
-        dom.blueprintWrap.style.transform = `translate3d(0, ${lerp(24, 0, pullT).toFixed(1)}px, 0) scale(${(lerp(1.08, 1.0, pullT) * breath).toFixed(4)})`;
+        dom.blueprintWrap.style.transform = `translate3d(0, ${ty.toFixed(1)}px, 0) rotateX(${rx.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
 
         const drawT = easeInOutCubic(subRange(p, 0.06, 0.38));
         STATE.blueprint.lines.forEach(({ el, len }) => { el.style.strokeDashoffset = String(len * (1 - drawT)); });
@@ -1308,6 +1659,46 @@
         });
       }
 
+      function renderCameraShakeAndFlash(t, beat, p) {
+        // Subtle optical transition flash at beat starts (after Beat 1)
+        const beatElapsed = t - beat.start_s;
+        if (beat.id !== "beat_01" && beatElapsed < 0.18) {
+          dom.beatFlash.style.opacity = String((1 - beatElapsed / 0.18) * 0.85);
+        } else {
+          dom.beatFlash.style.opacity = "0";
+        }
+
+        // Damped micro-shake synced to impact slams
+        let sx = 0, sy = 0;
+        const triggerImpact = (impactP, amp) => {
+          if (p >= impactP) {
+            const dt = (p - impactP) * (beat.end_s - beat.start_s);
+            if (dt < 0.35) {
+              const decay = Math.exp(-dt * 14);
+              sx = Math.sin(dt * 62) * amp * decay;
+              sy = Math.cos(dt * 54) * (amp * 0.7) * decay;
+            }
+          }
+        };
+
+        if (beat.primitive === "folio_collapse") {
+          const enterStart = Math.max(0.28, (STATE.hookEndS - 0.20) / Math.max(1e-6, beat.end_s - beat.start_s));
+          triggerImpact(enterStart + 0.40, 3.2);
+        } else if (beat.primitive === "shatter_drain") {
+          triggerImpact(0.14, 3.5);
+        } else if (beat.primitive === "compression_ratio") {
+          triggerImpact(0.52, 2.8);
+        }
+
+        dom.cameraRig.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0)`;
+
+        // Deterministic 30fps cinema grain shift
+        const frameIdx = Math.round(t * 30);
+        const gx = ((frameIdx * 37) % 64) - 32;
+        const gy = ((frameIdx * 53) % 64) - 32;
+        dom.grainLayer.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+      }
+
       function renderCaption(beatElapsedS, t) {
         const phrases = STATE.activePhrases;
         if (!phrases.length) { dom.captionBar.style.opacity = "0"; return; }
@@ -1315,11 +1706,22 @@
         for (let i = 0; i < phrases.length; i++) {
           if (beatElapsedS <= phrases[i].end_offset + 0.08) { active = phrases[i]; break; }
         }
-        const nextHtml = highlightCaptionHtml(active.text);
-        if (dom.captionText.innerHTML !== nextHtml) dom.captionText.innerHTML = nextHtml;
 
-        const fadeIn = easeOutCubic(subRange(t, 0.04, 0.18));
-        const localProgress = subRange(beatElapsedS, active.start_offset, active.start_offset + 0.12);
+        const words = Array.isArray(active.words) && active.words.length
+          ? active.words
+          : active.text.split(/\s+/).map((txt) => ({ text: txt, start_offset: active.start_offset, end_offset: active.end_offset }));
+
+        const html = words.map((w) => {
+          const isActive = beatElapsedS >= w.start_offset - 0.02 && beatElapsedS <= w.end_offset + 0.04;
+          const isSpoken = beatElapsedS > w.end_offset + 0.04;
+          const cls = isActive ? "w active" : (isSpoken ? "w spoken" : "w");
+          return `<span class="${cls}">${escapeHtml(w.text)}</span>`;
+        }).join("");
+
+        if (dom.captionText.innerHTML !== html) dom.captionText.innerHTML = html;
+
+        const fadeIn = easeOutCubic(subRange(t, 0.04, 0.16));
+        const localProgress = subRange(beatElapsedS, active.start_offset, active.start_offset + 0.10);
         dom.captionBar.style.opacity = String(fadeIn);
         dom.captionBar.style.transform = `translate3d(0, ${lerp(5, 0, easeOutCubic(localProgress)).toFixed(1)}px, 0)`;
       }
@@ -1341,7 +1743,7 @@
         STATE.builtKey = key;
         STATE.totalDuration = Number(payload.meta?.total_duration_s || 30.0);
         const beat1End = Number(payload.beats?.[0]?.end_s || 4.5);
-        STATE.hookEndS = clamp(Math.min(2.15, beat1End * 0.44), 1.6, 2.2);
+        STATE.hookEndS = clamp(Math.min(2.1, beat1End * 0.43), 1.55, 2.1);
 
         const accent = payload.variant_config?.accent_mode || "gold_orbital";
         document.body.setAttribute("data-accent", accent);
@@ -1416,11 +1818,15 @@
         else if (beat.primitive === "conduit_couple") renderConduit(p);
         else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
 
+        renderCanvasFx(t, beat, p);
+        renderCameraShakeAndFlash(t, beat, p);
         renderCaption(beatElapsed, t);
       };
 
       async function boot() {
         try {
+          initFilmGrainTile();
+          initFxPools();
           let payload = window.__REEL_PAYLOAD__ || null;
           if (!payload && window.location.protocol !== "file:") {
             try {
