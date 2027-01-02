@@ -1472,9 +1472,7 @@
           const z = lerp(preset.z, 0, collapseT);
           const rot = lerp(preset.r, 0, collapseT);
           const rx = lerp(preset.rx, 0, collapseT);
-          const blurPx = Math.max(0, (1 - slipEnter) * 2.5);
           el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
-          el.style.filter = blurPx > 0.1 ? `blur(${blurPx.toFixed(1)}px)` : "none";
           el.style.opacity = String(clamp(slipEnter * slipFadeOut, 0, 1));
         });
 
