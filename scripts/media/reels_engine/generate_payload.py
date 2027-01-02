@@ -236,8 +236,8 @@ def normalize_and_validate_payload(raw: dict[str, Any], provider: str) -> dict[s
     slug_raw = str(meta.get("reel_id") or title).lower()
     reel_id = re.sub(r"[^a-z0-9]+", "-", slug_raw).strip("-") or "fm-operator-protocol"
 
-    hook_setup = str(meta.get("hook_setup") or "10-HOUR WORKDAYS ARE A LIE").strip().upper()
-    hook_payoff = str(meta.get("hook_payoff") or "WIN IN 90 MINUTES").strip().upper()
+    hook_setup = str(meta.get("hook_setup") or "How to make").strip()
+    hook_payoff = str(meta.get("hook_payoff") or "90 minutes beat 10 hours").strip()
     hook_pill = str(meta.get("hook_pill") or "OPERATOR SYSTEM").strip().upper()
 
     audio_cfg = dict(raw.get("audio_config") or {})
