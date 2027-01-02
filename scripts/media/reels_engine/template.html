@@ -486,10 +486,8 @@
       overflow: visible;
     }
 
-    /* Variant A: sieve_vertical */
     .sieve-louver-spine {
       position: absolute;
-      left: 320px;
       top: 48px;
       width: 22px;
       height: 920px;
@@ -507,7 +505,6 @@
 
     .sieve-aperture-beam {
       position: absolute;
-      left: 316px;
       width: 30px;
       height: 120px;
       border-left: 3px solid var(--amber-bright);
@@ -517,7 +514,6 @@
       will-change: transform, opacity;
     }
 
-    /* Variant B: split_ledger horizontal sweep bar */
     .sieve-horiz-bar {
       position: absolute;
       left: 24px;
@@ -529,7 +525,6 @@
       will-change: transform, opacity;
     }
 
-    /* Variant C: signal_rail central lens ring */
     .sieve-rail-line {
       position: absolute;
       left: 399px;
@@ -674,7 +669,7 @@
       transform-origin: top center;
     }
 
-    /* === PRIMITIVE 4: BLUEPRINT PULLBACK === */
+    /* === PRIMITIVE 4: BLUEPRINT PULLBACK (3 Blueprint Sheet Variants) === */
     #blueprint-wrap {
       position: absolute;
       inset: 0;
@@ -740,8 +735,8 @@
     .bp-schematic {
       position: relative;
       width: 100%;
-      height: 160px;
-      margin: 6px 0;
+      height: 170px;
+      margin: 4px 0;
     }
 
     .bp-steps {
@@ -760,6 +755,20 @@
       will-change: transform, opacity, clip-path;
     }
 
+    .bp-step.bp-ledger-row {
+      border-left: none;
+      border-bottom: 1px dashed rgba(20, 22, 25, 0.20);
+      padding: 16px 12px;
+      background: rgba(20, 22, 25, 0.03);
+    }
+
+    .bp-step.bp-orbital-row {
+      border-left: none;
+      border-top: 1px solid rgba(20, 22, 25, 0.14);
+      border-bottom: 1px solid rgba(20, 22, 25, 0.14);
+      padding: 14px 8px;
+    }
+
     .bp-step-idx {
       font-family: var(--font-mono);
       font-size: 17px;
@@ -772,7 +781,7 @@
     .bp-step-text {
       flex: 1;
       font-family: var(--font-serif);
-      font-size: 33px;
+      font-size: 32px;
       font-weight: 700;
       color: var(--ink-primary);
     }
@@ -859,7 +868,7 @@
       <header class="hud-header" id="hud-header">
         <div class="hud-meta-row">
           <span class="hud-meta-tag"><span class="hud-dot"></span><span id="hud-beat-code">PROTOCOL // 01</span></span>
-          <span id="hud-timecode">0.0s / 20.0s</span>
+          <span id="hud-timecode">0.0s / 38.0s</span>
         </div>
         <div class="progress-track">
           <div class="progress-fill" id="progress-fill"></div>
@@ -872,7 +881,6 @@
 
       <!-- Main Centered Motion Stage -->
       <main id="stage">
-        <!-- 1. FOLIO COLLAPSE -->
         <section id="layer-folio" class="primitive-layer">
           <svg class="folio-svg" id="folio-svg" viewBox="0 0 800 1060"></svg>
           <div id="folio-cards-host"></div>
@@ -886,7 +894,6 @@
           </div>
         </section>
 
-        <!-- 2. SIEVE WIPE (Structurally varied across sieve_vertical | split_ledger | signal_rail) -->
         <section id="layer-sieve" class="primitive-layer">
           <div id="sieve-chrome-host"></div>
           <svg class="sieve-svg" id="sieve-svg" viewBox="0 0 800 1060"></svg>
@@ -894,13 +901,11 @@
           <div id="sieve-signal-host"></div>
         </section>
 
-        <!-- 3. CONDUIT COUPLE (Structurally varied across sieve_vertical | split_ledger | signal_rail) -->
         <section id="layer-conduit" class="primitive-layer">
           <svg class="conduit-svg" id="conduit-svg" viewBox="0 0 800 1060"></svg>
           <div id="conduit-plates-host"></div>
         </section>
 
-        <!-- 4. BLUEPRINT PULLBACK -->
         <section id="layer-blueprint" class="primitive-layer">
           <div id="blueprint-wrap">
             <div class="paper-sheet blueprint-sheet" id="blueprint-sheet">
@@ -911,13 +916,13 @@
 
               <div class="bp-header">
                 <div class="bp-eyebrow">
-                  <span>EXECUTION BLUEPRINT</span>
+                  <span id="bp-sheet-type">EXECUTION BLUEPRINT</span>
                   <span id="bp-reel-code">REF // PROTOCOL</span>
                 </div>
                 <div class="bp-title" id="bp-title">90-Minute Execution Compression</div>
               </div>
 
-              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 652 160"></svg>
+              <svg class="bp-schematic" id="bp-schematic" viewBox="0 0 652 170"></svg>
 
               <div class="bp-steps" id="bp-steps"></div>
 
@@ -930,7 +935,6 @@
         </section>
       </main>
 
-      <!-- Bottom Safe-Zone Ledger Footer -->
       <footer class="hud-footer" id="hud-footer">
         <span id="footer-title">THE FINALMINDSET</span>
         <span class="accent" id="footer-primitive">READY</span>
@@ -954,7 +958,7 @@
           fps: 30,
           width: 1080,
           height: 1920,
-          total_duration_s: 20.0
+          total_duration_s: 38.0
         },
         audio_config: {
           voice: "en-US-AndrewMultilingualNeural",
@@ -964,43 +968,44 @@
         variant_config: {
           variant_seed: "default",
           layout_variant: "sieve_vertical",
+          blueprint_variant: "flow_schematic",
           accent_mode: "gold_orbital"
         },
         beats: [
           {
-            id: "beat_01",
-            start_s: 0.0,
-            end_s: 3.5,
-            primitive: "folio_collapse",
+            id: "beat_01", start_s: 0.0, end_s: 4.5, primitive: "folio_collapse",
             anchor_text: "FOURTEEN OPEN LOOPS",
-            vo_line: "Fourteen open tasks fracture your morning.",
+            vo_line: "Fourteen open tasks fracture your morning before real work starts.",
             nodes: ["INBOX TRIAGE", "SLACK PING", "DECK EDITS", "ADMIN QUEUE", "BUG TRIAGE"]
           },
           {
-            id: "beat_02",
-            start_s: 3.5,
-            end_s: 9.0,
-            primitive: "sieve_wipe",
+            id: "beat_02", start_s: 4.5, end_s: 11.0, primitive: "sieve_wipe",
             anchor_text: "STRIP NON-CORE NOISE",
-            vo_line: "Pass the stack through one filter. Strip low-leverage noise.",
+            vo_line: "Pass the entire stack through one constraint filter and strip low-leverage noise.",
             nodes: ["NOISE: REACTIVE CHAT", "NOISE: ADMIN", "SIGNAL: CORE BUILD"]
           },
           {
-            id: "beat_03",
-            start_s: 9.0,
-            end_s: 15.0,
-            primitive: "conduit_couple",
-            anchor_text: "LOCK NINETY MINUTES",
-            vo_line: "Lock that single lever into ninety minutes. Ship one artifact.",
-            nodes: ["CORE BUILD", "90M LOCKED BLOCK", "SHIPPED ARTIFACT"]
+            id: "beat_03", start_s: 11.0, end_s: 18.0, primitive: "conduit_couple",
+            anchor_text: "ISOLATE ONE LEVER",
+            vo_line: "Most days fail because you split high-value attention across three competing priorities.",
+            nodes: ["PRIMARY LEVER", "ZERO DISTRACTION", "SINGLE OUTCOME"]
           },
           {
-            id: "beat_04",
-            start_s: 15.0,
-            end_s: 20.0,
-            primitive: "blueprint_pullback",
+            id: "beat_04", start_s: 18.0, end_s: 25.0, primitive: "sieve_wipe",
+            anchor_text: "SEAL NINETY MINUTES",
+            vo_line: "Close every tab and seal one uninterruptible ninety-minute execution block.",
+            nodes: ["NOISE: NOTIFICATIONS", "NOISE: OPEN TABS", "SIGNAL: 90M SEALED"]
+          },
+          {
+            id: "beat_05", start_s: 25.0, end_s: 32.0, primitive: "conduit_couple",
+            anchor_text": "SHIP ONE ARTIFACT",
+            vo_line: "Couple that sealed window directly to one finished, verifiable asset.",
+            nodes: ["90M SEALED", "DEEP BUILD", "SHIPPED ASSET"]
+          },
+          {
+            id: "beat_06", start_s: 32.0, end_s: 38.0, primitive: "blueprint_pullback",
             anchor_text: "ONE PAGE PROTOCOL",
-            vo_line: "One bottleneck. Ninety minutes. Compress the day.",
+            vo_line: "One bottleneck. Ninety locked minutes. Compress the entire workday.",
             nodes: ["01 FILTER STACK", "02 SEAL 90M", "03 SHIP ONE"]
           }
         ]
@@ -1108,6 +1113,7 @@
 
         layerBlueprint: document.getElementById("layer-blueprint"),
         blueprintWrap: document.getElementById("blueprint-wrap"),
+        bpSheetType: document.getElementById("bp-sheet-type"),
         bpReelCode: document.getElementById("bp-reel-code"),
         bpTitle: document.getElementById("bp-title"),
         bpSchematic: document.getElementById("bp-schematic"),
@@ -1116,18 +1122,20 @@
 
       let STATE = {
         payload: null,
-        totalDuration: 20.0,
+        totalDuration: 38.0,
         layoutVariant: "sieve_vertical",
+        blueprintVariant: "flow_schematic",
         accentMode: "gold_orbital",
         builtKey: "",
         activeBeatSig: "",
+        activeBeatDur: 4.5,
         folio: { cards: [], lines: [], pulses: [] },
-        sieve: { mode: "sieve_vertical", beam: null, frags: [], signalCards: [], paths: [] },
-        conduit: { plates: [], paths: [], pulses: [], rings: [] },
+        sieve: { mode: "sieve_vertical", flip: false, beam: null, frags: [], signalCards: [], paths: [] },
+        conduit: { plates: [], paths: [], pulses: [], rings: [], mode: "sieve_vertical" },
         blueprint: { lines: [], nodes: [], steps: [] }
       };
 
-      // === PRIMITIVE 1: FOLIO COLLAPSE (3 Structural Geometries) ===
+      // === PRIMITIVE 1: FOLIO COLLAPSE ===
       function buildFolioBeat(beat) {
         dom.folioSvg.innerHTML = "";
         dom.folioCardsHost.innerHTML = "";
@@ -1142,24 +1150,11 @@
         nodes.forEach((label, idx) => {
           let preset;
           if (variant === "split_ledger") {
-            // Bilateral left/right opposing columns collapsing horizontally
             const isLeft = idx % 2 === 0;
-            preset = {
-              x: isLeft ? -115 : 115,
-              y: (idx - (nodes.length - 1) / 2) * 140,
-              r: isLeft ? -4.5 : 4.5,
-              s: 0.94
-            };
+            preset = { x: isLeft ? -115 : 115, y: (idx - (nodes.length - 1) / 2) * 140, r: isLeft ? -4.5 : 4.5, s: 0.94 };
           } else if (variant === "signal_rail") {
-            // Central vertical telemetry cascade
-            preset = {
-              x: ((idx % 3) - 1) * 32,
-              y: (idx - (nodes.length - 1) / 2) * 165,
-              r: (idx % 2 === 0 ? -2.5 : 2.5),
-              s: 0.95 - idx * 0.01
-            };
+            preset = { x: ((idx % 3) - 1) * 32, y: (idx - (nodes.length - 1) / 2) * 165, r: (idx % 2 === 0 ? -2.5 : 2.5), s: 0.95 - idx * 0.01 };
           } else {
-            // sieve_vertical radial scatter
             const scatterPresets = [
               { x: -102, y: -235, r: -8.0, s: 0.93 },
               { x: 102,  y: -125, r: 7.2,  s: 0.95 },
@@ -1174,10 +1169,7 @@
 
           const line = svgEl("path", {
             d: `M ${centerX + preset.x} ${centerY + preset.y} Q ${centerX + preset.x * 0.25} ${centerY} ${centerX} ${centerY}`,
-            fill: "none",
-            stroke: "#C89B3C",
-            "stroke-width": "1.85",
-            "stroke-opacity": "0.65"
+            fill: "none", stroke: "#C89B3C", "stroke-width": "1.85", "stroke-opacity": "0.65"
           });
           dom.folioSvg.appendChild(line);
           const len = line.getTotalLength();
@@ -1211,21 +1203,28 @@
         });
       }
 
-      // === PRIMITIVE 2: SIEVE WIPE (3 Distinct Structural Architectures) ===
-      function buildSieveBeat(beat) {
+      // === PRIMITIVE 2: SIEVE WIPE (3 Structural Modes + Intra-Reel Polarity Flip) ===
+      function buildSieveBeat(beat, beatIndex) {
         dom.sieveChromeHost.innerHTML = "";
         dom.sieveSvg.innerHTML = "";
         dom.sieveFragsHost.innerHTML = "";
         dom.sieveSignalHost.innerHTML = "";
 
         const variant = STATE.layoutVariant;
-        STATE.sieve = { mode: variant, beam: null, frags: [], signalCards: [], paths: [] };
+        // If a 6- or 7-beat reel hits sieve_wipe a second time, flip structural mode/polarity
+        const sieveOccurrence = (STATE.payload?.beats || []).slice(0, beatIndex + 1).filter((b) => b.primitive === "sieve_wipe").length;
+        const flip = sieveOccurrence % 2 === 0;
+        let effectiveMode = variant;
+        if (flip) {
+          effectiveMode = variant === "sieve_vertical" ? "split_ledger" : (variant === "split_ledger" ? "signal_rail" : "sieve_vertical");
+        }
+
+        STATE.sieve = { mode: effectiveMode, flip, beam: null, frags: [], signalCards: [], paths: [] };
 
         const nodes = beat.nodes || [];
         const parsed = nodes.map((n, i) => parseNodeTag(n, i, nodes.length));
 
-        if (variant === "split_ledger") {
-          // Structural Mode B: Bilateral Split-Ledger with Horizontal Brass Sweep Bar
+        if (effectiveMode === "split_ledger") {
           dom.sieveChromeHost.innerHTML = `
             <div class="sieve-zone-label" style="left: 28px;">DISCARDED NOISE</div>
             <div class="sieve-zone-label" style="left: 420px;">LOCKED COLUMN</div>
@@ -1256,10 +1255,7 @@
             STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
 
             if (isSignal) {
-              const conduit = svgEl("path", {
-                d: `M 358 ${y + 44} L 420 ${y + 44}`,
-                fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round"
-              });
+              const conduit = svgEl("path", { d: `M 358 ${y + 44} L 420 ${y + 44}`, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
               dom.sieveSvg.appendChild(conduit);
               const len = conduit.getTotalLength();
               conduit.style.strokeDasharray = `${len}`;
@@ -1280,8 +1276,7 @@
               STATE.sieve.signalCards.push({ el: sig, seam: sig.querySelector(".sieve-signal-seam"), y: y - 16, idx });
             }
           });
-        } else if (variant === "signal_rail") {
-          // Structural Mode C: Centered Telemetry Rail + Focal Ring Gate
+        } else if (effectiveMode === "signal_rail") {
           dom.sieveChromeHost.innerHTML = `
             <div class="sieve-zone-label" style="left: 50%; transform: translateX(-50%);">CENTRAL TELEMETRY FILTER</div>
             <div class="sieve-rail-line"></div>
@@ -1327,14 +1322,15 @@
             }
           });
         } else {
-          // Structural Mode A: sieve_vertical (Continuous Vertical Louver Column)
+          // sieve_vertical
           dom.sieveChromeHost.innerHTML = `
             <div class="sieve-zone-label" style="left: 16px;">INCOMING STACK</div>
             <div class="sieve-zone-label" style="left: 376px;">ISOLATED LEVER</div>
-            <div class="sieve-louver-spine"></div>
+            <div class="sieve-louver-spine" style="left: 320px;"></div>
           `;
           const beam = document.createElement("div");
           beam.className = "sieve-aperture-beam";
+          beam.style.left = "316px";
           dom.sieveChromeHost.appendChild(beam);
           STATE.sieve.beam = beam;
 
@@ -1358,10 +1354,7 @@
             STATE.sieve.frags.push({ el: frag, strike: frag.querySelector(".sieve-frag-strike"), isSignal, y, idx });
 
             if (isSignal) {
-              const conduit = svgEl("path", {
-                d: `M 290 ${y + 48} L 376 ${y + 48}`,
-                fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round"
-              });
+              const conduit = svgEl("path", { d: `M 290 ${y + 48} L 376 ${y + 48}`, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
               dom.sieveSvg.appendChild(conduit);
               const len = conduit.getTotalLength();
               conduit.style.strokeDasharray = `${len}`;
@@ -1385,25 +1378,29 @@
         }
       }
 
-      // === PRIMITIVE 3: CONDUIT COUPLE (3 Distinct Structural Geometries) ===
-      function buildConduitBeat(beat) {
+      // === PRIMITIVE 3: CONDUIT COUPLE (3 Structural Modes + Intra-Reel Alternation) ===
+      function buildConduitBeat(beat, beatIndex) {
         dom.conduitSvg.innerHTML = "";
         dom.conduitPlatesHost.innerHTML = "";
-        STATE.conduit = { plates: [], paths: [], pulses: [], rings: [] };
+
+        const variant = STATE.layoutVariant;
+        const conduitOccurrence = (STATE.payload?.beats || []).slice(0, beatIndex + 1).filter((b) => b.primitive === "conduit_couple").length;
+        const flip = conduitOccurrence % 2 === 0;
+        let effectiveMode = variant;
+        if (flip) {
+          effectiveMode = variant === "sieve_vertical" ? "signal_rail" : (variant === "signal_rail" ? "split_ledger" : "sieve_vertical");
+        }
+
+        STATE.conduit = { plates: [], paths: [], pulses: [], rings: [], mode: effectiveMode };
 
         const nodes = beat.nodes || [];
         const count = nodes.length;
-        const variant = STATE.layoutVariant;
         const topStart = count <= 2 ? 200 : 100;
         const spacing = count <= 2 ? 400 : 300;
         const anchors = [];
 
-        if (variant === "signal_rail") {
-          // Central symmetrical telemetry spine with dual flanking left + right conduits
-          dom.conduitSvg.appendChild(svgEl("line", {
-            x1: 400, y1: 60, x2: 400, y2: 960,
-            stroke: "rgba(243,239,230,0.14)", "stroke-width": "1.5"
-          }));
+        if (effectiveMode === "signal_rail") {
+          dom.conduitSvg.appendChild(svgEl("line", { x1: 400, y1: 60, x2: 400, y2: 960, stroke: "rgba(243,239,230,0.14)", "stroke-width": "1.5" }));
 
           nodes.forEach((label, idx) => {
             const y = topStart + idx * spacing;
@@ -1460,11 +1457,10 @@
           return;
         }
 
-        // sieve_vertical (S-curve zig-zag) OR split_ledger (orthogonal PCB chamfered rails)
-        const isOrthogonal = variant === "split_ledger";
+        const isOrthogonal = effectiveMode === "split_ledger";
 
         nodes.forEach((label, idx) => {
-          const isEven = idx % 2 === 0;
+          const isEven = (idx + (flip ? 1 : 0)) % 2 === 0;
           const x = isEven ? 24 : 296;
           const y = topStart + idx * spacing;
 
@@ -1523,64 +1519,116 @@
         }
       }
 
-      // === PRIMITIVE 4: BLUEPRINT PULLBACK ===
+      // === PRIMITIVE 4: BLUEPRINT PULLBACK (3 Distinct Sheet Architectures) ===
       function buildBlueprintBeat(beat) {
         const meta = STATE.payload.meta || {};
+        const bpVar = STATE.blueprintVariant;
         dom.bpReelCode.textContent = `REF // ${String(meta.reel_id || "PROTOCOL").toUpperCase()}`;
         dom.bpTitle.textContent = meta.title || "Execution Blueprint";
 
         dom.bpSchematic.innerHTML = "";
+        dom.bpSteps.innerHTML = "";
         STATE.blueprint = { lines: [], nodes: [], steps: [] };
 
-        dom.bpSchematic.appendChild(svgEl("path", {
-          d: "M 16 80 L 636 80", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5"
-        }));
+        if (bpVar === "orbital_lock") {
+          dom.bpSheetType.textContent = "SYSTEM LOCK SCHEMATIC";
+          const outerRing = svgEl("circle", { cx: 326, cy: 85, r: 64, fill: "none", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" });
+          const activeArc = svgEl("circle", { cx: 326, cy: 85, r: 64, fill: "none", stroke: "#C89B3C", "stroke-width": "3.5", "stroke-linecap": "round", transform: "rotate(-90 326 85)" });
+          const innerRing = svgEl("circle", { cx: 326, cy: 85, r: 36, fill: "none", stroke: "#141619", "stroke-width": "2", "stroke-dasharray": "4 5" });
+          const centerDot = svgEl("circle", { cx: 326, cy: 85, r: 6, fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C" });
 
-        let spanPathD = "M 76 80 C 195 22, 290 22, 326 80 C 362 138, 457 138, 576 80";
-        if (STATE.accentMode === "crimson_crosshair") {
-          spanPathD = "M 76 80 L 200 32 L 326 80 L 452 128 L 576 80";
-        } else if (STATE.accentMode === "brass_telemetry") {
-          spanPathD = "M 76 80 Q 201 18, 326 80 T 576 80";
-          for (let tx = 40; tx <= 612; tx += 36) {
-            dom.bpSchematic.appendChild(svgEl("line", {
-              x1: tx, y1: 74, x2: tx, y2: 86, stroke: "rgba(20,22,25,0.22)", "stroke-width": "1"
-            }));
+          dom.bpSchematic.appendChild(outerRing);
+          dom.bpSchematic.appendChild(activeArc);
+          dom.bpSchematic.appendChild(innerRing);
+          dom.bpSchematic.appendChild(centerDot);
+
+          const arcLen = 2 * Math.PI * 64;
+          activeArc.style.strokeDasharray = `${arcLen}`;
+          activeArc.style.strokeDashoffset = `${arcLen}`;
+          STATE.blueprint.lines.push({ el: activeArc, len: arcLen });
+
+          [
+            { x: 146, y: 85, txt: "INPUT STACK" },
+            { x: 506, y: 85, txt: "LOCKED ASSET" }
+          ].forEach((pt) => {
+            const g = svgEl("g");
+            g.appendChild(svgEl("line", { x1: pt.x < 326 ? 210 : 390, y1: 85, x2: pt.x < 326 ? 262 : 442, y2: 85, stroke: "rgba(20,22,25,0.28)", "stroke-width": "1.5" }));
+            const t = svgEl("text", { x: pt.x, y: 90, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
+            t.textContent = pt.txt;
+            g.appendChild(t);
+            dom.bpSchematic.appendChild(g);
+            STATE.blueprint.nodes.push(g);
+          });
+        } else if (bpVar === "audit_ledger") {
+          dom.bpSheetType.textContent = "OPERATOR AUDIT LEDGER";
+          dom.bpSchematic.appendChild(svgEl("path", { d: "M 24 85 L 628 85", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" }));
+          for (let tx = 24; tx <= 628; tx += 32) {
+            dom.bpSchematic.appendChild(svgEl("line", { x1: tx, y1: 77, x2: tx, y2: 93, stroke: "rgba(20,22,25,0.22)", "stroke-width": "1" }));
           }
+          const rail = svgEl("path", { d: "M 24 85 L 628 85", fill: "none", stroke: "#C89B3C", "stroke-width": "4", "stroke-linecap": "round" });
+          dom.bpSchematic.appendChild(rail);
+          const len = rail.getTotalLength();
+          rail.style.strokeDasharray = `${len}`;
+          rail.style.strokeDashoffset = `${len}`;
+          STATE.blueprint.lines.push({ el: rail, len });
+
+          [
+            { x: 64, y: 85, txt: "01 AUDIT" },
+            { x: 326, y: 85, txt: "02 FILTER" },
+            { x: 588, y: 85, txt: "03 LOCK" }
+          ].forEach((pt) => {
+            const g = svgEl("g");
+            g.appendChild(svgEl("rect", { x: pt.x - 8, y: pt.y - 8, width: 16, height: 16, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
+            g.appendChild(svgEl("rect", { x: pt.x - 3, y: pt.y - 3, width: 6, height: 6, fill: "#C89B3C" }));
+            const t = svgEl("text", { x: pt.x, y: pt.y + 34, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
+            t.textContent = pt.txt;
+            g.appendChild(t);
+            dom.bpSchematic.appendChild(g);
+            STATE.blueprint.nodes.push(g);
+          });
+        } else {
+          dom.bpSheetType.textContent = "EXECUTION BLUEPRINT";
+          dom.bpSchematic.appendChild(svgEl("path", { d: "M 16 85 L 636 85", stroke: "rgba(20,22,25,0.16)", "stroke-width": "1.5" }));
+          let spanPathD = "M 76 85 C 195 24, 290 24, 326 85 C 362 146, 457 146, 576 85";
+          if (STATE.accentMode === "crimson_crosshair") {
+            spanPathD = "M 76 85 L 200 34 L 326 85 L 452 136 L 576 85";
+          } else if (STATE.accentMode === "brass_telemetry") {
+            spanPathD = "M 76 85 Q 201 20, 326 85 T 576 85";
+          }
+          const activeSpan = svgEl("path", { d: spanPathD, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round" });
+          dom.bpSchematic.appendChild(activeSpan);
+          const spanLen = activeSpan.getTotalLength();
+          activeSpan.style.strokeDasharray = `${spanLen}`;
+          activeSpan.style.strokeDashoffset = `${spanLen}`;
+          STATE.blueprint.lines.push({ el: activeSpan, len: spanLen });
+
+          [
+            { x: 76, y: 85, txt: "INPUT" },
+            { x: 326, y: 85, txt: "FILTER" },
+            { x: 576, y: 85, txt: "OUTPUT" }
+          ].forEach((pt) => {
+            const g = svgEl("g");
+            g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 9, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
+            g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 3.5, fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C" }));
+            const t = svgEl("text", { x: pt.x, y: pt.y + 34, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
+            t.textContent = pt.txt;
+            g.appendChild(t);
+            dom.bpSchematic.appendChild(g);
+            STATE.blueprint.nodes.push(g);
+          });
         }
 
-        const activeSpan = svgEl("path", {
-          d: spanPathD, fill: "none", stroke: "#C89B3C", "stroke-width": "3", "stroke-linecap": "round"
-        });
-        dom.bpSchematic.appendChild(activeSpan);
-        const spanLen = activeSpan.getTotalLength();
-        activeSpan.style.strokeDasharray = `${spanLen}`;
-        activeSpan.style.strokeDashoffset = `${spanLen}`;
-        STATE.blueprint.lines.push({ el: activeSpan, len: spanLen });
+        const rowClass = bpVar === "audit_ledger"
+          ? "bp-step bp-ledger-row"
+          : (bpVar === "orbital_lock" ? "bp-step bp-orbital-row" : "bp-step");
 
-        const pts = [
-          { x: 76, y: 80, txt: "INPUT" },
-          { x: 326, y: 80, txt: "FILTER" },
-          { x: 576, y: 80, txt: "OUTPUT" }
-        ];
-        pts.forEach((pt) => {
-          const g = svgEl("g");
-          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 9, fill: "#F3EFE6", stroke: "#141619", "stroke-width": "2.5" }));
-          g.appendChild(svgEl("circle", { cx: pt.x, cy: pt.y, r: 3.5, fill: STATE.accentMode === "crimson_crosshair" ? "#E03A2F" : "#C89B3C" }));
-          const t = svgEl("text", { x: pt.x, y: pt.y + 32, "text-anchor": "middle", fill: "#525760", "font-family": "monospace", "font-size": "13", "letter-spacing": "2" });
-          t.textContent = pt.txt;
-          g.appendChild(t);
-          dom.bpSchematic.appendChild(g);
-          STATE.blueprint.nodes.push(g);
-        });
-
-        dom.bpSteps.innerHTML = "";
         (beat.nodes || []).forEach((raw, idx) => {
           const row = document.createElement("div");
-          row.className = "bp-step";
+          row.className = rowClass;
           row.innerHTML = `
             <span class="bp-step-idx">0${idx + 1}</span>
             <span class="bp-step-text">${escapeHtml(raw)}</span>
-            <span class="bp-step-status">VERIFIED</span>
+            <span class="bp-step-status">${bpVar === "audit_ledger" ? "AUDITED" : "VERIFIED"}</span>
           `;
           dom.bpSteps.appendChild(row);
           STATE.blueprint.steps.push(row);
@@ -1613,20 +1661,24 @@
         dom.hookRingInner.style.transform = `rotate(${(t * 14).toFixed(2)}deg)`;
       }
 
-      function renderFolio(p, t) {
+      function renderFolio(p, t, beatDur) {
         const revealStage = easeOutCubic(subRange(t, HOOK_END_S - 0.35, HOOK_END_S));
         const baseBackdrop = lerp(0.14, 1.0, revealStage);
-        const bindT = easeOutCubic(subRange(p, 0.58, 0.84));
+
+        // Adapt collapse trigger dynamically to beatDur so slips snap immediately after 2.5s hook
+        const collapseStart = clamp((HOOK_END_S - 0.25) / Math.max(3.5, beatDur), 0.38, 0.58);
+        const collapseEnd = clamp(collapseStart + 0.24, 0.65, 0.84);
+        const bindT = easeOutCubic(subRange(p, collapseEnd - 0.14, Math.min(0.92, collapseEnd + 0.10)));
         const exitT = easeInOutCubic(subRange(p, 0.90, 1.0));
 
         const cardCount = STATE.folio.cards.length;
         STATE.folio.cards.forEach(({ el, preset, idx }) => {
-          const localCollapse = easeInOutCubic(subRange(p, 0.46 + idx * 0.025, 0.72 + idx * 0.02));
+          const localCollapse = easeInOutCubic(subRange(p, collapseStart + idx * 0.02, collapseEnd + idx * 0.015));
           const x = clamp(lerp(preset.x, 0, localCollapse), -125, 125);
           const y = lerp(preset.y, (idx - (cardCount - 1) / 2) * 14, localCollapse);
           const rot = lerp(preset.r, 0, localCollapse);
           const zDepthScale = lerp(preset.s, 1 - idx * 0.02, localCollapse);
-          const fadeOutIntoCover = 1 - subRange(p, 0.66, 0.76);
+          const fadeOutIntoCover = 1 - subRange(p, collapseEnd - 0.08, collapseEnd + 0.02);
 
           el.style.transform = `translate3d(${x}px, ${y}px, 0) rotate(${rot}deg) scale(${zDepthScale})`;
           el.style.opacity = String(clamp(fadeOutIntoCover * baseBackdrop, 0, 1));
@@ -1634,12 +1686,12 @@
         });
 
         STATE.folio.lines.forEach(({ el }) => {
-          const clearOut = 1 - subRange(p, 0.58, 0.70);
+          const clearOut = 1 - subRange(p, collapseEnd - 0.12, collapseEnd);
           el.style.opacity = String(clearOut * 0.72 * lerp(0.45, 1.0, revealStage));
         });
 
         STATE.folio.pulses.forEach(({ glow, core, pathEl, len, idx }) => {
-          const clearOut = 1 - subRange(p, 0.56, 0.68);
+          const clearOut = 1 - subRange(p, collapseEnd - 0.14, collapseEnd - 0.02);
           if (clearOut <= 0.01) {
             glow.style.opacity = "0";
             core.style.opacity = "0";
@@ -1655,7 +1707,7 @@
           core.style.opacity = String(clearOut * lerp(0.55, 1.0, revealStage));
         });
 
-        const coverAlpha = easeOutCubic(subRange(p, 0.62, 0.74)) * lerp(1.0, 0.78, exitT);
+        const coverAlpha = easeOutCubic(subRange(p, collapseEnd - 0.10, collapseEnd + 0.02)) * lerp(1.0, 0.78, exitT);
         const coverScale = lerp(0.92, 1.0, bindT) * lerp(1.0, 0.96, exitT);
         const coverY = lerp(24, 0, bindT) + lerp(0, -18, exitT);
         dom.folioCover.style.opacity = String(coverAlpha);
@@ -1726,6 +1778,7 @@
       function renderConduit(p) {
         const plateCount = STATE.conduit.plates.length;
         const pathCount = STATE.conduit.paths.length;
+        const isRail = STATE.conduit.mode === "signal_rail";
         const exitCompressT = easeInOutCubic(subRange(p, 0.86, 1.0));
 
         STATE.conduit.plates.forEach(({ el, seam, idx }) => {
@@ -1747,7 +1800,7 @@
         });
 
         STATE.conduit.rings.forEach(({ el, dot, len }, idx) => {
-          const pairIdx = STATE.layoutVariant === "signal_rail" ? Math.floor(idx / 2) : idx;
+          const pairIdx = isRail ? Math.floor(idx / 2) : idx;
           const start = pairIdx * 0.20 + 0.04;
           const lockT = easeOutCubic(subRange(p, start, start + 0.16));
           el.style.strokeDashoffset = String(len * (1 - lockT));
@@ -1755,8 +1808,8 @@
         });
 
         STATE.conduit.paths.forEach(({ el, len }, idx) => {
-          const pairIdx = STATE.layoutVariant === "signal_rail" ? Math.floor(idx / 2) : idx;
-          const denom = Math.max(1, STATE.layoutVariant === "signal_rail" ? Math.floor(pathCount / 2) : pathCount);
+          const pairIdx = isRail ? Math.floor(idx / 2) : idx;
+          const denom = Math.max(1, isRail ? Math.floor(pathCount / 2) : pathCount);
           const segStart = 0.10 + pairIdx * (0.42 / denom);
           const segEnd = segStart + 0.28;
           const drawT = easeInOutCubic(subRange(p, segStart, segEnd));
@@ -1838,10 +1891,11 @@
 
         STATE.payload = payload;
         STATE.builtKey = key;
-        STATE.totalDuration = Number(payload.meta?.total_duration_s || 20.0);
+        STATE.totalDuration = Number(payload.meta?.total_duration_s || 38.0);
 
         const vc = payload.variant_config || {};
         STATE.layoutVariant = vc.layout_variant || "sieve_vertical";
+        STATE.blueprintVariant = vc.blueprint_variant || "flow_schematic";
         STATE.accentMode = vc.accent_mode || "gold_orbital";
 
         const hook = deriveHookCopy(payload);
@@ -1850,15 +1904,6 @@
         dom.hookPayoff.textContent = hook.payoff;
 
         dom.footerTitle.textContent = String(payload.meta?.title || "THE FINALMINDSET").toUpperCase();
-
-        const byPrim = {};
-        (payload.beats || []).forEach((b) => {
-          if (!byPrim[b.primitive]) byPrim[b.primitive] = b;
-        });
-        if (byPrim.folio_collapse) buildFolioBeat(byPrim.folio_collapse);
-        if (byPrim.sieve_wipe) buildSieveBeat(byPrim.sieve_wipe);
-        if (byPrim.conduit_couple) buildConduitBeat(byPrim.conduit_couple);
-        if (byPrim.blueprint_pullback) buildBlueprintBeat(byPrim.blueprint_pullback);
       }
 
       window.loadPayload = function (payloadObj) {
@@ -1883,12 +1928,13 @@
         const beatDur = Math.max(1e-6, beat.end_s - beat.start_s);
         const p = clamp((t - beat.start_s) / beatDur, 0, 1);
 
-        const beatSig = `${beat.id}:${(beat.nodes || []).join("|")}:${STATE.layoutVariant}:${STATE.accentMode}`;
+        const beatSig = `${beat.id}:${index}:${(beat.nodes || []).join("|")}:${STATE.layoutVariant}:${STATE.blueprintVariant}:${STATE.accentMode}`;
         if (STATE.activeBeatSig !== beatSig) {
           STATE.activeBeatSig = beatSig;
+          STATE.activeBeatDur = beatDur;
           if (beat.primitive === "folio_collapse") buildFolioBeat(beat);
-          if (beat.primitive === "sieve_wipe") buildSieveBeat(beat);
-          if (beat.primitive === "conduit_couple") buildConduitBeat(beat);
+          if (beat.primitive === "sieve_wipe") buildSieveBeat(beat, index);
+          if (beat.primitive === "conduit_couple") buildConduitBeat(beat, index);
           if (beat.primitive === "blueprint_pullback") buildBlueprintBeat(beat);
         }
 
@@ -1900,7 +1946,6 @@
         const globalProgress = total > 0 ? t / total : 0;
         dom.progressFill.style.transform = `scaleX(${globalProgress.toFixed(5)})`;
 
-        // Exact protocol numbering derived cleanly from beat_0X / index + 1
         const beatMatch = String(beat.id || "").match(/(\d+)$/);
         const beatNum = beatMatch ? beatMatch[1].padStart(2, "0") : String(index + 1).padStart(2, "0");
         dom.hudBeatCode.textContent = `PROTOCOL // ${beatNum}`;
@@ -1918,7 +1963,7 @@
         dom.layerConduit.style.opacity = beat.primitive === "conduit_couple" ? "1" : "0";
         dom.layerBlueprint.style.opacity = beat.primitive === "blueprint_pullback" ? "1" : "0";
 
-        if (beat.primitive === "folio_collapse") renderFolio(p, t);
+        if (beat.primitive === "folio_collapse") renderFolio(p, t, beatDur);
         else if (beat.primitive === "sieve_wipe") renderSieve(p);
         else if (beat.primitive === "conduit_couple") renderConduit(p);
         else if (beat.primitive === "blueprint_pullback") renderBlueprint(p);
