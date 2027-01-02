@@ -1,10 +1,3 @@
-#!/usr/bin/env python3
-"""
-Standalone Reels Explainer Engine Builder (the_finalmindset)
-Reads payload.json + template.html and renders:
-  - out/reel.mp4       (1080x1920, 30fps, H.264 yuv420p, +faststart)
-  - out/reel.srt       (beat-synced captions from payload.json vo_line)
-  - out/analytics.json (execution manifest with variant telemetry, audio_mode, tts_fallback_voice, tts_error)
 """
 
 from __future__ import annotations
@@ -35,6 +28,7 @@ ALLOWED_PRIMITIVES = {
     "blueprint_pullback",
 }
 LAYOUT_VARIANTS = ["sieve_vertical", "split_ledger", "signal_rail"]
+BLUEPRINT_VARIANTS = ["flow_schematic", "audit_ledger", "orbital_lock"]
 ACCENT_MODES = ["gold_orbital", "crimson_crosshair", "brass_telemetry"]
 VOICE_POOL = [
     "en-US-AndrewMultilingualNeural",
@@ -44,7 +38,9 @@ VOICE_POOL = [
 ]
 RATE_POOL = ["+0%", "-3%", "-5%"]
 PIPER_VOICE_POOL = ["en_US-john-medium", "en_US-joe-medium"]
-BEAT_LEAD_IN_PAD_S = 0.32  # ~320ms silence pad at beat start so VO clears boundary foley
+
+BEAT_LEAD_IN_PAD_S = 0.34
+BEAT_TAIL_BREATH_S = 0.46
 
 logging.basicConfig(
     stream=sys.stdout,
@@ -114,8 +110,8 @@ def validate_single_payload(data: dict[str, Any]) -> dict[str, Any]:
         raise ValueError(f"Expected 1080x1920, got {meta['width']}x{meta['height']}")
 
     total_dur = float(meta["total_duration_s"])
-    if not (15.0 <= total_dur <= 30.0):
-        raise ValueError(f"total_duration_s must be in [15, 30], got {total_dur}")
+    if not (15.0 <= total_dur <= 60.0):
+        raise ValueError(f"total_duration_s must be in [15, 60], got {total_dur}")
 
     beats = data["beats"]
     if not isinstance(beats, list) or not beats:
@@ -150,7 +146,7 @@ def validate_single_payload(data: dict[str, Any]) -> dict[str, Any]:
             f"Final beat end_s={cursor} does not match meta.total_duration_s={total_dur}"
         )
 
-    return data
+    return json.loads(json.dumps(data))
 
 
 def resolve_seed_and_variant(
@@ -172,8 +168,7 @@ def resolve_seed_and_variant(
     seed_source = cli_seed or os.environ.get("GITHUB_RUN_NUMBER") or str(primary["meta"]["reel_id"])
 
     if seed_source.isdigit():
-        seed_num = int(seed_source)
-        topic_idx = seed_num % len(pool)
+        topic_idx = int(seed_source) % len(pool)
     else:
         digest_int = int(hashlib.sha256(seed_source.encode("utf-8")).hexdigest()[:8], 16)
         topic_idx = 0 if no_rotate else (digest_int % len(pool))
@@ -184,7 +179,8 @@ def resolve_seed_and_variant(
     seed_int = int(variant_seed, 16)
 
     layout_variant = LAYOUT_VARIANTS[seed_int % len(LAYOUT_VARIANTS)]
-    accent_mode = ACCENT_MODES[(seed_int >> 4) % len(ACCENT_MODES)]
+    blueprint_variant = BLUEPRINT_VARIANTS[(seed_int >> 3) % len(BLUEPRINT_VARIANTS)]
+    accent_mode = ACCENT_MODES[(seed_int >> 6) % len(ACCENT_MODES)]
 
     configured_voice = str(chosen["audio_config"].get("voice") or "").strip()
     base_voice_idx = VOICE_POOL.index(configured_voice) if configured_voice in VOICE_POOL else 0
@@ -193,7 +189,7 @@ def resolve_seed_and_variant(
         voice = VOICE_POOL[base_voice_idx]
         tts_rate = "+0%"
     else:
-        voice = VOICE_POOL[(base_voice_idx + (seed_int >> 8)) % len(VOICE_POOL)]
+        voice = VOICE_POOL[(base_voice_idx + (seed_int >> 9)) % len(VOICE_POOL)]
         tts_rate = RATE_POOL[(seed_int >> 12) % len(RATE_POOL)]
 
     piper_voice = PIPER_VOICE_POOL[(seed_int >> 16) % len(PIPER_VOICE_POOL)]
@@ -201,6 +197,7 @@ def resolve_seed_and_variant(
     variant_config = {
         "variant_seed": variant_seed,
         "layout_variant": layout_variant,
+        "blueprint_variant": blueprint_variant,
         "accent_mode": accent_mode,
         "voice": voice,
         "tts_rate": tts_rate,
@@ -209,18 +206,213 @@ def resolve_seed_and_variant(
     chosen["variant_config"] = {
         "variant_seed": variant_seed,
         "layout_variant": layout_variant,
+        "blueprint_variant": blueprint_variant,
         "accent_mode": accent_mode,
     }
 
     log.info(
-        "Resolved variant | reel_id=%s seed=%s layout=%s accent=%s voice=%s rate=%s",
-        reel_id, variant_seed, layout_variant, accent_mode, voice, tts_rate,
+        "Resolved variant | reel_id=%s beats=%d seed=%s layout=%s blueprint=%s accent=%s voice=%s rate=%s",
+        reel_id, len(chosen["beats"]), variant_seed, layout_variant, blueprint_variant, accent_mode, voice, tts_rate,
     )
     return chosen, variant_config
 
 
 # ---------------------------------------------------------------------------
-# SRT Generation
+# TTS Synthesis & Audio-Driven Dynamic Beat Timing (30-50s)
+# ---------------------------------------------------------------------------
+
+async def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: Path) -> None:
+    import edge_tts  # type: ignore
+
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+    await asyncio.wait_for(communicate.save(str(out_mp3)), timeout=20.0)
+
+
+def _edge_tts_synth_beat(
+    beat_id: str,
+    vo_line: str,
+    voice: str,
+    tts_rate: str,
+    out_mp3: Path,
+) -> tuple[bool, float, str | None]:
+    try:
+        asyncio.run(_edge_tts_save(vo_line, voice, tts_rate, out_mp3))
+        if not out_mp3.is_file() or out_mp3.stat().st_size == 0:
+            raise RuntimeError("edge-tts generated empty audio file")
+        tts_dur = probe_duration(out_mp3)
+        print(f"[TTS] OK beat_id={beat_id} voice={voice} rate={tts_rate} duration={tts_dur:.2f}s", flush=True)
+        return True, tts_dur, None
+    except Exception as exc:
+        err = f"{type(exc).__name__}: {exc}"
+        print(f"[TTS] FAIL beat_id={beat_id} voice={voice} error={err}", flush=True)
+        return False, 0.0, err
+
+
+def _synthesize_edge_tts_with_rotation(
+    beats: list[dict[str, Any]],
+    primary_voice: str,
+    tts_rate: str,
+    work_dir: Path,
+) -> tuple[list[tuple[dict[str, Any], Path, float]] | None, str | None, str | None]:
+    try:
+        import edge_tts  # noqa: F401
+    except Exception as exc:
+        err = f"{type(exc).__name__}: {exc}"
+        print(f"[TTS] FAIL beat_id=ALL error={err}", flush=True)
+        return None, None, err
+
+    rotated_pool = [v for v in VOICE_POOL if v != primary_voice]
+    active_voice = primary_voice
+    fallback_voice_used: str | None = None
+    last_err: str | None = None
+    clips: list[tuple[dict[str, Any], Path, float]] = []
+
+    for beat in beats:
+        beat_id = str(beat["id"])
+        vo_line = str(beat["vo_line"]).strip()
+        if not vo_line:
+            continue
+
+        raw_mp3 = work_dir / f"{beat_id}_edge.mp3"
+        ok, dur, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
+
+        if not ok:
+            last_err = f"beat_id={beat_id}: {err}"
+            if "ConnectionClosedBeforeAudio" in (err or "") or "1006" in (err or ""):
+                print(f"[TTS] RETRY beat_id={beat_id} voice={active_voice} backoff=1.5s", flush=True)
+                time.sleep(1.5)
+                ok, dur, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
+                if not ok:
+                    last_err = f"beat_id={beat_id}: {err}"
+
+        if not ok:
+            for candidate in rotated_pool:
+                time.sleep(0.75)
+                print(f"[TTS] ROTATE beat_id={beat_id} fallback_voice={candidate}", flush=True)
+                ok, dur, err = _edge_tts_synth_beat(beat_id, vo_line, candidate, tts_rate, raw_mp3)
+                if ok:
+                    active_voice = candidate
+                    fallback_voice_used = candidate
+                    rotated_pool = [v for v in rotated_pool if v != candidate]
+                    break
+                last_err = f"beat_id={beat_id}: {err}"
+
+        if not ok:
+            return None, fallback_voice_used, last_err
+
+        clips.append((beat, raw_mp3, dur))
+
+    return clips, fallback_voice_used, None
+
+
+def _synthesize_piper_tts(
+    beats: list[dict[str, Any]],
+    piper_voice: str,
+    tts_rate: str,
+    work_dir: Path,
+) -> tuple[list[tuple[dict[str, Any], Path, float]] | None, str | None]:
+    try:
+        from piper import PiperVoice  # type: ignore
+    except Exception as exc:
+        return None, f"piper import failed: {type(exc).__name__}: {exc}"
+
+    voices_dir = Path(os.environ.get("PIPER_VOICES_DIR", Path.home() / ".cache" / "piper-voices"))
+    voices_dir.mkdir(parents=True, exist_ok=True)
+    onnx_path = voices_dir / f"{piper_voice}.onnx"
+
+    if not onnx_path.is_file():
+        try:
+            run_cmd(
+                [sys.executable, "-m", "piper.download_voices", "--data-dir", str(voices_dir), piper_voice],
+                f"download piper voice {piper_voice}",
+            )
+        except Exception as exc:
+            return None, f"piper download failed: {exc}"
+
+    try:
+        voice_obj = PiperVoice.load(str(onnx_path))
+    except Exception as exc:
+        return None, f"piper model load failed: {exc}"
+
+    syn_kwargs: dict[str, Any] = {}
+    try:
+        from piper.config import SynthesisConfig  # type: ignore
+
+        pct = int(tts_rate.replace("%", "").replace("+", ""))
+        length_scale = 1.0 + max(0, -pct) / 100.0
+        if "syn_config" in inspect.signature(voice_obj.synthesize_wav).parameters:
+            syn_kwargs["syn_config"] = SynthesisConfig(length_scale=length_scale)
+    except Exception:
+        pass
+
+    clips: list[tuple[dict[str, Any], Path, float]] = []
+    for beat in beats:
+        beat_id = str(beat["id"])
+        vo_line = str(beat["vo_line"]).strip()
+        if not vo_line:
+            continue
+
+        raw_wav = work_dir / f"{beat_id}_piper.wav"
+        try:
+            with wave.open(str(raw_wav), "wb") as wav_f:
+                if hasattr(voice_obj, "synthesize_wav"):
+                    voice_obj.synthesize_wav(vo_line, wav_f, **syn_kwargs)
+                else:
+                    voice_obj.synthesize(vo_line, wav_f)
+            dur = probe_duration(raw_wav)
+            print(f"[TTS-PIPER] OK beat_id={beat_id} voice={piper_voice} duration={dur:.2f}s", flush=True)
+        except Exception as exc:
+            err = f"piper beat_id={beat_id}: {type(exc).__name__}: {exc}"
+            print(f"[TTS-PIPER] FAIL {err}", flush=True)
+            return None, err
+
+        clips.append((beat, raw_wav, dur))
+
+    return clips, None
+
+
+def apply_audio_driven_timings(
+    payload: dict[str, Any],
+    clip_durations_by_id: dict[str, float],
+) -> None:
+    """Recompute beat start_s/end_s and meta.total_duration_s from real spoken audio lengths."""
+    beats = payload["beats"]
+    cursor = 0.0
+    last_idx = len(beats) - 1
+
+    for idx, beat in enumerate(beats):
+        bid = str(beat["id"])
+        spoken_dur = clip_durations_by_id.get(bid, 0.0)
+        if spoken_dur <= 0.0:
+            beat_dur = float(beat["end_s"]) - float(beat["start_s"])
+        else:
+            # Beat 1 must clear the 2.5s Frame-0 hook + collapse; final beat holds blueprint cleanly
+            min_floor = 4.0 if idx == 0 else (5.5 if idx == last_idx else 4.2)
+            raw_dur = max(min_floor, BEAT_LEAD_IN_PAD_S + spoken_dur + BEAT_TAIL_BREATH_S)
+            # Round to nearest 0.1s so total_frames = total_dur * 30 is exact
+            beat_dur = round(raw_dur, 1)
+
+        beat["start_s"] = round(cursor, 1)
+        cursor = round(cursor + beat_dur, 1)
+        beat["end_s"] = cursor
+
+    # Ensure total reel lands cleanly inside [30.0s .. 50.0s] if voiced
+    if cursor < 30.0:
+        extra = round(30.0 - cursor, 1)
+        beats[-1]["end_s"] = round(beats[-1]["end_s"] + extra, 1)
+        cursor = beats[-1]["end_s"]
+    elif cursor > 50.0:
+        log.warning("Computed voiced duration %.1fs exceeds 50s target; keeping unclipped audio.", cursor)
+
+    payload["meta"]["total_duration_s"] = round(cursor, 1)
+    log.info(
+        "Audio-driven timeline locked | total_duration_s=%.1fs beats=%d",
+        payload["meta"]["total_duration_s"], len(beats),
+    )
+
+
+# ---------------------------------------------------------------------------
+# SRT & Audio Mastering
 # ---------------------------------------------------------------------------
 
 def format_srt_ts(seconds: float) -> str:
@@ -245,10 +437,6 @@ def write_srt(beats: list[dict[str, Any]], srt_path: Path) -> None:
     srt_path.write_text("\n\n".join(blocks) + "\n", encoding="utf-8")
     log.info("Wrote SRT sidecar: %s (%d cues)", srt_path, len(blocks))
 
-
-# ---------------------------------------------------------------------------
-# Audio Synthesis + Natural Cadence Pad + Retry & Fallback Pool TTS
-# ---------------------------------------------------------------------------
 
 def synthesize_ambient_bed(bed_type: str, duration_s: float, out_wav: Path) -> None:
     if bed_type == "none":
@@ -319,7 +507,7 @@ def synthesize_foley_track(beats: list[dict[str, Any]], duration_s: float, out_w
 
 
 def _assemble_vo_track(
-    beat_clips: list[tuple[dict[str, Any], Path]],
+    beat_clips: list[tuple[dict[str, Any], Path, float]],
     duration_s: float,
     out_wav: Path,
 ) -> bool:
@@ -330,30 +518,17 @@ def _assemble_vo_track(
     filter_parts = [f"[0:a]atrim=0:{duration_s:.3f}[base]"]
     mix_labels = ["[base]"]
 
-    for idx, (beat, clip_path) in enumerate(beat_clips, start=1):
+    for idx, (beat, clip_path, clip_dur) in enumerate(beat_clips, start=1):
         start_s = float(beat["start_s"])
-        end_s = float(beat["end_s"])
-        beat_dur = end_s - start_s
-        clip_dur = probe_duration(clip_path)
-
-        # Keep natural un-accelerated cadence (zero atempo), padded ~320ms inside beat start
         placed_start_s = start_s + BEAT_LEAD_IN_PAD_S
-        max_window = max(0.45, beat_dur - 0.15)
-        keep_dur = min(clip_dur, max_window)
-        tail_pad_s = (end_s - (placed_start_s + keep_dur)) + BEAT_LEAD_IN_PAD_S
-        log.info(
-            "VO cadence | %s clip=%.2fs placed_at=%.2fs trailing_gap=%.2fs",
-            beat["id"], clip_dur, placed_start_s, tail_pad_s,
-        )
+        fade_out_start = max(0.0, clip_dur - 0.03)
 
-        fade_out_start = max(0.0, keep_dur - 0.035)
         af_steps = [
             "highpass=f=85",
             "acompressor=threshold=-18dB:ratio=2.2:attack=12:release=140",
             "aformat=sample_rates=48000:channel_layouts=stereo",
-            f"atrim=0:{keep_dur:.3f}",
             "afade=t=in:st=0:d=0.020",
-            f"afade=t=out:st={fade_out_start:.3f}:d=0.035",
+            f"afade=t=out:st={fade_out_start:.3f}:d=0.030",
         ]
         delay_ms = int(round(placed_start_s * 1000))
         if delay_ms > 0:
@@ -373,158 +548,7 @@ def _assemble_vo_track(
     return True
 
 
-async def _edge_tts_save(text: str, voice: str, rate: str, out_mp3: Path) -> None:
-    import edge_tts  # type: ignore
-
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
-    await asyncio.wait_for(communicate.save(str(out_mp3)), timeout=20.0)
-
-
-def _edge_tts_synth_beat(
-    beat_id: str,
-    vo_line: str,
-    voice: str,
-    tts_rate: str,
-    out_mp3: Path,
-) -> tuple[bool, str | None]:
-    try:
-        asyncio.run(_edge_tts_save(vo_line, voice, tts_rate, out_mp3))
-        if not out_mp3.is_file() or out_mp3.stat().st_size == 0:
-            raise RuntimeError("edge-tts generated empty audio file")
-        tts_dur = probe_duration(out_mp3)
-        print(f"[TTS] OK beat_id={beat_id} voice={voice} rate={tts_rate} duration={tts_dur:.2f}s", flush=True)
-        return True, None
-    except Exception as exc:
-        err = f"{type(exc).__name__}: {exc}"
-        print(f"[TTS] FAIL beat_id={beat_id} voice={voice} error={err}", flush=True)
-        return False, err
-
-
-def _synthesize_edge_tts_with_rotation(
-    beats: list[dict[str, Any]],
-    primary_voice: str,
-    tts_rate: str,
-    work_dir: Path,
-) -> tuple[list[tuple[dict[str, Any], Path]] | None, str | None, str | None]:
-    try:
-        import edge_tts  # noqa: F401
-    except Exception as exc:
-        err = f"{type(exc).__name__}: {exc}"
-        print(f"[TTS] FAIL beat_id=ALL error={err}", flush=True)
-        return None, None, err
-
-    rotated_pool = [v for v in VOICE_POOL if v != primary_voice]
-    active_voice = primary_voice
-    fallback_voice_used: str | None = None
-    last_err: str | None = None
-    clips: list[tuple[dict[str, Any], Path]] = []
-
-    for beat in beats:
-        beat_id = str(beat["id"])
-        vo_line = str(beat["vo_line"]).strip()
-        if not vo_line:
-            continue
-
-        raw_mp3 = work_dir / f"{beat_id}_edge.mp3"
-        ok, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
-
-        if not ok:
-            last_err = f"beat_id={beat_id}: {err}"
-            if "ConnectionClosedBeforeAudio" in (err or "") or "1006" in (err or ""):
-                print(f"[TTS] RETRY beat_id={beat_id} voice={active_voice} backoff=1.5s", flush=True)
-                time.sleep(1.5)
-                ok, err = _edge_tts_synth_beat(beat_id, vo_line, active_voice, tts_rate, raw_mp3)
-                if not ok:
-                    last_err = f"beat_id={beat_id}: {err}"
-
-        if not ok:
-            for candidate in rotated_pool:
-                time.sleep(0.75)
-                print(f"[TTS] ROTATE beat_id={beat_id} fallback_voice={candidate}", flush=True)
-                ok, err = _edge_tts_synth_beat(beat_id, vo_line, candidate, tts_rate, raw_mp3)
-                if ok:
-                    active_voice = candidate
-                    fallback_voice_used = candidate
-                    rotated_pool = [v for v in rotated_pool if v != candidate]
-                    break
-                last_err = f"beat_id={beat_id}: {err}"
-
-        if not ok:
-            return None, fallback_voice_used, last_err
-
-        clips.append((beat, raw_mp3))
-
-    return clips, fallback_voice_used, None
-
-
-def _synthesize_piper_tts(
-    beats: list[dict[str, Any]],
-    piper_voice: str,
-    tts_rate: str,
-    work_dir: Path,
-) -> tuple[list[tuple[dict[str, Any], Path]] | None, str | None]:
-    try:
-        from piper import PiperVoice  # type: ignore
-    except Exception as exc:
-        return None, f"piper import failed: {type(exc).__name__}: {exc}"
-
-    voices_dir = Path(os.environ.get("PIPER_VOICES_DIR", Path.home() / ".cache" / "piper-voices"))
-    voices_dir.mkdir(parents=True, exist_ok=True)
-    onnx_path = voices_dir / f"{piper_voice}.onnx"
-
-    if not onnx_path.is_file():
-        try:
-            run_cmd(
-                [sys.executable, "-m", "piper.download_voices", "--data-dir", str(voices_dir), piper_voice],
-                f"download piper voice {piper_voice}",
-            )
-        except Exception as exc:
-            return None, f"piper download failed: {exc}"
-
-    try:
-        voice_obj = PiperVoice.load(str(onnx_path))
-    except Exception as exc:
-        return None, f"piper model load failed: {exc}"
-
-    # Map -5%..0% rate gently to Piper length_scale (1.00..1.05) if SynthesisConfig is available
-    syn_kwargs: dict[str, Any] = {}
-    try:
-        from piper.config import SynthesisConfig  # type: ignore
-
-        pct = int(tts_rate.replace("%", "").replace("+", ""))
-        length_scale = 1.0 + max(0, -pct) / 100.0
-        if "syn_config" in inspect.signature(voice_obj.synthesize_wav).parameters:
-            syn_kwargs["syn_config"] = SynthesisConfig(length_scale=length_scale)
-    except Exception:
-        pass
-
-    clips: list[tuple[dict[str, Any], Path]] = []
-    for beat in beats:
-        beat_id = str(beat["id"])
-        vo_line = str(beat["vo_line"]).strip()
-        if not vo_line:
-            continue
-
-        raw_wav = work_dir / f"{beat_id}_piper.wav"
-        try:
-            with wave.open(str(raw_wav), "wb") as wav_f:
-                if hasattr(voice_obj, "synthesize_wav"):
-                    voice_obj.synthesize_wav(vo_line, wav_f, **syn_kwargs)
-                else:
-                    voice_obj.synthesize(vo_line, wav_f)
-            dur = probe_duration(raw_wav)
-            print(f"[TTS-PIPER] OK beat_id={beat_id} voice={piper_voice} duration={dur:.2f}s", flush=True)
-        except Exception as exc:
-            err = f"piper beat_id={beat_id}: {type(exc).__name__}: {exc}"
-            print(f"[TTS-PIPER] FAIL {err}", flush=True)
-            return None, err
-
-        clips.append((beat, raw_wav))
-
-    return clips, None
-
-
-def build_audio_master(
+def build_audio_and_sync_timeline(
     payload: dict[str, Any],
     variant_config: dict[str, str],
     work_dir: Path,
@@ -532,48 +556,52 @@ def build_audio_master(
 ) -> tuple[str, str | None, str | None]:
     audio_cfg = payload["audio_config"]
     beats = payload["beats"]
-    duration_s = float(payload["meta"]["total_duration_s"])
 
+    voice = variant_config["voice"]
+    tts_rate = variant_config["tts_rate"]
+    piper_voice = variant_config["piper_voice"]
+
+    # Step 1: Synthesize VO clips first so beat durations follow real spoken cadence
+    edge_clips, edge_fallback_voice, edge_err = _synthesize_edge_tts_with_rotation(
+        beats, voice, tts_rate, work_dir
+    )
+    chosen_clips: list[tuple[dict[str, Any], Path, float]] | None = None
+    audio_mode = "foley_only_fallback"
+    tts_error = edge_err
+    tts_fallback_voice: str | None = edge_fallback_voice
+
+    if edge_clips:
+        chosen_clips = edge_clips
+        audio_mode = "edge_tts"
+    else:
+        piper_clips, piper_err = _synthesize_piper_tts(beats, piper_voice, tts_rate, work_dir)
+        if piper_clips:
+            chosen_clips = piper_clips
+            audio_mode = "piper_tts_fallback"
+            tts_fallback_voice = piper_voice
+        elif piper_err:
+            tts_error = f"{edge_err} | {piper_err}" if edge_err else piper_err
+
+    # Step 2: Recompute beat boundaries from real spoken lengths
+    if chosen_clips:
+        dur_map = {str(b["id"]): dur for (b, _, dur) in chosen_clips}
+        apply_audio_driven_timings(payload, dur_map)
+
+    duration_s = float(payload["meta"]["total_duration_s"])
     bed_wav = work_dir / "bed.wav"
     foley_wav = work_dir / "foley.wav"
     vo_wav = work_dir / "vo.wav"
 
     bed_type = str(audio_cfg.get("ambient_bed", "obsidian_drone"))
     foley_enabled = bool(audio_cfg.get("foley_enabled", True))
-    voice = variant_config["voice"]
-    tts_rate = variant_config["tts_rate"]
-    piper_voice = variant_config["piper_voice"]
 
     synthesize_ambient_bed(bed_type, duration_s, bed_wav)
-
     if foley_enabled:
-        synthesize_foley_track(beats, duration_s, foley_wav)
+        synthesize_foley_track(payload["beats"], duration_s, foley_wav)
     else:
         synthesize_ambient_bed("none", duration_s, foley_wav)
 
-    edge_clips, edge_fallback_voice, edge_err = _synthesize_edge_tts_with_rotation(
-        beats, voice, tts_rate, work_dir
-    )
-    vo_assembled = False
-    audio_mode = "foley_only_fallback"
-    tts_error = edge_err
-    tts_fallback_voice: str | None = edge_fallback_voice
-
-    if edge_clips:
-        vo_assembled = _assemble_vo_track(edge_clips, duration_s, vo_wav)
-        if vo_assembled:
-            audio_mode = "edge_tts"
-    else:
-        piper_clips, piper_err = _synthesize_piper_tts(beats, piper_voice, tts_rate, work_dir)
-        if piper_clips:
-            vo_assembled = _assemble_vo_track(piper_clips, duration_s, vo_wav)
-            if vo_assembled:
-                audio_mode = "piper_tts_fallback"
-                tts_fallback_voice = piper_voice
-        elif piper_err:
-            tts_error = f"{edge_err} | {piper_err}" if edge_err else piper_err
-
-    if vo_assembled:
+    if chosen_clips and _assemble_vo_track(chosen_clips, duration_s, vo_wav):
         filter_complex = (
             f"[0:a][1:a]amix=inputs=2:duration=first:normalize=0[bg];"
             f"[bg][2:a]sidechaincompress=threshold=0.015:ratio=6:attack=30:release=320[bg_ducked];"
@@ -592,6 +620,7 @@ def build_audio_master(
             str(out_m4a),
         ]
     else:
+        audio_mode = "foley_only_fallback"
         filter_complex = (
             f"[0:a][1:a]amix=inputs=2:duration=first:normalize=0,"
             f"loudnorm=I=-16:TP=-1.5:LRA=11,"
@@ -662,7 +691,7 @@ def render_video_with_playwright(
     ]
 
     log.info(
-        "Rendering %d frames (%dx%d @ %dfps, %.2fs) via Playwright -> FFmpeg...",
+        "Rendering %d frames (%dx%d @ %dfps, %.1fs) via Playwright -> FFmpeg...",
         total_frames, width, height, fps, total_dur,
     )
 
@@ -774,6 +803,7 @@ def write_analytics(
         "beats_count": len(payload["beats"]),
         "variant_seed": variant_config["variant_seed"],
         "layout_variant": variant_config["layout_variant"],
+        "blueprint_variant": variant_config["blueprint_variant"],
         "accent_mode": variant_config["accent_mode"],
         "voice": variant_config["voice"],
         "tts_rate": variant_config["tts_rate"],
@@ -816,14 +846,13 @@ def main() -> int:
     out_srt = args.out_dir / "reel.srt"
     out_analytics = args.out_dir / "analytics.json"
 
-    write_srt(payload["beats"], out_srt)
-
     with tempfile.TemporaryDirectory(prefix="reels_engine_") as tmp:
         work_dir = Path(tmp)
         audio_m4a = work_dir / "master_audio.m4a"
-        audio_mode, tts_fallback_voice, tts_error = build_audio_master(
+        audio_mode, tts_fallback_voice, tts_error = build_audio_and_sync_timeline(
             payload, variant_config, work_dir, audio_m4a
         )
+        write_srt(payload["beats"], out_srt)
         render_video_with_playwright(payload, args.template, audio_m4a, out_mp4, work_dir)
 
     write_analytics(payload, variant_config, audio_mode, tts_fallback_voice, tts_error, out_analytics)
