@@ -652,7 +652,7 @@
 <body>
   <div id="canvas">
     <div class="desk-grid"></div>
-    <canvas id="fx-canvas" width="1080" height="1920"></canvas>
+    <canvas id="fx-canvas" width="540" height="960"></canvas>
     <svg width="0" height="0" style="position:absolute;">
       <defs>
         <radialGradient id="amber-pulse-grad" cx="50%" cy="50%" r="50%">
@@ -1301,8 +1301,10 @@
 
       // === DETERMINISTIC CANVAS FX ===
       function renderCanvasFx(t, beat, p) {
-        fxCtx.clearRect(0, 0, 1080, 1920);
+        fxCtx.setTransform(1, 0, 0, 1, 0, 0);
+        fxCtx.clearRect(0, 0, 540, 960);
         if (t < STATE.hookEndS) return;
+        fxCtx.setTransform(0.5, 0, 0, 0.5, 0, 0);
 
         const prim = beat.primitive;
         if (prim === "folio_collapse") {
